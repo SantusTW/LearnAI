@@ -149,8 +149,8 @@ test('every room can be reached on foot, once the bridges are open', async ({ pa
   expect(await reached()).toEqual(['welcome', 'nextWord', 'feed', 'hill', 'chopper', 'city', 'spots', 'shelf', 'trust', 'build', 'boss']);
 });
 
-test('phones get a clear message', async ({ browser }) => {
-  const c = await browser.newContext({ baseURL: 'http://localhost:4173/LearnAI/', hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
+test('phones get a clear message', async ({ browser, baseURL }) => {
+  const c = await browser.newContext({ baseURL, hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
   const p = await c.newPage();
   await p.goto('./');
   await expect(p.getByText('needs a keyboard and a mouse')).toBeVisible();
