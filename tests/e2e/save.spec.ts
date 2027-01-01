@@ -70,8 +70,9 @@ test('the guide really plays its recordings, in step with the subtitles', async 
     const c = window.learnai.guide.current;
     return { second: c.line.at[1], text: c.line.text[1], from: c.from };
   });
-  await expect(page.locator('.caption')).toHaveText(line.text, { timeout: 10_000 });
-  const heard = await page.evaluate((from) => window.learnai.sound.now - from, line.from);
+  // Measured in the page, in the frame in which the subtitle appears: asking from outside can come a second late.
+  const heard = await (await page.waitForFunction(({ text, from }) =>
+    document.querySelector('.caption')?.textContent === text && window.learnai.sound.now - from, line, { timeout: 10_000 })).jsonValue();
   expect(heard).toBeGreaterThan(line.second - 0.05);
   expect(heard).toBeLessThan(line.second + 0.6);
   // The menu pauses the voice, and it goes on afterwards.
