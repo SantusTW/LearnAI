@@ -1,15 +1,18 @@
 /**
  * The little robots that keep a room alive. They follow fixed ways, wave when the player comes
  * close, and slow down while the guide speaks. Nobody can bump into them or click them.
+ * Whoever stops next to one hears a small fact about the topic of the room, if nobody else speaks.
  */
-import { BoxGeometry, type BufferGeometry, Group, type Material, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry } from 'three';
+import { BoxGeometry, type BufferGeometry, Group, type Material, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, type Vector3 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { voice, type VoiceId } from '../text/lang.ts';
 import type { Game, RoomLike } from './game.ts';
 import { painted } from './hall.ts';
+import { speechBubble } from './signs.ts';
 
 export type Load = 'book' | 'broom' | 'cart' | 'paper' | 'letter' | 'crate' | 'crates' | 'flask' | 'cog' | 'lantern';
 /** Held in the right hand all the time. */
-export type Tool = 'hammer' | 'flag';
+export type Tool = 'hammer';
 export interface Stop {
   x: number;
   z: number;
@@ -32,10 +35,17 @@ export interface Job {
   tool?: Tool;
 }
 
-/** From here the robots see the player, and after a while they greet again. */
+/** From here the robots see the player, and after a while they greet again. Who looks back hears a fact. */
 const SEES = 5.5;
 const AGAIN = 14;
 const WAVING = 2;
+/** Farther away it stops talking to somebody who walks on. */
+const LEFT = 11;
+/** So long nobody has to have spoken before, and so long it is quiet after a fact. */
+const QUIET = 2.2;
+const REST = 9;
+/** From here the speech bubbles can be seen. */
+const BUBBLE = 15;
 /** The player can walk through a robot's way: it steps aside. */
 const ASIDE = 0.95;
 /** A bit smaller than the player, so that nobody hides behind them. */
@@ -88,7 +98,6 @@ function makeShapes() {
       ...[-0.36, 0.36].flatMap((x) => [-0.36, 0.56].map((z) => [x, 0.06, z, 0.1, 0.13, 0.16, DARK] as const)),
     ),
     hammer: shape([0, -0.33, 0.16, 0.06, 0.06, 0.6, '#b48450'], [0, -0.33, 0.46, 0.14, 0.34, 0.16, STEEL]),
-    flag: shape([0, -0.33, 0.3, 0.05, 0.05, 0.95, '#b48450'], [0, -0.13, 0.6, 0.03, 0.34, 0.4, '#d0714f']),
   };
 }
 const bodyShape = (color: string) => shape([0, 0.48, 0, 0.5, 0.42, 0.36, color], [0, 0.5, 0.185, 0.2, 0.14, 0.02, '#f6cf62'], [0, 0.7, 0, 0.24, 0.04, 0.24, STEEL]);
@@ -118,6 +127,9 @@ class Worker {
   private greeting = 0;
   private rested: number;
   private readonly seed: number;
+  /** It stands still and talks to the player, for so many seconds already. */
+  telling: number | null = null;
+  readonly bubble = speechBubble(0.5);
 
   constructor(job: Job, seed: number, material: Material, shadow: Mesh) {
     shapes ??= makeShapes();
@@ -149,6 +161,8 @@ class Worker {
     this.loads.open.rotation.x = 0.5;
     this.loads.broom.rotation.x = -0.28;
     if (!job.sits) this.group.add(shadow.clone());
+    this.bubble.visible = false;
+    this.group.add(this.bubble);
     const s = job.way[0]!;
     Object.assign(this.at, { x: s.x, y: s.y ?? 0, z: s.z });
     this.yaw = s.face ? Math.atan2(s.face[0] - s.x, s.face[1] - s.z) : 0;
@@ -171,7 +185,11 @@ class Worker {
     const far = Math.hypot(dx, dz, (me.y - floor - at.y) * 0.5);
     this.rested += dt;
     let waves = false;
-    if (this.greeting > 0) this.greeting -= dt;
+    if (this.telling !== null) {
+      this.telling += dt;
+      this.greeting = 0.4;
+      this.rested = 0;
+    } else if (this.greeting > 0) this.greeting -= dt;
     else if (far < SEES && this.rested > AGAIN) {
       this.greeting = WAVING;
       this.rested = 0;
@@ -222,6 +240,10 @@ class Worker {
     this.group.position.set(px, floor + at.y + Math.abs(Math.cos(this.stride)) * 0.03 * this.walks, pz);
     this.group.rotation.y = this.yaw;
 
+    // Only the beginning of a fact is waved at.
+    const arm = greets && (this.telling ?? 0) < WAVING;
+    this.bubble.position.y = 1.86 + (this.telling !== null ? Math.abs(Math.sin(time * 5)) * 0.07 : pace && Math.sin(time * 2 + this.seed) * 0.02);
+
     // Legs, arms and head.
     const busy = greets ? null : this.waiting > 0 ? here.doing : null;
     const reads = here.doing === 'read' && this.waiting > 0;
@@ -232,13 +254,14 @@ class Worker {
       const s = i ? 1 : -1;
       a.rotation.z = 0;
       // A waving arm reaches past the big head, otherwise nobody sees it.
-      a.scale.y = greets && i ? 1.55 : 1;
+      a.scale.y = arm && i ? 1.55 : 1;
       a.rotation.x = hold || -s * swing * 0.7 + breath;
       if (climbs) a.rotation.x = -2.5 + s * Math.sin(this.stride) * 0.45;
       if (this.load === 'broom') a.rotation.x += Math.sin(time * 4.2 * Math.max(pace, 0.35)) * 0.16;
       if (busy === 'stamp' && i) a.rotation.x = -1.2 - Math.max(0, Math.sin(time * 3.1 + this.seed)) * 0.9;
       if (busy === 'sort') a.rotation.x = -1.7 + Math.sin(time * 3.4 + i * 2) * 0.35;
-      if (greets && i) {
+      if (this.telling !== null && !arm && !hold) a.rotation.x = -0.5 + Math.sin(time * 3.2 + i * 2.1) * 0.35;
+      if (arm && i) {
         a.rotation.x = 0;
         a.rotation.z = 2.4 + Math.sin(time * 11) * 0.34;
       }
@@ -262,9 +285,20 @@ export class Crew {
   readonly jobs: readonly Job[];
   /** What the heights of the jobs count from. */
   readonly floor: number;
+  /** When the robots should keep their facts to themselves. */
+  hushed: () => boolean = () => false;
+  /** What they know and have not told yet. */
+  readonly facts: VoiceId[];
+  private readonly game: Game;
+  private readonly room: RoomLike;
   private pace = 1;
+  private teller: Worker | null = null;
+  private rest = 0;
 
   constructor(game: Game, room: RoomLike, floor: number, jobs: readonly Job[]) {
+    this.game = game;
+    this.room = room;
+    this.facts = jobs.length ? (Object.keys(voice) as VoiceId[]).filter((id) => id.startsWith(`${room.id}.bot.`)) : [];
     this.jobs = jobs;
     this.floor = floor;
     const material = new MeshLambertMaterial({ vertexColors: true });
@@ -281,8 +315,39 @@ export class Crew {
         w.group.visible = visible;
         if (!visible) continue;
         const me = game.mode === 'title' ? { x: -99, y: 0, z: 0 } : game.player.at;
-        if (w.update(dt, game.time, game.lessMovement ? 0 : this.pace, me, floor) && !game.guide.talking && game.mode === 'play') game.sound.greet();
+        if (w.update(dt, game.time, game.lessMovement ? 0 : this.pace, me, floor) && !game.guide.busy && game.mode === 'play') game.sound.greet();
+        w.bubble.visible = game.asking === 0 && !this.hushed() && (this.teller ? this.teller === w : this.facts.length > 0 && w.group.position.distanceTo(me as Vector3) < BUBBLE);
       }
+      if (visible && game.mode === 'play') this.chat(dt);
     });
+  }
+
+  /** Somebody stands next to a robot and nobody speaks: a good moment for a fact. */
+  private chat(dt: number): void {
+    const { game, teller } = this;
+    const { at, yaw } = game.player;
+    const far = (w: Worker) => w.group.position.distanceTo(at);
+    if (teller) {
+      if (far(teller) > LEFT) game.guide.dismiss();
+      return;
+    }
+    this.rest -= dt;
+    if (this.rest > 0 || !this.facts.length || game.asking || game.target || game.guide.quietFor < QUIET || this.hushed() || game.room !== this.room) return;
+    const [ahead, side] = [-Math.cos(yaw), -Math.sin(yaw)];
+    const seen = (w: Worker) => (w.group.position.x - at.x) * side + (w.group.position.z - at.z) * ahead > 0.4 * far(w);
+    const near = this.workers.filter((w) => far(w) < SEES && seen(w)).sort((a, b) => far(a) - far(b))[0];
+    if (near) void this.tell(near, this.facts[0]!);
+  }
+  private async tell(w: Worker, id: VoiceId): Promise<void> {
+    const { game } = this;
+    this.teller = w;
+    w.telling = 0;
+    game.sound.greet();
+    game.guide.remember(this.room.id, [id]);
+    // Without having been heard, it can be told again later.
+    if (await game.guide.aside(id)) this.facts.splice(this.facts.indexOf(id), 1);
+    w.telling = null;
+    this.teller = null;
+    this.rest = REST;
   }
 }

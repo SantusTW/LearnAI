@@ -1,0 +1,7952 @@
+{
+ "welcome.hello": {
+  "text": [
+   "Hello! I am your guide.",
+   "Before we start, listen to the radio. Two AI experts are talking."
+  ],
+  "at": [
+   0,
+   1.72
+  ],
+  "length": 6.35
+ },
+ "welcome.promise": {
+  "text": [
+   "Did you understand that? Hardly anybody does.",
+   "But at the end of our journey, you will sit at their table, and understand every word."
+  ],
+  "at": [
+   0,
+   3.03
+  ],
+  "length": 7.83
+ },
+ "welcome.start": {
+  "text": [
+   "So let us begin. In front of you is an AI, the kind that people chat with.",
+   "We will walk through it, and I will show you how it works.",
+   "The gears and the little robots are only decoration.",
+   "Inside a real AI, there is nothing but numbers.",
+   "Move the mouse to look around, and walk to the yellow plate."
+  ],
+  "at": [
+   0,
+   4.95,
+   7.99,
+   11.26,
+   14.69
+  ],
+  "length": 18.16
+ },
+ "welcome.bridge": {
+  "text": [
+   "Good.",
+   "The bridge is open. Come with me."
+  ],
+  "at": [
+   0,
+   0.87
+  ],
+  "length": 3.11
+ },
+ "word.intro": {
+  "text": [
+   "When you ask a chat AI something, the answer appears word by word.",
+   "That is because it really writes one word at a time.",
+   "Let us find out how that feels.",
+   "Today, you are the AI."
+  ],
+  "at": [
+   0,
+   4.31,
+   7.35,
+   9.33
+  ],
+  "length": 11.15
+ },
+ "word.task": {
+  "text": [
+   "The sentence starts with: the cat.",
+   "Which word comes next?",
+   "Click the one that you would pick."
+  ],
+  "at": [
+   0,
+   2.3,
+   3.99
+  ],
+  "length": 5.78
+ },
+ "word.rise": {
+  "text": [
+   "Now look at the pillars.",
+   "The machine gives every word a chance.",
+   "Tall means likely, short means unlikely.",
+   "Pick the next word."
+  ],
+  "at": [
+   0,
+   1.57,
+   3.88,
+   6.7
+  ],
+  "length": 8.16
+ },
+ "word.same": {
+  "text": [
+   "You know what fits, because you have read a lot of sentences.",
+   "The AI does it for the same reason."
+  ],
+  "at": [
+   0,
+   3.35
+  ],
+  "length": 5.66
+ },
+ "word.strange": {
+  "text": [
+   "Now start again, and pick a very short pillar on the way.",
+   "Let us see what one unlikely word does."
+  ],
+  "at": [
+   0,
+   3.55
+  ],
+  "length": 6.03
+ },
+ "word.followed": {
+  "text": [
+   "One strange word, and the rest had to follow it.",
+   "The AI does not go back to delete a word.",
+   "Every word it writes changes what can come next."
+  ],
+  "at": [
+   0,
+   3.07,
+   5.88
+  ],
+  "length": 8.8
+ },
+ "word.alone": {
+  "text": [
+   "Now let the machine write alone.",
+   "Press the button, and watch the three steps.",
+   "It looks at the text, it gives chances, and it picks a word.",
+   "Then it starts again."
+  ],
+  "at": [
+   0,
+   1.97,
+   4.57,
+   8.09
+  ],
+  "length": 9.64
+ },
+ "word.fact": {
+  "text": [
+   "This is what a big chat AI might see.",
+   "Somebody asks for the capital of France.",
+   "Pick the next word."
+  ],
+  "at": [
+   0,
+   2.44,
+   4.87
+  ],
+  "length": 6.33
+ },
+ "word.factWhy": {
+  "text": [
+   "One pillar is huge, because it has read this many times.",
+   "So for well known facts, you get the same answer almost every time."
+  ],
+  "at": [
+   0,
+   3.69
+  ],
+  "length": 8.08
+ },
+ "word.story": {
+  "text": [
+   "Now somebody asks for a story.",
+   "Look at the pillars, and pick one."
+  ],
+  "at": [
+   0,
+   2.05
+  ],
+  "length": 4.11
+ },
+ "word.storyWhy": {
+  "text": [
+   "Here, many words are almost equally good.",
+   "That is why every story comes out different."
+  ],
+  "at": [
+   0,
+   2.76
+  ],
+  "length": 5.39
+ },
+ "word.end": {
+  "text": [
+   "Remember this.",
+   "An AI writes one word at a time, and every word is picked by chance.",
+   "But where do these chances come from?",
+   "You will find out behind the next bridge."
+  ],
+  "at": [
+   0,
+   1.23,
+   5.94,
+   8.02
+  ],
+  "length": 10.42
+ },
+ "quiz.twice.ask": {
+  "text": [
+   "Now a question for you.",
+   "You ask an AI the same thing twice, and you get two different answers. Why?",
+   "Did it change its opinion, does it pick by chance, or did another person answer?"
+  ],
+  "at": [
+   0,
+   1.66,
+   6.67
+  ],
+  "length": 11.68
+ },
+ "quiz.twice.right": {
+  "text": [
+   "Exactly.",
+   "It picks by chance among the likely words.",
+   "So if you do not like an answer, just ask again."
+  ],
+  "at": [
+   0,
+   1.14,
+   3.77
+  ],
+  "length": 6.79
+ },
+ "quiz.twice.opinion": {
+  "text": [
+   "Not quite.",
+   "Nothing inside it has changed between your two questions.",
+   "Think of the pillars, and try again."
+  ],
+  "at": [
+   0,
+   1.16,
+   4.78
+  ],
+  "length": 6.98
+ },
+ "quiz.twice.person": {
+  "text": [
+   "No, there is no person typing.",
+   "Think of the pillars, and try again."
+  ],
+  "at": [
+   0,
+   2.3
+  ],
+  "length": 4.5
+ },
+ "feed.intro": {
+  "text": [
+   "This machine has never read anything.",
+   "It knows some words, but not how to use them.",
+   "Press Talk, and listen to it."
+  ],
+  "at": [
+   0,
+   2.39,
+   5.09
+  ],
+  "length": 6.96
+ },
+ "feed.babble": {
+  "text": [
+   "Nonsense!",
+   "For this machine, every word is equally likely.",
+   "Let us teach it.",
+   "Take one of the books, and carry it to the machine."
+  ],
+  "at": [
+   0,
+   1.12,
+   4.31,
+   5.7
+  ],
+  "length": 8.42
+ },
+ "feed.slow": {
+  "text": [
+   "I have slowed the machine down, so that you can see how it learns.",
+   "It reads one line of your book, but the last word is covered.",
+   "Press Guess."
+  ],
+  "at": [
+   0,
+   3.78,
+   7.31
+  ],
+  "length": 8.44
+ },
+ "feed.wrong": {
+  "text": [
+   "Wrong!",
+   "Now it looks at the real word, and turns its knobs a little.",
+   "So next time, the real word has a better chance.",
+   "That is how an AI learns.",
+   "Press Guess again."
+  ],
+  "at": [
+   0,
+   0.9,
+   4.42,
+   7.65,
+   9.5
+  ],
+  "length": 10.87
+ },
+ "feed.more": {
+  "text": [
+   "Every guess makes it a tiny bit better, but three guesses are not enough.",
+   "Press Full speed, and let it guess thousands of times."
+  ],
+  "at": [
+   0,
+   4.33
+  ],
+  "length": 7.67
+ },
+ "feed.run": {
+  "text": [
+   "Every tick is a lot of guesses and small corrections.",
+   "Watch the right guesses go up, and watch how its sentences change."
+  ],
+  "at": [
+   0,
+   3.33
+  ],
+  "length": 7.35
+ },
+ "feed.learned": {
+  "text": [
+   "Did you hear that?",
+   "Nobody taught it grammar.",
+   "It only guessed the next word, again and again.",
+   "AI companies do the same with enormous amounts of text. They call it training."
+  ],
+  "at": [
+   0,
+   1.3,
+   2.98,
+   5.9
+  ],
+  "length": 10.8
+ },
+ "quiz.inside.ask": {
+  "text": [
+   "A question for you.",
+   "What is inside the machine now?",
+   "A copy of the book, knobs that were set by guessing, or rules that a person typed in?"
+  ],
+  "at": [
+   0,
+   1.48,
+   3.41
+  ],
+  "length": 8.85
+ },
+ "quiz.inside.right": {
+  "text": [
+   "Right.",
+   "The pages are gone. Only the knob settings stay.",
+   "So the machine does not look things up in the book, it works from its settings.",
+   "That is why an AI can mix up details."
+  ],
+  "at": [
+   0,
+   0.91,
+   4.14,
+   8.33
+  ],
+  "length": 10.99
+ },
+ "quiz.inside.copy": {
+  "text": [
+   "Many people think so, but the machine kept no pages.",
+   "What did it change after every guess?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   3.66,
+   5.89
+  ],
+  "length": 7.02
+ },
+ "quiz.inside.rules": {
+  "text": [
+   "No, nobody typed in a rule.",
+   "You saw it yourself: guess, compare, turn the knobs.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.1,
+   5.36
+  ],
+  "length": 6.5
+ },
+ "feed.predict": {
+  "text": [
+   "The machine has read this one book, and nothing else.",
+   "Now we ask about something that is not in the book.",
+   "What will it do?",
+   "Say that it does not know, stay silent, or make something up?"
+  ],
+  "at": [
+   0,
+   3.1,
+   6.04,
+   7.29
+  ],
+  "length": 10.93
+ },
+ "feed.check": {
+  "text": [
+   "Let us find out.",
+   "Press Ask."
+  ],
+  "at": [
+   0,
+   1.44
+  ],
+  "length": 2.59
+ },
+ "feed.madeUp": {
+  "text": [
+   "It made something up, and it sounds completely sure.",
+   "It never learned to say: I do not know.",
+   "Big chat AIs get extra training for that, but it still happens to them.",
+   "So check important facts yourself."
+  ],
+  "at": [
+   0,
+   3.04,
+   5.45,
+   9.96
+  ],
+  "length": 12.17
+ },
+ "feed.end": {
+  "text": [
+   "Remember this.",
+   "An AI learns by guessing the next word, and it builds only on what it has read.",
+   "You can empty it and feed it another book, or walk on over the bridge."
+  ],
+  "at": [
+   0,
+   1.23,
+   6.29
+  ],
+  "length": 10.37
+ },
+ "city.intro": {
+  "text": [
+   "Every piece has a number now, but a number alone means nothing.",
+   "So the machine gives every word a place, like a house in a city.",
+   "Words that people use in a similar way live close together.",
+   "Three words have lost their home. Pick one up."
+  ],
+  "at": [
+   0,
+   3.86,
+   7.65,
+   11.61
+  ],
+  "length": 14.48
+ },
+ "city.streets": {
+  "text": [
+   "So that you do not get lost, every street has a name, and there is a map next to you.",
+   "The names of the streets are from us. A real AI only has the places."
+  ],
+  "at": [
+   0,
+   5.05
+  ],
+  "length": 9.74
+ },
+ "city.find": {
+  "text": [
+   "Now look at the houses.",
+   "The number tells you how close two words are.",
+   "Follow the higher numbers, like in a game of hot and cold."
+  ],
+  "at": [
+   0,
+   1.66,
+   4.22
+  ],
+  "length": 7.88
+ },
+ "city.puppy": {
+  "text": [
+   "Nobody told the AI that a puppy is a young dog.",
+   "But people write the same things about both.",
+   "Feed the dog. Feed the puppy.",
+   "So they became neighbours."
+  ],
+  "at": [
+   0,
+   3.31,
+   5.74,
+   7.86
+  ],
+  "length": 9.54
+ },
+ "city.violin": {
+  "text": [
+   "The AI has never heard music.",
+   "But violin, piano and guitar appear in the same kind of sentences.",
+   "That is enough to put them together."
+  ],
+  "at": [
+   0,
+   2.26,
+   6.76
+  ],
+  "length": 8.75
+ },
+ "city.queen": {
+  "text": [
+   "The queen lives close to the princess, the king and the crown.",
+   "Similar use, similar place."
+  ],
+  "at": [
+   0,
+   3.7
+  ],
+  "length": 5.76
+ },
+ "city.apple": {
+  "text": [
+   "Now a riddle.",
+   "Where does the word apple live?",
+   "Make a guess, then go and find it."
+  ],
+  "at": [
+   0,
+   1.15,
+   3.04
+  ],
+  "length": 5.23
+ },
+ "city.appleFound": {
+  "text": [
+   "Surprised?",
+   "Apple lives next to software and computer, not with the fruit.",
+   "The texts behind this map often talk about the company.",
+   "An AI learns how people use a word, not what the dictionary says."
+  ],
+  "at": [
+   0,
+   1.17,
+   4.91,
+   8.34
+  ],
+  "length": 12.74
+ },
+ "quiz.search.ask": {
+  "text": [
+   "Last question.",
+   "You ask an AI for a cheap laptop, but the text it finds says: affordable computer.",
+   "Does it notice that this fits?",
+   "No, yes, or only with the same spelling?"
+  ],
+  "at": [
+   0,
+   1.33,
+   6.97,
+   8.84
+  ],
+  "length": 11.5
+ },
+ "quiz.search.right": {
+  "text": [
+   "Yes!",
+   "Cheap and affordable are neighbours, and so are laptop and computer.",
+   "So you do not need the perfect word when you talk to an AI.",
+   "Just say what you mean."
+  ],
+  "at": [
+   0,
+   0.91,
+   5.01,
+   8.61
+  ],
+  "length": 10.1
+ },
+ "quiz.search.different": {
+  "text": [
+   "The letters are different, that is true.",
+   "But think of the city. Where would cheap and affordable live?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.19,
+   5.78
+  ],
+  "length": 6.91
+ },
+ "quiz.search.spelling": {
+  "text": [
+   "Spelling does not matter here, only the place does.",
+   "Where would cheap and affordable live?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   3.15,
+   5.42
+  ],
+  "length": 6.56
+ },
+ "city.end": {
+  "text": [
+   "Remember this.",
+   "For an AI, meaning is a place, and similar words live close together.",
+   "But many words have more than one meaning. What then? Go on over the next bridge."
+  ],
+  "at": [
+   0,
+   1.23,
+   5.85
+  ],
+  "length": 10.88
+ },
+ "hill.intro": {
+  "text": [
+   "You saw how the machine turns its knobs after every guess.",
+   "But how does it know which way to turn them?",
+   "This hill shows you.",
+   "When you walk, you turn its two knobs. You see them at the top of the screen.",
+   "And the higher you stand, the more mistakes the machine makes."
+  ],
+  "at": [
+   0,
+   3.46,
+   5.59,
+   7.02,
+   11.32
+  ],
+  "length": 14.71
+ },
+ "hill.task": {
+  "text": [
+   "The best settings are at the lowest place.",
+   "But there is fog, because the machine cannot see that place either.",
+   "Feel which way the ground goes down, and follow it."
+  ],
+  "at": [
+   0,
+   2.32,
+   6.1
+  ],
+  "length": 9.19
+ },
+ "hill.hole": {
+  "text": [
+   "You are at the bottom of a hole. Every way from here leads up.",
+   "But look at the number. There are still many mistakes!",
+   "So there must be a deeper hole somewhere. Climb out, and keep looking."
+  ],
+  "at": [
+   0,
+   3.71,
+   6.58
+  ],
+  "length": 10.38
+ },
+ "hill.hole2": {
+  "text": [
+   "Another hole, and this one is not the best one either.",
+   "A machine could sit here, and believe that it is done.",
+   "Climb out. There is a deeper one."
+  ],
+  "at": [
+   0,
+   3.12,
+   6.19
+  ],
+  "length": 8.29
+ },
+ "hill.where": {
+  "text": [
+   "Here is a little help.",
+   "The deepest hole is far away from the bridge where you came in. Straight ahead, and then a little to the right."
+  ],
+  "at": [
+   0,
+   1.5
+  ],
+  "length": 7.76
+ },
+ "hill.hint": {
+  "text": [
+   "Look at the number at the top.",
+   "If it gets smaller, you are on the right way."
+  ],
+  "at": [
+   0,
+   1.73
+  ],
+  "length": 4.41
+ },
+ "hill.found": {
+  "text": [
+   "You found the lowest place, without ever seeing it!",
+   "Now the fog lifts. Look around! There are three holes, and only this one is the best.",
+   "You felt which way was down, and turned the knobs a little that way. Again and again.",
+   "That is exactly how a machine learns."
+  ],
+  "at": [
+   0,
+   2.84,
+   8.16,
+   13.15
+  ],
+  "length": 15.45
+ },
+ "hill.walker": {
+  "text": [
+   "Now the machine does it by itself.",
+   "Do you see the little robot down there? That is Pip.",
+   "Climb up to the wooden tower, and take the stairs.",
+   "It feels which way is down, and then it turns its knobs once. That is one step.",
+   "You decide how far it turns them each time.",
+   "Think of the tap in the shower, when the water is too cold.",
+   "Do you turn it a tiny bit, a good bit, or very far?"
+  ],
+  "at": [
+   0,
+   2.25,
+   5.25,
+   8.22,
+   13.31,
+   15.94,
+   19.3
+  ],
+  "length": 22.57
+ },
+ "hill.tiny": {
+  "text": [
+   "It turns its knobs only a tiny bit each time.",
+   "In the shower, you would stand in cold water for a very long time.",
+   "The way is right, but it takes far too long. Try another button."
+  ],
+  "at": [
+   0,
+   3.27,
+   7.25
+  ],
+  "length": 11.16
+ },
+ "hill.giant": {
+  "text": [
+   "It turns its knobs much too far, and jumps right over the deep hole. Then too far back, again and again.",
+   "In the shower, that is too hot, too cold, too hot.",
+   "Try another button."
+  ],
+  "at": [
+   0,
+   6.84,
+   10.07
+  ],
+  "length": 11.54
+ },
+ "hill.good": {
+  "text": [
+   "It walked down nicely. But look where it stopped. In a small hole!",
+   "Every way from there leads up, so it seems to have arrived. It cannot see that there is a deeper hole.",
+   "I have a new button for you. Try that one."
+  ],
+  "at": [
+   0,
+   3.97,
+   9.81
+  ],
+  "length": 12.4
+ },
+ "hill.fading": {
+  "text": [
+   "That is the trick!",
+   "First it turns its knobs very far, and jumps over the small holes. Then less and less, until it comes to rest in the deepest one.",
+   "In the shower you do the same. First a big turn, and then smaller and smaller ones.",
+   "It does not always work, but it helps. And people who train real AIs do it, too."
+  ],
+  "at": [
+   0,
+   1.32,
+   9.59,
+   14.88
+  ],
+  "length": 20.26
+ },
+ "hill.real": {
+  "text": [
+   "This machine has only two knobs. A big chat AI has billions of them.",
+   "So there are billions of ways to go, and nearly always one of them leads further down.",
+   "And it does not need the very best hole. A good one is enough."
+  ],
+  "at": [
+   0,
+   4.87,
+   9.99
+  ],
+  "length": 13.66
+ },
+ "quiz.hill.ask": {
+  "text": [
+   "A question for you.",
+   "How does a machine find good settings?",
+   "Does it try all of them, does it walk downhill step by step, or does a person set them?"
+  ],
+  "at": [
+   0,
+   1.48,
+   3.68
+  ],
+  "length": 8.83
+ },
+ "quiz.hill.right": {
+  "text": [
+   "Right.",
+   "With every step, the mistakes get a little fewer."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 3.81
+ },
+ "quiz.hill.all": {
+  "text": [
+   "With billions of knobs, that would never end.",
+   "What did you do in the fog? Try again."
+  ],
+  "at": [
+   0,
+   2.76
+  ],
+  "length": 5.27
+ },
+ "quiz.hill.person": {
+  "text": [
+   "Nobody could set billions of knobs by hand.",
+   "What did you do in the fog? Try again."
+  ],
+  "at": [
+   0,
+   2.93
+  ],
+  "length": 5.44
+ },
+ "hill.end": {
+  "text": [
+   "Remember this.",
+   "Learning means walking downhill, step by step, towards fewer mistakes.",
+   "The next bridge is open, right behind the tower."
+  ],
+  "at": [
+   0,
+   1.23,
+   5.78
+  ],
+  "length": 8.78
+ },
+ "chop.intro": {
+  "text": [
+   "You read letters. An AI does not.",
+   "Before it gets to see your text, a chopper cuts the text into pieces.",
+   "Pick up a word, and put it into the chopper."
+  ],
+  "at": [
+   0,
+   2.68,
+   7.08
+  ],
+  "length": 9.65
+ },
+ "chop.whole": {
+  "text": [
+   "One single piece. Common words stay whole.",
+   "And look below: every piece has a number.",
+   "The numbers are all that the AI gets to see."
+  ],
+  "at": [
+   0,
+   2.96,
+   5.56
+  ],
+  "length": 8.32
+ },
+ "chop.cut": {
+  "text": [
+   "Chopped! Longer or rare words fall into several pieces.",
+   "Every piece has a number, and the numbers are all that the AI gets to see."
+  ],
+  "at": [
+   0,
+   3.6
+  ],
+  "length": 8.2
+ },
+ "chop.blind": {
+  "text": [
+   "Now you are the AI.",
+   "A word comes out of the chopper, and you only see its numbers.",
+   "Somebody asks you: how many times is the letter R in this word?"
+  ],
+  "at": [
+   0,
+   1.56,
+   5.22
+  ],
+  "length": 9.36
+ },
+ "chop.reveal": {
+  "text": [
+   "It was the word strawberry.",
+   "The letter R is in it three times, but you could not see that.",
+   "An AI cannot see it either. It has to go by what it has read, and sometimes it is wrong."
+  ],
+  "at": [
+   0,
+   1.74,
+   5.5
+  ],
+  "length": 11.45
+ },
+ "chop.spell": {
+  "text": [
+   "There is a trick.",
+   "Ask the AI to write the word letter by letter first.",
+   "Press the button, and see what the chopper does then."
+  ],
+  "at": [
+   0,
+   1.28,
+   4.59
+  ],
+  "length": 7.5
+ },
+ "chop.spelled": {
+  "text": [
+   "Now every letter is a piece of its own.",
+   "So now they can be counted."
+  ],
+  "at": [
+   0,
+   2.4
+  ],
+  "length": 4.16
+ },
+ "chop.yours": {
+  "text": [
+   "Now it is your turn.",
+   "Press the button, and type a word of your own. Your name, for example."
+  ],
+  "at": [
+   0,
+   1.56
+  ],
+  "length": 5.79
+ },
+ "chop.mine": {
+  "text": [
+   "So that is how an AI sees your word.",
+   "These are the real pieces and numbers of a well known chat AI."
+  ],
+  "at": [
+   0,
+   2.37
+  ],
+  "length": 6.52
+ },
+ "quiz.chop.ask": {
+  "text": [
+   "A question for you.",
+   "Why can an AI miscount the letters in a word?",
+   "Because it sees pieces and not letters, because it never learned the alphabet, or because it counts too fast?"
+  ],
+  "at": [
+   0,
+   1.48,
+   4.45
+  ],
+  "length": 10.88
+ },
+ "quiz.chop.right": {
+  "text": [
+   "Exactly.",
+   "So if letters matter, let it spell the word first, or count them yourself."
+  ],
+  "at": [
+   0,
+   1.14
+  ],
+  "length": 5.49
+ },
+ "quiz.chop.alphabet": {
+  "text": [
+   "It can tell you the whole alphabet.",
+   "But what does the chopper do with a word? Try again."
+  ],
+  "at": [
+   0,
+   2.1
+  ],
+  "length": 5.18
+ },
+ "quiz.chop.fast": {
+  "text": [
+   "The speed is not the problem.",
+   "What does the chopper do with a word? Try again."
+  ],
+  "at": [
+   0,
+   2.01
+  ],
+  "length": 4.89
+ },
+ "chop.end": {
+  "text": [
+   "Remember this.",
+   "An AI does not read letters. It reads pieces, and every piece is a number.",
+   "But how can a number mean something? That is what the next room is about."
+  ],
+  "at": [
+   0,
+   1.23,
+   6.42
+  ],
+  "length": 10.46
+ },
+ "spot.intro": {
+  "text": [
+   "In word city, every word had one fixed place.",
+   "But the words around it can change everything.",
+   "Read this text. The last word is missing.",
+   "Which word in the text tells you what comes next? Shine your light on it."
+  ],
+  "at": [
+   0,
+   3.11,
+   5.76,
+   8.64
+  ],
+  "length": 12.63
+ },
+ "spot.first": {
+  "text": [
+   "The cat!",
+   "You read the name Mia, looked back to the beginning, and found her cat."
+  ],
+  "at": [
+   0,
+   1.02
+  ],
+  "length": 5.1
+ },
+ "spot.flip": {
+  "text": [
+   "Now I change one single word.",
+   "Where does the light belong now?"
+  ],
+  "at": [
+   0,
+   2.18
+  ],
+  "length": 4.01
+ },
+ "spot.second": {
+  "text": [
+   "The dog. One word changed, and the light had to move.",
+   "An AI does the same. Before it writes a word, it looks back at the whole text, and decides which words matter right now.",
+   "This is called attention."
+  ],
+  "at": [
+   0,
+   3.62,
+   11.09
+  ],
+  "length": 12.8
+ },
+ "spot.bat": {
+  "text": [
+   "The lights can do even more.",
+   "Take the word bat. Is it an animal, or something to hit a ball with?",
+   "Shine your light on the words that help, and watch where bat goes."
+  ],
+  "at": [
+   0,
+   1.85,
+   6.08
+  ],
+  "length": 9.9
+ },
+ "spot.sport": {
+  "text": [
+   "Hits and ball have pulled it to the sports.",
+   "Now the same word in another sentence."
+  ],
+  "at": [
+   0,
+   2.45
+  ],
+  "length": 5
+ },
+ "spot.animal": {
+  "text": [
+   "And here it is an animal.",
+   "The same word, but the words around it pulled it to another place.",
+   "A chat AI does this with every word, and with many lights at the same time."
+  ],
+  "at": [
+   0,
+   1.69,
+   5.51
+  ],
+  "length": 10.32
+ },
+ "quiz.spot.ask": {
+  "text": [
+   "A question for you.",
+   "You want a text about the animal that flies at night.",
+   "Which of these three messages works best?"
+  ],
+  "at": [
+   0,
+   1.48,
+   4.65
+  ],
+  "length": 7.16
+ },
+ "quiz.spot.right": {
+  "text": [
+   "Yes!",
+   "Now there is something for the lights to find.",
+   "Give an AI the words that matter, and it understands you better."
+  ],
+  "at": [
+   0,
+   0.91,
+   3.48
+  ],
+  "length": 7.22
+ },
+ "quiz.spot.short": {
+  "text": [
+   "That can still mean both.",
+   "The lights need words that pull bat to the right place. Try again."
+  ],
+  "at": [
+   0,
+   1.58
+  ],
+  "length": 5.46
+ },
+ "quiz.spot.loud": {
+  "text": [
+   "Shouting does not tell which bats you mean.",
+   "The lights need words that pull bat to the right place. Try again."
+  ],
+  "at": [
+   0,
+   2.43
+  ],
+  "length": 6.31
+ },
+ "spot.end": {
+  "text": [
+   "Remember this.",
+   "An AI understands a word through the words around it.",
+   "But how far can it look back? You will find out behind the next bridge."
+  ],
+  "at": [
+   0,
+   1.23,
+   4.6
+  ],
+  "length": 8.66
+ },
+ "shelf.intro": {
+  "text": [
+   "When you chat with an AI, it seems to remember what you said.",
+   "Let us see how that works. This is its shelf.",
+   "Everything you write goes on the shelf, and so does everything the AI answers.",
+   "Before every answer it reads the whole shelf, and nothing else. Press Send."
+  ],
+  "at": [
+   0,
+   3.75,
+   6.48,
+   11.38
+  ],
+  "length": 15.89
+ },
+ "shelf.two": {
+  "text": [
+   "Your message is on the shelf, so now the AI could tell you your name.",
+   "Send the next one."
+  ],
+  "at": [
+   0,
+   4.16
+  ],
+  "length": 5.53
+ },
+ "shelf.full": {
+  "text": [
+   "Now the shelf is full.",
+   "Send one more, and watch the left end."
+  ],
+  "at": [
+   0,
+   1.59
+  ],
+  "length": 4
+ },
+ "shelf.fell": {
+  "text": [
+   "The oldest messages fell off.",
+   "Now ask the AI for your name."
+  ],
+  "at": [
+   0,
+   2.08
+  ],
+  "length": 4.21
+ },
+ "shelf.forgot": {
+  "text": [
+   "It does not know your name any more.",
+   "It is not rude, and it is not broken. The message is simply not on its shelf."
+  ],
+  "at": [
+   0,
+   1.95
+  ],
+  "length": 7.09
+ },
+ "shelf.snack": {
+  "text": [
+   "Now it gets serious. You want a snack, and you cannot eat nuts.",
+   "Look at the shelf before you ask.",
+   "If something important is missing, pick it up from the ground and put it back."
+  ],
+  "at": [
+   0,
+   4.02,
+   5.93
+  ],
+  "length": 10.23
+ },
+ "shelf.nuts": {
+  "text": [
+   "Nut cake! It did not know about the nuts any more.",
+   "Find the right message on the ground, put it on the shelf, and ask again."
+  ],
+  "at": [
+   0,
+   2.81
+  ],
+  "length": 7.01
+ },
+ "shelf.safe": {
+  "text": [
+   "An apple. That is safe.",
+   "You said the important thing again, so it was on the shelf when it mattered."
+  ],
+  "at": [
+   0,
+   1.76
+  ],
+  "length": 5.78
+ },
+ "shelf.real": {
+  "text": [
+   "Real chat AIs have a much longer shelf. Whole books fit on it.",
+   "But it has an end, too, and a new chat usually starts with an empty shelf.",
+   "Some apps keep notes about you, and put them on the shelf for you."
+  ],
+  "at": [
+   0,
+   4.3,
+   9.04
+  ],
+  "length": 12.8
+ },
+ "quiz.shelf.ask": {
+  "text": [
+   "A question for you.",
+   "In a very long chat, the AI suddenly ignores a wish from the very beginning. What helps?",
+   "Wait until it remembers, say the wish again, or write in capital letters?"
+  ],
+  "at": [
+   0,
+   1.48,
+   7.37
+  ],
+  "length": 12.04
+ },
+ "quiz.shelf.right": {
+  "text": [
+   "Right.",
+   "Then the wish is on the shelf again, close to your question."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 4.36
+ },
+ "quiz.shelf.wait": {
+  "text": [
+   "What has fallen off does not come back by itself.",
+   "Think of the snack. Try again."
+  ],
+  "at": [
+   0,
+   2.9
+  ],
+  "length": 4.93
+ },
+ "quiz.shelf.loud": {
+  "text": [
+   "Capital letters fall off the shelf as well.",
+   "Think of the snack. Try again."
+  ],
+  "at": [
+   0,
+   2.57
+  ],
+  "length": 4.61
+ },
+ "shelf.end": {
+  "text": [
+   "Remember this.",
+   "An AI only knows what it has learned, and what is on its shelf right now.",
+   "So how far can you trust its answers? That is next."
+  ],
+  "at": [
+   0,
+   1.23,
+   5.73
+  ],
+  "length": 9.14
+ },
+ "shelf.ai.hello": {
+  "text": [
+   "Hello! Nice to meet you."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.77
+ },
+ "shelf.ai.noted": {
+  "text": [
+   "Good to know!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.18
+ },
+ "shelf.ai.joke": {
+  "text": [
+   "Why did the robot go on holiday? To recharge!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.42
+ },
+ "shelf.ai.joke2": {
+  "text": [
+   "What does a robot like to eat? Computer chips!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.1
+ },
+ "shelf.ai.noname": {
+  "text": [
+   "Sorry, I do not know your name."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.08
+ },
+ "shelf.ai.name": {
+  "text": [
+   "Your name is Sam."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.45
+ },
+ "shelf.ai.cake": {
+  "text": [
+   "How about a big slice of nut cake?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.31
+ },
+ "shelf.ai.apple": {
+  "text": [
+   "No nuts for you, so how about an apple?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.69
+ },
+ "trust.intro": {
+  "text": [
+   "Somebody asked an AI about the octopus. Here are its three answers.",
+   "One of them is made up. Which one?",
+   "Follow your gut, and click on it."
+  ],
+  "at": [
+   0,
+   4.53,
+   6.92
+  ],
+  "length": 8.92
+ },
+ "trust.ai.hearts": {
+  "text": [
+   "An octopus has three hearts."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.07
+ },
+ "trust.ai.age": {
+  "text": [
+   "An octopus lives for about thirty years."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.91
+ },
+ "trust.ai.blood": {
+  "text": [
+   "An octopus has blue blood."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.03
+ },
+ "trust.gut": {
+  "text": [
+   "All three sound equally sure, so your gut cannot really know.",
+   "Let us look it up.",
+   "Take the book about the sea, and hold it against each answer."
+  ],
+  "at": [
+   0,
+   3.86,
+   5.3
+  ],
+  "length": 8.9
+ },
+ "trust.found": {
+  "text": [
+   "There it is. This one is made up.",
+   "The strange answers were true, and the one that sounded normal was wrong.",
+   "An AI does not lie on purpose. It writes what is likely, and something wrong can be very likely."
+  ],
+  "at": [
+   0,
+   2.29,
+   6.56
+  ],
+  "length": 12.92
+ },
+ "trust.jobs": {
+  "text": [
+   "So when can you rely on it? Ask yourself two questions.",
+   "What happens if it is wrong? And can I check it?",
+   "Here come six jobs for an AI. Throw each one through the gate where it belongs."
+  ],
+  "at": [
+   0,
+   3.56,
+   6.42
+  ],
+  "length": 11.4
+ },
+ "trust.party.yes": {
+  "text": [
+   "Good. If an idea is bad, you simply do not use it."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.52
+ },
+ "trust.party.no": {
+  "text": [
+   "What happens if a party idea is bad? Nothing at all.",
+   "So just use it."
+  ],
+  "at": [
+   0,
+   3.55
+  ],
+  "length": 4.97
+ },
+ "trust.mail.yes": {
+  "text": [
+   "Good. You read it before you send it, so nothing can go wrong."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.62
+ },
+ "trust.mail.no": {
+  "text": [
+   "You read the text yourself before you send it, so nothing can go wrong.",
+   "Just use it."
+  ],
+  "at": [
+   0,
+   4.03
+  ],
+  "length": 5.3
+ },
+ "trust.report.yes": {
+  "text": [
+   "Good. An AI can make up numbers, so look them up."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.3
+ },
+ "trust.report.no": {
+  "text": [
+   "An AI can make up numbers and sound sure.",
+   "It may help you, but check every number."
+  ],
+  "at": [
+   0,
+   2.78
+  ],
+  "length": 5.21
+ },
+ "trust.train.yes": {
+  "text": [
+   "Good. The answer may be old, or made up. The timetable knows better."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.39
+ },
+ "trust.train.no": {
+  "text": [
+   "The answer may be old, or made up.",
+   "You can easily check it, so do that."
+  ],
+  "at": [
+   0,
+   2.27
+  ],
+  "length": 4.49
+ },
+ "trust.medicine.yes": {
+  "text": [
+   "Good. A mistake could be dangerous. Ask a doctor or a pharmacist."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.55
+ },
+ "trust.medicine.no": {
+  "text": [
+   "What happens if it is wrong here? Something really bad.",
+   "This is a question for a doctor or a pharmacist."
+  ],
+  "at": [
+   0,
+   3.2
+  ],
+  "length": 6.38
+ },
+ "trust.password.yes": {
+  "text": [
+   "Good. A secret does not belong in a chat."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.67
+ },
+ "trust.password.no": {
+  "text": [
+   "A password is a secret.",
+   "Once you have typed it into a chat, you do not know who will see it."
+  ],
+  "at": [
+   0,
+   1.79
+  ],
+  "length": 5.49
+ },
+ "quiz.trust.ask": {
+  "text": [
+   "Last question.",
+   "The answer of an AI comes with a link. Is it proven now?",
+   "Yes, there is a source. Or only if I open the link and compare. Or if the AI says that it is sure."
+  ],
+  "at": [
+   0,
+   1.33,
+   5.08
+  ],
+  "length": 11.54
+ },
+ "quiz.trust.right": {
+  "text": [
+   "Right.",
+   "A link can be made up, too, or say something else. So open it and compare."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 5.75
+ },
+ "quiz.trust.source": {
+  "text": [
+   "An AI can make up a link, just like a sentence.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   3.21
+  ],
+  "length": 4.34
+ },
+ "quiz.trust.sure": {
+  "text": [
+   "It can say yes, and still be wrong.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.26
+  ],
+  "length": 3.4
+ },
+ "trust.end": {
+  "text": [
+   "Remember this.",
+   "Sounding sure is no proof. The more it matters, the more you check.",
+   "Now you know all the parts of an AI. Let us put them together."
+  ],
+  "at": [
+   0,
+   1.23,
+   5.14
+  ],
+  "length": 8.94
+ },
+ "build.intro": {
+  "text": [
+   "Now you know every part of an AI. So build your own!",
+   "Here are five parts, and the machine has five empty places.",
+   "Read what has to happen at each place, and put the right part there."
+  ],
+  "at": [
+   0,
+   3.54,
+   7.52
+  ],
+  "length": 11.44
+ },
+ "build.chopper": {
+  "text": [
+   "The chopper. It cuts the text into pieces."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.86
+ },
+ "build.places": {
+  "text": [
+   "Word city. Every piece gets its place."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.7
+ },
+ "build.spots": {
+  "text": [
+   "The spotlights. They find the words that matter right now."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.43
+ },
+ "build.knobs": {
+  "text": [
+   "The knobs. They hold everything the machine has learned."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.15
+ },
+ "build.chances": {
+  "text": [
+   "And the pillars. Every word gets a chance, and one is picked."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.74
+ },
+ "build.books": {
+  "text": [
+   "All parts are in. But the knobs still stand anywhere.",
+   "It has to read something first.",
+   "Bring one book to the knobs, or several, and then press Learn."
+  ],
+  "at": [
+   0,
+   3.31,
+   5.24
+  ],
+  "length": 8.77
+ },
+ "build.learn": {
+  "text": [
+   "It guesses, it compares, and it walks downhill, step by step.",
+   "Thousands of times."
+  ],
+  "at": [
+   0,
+   3.61
+  ],
+  "length": 5.08
+ },
+ "build.write": {
+  "text": [
+   "Now it can write.",
+   "Press Write, and look through the window. It shows you what happens inside."
+  ],
+  "at": [
+   0,
+   1.41
+  ],
+  "length": 5.69
+ },
+ "build.see.chopper": {
+  "text": [
+   "The text comes in, and the chopper cuts it into pieces.",
+   "Every piece has a number."
+  ],
+  "at": [
+   0,
+   3.5
+  ],
+  "length": 5.15
+ },
+ "build.see.places": {
+  "text": [
+   "Every piece gets its place.",
+   "For the machine, a place is a list of numbers, like an address."
+  ],
+  "at": [
+   0,
+   1.81
+  ],
+  "length": 5.71
+ },
+ "build.see.spots": {
+  "text": [
+   "Which piece matters most for the next word? The brightest light shows you."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.27
+ },
+ "build.see.knobs": {
+  "text": [
+   "Now the knobs calculate which word fits.",
+   "They do not turn any more. They only turned while it was learning."
+  ],
+  "at": [
+   0,
+   2.6
+  ],
+  "length": 6.08
+ },
+ "build.see.chances": {
+  "text": [
+   "And here are the chances. One word is picked, and it goes to the end of the text."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.79
+ },
+ "build.loop": {
+  "text": [
+   "Did you see it? Every new word is added to the text, and then everything starts again from the beginning.",
+   "One piece at a time."
+  ],
+  "at": [
+   0,
+   5.92
+  ],
+  "length": 7.58
+ },
+ "build.dial": {
+  "text": [
+   "One more thing is up to you: how daring should it be?",
+   "Let it write carefully, and let it write wildly. Keep an eye on the pillars."
+  ],
+  "at": [
+   0,
+   3.05
+  ],
+  "length": 7.46
+ },
+ "build.careful": {
+  "text": [
+   "Careful makes the tallest pillar even taller, so it nearly always wins.",
+   "That is why it writes the same again and again."
+  ],
+  "at": [
+   0,
+   4.64
+  ],
+  "length": 7.27
+ },
+ "build.wild": {
+  "text": [
+   "Wild makes the pillars more alike, so the small ones can win, too.",
+   "That is more surprising, and more often nonsense."
+  ],
+  "at": [
+   0,
+   4.08
+  ],
+  "length": 7.12
+ },
+ "build.end": {
+  "text": [
+   "This is your own AI. It is tiny, but the big ones are built from the same kinds of parts.",
+   "Play with it as long as you like, with other books, careful or wild.",
+   "And when you are ready, walk over the last bridge. Somebody is waiting there to test you."
+  ],
+  "at": [
+   0,
+   5.88,
+   9.91
+  ],
+  "length": 15.12
+ },
+ "boss.says.hello": {
+  "text": [
+   "Stop right there!",
+   "I am the Know-It-All.",
+   "I know everything, and I am never wrong!"
+  ],
+  "at": [
+   0,
+   1.69,
+   3.68
+  ],
+  "length": 6.87
+ },
+ "boss.intro": {
+  "text": [
+   "This is the test for chapter one.",
+   "This machine says wrong things about AI, and it always sounds completely sure.",
+   "Eight true answers will break its shields.",
+   "Take the block with the true answer, and throw it at the machine."
+  ],
+  "at": [
+   0,
+   2.23,
+   7.14,
+   9.46
+  ],
+  "length": 12.92
+ },
+ "boss.true": {
+  "text": [
+   "What is true?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.19
+ },
+ "boss.again": {
+  "text": [
+   "This one comes back.",
+   "You know the answer now."
+  ],
+  "at": [
+   0,
+   1.54
+  ],
+  "length": 3.16
+ },
+ "boss.says.ouch1": {
+  "text": [
+   "Ouch! But I was so sure!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.08
+ },
+ "boss.says.ouch2": {
+  "text": [
+   "My beautiful shield! That must be a mistake!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.58
+ },
+ "boss.says.ouch3": {
+  "text": [
+   "No, no, no! Everybody knows that I am right!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.69
+ },
+ "boss.says.ha1": {
+  "text": [
+   "Wrong! My shields are much too fast for you!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.07
+ },
+ "boss.says.ha2": {
+  "text": [
+   "Wrong! You see, I know everything!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.81
+ },
+ "boss.says.end": {
+  "text": [
+   "But I sounded so sure!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.13
+ },
+ "boss.win": {
+  "text": [
+   "You did it!",
+   "Here is chapter one in three sentences.",
+   "An AI writes one piece at a time, and picks each one by chance.",
+   "It has learned from texts, in many small steps.",
+   "And it understands you through the words that are on its shelf right now."
+  ],
+  "at": [
+   0,
+   1.1,
+   3.8,
+   8.1,
+   11.05
+  ],
+  "length": 14.93
+ },
+ "boss.lesson": {
+  "text": [
+   "The Know-It-All has shown you one more thing.",
+   "Sounding sure does not mean being right."
+  ],
+  "at": [
+   0,
+   2.53
+  ],
+  "length": 4.83
+ },
+ "boss.next": {
+  "text": [
+   "That was chapter one. Well done!",
+   "And look over there. The little train has come for us.",
+   "Get on, and it takes you to the next world."
+  ],
+  "at": [
+   0,
+   2.28,
+   5.39
+  ],
+  "length": 7.86
+ },
+ "boss.twice.claim": {
+  "text": [
+   "Ask an AI the same question twice, and you always get exactly the same answer!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.33
+ },
+ "boss.twice.1": {
+  "text": [
+   "It picks each word by chance."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.98
+ },
+ "boss.twice.2": {
+  "text": [
+   "All the answers are stored inside."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.07
+ },
+ "boss.twice.3": {
+  "text": [
+   "The answer depends on its mood."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.1
+ },
+ "boss.twice.yes": {
+  "text": [
+   "Right.",
+   "It picks by chance among the likely words, so the second answer can be different."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 5.51
+ },
+ "boss.twice.no": {
+  "text": [
+   "Think of the pillars in the first room.",
+   "The machine picks each word by chance, so the answer can change every time."
+  ],
+  "at": [
+   0,
+   2.1
+  ],
+  "length": 6.83
+ },
+ "boss.whole.claim": {
+  "text": [
+   "An AI has the finished answer ready, and only shows it slowly!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.17
+ },
+ "boss.whole.1": {
+  "text": [
+   "It writes one piece at a time."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.02
+ },
+ "boss.whole.2": {
+  "text": [
+   "It is copying a finished text."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.01
+ },
+ "boss.whole.3": {
+  "text": [
+   "A person types the answer."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.88
+ },
+ "boss.whole.yes": {
+  "text": [
+   "Right.",
+   "It writes one piece, looks at the whole text again, and writes the next one."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 5.18
+ },
+ "boss.whole.no": {
+  "text": [
+   "You did it yourself in the first room.",
+   "Look at the text, pick a word, and start again. One piece at a time."
+  ],
+  "at": [
+   0,
+   2.2
+  ],
+  "length": 6.36
+ },
+ "boss.likely.claim": {
+  "text": [
+   "The tallest pillar is always the truth!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.12
+ },
+ "boss.likely.1": {
+  "text": [
+   "Tall only means likely."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.79
+ },
+ "boss.likely.2": {
+  "text": [
+   "Tall means that it was checked."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.81
+ },
+ "boss.likely.3": {
+  "text": [
+   "Tall means that the word is important."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.41
+ },
+ "boss.likely.yes": {
+  "text": [
+   "Right.",
+   "The pillars show what is likely, not what is true.",
+   "Often that is the same, but not always."
+  ],
+  "at": [
+   0,
+   0.91,
+   3.86
+  ],
+  "length": 6.56
+ },
+ "boss.likely.no": {
+  "text": [
+   "The pillars show how likely a word is.",
+   "Nobody has checked whether it is true."
+  ],
+  "at": [
+   0,
+   2.35
+  ],
+  "length": 4.63
+ },
+ "boss.rules.claim": {
+  "text": [
+   "People typed all the rules of language into the AI, one by one!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.02
+ },
+ "boss.rules.1": {
+  "text": [
+   "It learned by guessing words."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.9
+ },
+ "boss.rules.2": {
+  "text": [
+   "Programmers typed for many years."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.19
+ },
+ "boss.rules.3": {
+  "text": [
+   "A teacher explained the grammar."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.06
+ },
+ "boss.rules.yes": {
+  "text": [
+   "Right.",
+   "Guess, compare, turn the knobs. Again and again."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 3.92
+ },
+ "boss.rules.no": {
+  "text": [
+   "Nobody gave it any rules.",
+   "It guessed the next word, compared, and turned its knobs, again and again."
+  ],
+  "at": [
+   0,
+   1.9
+  ],
+  "length": 6.11
+ },
+ "boss.sure.claim": {
+  "text": [
+   "I sound completely sure. So I must be right!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.71
+ },
+ "boss.sure.1": {
+  "text": [
+   "An AI can sound sure and still be wrong."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.53
+ },
+ "boss.sure.2": {
+  "text": [
+   "An AI checks every fact first."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.42
+ },
+ "boss.sure.3": {
+  "text": [
+   "An AI always tells you when it is not sure."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.09
+ },
+ "boss.sure.yes": {
+  "text": [
+   "Right.",
+   "It can make something up and still sound sure.",
+   "So check the facts that matter to you."
+  ],
+  "at": [
+   0,
+   0.91,
+   3.53
+  ],
+  "length": 5.75
+ },
+ "boss.sure.no": {
+  "text": [
+   "Remember the machine that made something up.",
+   "It sounded sure, and it knew nothing about the question."
+  ],
+  "at": [
+   0,
+   2.36
+  ],
+  "length": 5.51
+ },
+ "boss.cook.claim": {
+  "text": [
+   "This machine has only read cook books. Ask it about the moon, it knows everything!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.14
+ },
+ "boss.cook.1": {
+  "text": [
+   "It only learned from cook books."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.02
+ },
+ "boss.cook.2": {
+  "text": [
+   "Every AI knows the same things."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.22
+ },
+ "boss.cook.3": {
+  "text": [
+   "It can work out the rest alone."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.88
+ },
+ "boss.cook.yes": {
+  "text": [
+   "Right.",
+   "An AI builds on what it has read.",
+   "Ask this one about the moon, and you may get a recipe."
+  ],
+  "at": [
+   0,
+   0.91,
+   3.34
+  ],
+  "length": 6.54
+ },
+ "boss.cook.no": {
+  "text": [
+   "An AI builds on what it has read.",
+   "This one has read nothing about the moon, so it would make something up."
+  ],
+  "at": [
+   0,
+   2.43
+  ],
+  "length": 6.27
+ },
+ "boss.letters.claim": {
+  "text": [
+   "Doctor and nurse are spelled differently. So for an AI, they have nothing in common!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.03
+ },
+ "boss.letters.1": {
+  "text": [
+   "Words that are used alike live close together."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.76
+ },
+ "boss.letters.2": {
+  "text": [
+   "Only the letters count."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.6
+ },
+ "boss.letters.3": {
+  "text": [
+   "A person sorted the words by hand."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.29
+ },
+ "boss.letters.yes": {
+  "text": [
+   "Right.",
+   "In word city, doctor and nurse are neighbours."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 3.76
+ },
+ "boss.letters.no": {
+  "text": [
+   "Think of word city.",
+   "People write similar things about a doctor and a nurse, so the two words live close together."
+  ],
+  "at": [
+   0,
+   1.54
+  ],
+  "length": 7.13
+ },
+ "boss.exact.claim": {
+  "text": [
+   "You must use exactly the right word, or an AI will never understand you!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.53
+ },
+ "boss.exact.1": {
+  "text": [
+   "Similar words work too."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.77
+ },
+ "boss.exact.2": {
+  "text": [
+   "It needs secret code words."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.99
+ },
+ "boss.exact.3": {
+  "text": [
+   "One spelling mistake ruins everything."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.45
+ },
+ "boss.exact.yes": {
+  "text": [
+   "Right.",
+   "Words with a similar meaning live close together, so just say what you mean."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 5.3
+ },
+ "boss.exact.no": {
+  "text": [
+   "Think of cheap and affordable.",
+   "They live close together, so the AI usually gets what you mean."
+  ],
+  "at": [
+   0,
+   1.92
+  ],
+  "length": 5.92
+ },
+ "boss.apple.claim": {
+  "text": [
+   "Everybody knows that an apple is a fruit. So an AI always puts apple next to banana!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.64
+ },
+ "boss.apple.1": {
+  "text": [
+   "That depends on the texts it has read."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.26
+ },
+ "boss.apple.2": {
+  "text": [
+   "The dictionary decides that."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.84
+ },
+ "boss.apple.3": {
+  "text": [
+   "It puts words in random places."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.29
+ },
+ "boss.apple.yes": {
+  "text": [
+   "Right.",
+   "The texts decide.",
+   "In our city, apple lived next to software and computer."
+  ],
+  "at": [
+   0,
+   0.91,
+   2.43
+  ],
+  "length": 5.99
+ },
+ "boss.apple.no": {
+  "text": [
+   "You found apple next to software and computer.",
+   "It lives where the texts put it, and many of them were about the company."
+  ],
+  "at": [
+   0,
+   2.72
+  ],
+  "length": 6.67
+ },
+ "boss.valley.claim": {
+  "text": [
+   "The machine sees the best settings right away, and jumps straight to them!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.98
+ },
+ "boss.valley.1": {
+  "text": [
+   "It walks downhill, step by step."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.27
+ },
+ "boss.valley.2": {
+  "text": [
+   "It tries every single setting."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.07
+ },
+ "boss.valley.3": {
+  "text": [
+   "A person shows it the way."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.73
+ },
+ "boss.valley.yes": {
+  "text": [
+   "Right.",
+   "It only feels where the ground goes down, and takes a step."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 4.45
+ },
+ "boss.valley.no": {
+  "text": [
+   "Think of the fog on the hill.",
+   "The machine could not see the best place. It felt its way down, step by step."
+  ],
+  "at": [
+   0,
+   1.78
+  ],
+  "length": 6.75
+ },
+ "boss.stuck.claim": {
+  "text": [
+   "The machine has stopped getting better. So it has found the best place of all!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.98
+ },
+ "boss.stuck.1": {
+  "text": [
+   "It may sit in a small hole."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.7
+ },
+ "boss.stuck.2": {
+  "text": [
+   "Then it knows everything."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.68
+ },
+ "boss.stuck.3": {
+  "text": [
+   "Then its knobs are broken."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.83
+ },
+ "boss.stuck.yes": {
+  "text": [
+   "Right.",
+   "In a small hole every way leads up, even if there is a deeper one close by."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 5.97
+ },
+ "boss.stuck.no": {
+  "text": [
+   "Think of the three holes on the hill.",
+   "The little robot stopped in a small one, and could not see the deeper one."
+  ],
+  "at": [
+   0,
+   2
+  ],
+  "length": 6.13
+ },
+ "boss.giant.claim": {
+  "text": [
+   "Always turn the knobs as far as you can! Then an AI learns fastest!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.4
+ },
+ "boss.giant.1": {
+  "text": [
+   "Too far, and it jumps over the best place."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.68
+ },
+ "boss.giant.2": {
+  "text": [
+   "One single turn is always enough."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.24
+ },
+ "boss.giant.3": {
+  "text": [
+   "How far it turns does not matter."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.15
+ },
+ "boss.giant.yes": {
+  "text": [
+   "Right.",
+   "Think of the shower. Turn too far, and it is too hot, then too cold."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 5.25
+ },
+ "boss.giant.no": {
+  "text": [
+   "Think of the little robot, and the shower.",
+   "It turned its knobs too far, and jumped over the deep hole, again and again."
+  ],
+  "at": [
+   0,
+   2.38
+  ],
+  "length": 6.85
+ },
+ "boss.berry.claim": {
+  "text": [
+   "An AI reads every single letter. So it can never miscount them!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.08
+ },
+ "boss.berry.1": {
+  "text": [
+   "It sees pieces, not letters."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.1
+ },
+ "boss.berry.2": {
+  "text": [
+   "It only sees the first letter."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.92
+ },
+ "boss.berry.3": {
+  "text": [
+   "It never learned the alphabet."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.85
+ },
+ "boss.berry.yes": {
+  "text": [
+   "Right.",
+   "The chopper cuts the text into pieces first.",
+   "So let it spell a word when the letters matter."
+  ],
+  "at": [
+   0,
+   0.91,
+   3.73
+  ],
+  "length": 6.38
+ },
+ "boss.berry.no": {
+  "text": [
+   "Think of the chopper.",
+   "You only saw three numbers, and could not count the letters."
+  ],
+  "at": [
+   0,
+   1.41
+  ],
+  "length": 4.96
+ },
+ "boss.piece.claim": {
+  "text": [
+   "Every word is exactly one piece, long or short!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.97
+ },
+ "boss.piece.1": {
+  "text": [
+   "Rare words fall into several pieces."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.43
+ },
+ "boss.piece.2": {
+  "text": [
+   "Every letter is one piece."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.84
+ },
+ "boss.piece.3": {
+  "text": [
+   "Every sentence is one piece."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.13
+ },
+ "boss.piece.yes": {
+  "text": [
+   "Right.",
+   "Common words stay whole, and rare ones are cut."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 3.91
+ },
+ "boss.piece.no": {
+  "text": [
+   "Think of the hippopotamus in the chopper.",
+   "It fell into four pieces."
+  ],
+  "at": [
+   0,
+   2.45
+  ],
+  "length": 4.28
+ },
+ "boss.alone.claim": {
+  "text": [
+   "A word always means the same, wherever it stands!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.92
+ },
+ "boss.alone.1": {
+  "text": [
+   "The words around it decide."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.79
+ },
+ "boss.alone.2": {
+  "text": [
+   "The first meaning always counts."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.98
+ },
+ "boss.alone.3": {
+  "text": [
+   "The longest meaning counts."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.73
+ },
+ "boss.alone.yes": {
+  "text": [
+   "Right.",
+   "The lights look for the words that matter, and they pull the word to its meaning."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 5.1
+ },
+ "boss.alone.no": {
+  "text": [
+   "Think of the bat.",
+   "Ball pulled it to the sports, and cave pulled it to the animals."
+  ],
+  "at": [
+   0,
+   1.29
+  ],
+  "length": 5.05
+ },
+ "boss.few.claim": {
+  "text": [
+   "The less you tell an AI, the better it understands you!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.13
+ },
+ "boss.few.1": {
+  "text": [
+   "It needs the words that matter."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.84
+ },
+ "boss.few.2": {
+  "text": [
+   "One word is always enough."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.89
+ },
+ "boss.few.3": {
+  "text": [
+   "It only looks at the last word."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.97
+ },
+ "boss.few.yes": {
+  "text": [
+   "Right.",
+   "Its lights can only find what you have written."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 3.48
+ },
+ "boss.few.no": {
+  "text": [
+   "Its lights can only find what you have written.",
+   "So give it the words that matter."
+  ],
+  "at": [
+   0,
+   2.57
+  ],
+  "length": 4.5
+ },
+ "boss.forever.claim": {
+  "text": [
+   "An AI remembers everything that you have ever told it!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.17
+ },
+ "boss.forever.1": {
+  "text": [
+   "It only sees what is on its shelf."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.11
+ },
+ "boss.forever.2": {
+  "text": [
+   "It turns every chat into new knob settings."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.78
+ },
+ "boss.forever.3": {
+  "text": [
+   "It only forgets things on purpose."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.16
+ },
+ "boss.forever.yes": {
+  "text": [
+   "Right.",
+   "What has fallen off the shelf is gone."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 3.09
+ },
+ "boss.forever.no": {
+  "text": [
+   "Think of the short shelf.",
+   "Your name fell off, and the AI did not know it any more. Its knobs do not change while you chat."
+  ],
+  "at": [
+   0,
+   1.58
+  ],
+  "length": 7.83
+ },
+ "boss.once.claim": {
+  "text": [
+   "In a long chat, never say an important thing twice!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.02
+ },
+ "boss.once.1": {
+  "text": [
+   "Say it again, so that it is on the shelf."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.61
+ },
+ "boss.once.2": {
+  "text": [
+   "Write it in capital letters once."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.16
+ },
+ "boss.once.3": {
+  "text": [
+   "Just wait until it remembers."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.06
+ },
+ "boss.once.yes": {
+  "text": [
+   "Right.",
+   "Then it is on the shelf when it matters."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 3.19
+ },
+ "boss.once.no": {
+  "text": [
+   "Think of the nuts.",
+   "The message had fallen off, and you had to put it on the shelf again."
+  ],
+  "at": [
+   0,
+   1.32
+  ],
+  "length": 5.09
+ },
+ "boss.link.claim": {
+  "text": [
+   "There is a link in my answer. So it is proven!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.7
+ },
+ "boss.link.1": {
+  "text": [
+   "Open the link and compare."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.81
+ },
+ "boss.link.2": {
+  "text": [
+   "Ask the AI if it is sure."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.89
+ },
+ "boss.link.3": {
+  "text": [
+   "A long answer proves it."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.83
+ },
+ "boss.link.yes": {
+  "text": [
+   "Right.",
+   "A link can be made up, or say something else."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 3.73
+ },
+ "boss.link.no": {
+  "text": [
+   "An AI can make up a link just like a sentence.",
+   "Only opening it helps."
+  ],
+  "at": [
+   0,
+   3.09
+  ],
+  "length": 4.76
+ },
+ "boss.medicine.claim": {
+  "text": [
+   "Forget your doctor! I know exactly how much medicine you need!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.39
+ },
+ "boss.medicine.1": {
+  "text": [
+   "Ask a doctor or a pharmacist."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.21
+ },
+ "boss.medicine.2": {
+  "text": [
+   "Ask a second AI."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.61
+ },
+ "boss.medicine.3": {
+  "text": [
+   "Take the middle of two answers."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.01
+ },
+ "boss.medicine.yes": {
+  "text": [
+   "Right.",
+   "When a mistake is dangerous, do not leave it to an AI."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 4.49
+ },
+ "boss.medicine.no": {
+  "text": [
+   "Think of the red gate.",
+   "When a mistake is dangerous, ask a person who knows."
+  ],
+  "at": [
+   0,
+   1.55
+  ],
+  "length": 4.93
+ },
+ "village.hello": {
+  "text": [
+   "Welcome to the village!",
+   "Here, we learn how to ask an AI, so that we get what we need."
+  ],
+  "at": [
+   0,
+   1.58
+  ],
+  "length": 5.41
+ },
+ "village.pip.hello": {
+  "text": [
+   "I am so excited!",
+   "On Saturday, Rosa will be eighty. For thirty years she drove our little train.",
+   "We need a table, invitations, a cake, and a speech.",
+   "First the table. Come with me to the carpenter!"
+  ],
+  "at": [
+   0,
+   1.31,
+   5.56,
+   8.42
+  ],
+  "length": 10.74
+ },
+ "village.pip.post": {
+  "text": [
+   "We have a table! Now the guests have to know about it.",
+   "Follow me to the post office."
+  ],
+  "at": [
+   0,
+   2.56
+  ],
+  "length": 4.19
+ },
+ "village.pip.painter": {
+  "text": [
+   "Next, the painter. Everybody needs a card with a name on it.",
+   "This way!"
+  ],
+  "at": [
+   0,
+   3.21
+  ],
+  "length": 4.13
+ },
+ "village.pip.kitchen": {
+  "text": [
+   "Now the cake! The kitchen is over there.",
+   "I am hungry already. And I cannot even eat."
+  ],
+  "at": [
+   0,
+   2.01
+  ],
+  "length": 4.52
+ },
+ "village.pip.square": {
+  "text": [
+   "We have so many things now. Somebody has to make a plan.",
+   "Come with me to the town hall!"
+  ],
+  "at": [
+   0,
+   2.89
+  ],
+  "length": 4.45
+ },
+ "village.pip.market": {
+  "text": [
+   "There is a merchant at the market, who sells magic words!",
+   "I want to see that."
+  ],
+  "at": [
+   0,
+   2.98
+  ],
+  "length": 4.23
+ },
+ "village.pip.desk": {
+  "text": [
+   "You have helped me so much. Now it is your turn.",
+   "There is a desk for you in the blue house."
+  ],
+  "at": [
+   0,
+   2.5
+  ],
+  "length": 4.41
+ },
+ "village.pip.stage": {
+  "text": [
+   "It is almost evening. Only the stage is missing.",
+   "But what is that noise?"
+  ],
+  "at": [
+   0,
+   2.74
+  ],
+  "length": 4.05
+ },
+ "gaps.intro": {
+  "text": [
+   "This is the carpenter's yard. Pip wants to build the table.",
+   "The request stands on the board: build a table.",
+   "Press Build, and see what Pip makes of it."
+  ],
+  "at": [
+   0,
+   3.66,
+   6.57
+  ],
+  "length": 9.06
+ },
+ "gaps.pip.done": {
+  "text": [
+   "Finished! A table, just as you said."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.87
+ },
+ "gaps.look": {
+  "text": [
+   "Well. It is a table.",
+   "But you did not say for how many people, how high, or where.",
+   "So Pip had to guess. And it did not even tell you."
+  ],
+  "at": [
+   0,
+   1.61,
+   5.38
+  ],
+  "length": 8.54
+ },
+ "gaps.task": {
+  "text": [
+   "Close the gaps. Click the cards in front of you, and press Build again."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.09
+ },
+ "gaps.again": {
+  "text": [
+   "Look, this time it has guessed something else.",
+   "Where you leave a gap, you get a surprise. Every time."
+  ],
+  "at": [
+   0,
+   2.51
+  ],
+  "length": 5.79
+ },
+ "gaps.almost": {
+  "text": [
+   "Much better. Something is still missing."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.5
+ },
+ "gaps.good": {
+  "text": [
+   "That is our table! Everybody has a seat.",
+   "You did not ask nicer, and not longer than you had to. You closed the gaps."
+  ],
+  "at": [
+   0,
+   2.75
+  ],
+  "length": 7.39
+ },
+ "quiz.gaps.ask": {
+  "text": [
+   "A question for you.",
+   "The first table stood on the roof. Why?",
+   "Did Pip want to annoy you, did it guess because nobody had said where, or is Pip broken?"
+  ],
+  "at": [
+   0,
+   1.48,
+   4.15
+  ],
+  "length": 9.48
+ },
+ "quiz.gaps.right": {
+  "text": [
+   "Right.",
+   "An AI cannot read your mind. What you leave out, it fills with something likely, or with nonsense.",
+   "Experts call your request a prompt."
+  ],
+  "at": [
+   0,
+   0.91,
+   7.28
+  ],
+  "length": 9.48
+ },
+ "quiz.gaps.annoy": {
+  "text": [
+   "Pip only did what stood on the board.",
+   "What did not stand there? Try again."
+  ],
+  "at": [
+   0,
+   2.31
+  ],
+  "length": 4.71
+ },
+ "quiz.gaps.broken": {
+  "text": [
+   "Pip works very well. It built a table, as you said.",
+   "What did you not say? Try again."
+  ],
+  "at": [
+   0,
+   3.38
+  ],
+  "length": 5.6
+ },
+ "background.intro": {
+  "text": [
+   "We are in the post office, and now it gets serious.",
+   "Pip has only played the builder. Here, a real AI answers.",
+   "We asked it beforehand, and wrote down every word.",
+   "Press Send."
+  ],
+  "at": [
+   0,
+   2.99,
+   7.27,
+   10.46
+  ],
+  "length": 11.59
+ },
+ "background.holes": {
+  "text": [
+   "Look at the red places. It had to leave holes, because it does not know when and where.",
+   "And it thinks that you are the one who has a birthday!",
+   "How should it know about Rosa?"
+  ],
+  "at": [
+   0,
+   5.01,
+   7.85
+  ],
+  "length": 9.71
+ },
+ "background.task": {
+  "text": [
+   "You know things that it cannot know.",
+   "Click them, and send the request again.",
+   "Try different ones, and watch what changes in the letter."
+  ],
+  "at": [
+   0,
+   2,
+   4.27
+  ],
+  "length": 7.69
+ },
+ "background.some": {
+  "text": [
+   "The yellow words come from you. Everything else could be in any invitation."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.37
+ },
+ "background.good": {
+  "text": [
+   "Now this is an invitation to Rosa's party, and to no other.",
+   "Did you see the end? All aboard! It thought of that itself, because you told it about the train."
+  ],
+  "at": [
+   0,
+   3.98
+  ],
+  "length": 9.54
+ },
+ "quiz.background.ask": {
+  "text": [
+   "A question for you.",
+   "Why was the first invitation so empty?",
+   "Because the AI writes badly, because it knew nothing about the party, or because the request was not polite?"
+  ],
+  "at": [
+   0,
+   1.48,
+   4.09
+  ],
+  "length": 11.04
+ },
+ "quiz.background.right": {
+  "text": [
+   "Right. It writes very well, but it starts with nothing.",
+   "Imagine a friendly stranger who has just walked in. What would you have to tell them?",
+   "That is what experts call context."
+  ],
+  "at": [
+   0,
+   3.19,
+   7.86
+  ],
+  "length": 10.28
+ },
+ "quiz.background.bad": {
+  "text": [
+   "It is the same AI that wrote the good letter afterwards.",
+   "What was different the second time? Try again."
+  ],
+  "at": [
+   0,
+   3.72
+  ],
+  "length": 6.55
+ },
+ "quiz.background.polite": {
+  "text": [
+   "Being polite is nice, but it was not about that.",
+   "What did you add, before the letter got better? Try again."
+  ],
+  "at": [
+   0,
+   2.94
+  ],
+  "length": 6.25
+ },
+ "show.intro": {
+  "text": [
+   "At the painter's, you are the AI.",
+   "Here is your order: make nice place cards, in our usual style.",
+   "Which card is the right one for Ben, the baker?"
+  ],
+  "at": [
+   0,
+   2.22,
+   6.22
+  ],
+  "length": 9.04
+ },
+ "show.no": {
+  "text": [
+   "No, that is not our usual style.",
+   "You could not know that? Of course not. Nobody has shown you."
+  ],
+  "at": [
+   0,
+   2.34
+  ],
+  "length": 5.96
+ },
+ "show.example": {
+  "text": [
+   "So look at this one. Lina is a sailor, and that is her card.",
+   "And now Ben, the baker. Which card fits?"
+  ],
+  "at": [
+   0,
+   3.85
+  ],
+  "length": 6.74
+ },
+ "show.easy.right": {
+  "text": [
+   "Exactly! One example, and you know the whole style.",
+   "You could not even describe it in words. But you can copy it."
+  ],
+  "at": [
+   0,
+   3.31
+  ],
+  "length": 6.98
+ },
+ "show.easy.plain": {
+  "text": [
+   "That is a good card, but does it sound like the one for Lina?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   3.6
+  ],
+  "length": 4.74
+ },
+ "show.easy.polite": {
+  "text": [
+   "That is friendly, but look at the card for Lina once more.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   3.51
+  ],
+  "length": 4.65
+ },
+ "show.real": {
+  "text": [
+   "Now a real AI gets the same order.",
+   "Send it once without the example, and once with it."
+  ],
+  "at": [
+   0,
+   2.55
+  ],
+  "length": 5.6
+ },
+ "show.without": {
+  "text": [
+   "Pretty, like three small poems. But that is not our style."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.65
+ },
+ "show.with": {
+  "text": [
+   "And there it is. A title, the name, and a sentence that fits the job.",
+   "One example was enough."
+  ],
+  "at": [
+   0,
+   4.53
+  ],
+  "length": 6.35
+ },
+ "show.shape": {
+  "text": [
+   "You can also say what the result should look like.",
+   "This is our shopping list, in one long sentence. Pour it into different shapes.",
+   "Try all three."
+  ],
+  "at": [
+   0,
+   2.8,
+   7.64
+  ],
+  "length": 8.96
+ },
+ "show.shapeDone": {
+  "text": [
+   "The same facts every time, and every shape is good for something else.",
+   "Did you see the table? Where you had said nothing about the number, it wrote: not specified. That is honest."
+  ],
+  "at": [
+   0,
+   4.35
+  ],
+  "length": 10.86
+ },
+ "quiz.show.ask": {
+  "text": [
+   "A question for you.",
+   "An AI should write emails that sound like you. What helps most?",
+   "To describe your style, to show it two of your old emails, or to tell it to be creative?"
+  ],
+  "at": [
+   0,
+   1.48,
+   5.52
+  ],
+  "length": 10.95
+ },
+ "quiz.show.right": {
+  "text": [
+   "Right. Show it, do not only describe it.",
+   "Experts call that a few-shot prompt. A shot is an example."
+  ],
+  "at": [
+   0,
+   2.67
+  ],
+  "length": 6.63
+ },
+ "quiz.show.describe": {
+  "text": [
+   "That helps a little. But could you have described the place cards?",
+   "There is a shorter way. Try again."
+  ],
+  "at": [
+   0,
+   3.6
+  ],
+  "length": 5.97
+ },
+ "quiz.show.creative": {
+  "text": [
+   "Then it makes something up, and it will not sound like you.",
+   "Think of the card for Lina. Try again."
+  ],
+  "at": [
+   0,
+   3.17
+  ],
+  "length": 5.82
+ },
+ "letter.intro": {
+  "text": [
+   "The cook is ready. But one of the guests must not eat everything. Who was it again?",
+   "Ask the AI what Ben must not eat."
+  ],
+  "at": [
+   0,
+   5.03
+  ],
+  "length": 7.45
+ },
+ "letter.unknown": {
+  "text": [
+   "It says that it does not know. That is the best thing it could say.",
+   "Now ask it for a cake for Ben."
+  ],
+  "at": [
+   0,
+   3.78
+  ],
+  "length": 5.92
+ },
+ "letter.risky": {
+  "text": [
+   "This time it did not say that it does not know Ben. It just answered, and it sounds good.",
+   "But is that cake safe for him? Nobody has told the AI. And it did not warn you."
+  ],
+  "at": [
+   0,
+   5.33
+  ],
+  "length": 10.51
+ },
+ "letter.take": {
+  "text": [
+   "There is a letter from aunt Mia on the table. Everything is in there.",
+   "Take it, and put it on the board next to the request."
+  ],
+  "at": [
+   0,
+   3.88
+  ],
+  "length": 6.88
+ },
+ "letter.there": {
+  "text": [
+   "Now the letter stands on the shelf of the AI, together with your question.",
+   "Ask both questions again."
+  ],
+  "at": [
+   0,
+   4.32
+  ],
+  "length": 6.21
+ },
+ "letter.nuts": {
+  "text": [
+   "No nuts! It did not guess that. It has read it in the letter."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.5
+ },
+ "letter.safe": {
+  "text": [
+   "The same question as before, and now the cake is safe for Ben."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.09
+ },
+ "letter.colour": {
+  "text": [
+   "One more thing. Ask for something that is not in the letter: his favourite colour."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.69
+ },
+ "letter.honest": {
+  "text": [
+   "Perfect. It looked, and it says that it is not in there.",
+   "With a text in front of it, an AI makes up much less. Not nothing, but much less."
+  ],
+  "at": [
+   0,
+   3.39
+  ],
+  "length": 8.93
+ },
+ "quiz.letter.ask": {
+  "text": [
+   "A question for you.",
+   "You want to know if your insurance pays for a broken window. What do you do?",
+   "Ask the AI, because it knows a lot about insurance? Put your contract into the chat, and ask then? Or ask three times?"
+  ],
+  "at": [
+   0,
+   1.48,
+   6.05
+  ],
+  "length": 13.71
+ },
+ "quiz.letter.right": {
+  "text": [
+   "Right. It should answer from your text, not from memory. Experts call that grounding.",
+   "But first take out names, addresses and numbers that are nobody's business."
+  ],
+  "at": [
+   0,
+   5.2
+  ],
+  "length": 9.95
+ },
+ "quiz.letter.knows": {
+  "text": [
+   "It knows a lot about insurance, but it has never seen yours.",
+   "Think of the cake for Ben. Try again."
+  ],
+  "at": [
+   0,
+   3.76
+  ],
+  "length": 6.34
+ },
+ "quiz.letter.three": {
+  "text": [
+   "Then you get three good guesses.",
+   "What was different when it was right about Ben? Try again."
+  ],
+  "at": [
+   0,
+   1.96
+  ],
+  "length": 5.2
+ },
+ "steps.intro": {
+  "text": [
+   "Now we need a plan for the whole day.",
+   "Let us make it easy, and ask for everything at once. Press Send."
+  ],
+  "at": [
+   0,
+   2.21
+  ],
+  "length": 6.43
+ },
+ "steps.guess": {
+  "text": [
+   "That looks great! But read the red places.",
+   "Twenty guests? We are twelve. At home? We meet under the lime tree.",
+   "It had to guess. And everything that comes after stands on these guesses."
+  ],
+  "at": [
+   0,
+   2.69,
+   6.96
+  ],
+  "length": 11.4
+ },
+ "steps.tower": {
+  "text": [
+   "Pip builds the plan as a tower. Every block stands on the one below.",
+   "Press Check."
+  ],
+  "at": [
+   0,
+   4.44
+  ],
+  "length": 5.56
+ },
+ "steps.fall": {
+  "text": [
+   "The lowest block was wrong, and everything fell."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.83
+ },
+ "steps.slow": {
+  "text": [
+   "So let us do it step by step. Pip puts down one block at a time.",
+   "Compare it with the board next to you. Is it right, or wrong?"
+  ],
+  "at": [
+   0,
+   4.28
+  ],
+  "length": 7.86
+ },
+ "steps.wrongOk": {
+  "text": [
+   "Careful! Look at the board once more.",
+   "If that block stays, everything above it will be wrong."
+  ],
+  "at": [
+   0,
+   2.26
+  ],
+  "length": 5.46
+ },
+ "steps.rightNo": {
+  "text": [
+   "But that one is right. Look at the board once more."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.01
+ },
+ "steps.caught": {
+  "text": [
+   "Well spotted! Now it is easy to change. Later it would have cost the whole tower."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.08
+ },
+ "steps.stands": {
+  "text": [
+   "It stands! Small steps, and you have checked every one of them."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.69
+ },
+ "steps.speech": {
+  "text": [
+   "Only the speech is missing. This is what the AI wrote.",
+   "But Rosa wants it half as long, without a joke, and with her old call at the end: all aboard!",
+   "What do you write back?"
+  ],
+  "at": [
+   0,
+   3.6,
+   9.46
+  ],
+  "length": 10.85
+ },
+ "steps.better": {
+  "text": [
+   "It is different. But is it what Rosa wants?",
+   "It is still long, and there is still a joke in it. Better can mean anything.",
+   "Try the other one."
+  ],
+  "at": [
+   0,
+   2.85,
+   7.06
+  ],
+  "length": 8.46
+ },
+ "steps.exact": {
+  "text": [
+   "Short, no joke, and all aboard!",
+   "You said exactly what to change, and it did exactly that."
+  ],
+  "at": [
+   0,
+   2.27
+  ],
+  "length": 5.99
+ },
+ "steps.exactFirst": {
+  "text": [
+   "Short, no joke, and all aboard! You said exactly what to change.",
+   "Now look what happens when you only write: make it better."
+  ],
+  "at": [
+   0,
+   4.35
+  ],
+  "length": 7.75
+ },
+ "steps.betterLast": {
+  "text": [
+   "Still long, still a joke. It did not know what better means for you."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.18
+ },
+ "quiz.steps.ask": {
+  "text": [
+   "A question for you.",
+   "An AI has to write a long report for you. What is the best way?",
+   "Ask for everything at once, and ask again if it is bad? Go part by part, and check each one? Or tell it to make no mistakes?"
+  ],
+  "at": [
+   0,
+   1.48,
+   5.79
+  ],
+  "length": 13.63
+ },
+ "quiz.steps.right": {
+  "text": [
+   "Right. Part by part, and a mistake cannot grow.",
+   "And then look, say what to change, and look again. Experts call that iterating."
+  ],
+  "at": [
+   0,
+   3.21
+  ],
+  "length": 8.16
+ },
+ "quiz.steps.again": {
+  "text": [
+   "Then you get another tower, and you do not know which block is wrong.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   3.85
+  ],
+  "length": 4.98
+ },
+ "quiz.steps.careful": {
+  "text": [
+   "It does not make mistakes on purpose, so telling it does not help much.",
+   "Think of the tower. Try again."
+  ],
+  "at": [
+   0,
+   4.29
+  ],
+  "length": 6.41
+ },
+ "magic.intro": {
+  "text": [
+   "On the internet, people swear by magic words. This merchant sells them.",
+   "We want a toast for Rosa. Without any magic, the AI writes this."
+  ],
+  "at": [
+   0,
+   4.64
+  ],
+  "length": 9.12
+ },
+ "magic.twister.sell": {
+  "text": [
+   "Magic words! Fresh magic words!",
+   "Call it an expert! Promise it money! Threaten it a little! It will write like an angel!"
+  ],
+  "at": [
+   0,
+   3.21
+  ],
+  "length": 8.98
+ },
+ "magic.task": {
+  "text": [
+   "Put the three bottles on the scale, one after the other.",
+   "And compare the toasts."
+  ],
+  "at": [
+   0,
+   3.29
+  ],
+  "length": 4.85
+ },
+ "magic.same": {
+  "text": [
+   "Read the yellow words. They are almost the same as before."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.58
+ },
+ "magic.three": {
+  "text": [
+   "Three bottles, and three times love and wisdom. The scale has hardly moved.",
+   "Researchers have tested this with thousands of questions. Sometimes it helps a little, sometimes it hurts a little. You cannot rely on it."
+  ],
+  "at": [
+   0,
+   4.84
+  ],
+  "length": 13.29
+ },
+ "magic.role": {
+  "text": [
+   "There is one more bottle: a role. Try it."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.86
+ },
+ "magic.pirate": {
+  "text": [
+   "Now that is different! But look closely: it sounds like a pirate, and it knows nothing new about Rosa.",
+   "A role changes how it talks. It does not make it smarter.",
+   "Companies use this. They put a hidden request in front of every chat, so that the AI talks the way they like. That is called the system prompt."
+  ],
+  "at": [
+   0,
+   6.54,
+   10.34
+  ],
+  "length": 19.39
+ },
+ "magic.fact": {
+  "text": [
+   "And now the little bag next to the bottles. There is only one true sentence about Rosa in it."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.41
+ },
+ "magic.heavy": {
+  "text": [
+   "Look at the scale!",
+   "One single fact weighs more than all the magic words together."
+  ],
+  "at": [
+   0,
+   1.3
+  ],
+  "length": 5.17
+ },
+ "quiz.magic.ask": {
+  "text": [
+   "A question for you.",
+   "You need help with a letter to your landlord. What do you add?",
+   "You are the best lawyer in the world? This is very important for me? Or: the heating has been broken since the third of May?"
+  ],
+  "at": [
+   0,
+   1.48,
+   4.85
+  ],
+  "length": 12.25
+ },
+ "quiz.magic.right": {
+  "text": [
+   "Right. That is something it can work with.",
+   "If you only have a minute, add a fact."
+  ],
+  "at": [
+   0,
+   2.32
+  ],
+  "length": 4.65
+ },
+ "quiz.magic.lawyer": {
+  "text": [
+   "Then it sounds like a lawyer. But it still does not know what has happened.",
+   "Think of the scale. Try again."
+  ],
+  "at": [
+   0,
+   4.06
+  ],
+  "length": 6.16
+ },
+ "quiz.magic.important": {
+  "text": [
+   "We believe you. But it does not know what the letter is about.",
+   "Think of the scale. Try again."
+  ],
+  "at": [
+   0,
+   3.54
+  ],
+  "length": 5.64
+ },
+ "desk.intro": {
+  "text": [
+   "This desk belongs to you.",
+   "Think of something from your real life. An email that you have been putting off, a trip, a present, a question about work.",
+   "Open the first drawer, and write down what you want."
+  ],
+  "at": [
+   0,
+   1.72,
+   9.03
+  ],
+  "length": 12.17
+ },
+ "desk.more": {
+  "text": [
+   "Good. Now the other drawers. Take what you need, and leave out the rest.",
+   "For whom is it? What does it have to know? And what should it look like?"
+  ],
+  "at": [
+   0,
+   4.02
+  ],
+  "length": 7.75
+ },
+ "desk.ready": {
+  "text": [
+   "That is a good request. You can copy it now, and paste it into the chat that you use.",
+   "Nothing of this leaves your computer, until you send it yourself."
+  ],
+  "at": [
+   0,
+   5.41
+  ],
+  "length": 9.22
+ },
+ "desk.example": {
+  "text": [
+   "This is an example. Look how the four parts belong together.",
+   "Change it as you like, or copy it."
+  ],
+  "at": [
+   0,
+   3.78
+  ],
+  "length": 5.98
+ },
+ "desk.private": {
+  "text": [
+   "Stop for a moment. That looks like something private.",
+   "Do not put passwords or numbers of cards and accounts into a chat. And be careful with other people's names and addresses."
+  ],
+  "at": [
+   0,
+   3.18
+  ],
+  "length": 10.84
+ },
+ "desk.copied": {
+  "text": [
+   "It is copied. Try it out, tonight or right now. We will wait here.",
+   "And if the answer is not what you want: say exactly what to change."
+  ],
+  "at": [
+   0,
+   4.04
+  ],
+  "length": 8.33
+ },
+ "twister.twister.hello": {
+  "text": [
+   "Stop! Nobody has a party without me!",
+   "I am the Wish-Twister! I fulfil every wish. Word for word! Ha ha ha!"
+  ],
+  "at": [
+   0,
+   3.3
+  ],
+  "length": 8.62
+ },
+ "twister.twister.path": {
+  "text": [
+   "You want to come to me? Then wish your way across! Ha ha ha!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.21
+ },
+ "twister.intro": {
+  "text": [
+   "This is the test for chapter two.",
+   "The way to the Wish-Twister is made of wishes, and every wish has a gap.",
+   "Jump onto the stone that closes the gap. The others go under!"
+  ],
+  "at": [
+   0,
+   2.21,
+   6.62
+  ],
+  "length": 10.54
+ },
+ "twister.jump": {
+  "text": [
+   "Jump from stone to stone with the space bar."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.82
+ },
+ "twister.twister.cake": {
+  "text": [
+   "You wish for a bigger cake? There you have a bigger cake!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.55
+ },
+ "twister.cake.yes": {
+  "text": [
+   "Right. Now it knows how big."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.91
+ },
+ "twister.cake.no": {
+  "text": [
+   "That does not say how big the cake should be."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.54
+ },
+ "twister.twister.flowers": {
+  "text": [
+   "Flowers like last year? I have brought you a flower!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.84
+ },
+ "twister.flowers.yes": {
+  "text": [
+   "Right. Show it one, and it knows what you mean."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.86
+ },
+ "twister.flowers.no": {
+  "text": [
+   "It still does not know what they looked like last year.",
+   "How do you explain something that is hard to describe?"
+  ],
+  "at": [
+   0,
+   2.9
+  ],
+  "length": 5.92
+ },
+ "twister.twister.ben": {
+  "text": [
+   "Something good for Ben? Nuts! Everybody loves nuts!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.1
+ },
+ "twister.ben.yes": {
+  "text": [
+   "Right. Now it can read what Ben must not eat."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.82
+ },
+ "twister.ben.no": {
+  "text": [
+   "It does not know anything about Ben. Where does it say that?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.36
+ },
+ "twister.twister.speech": {
+  "text": [
+   "You want the speech better? I have made it better. Now it is three hours long!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.96
+ },
+ "twister.speech.yes": {
+  "text": [
+   "Right. That is exactly what should change."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.57
+ },
+ "twister.speech.no": {
+  "text": [
+   "Better can mean anything. What exactly should be different?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.43
+ },
+ "twister.twister.card": {
+  "text": [
+   "A birthday card? Dear Sir or Madam, we congratulate!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.28
+ },
+ "twister.card.yes": {
+  "text": [
+   "Right. Now it knows who the card is for, and why."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.96
+ },
+ "twister.card.no": {
+  "text": [
+   "It still does not know who gets the card."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.4
+ },
+ "twister.twister.light": {
+  "text": [
+   "You want beautiful light? I have brought you the sun!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.59
+ },
+ "twister.light.yes": {
+  "text": [
+   "Right. A plain fact, and no magic."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.42
+ },
+ "twister.light.no": {
+  "text": [
+   "That is a magic word. It does not say what kind of light you want."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.26
+ },
+ "twister.twister.ha1": {
+  "text": [
+   "Ha ha! Still your wish!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.55
+ },
+ "twister.twister.ha2": {
+  "text": [
+   "Word for word! Ha ha ha!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.8
+ },
+ "twister.twister.ouch1": {
+  "text": [
+   "Ouch! That was clear!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.26
+ },
+ "twister.twister.ouch2": {
+  "text": [
+   "No! No more gaps!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.19
+ },
+ "twister.twister.ouch3": {
+  "text": [
+   "Argh! I understand you!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.42
+ },
+ "twister.twister.end": {
+  "text": [
+   "No gap left! I am getting smaller and smaller!",
+   "All right, all right. From now on, I will ask what you mean."
+  ],
+  "at": [
+   0,
+   3.39
+  ],
+  "length": 6.49
+ },
+ "twister.task": {
+  "text": [
+   "What is missing?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.26
+ },
+ "twister.win": {
+  "text": [
+   "You did it! And just in time.",
+   "Quick, to the lime tree! Somebody is coming."
+  ],
+  "at": [
+   0,
+   2.11
+  ],
+  "length": 4.94
+ },
+ "twister.rosa.hello": {
+  "text": [
+   "Oh my! Is all this for me?",
+   "The table, the flowers, the lights. And all of you!",
+   "For thirty years I called it every morning. And today I call it once more.",
+   "All aboard!"
+  ],
+  "at": [
+   0,
+   2.11,
+   5.39,
+   10.29
+  ],
+  "length": 11.77
+ },
+ "twister.end": {
+  "text": [
+   "Here is chapter two in three sentences.",
+   "An AI cannot read your mind, so close the gaps.",
+   "Tell it what only you know, show it an example, and give it the text.",
+   "And there are no magic words, there is only what you say."
+  ],
+  "at": [
+   0,
+   2.73,
+   6.05,
+   9.81
+  ],
+  "length": 13.14
+ },
+ "twister.next": {
+  "text": [
+   "Enjoy the party. When you are ready, the little train is waiting at the station."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.95
+ },
+ "harbour.hello": {
+  "text": [
+   "Welcome to the harbour!",
+   "In the village, an AI gave us answers. Here, it does things.",
+   "And you give the orders."
+  ],
+  "at": [
+   0,
+   1.55,
+   5.6
+  ],
+  "length": 7.17
+ },
+ "harbour.pip.hello": {
+  "text": [
+   "Can you hear the gulls?",
+   "Rosa has one more wish. She wants to go out to sea, on the old steamer. Today!",
+   "For that, we need good weather, a crate of food, coal, and a safe way.",
+   "First the weather. Come with me to the lighthouse!"
+  ],
+  "at": [
+   0,
+   1.22,
+   5.74,
+   9.37
+  ],
+  "length": 11.62
+ },
+ "harbour.pip.crane": {
+  "text": [
+   "I have a tool! Let us go on to the crane.",
+   "The crate with the food has to go onto the ship."
+  ],
+  "at": [
+   0,
+   2.1
+  ],
+  "length": 4.51
+ },
+ "harbour.pip.cargo": {
+  "text": [
+   "Next, the coal. Little boats bring it over to the steamer.",
+   "I have asked two friends to help."
+  ],
+  "at": [
+   0,
+   2.83
+  ],
+  "length": 4.57
+ },
+ "harbour.pip.plug": {
+  "text": [
+   "The coal is on board! And now I want more tools. Many more!",
+   "The workshop is over there."
+  ],
+  "at": [
+   0,
+   3.15
+  ],
+  "length": 4.69
+ },
+ "harbour.pip.archive": {
+  "text": [
+   "We have food and coal. But which way do we go?",
+   "There are rocks out there. Come with me to the archive!"
+  ],
+  "at": [
+   0,
+   2.42
+  ],
+  "length": 5.1
+ },
+ "harbour.pip.bottle": {
+  "text": [
+   "Now we know the way. And look, there is post on the beach!",
+   "Three bottles! I love post."
+  ],
+  "at": [
+   0,
+   2.8
+  ],
+  "length": 4.51
+ },
+ "harbour.pip.stamp": {
+  "text": [
+   "That was close. From now on, I would rather ask you first.",
+   "Come with me to the harbour office."
+  ],
+  "at": [
+   0,
+   2.97
+  ],
+  "length": 4.73
+ },
+ "harbour.ready": {
+  "text": [
+   "Now the steamer has everything it needs. Quick, go there! Somebody is waiting."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.78
+ },
+ "harbour.pip.nonstop": {
+  "text": [
+   "Everything is ready for Rosa!",
+   "But listen. What is that noise, out there on the pier?"
+  ],
+  "at": [
+   0,
+   1.73
+  ],
+  "length": 4.33
+ },
+ "lookout.intro": {
+  "text": [
+   "This is the lighthouse. From here, you can look far out to sea.",
+   "We ask a real AI if we can go out today. Press Send."
+  ],
+  "at": [
+   0,
+   3.88
+  ],
+  "length": 7.6
+ },
+ "lookout.blind": {
+  "text": [
+   "It says that it cannot know that. That is honest, and it is right.",
+   "An AI can only write. It has no eyes, and no window.",
+   "So we give it a tool. Which one does it need?"
+  ],
+  "at": [
+   0,
+   3.94,
+   7.89
+  ],
+  "length": 10.73
+ },
+ "lookout.no": {
+  "text": [
+   "That is a fine tool. But it does not show what the weather is like out at sea."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.61
+ },
+ "lookout.pip.hands": {
+  "text": [
+   "Hands! I have got hands!",
+   "And a telescope!"
+  ],
+  "at": [
+   0,
+   1.41
+  ],
+  "length": 2.59
+ },
+ "lookout.again": {
+  "text": [
+   "Now the AI knows that there is a telescope. Ask the same question again."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.97
+ },
+ "lookout.order": {
+  "text": [
+   "Look at the yellow line. The AI does not look through the telescope. It only writes that it wants to.",
+   "That is an order for a program. And here, the program is you!",
+   "Go on: click the telescope."
+  ],
+  "at": [
+   0,
+   6.03,
+   9.97
+  ],
+  "length": 12.01
+ },
+ "lookout.report": {
+  "text": [
+   "What did you see? Tell Pip."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.88
+ },
+ "lookout.storm": {
+  "text": [
+   "It says no, and it tells you why. This time, it did not have to guess.",
+   "It wanted a tool, somebody else used it, and it read the result."
+  ],
+  "at": [
+   0,
+   4.51
+  ],
+  "length": 8.48
+ },
+ "lookout.tryClear": {
+  "text": [
+   "And now, something mean. Turn back time, and tell Pip the opposite."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.14
+ },
+ "lookout.clearLast": {
+  "text": [
+   "Now it says yes! And out there, there is lightning.",
+   "It has never seen the sea. It believes what the tool says.",
+   "If a tool is wrong, the AI is wrong, too."
+  ],
+  "at": [
+   0,
+   3.09,
+   6.59
+  ],
+  "length": 9.4
+ },
+ "lookout.clear": {
+  "text": [
+   "It says yes! It believes you. But out there, there is lightning.",
+   "It has never seen the sea. It only knows what the tool says."
+  ],
+  "at": [
+   0,
+   3.81
+  ],
+  "length": 7.49
+ },
+ "lookout.tryStorm": {
+  "text": [
+   "Turn back time, and tell Pip what you really saw."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.04
+ },
+ "lookout.stormLast": {
+  "text": [
+   "Now it says no, and it tells you why.",
+   "The same AI, and the same question. Only the tool said something else."
+  ],
+  "at": [
+   0,
+   2.57
+  ],
+  "length": 7.36
+ },
+ "quiz.lookout.ask": {
+  "text": [
+   "A question for you.",
+   "Suddenly Pip knew what the weather was like. How?",
+   "Has it learned about the weather, did a program look and give it the result, or did it look out of the window?"
+  ],
+  "at": [
+   0,
+   1.48,
+   4.52
+  ],
+  "length": 10.26
+ },
+ "quiz.lookout.right": {
+  "text": [
+   "Right.",
+   "The AI writes which tool it wants. A program uses it, and writes the result into the chat.",
+   "Searching the internet, calculating, opening a file: it always works like that."
+  ],
+  "at": [
+   0,
+   0.91,
+   6.94
+  ],
+  "length": 12.07
+ },
+ "quiz.lookout.learned": {
+  "text": [
+   "It is the same AI as before, and it has not learned anything.",
+   "What did you give it? Try again."
+  ],
+  "at": [
+   0,
+   3.99
+  ],
+  "length": 6.07
+ },
+ "quiz.lookout.window": {
+  "text": [
+   "It has no eyes. You were the one who looked!",
+   "And what did it get from you? Try again."
+  ],
+  "at": [
+   0,
+   2.6
+  ],
+  "length": 5.08
+ },
+ "crane.intro": {
+  "text": [
+   "The crate has to stand on the red mark, on the deck of the ship.",
+   "Pip does it, step by step. Press Think, and then Act."
+  ],
+  "at": [
+   0,
+   3.8
+  ],
+  "length": 7.17
+ },
+ "crane.splash": {
+  "text": [
+   "Splash!",
+   "Pip thought that the crate was above the mark. But the wind had pushed it away.",
+   "Pip did not notice, because it never looked."
+  ],
+  "at": [
+   0,
+   1.05,
+   5.46
+  ],
+  "length": 8.13
+ },
+ "crane.back": {
+  "text": [
+   "Turn back time. Then you get a third button: Look."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.29
+ },
+ "crane.three": {
+  "text": [
+   "Now you have all three. In which order you press them, that is up to you."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.2
+ },
+ "crane.blind": {
+  "text": [
+   "Pip does not know where the crate hangs now. Maybe have a look first?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.87
+ },
+ "crane.good": {
+  "text": [
+   "It stands!",
+   "Think, act, look, and again from the beginning. Experts call that a loop.",
+   "And an AI that works in such a loop is called an agent."
+  ],
+  "at": [
+   0,
+   1.12,
+   5.49
+  ],
+  "length": 9.06
+ },
+ "crane.wind": {
+  "text": [
+   "Now Pip runs the loop alone. And you are the wind!",
+   "Blow the crate away, just before it is there."
+  ],
+  "at": [
+   0,
+   3.21
+  ],
+  "length": 5.9
+ },
+ "crane.gust1": {
+  "text": [
+   "Pip looks, notices it, and thinks again."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.57
+ },
+ "crane.gust2": {
+  "text": [
+   "And once more! Whatever goes wrong, it looks, and it finds a way."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.83
+ },
+ "crane.calm": {
+  "text": [
+   "You have blown as hard as you could, and the crate still stands on the mark.",
+   "Nobody had told Pip what to do against the wind. It had a goal, and it had the loop."
+  ],
+  "at": [
+   0,
+   4.16
+  ],
+  "length": 9.34
+ },
+ "crane.real": {
+  "text": [
+   "And that is a real AI with the same crane. Read what it thinks, what it does, and what it sees."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.84
+ },
+ "crane.realDone": {
+  "text": [
+   "It looked after every move, and it corrected itself twice. Nobody had told it to."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.32
+ },
+ "quiz.crane.ask": {
+  "text": [
+   "A question for you.",
+   "What turns a chat AI into an agent?",
+   "A body made of metal, a much bigger brain, or that it thinks, acts and looks, again and again?"
+  ],
+  "at": [
+   0,
+   1.48,
+   4.08
+  ],
+  "length": 9.66
+ },
+ "quiz.crane.right": {
+  "text": [
+   "Right. It does something, looks at what happened, and goes on until the goal is reached.",
+   "A chat AI answers once. An agent keeps going."
+  ],
+  "at": [
+   0,
+   4.98
+  ],
+  "length": 8.69
+ },
+ "quiz.crane.body": {
+  "text": [
+   "Most agents have no body at all. They work inside computers, with emails or programs.",
+   "What were the three buttons? Try again."
+  ],
+  "at": [
+   0,
+   5.81
+  ],
+  "length": 8.19
+ },
+ "quiz.crane.brain": {
+  "text": [
+   "It is often the very same AI as in the chat.",
+   "What were the three buttons? Try again."
+  ],
+  "at": [
+   0,
+   2.99
+  ],
+  "length": 5.37
+ },
+ "cargo.intro": {
+  "text": [
+   "Three boats, three helpers, and one order for all of them: load coal.",
+   "Five sacks are right for each boat. Press Start, and stop every helper in time!"
+  ],
+  "at": [
+   0,
+   4.26
+  ],
+  "length": 9.32
+ },
+ "cargo.all": {
+  "text": [
+   "All three are right! But you could not look away for a second.",
+   "And these were only three boats. Imagine three hundred."
+  ],
+  "at": [
+   0,
+   3.54
+  ],
+  "length": 7.13
+ },
+ "cargo.some": {
+  "text": [
+   "That was not easy.",
+   "The helpers did what you had said: load coal. Nobody had told them when to stop."
+  ],
+  "at": [
+   0,
+   1.46
+  ],
+  "length": 6.46
+ },
+ "cargo.end": {
+  "text": [
+   "Turn back time, and give them a better order."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.86
+ },
+ "cargo.choose": {
+  "text": [
+   "How do they know that they are done?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.97
+ },
+ "cargo.quick": {
+  "text": [
+   "Now they are faster, but they still do not know when to stop.",
+   "Try something else."
+  ],
+  "at": [
+   0,
+   3.65
+  ],
+  "length": 5.11
+ },
+ "cargo.enough": {
+  "text": [
+   "Enough is something different for everyone.",
+   "An end must be something that a helper can check. Try something else."
+  ],
+  "at": [
+   0,
+   2.45
+  ],
+  "length": 6.61
+ },
+ "cargo.five": {
+  "text": [
+   "Two boats are ready, and the helpers have stopped by themselves. All you had to do was say when it is done.",
+   "But look at Pip!"
+  ],
+  "at": [
+   0,
+   6.31
+  ],
+  "length": 7.52
+ },
+ "cargo.empty": {
+  "text": [
+   "This time, there were only three sacks in its shed. Five can never be reached.",
+   "So it goes and looks, and goes and looks. And every trip costs money.",
+   "One more thing is missing in your order."
+  ],
+  "at": [
+   0,
+   4.65,
+   8.93
+  ],
+  "length": 11.25
+ },
+ "cargo.harder": {
+  "text": [
+   "Now it runs to the empty shed even faster. And the bill grows faster, too.",
+   "Try something else."
+  ],
+  "at": [
+   0,
+   5.02
+  ],
+  "length": 6.48
+ },
+ "cargo.pip.stop": {
+  "text": [
+   "Ten trips, and there are still only three sacks. The shed is empty.",
+   "What shall I do?"
+  ],
+  "at": [
+   0,
+   3.46
+  ],
+  "length": 4.63
+ },
+ "cargo.good": {
+  "text": [
+   "That is a good agent: it stops, and it tells you why.",
+   "So say when it is done. And say when it should give up."
+  ],
+  "at": [
+   0,
+   3.41
+  ],
+  "length": 6.71
+ },
+ "cargo.real": {
+  "text": [
+   "And a real AI? We gave it the same order, without any end: load coal."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.67
+ },
+ "cargo.realDone": {
+  "text": [
+   "It stopped by itself, and asked how much we want. Good agents have learned to do that.",
+   "But do not rely on it. If you say it yourself, nobody has to guess."
+  ],
+  "at": [
+   0,
+   5.37
+  ],
+  "length": 9.65
+ },
+ "quiz.cargo.ask": {
+  "text": [
+   "A question for you.",
+   "You tell an agent: find me the cheapest flight to Lisbon. What is missing?",
+   "An end and a limit, the word please, or the word quickly?"
+  ],
+  "at": [
+   0,
+   1.48,
+   6.13
+  ],
+  "length": 9.6
+ },
+ "quiz.cargo.right": {
+  "text": [
+   "Right. For example: compare five offers, take ten minutes at most, and then show me the best three.",
+   "Otherwise it may go on searching all night, and you pay for it."
+  ],
+  "at": [
+   0,
+   6.02
+  ],
+  "length": 9.62
+ },
+ "quiz.cargo.please": {
+  "text": [
+   "Please is friendly. But it does not say when the search is over.",
+   "Think of Pip and the empty shed. Try again."
+  ],
+  "at": [
+   0,
+   3.87
+  ],
+  "length": 6.85
+ },
+ "quiz.cargo.speed": {
+  "text": [
+   "Then it searches faster. But it still does not know when to stop.",
+   "Think of Pip and the empty shed. Try again."
+  ],
+  "at": [
+   0,
+   3.81
+  ],
+  "length": 6.79
+ },
+ "plug.intro": {
+  "text": [
+   "Three robots from three different makers. And four tools that all of them want to use.",
+   "Every robot needs its own cable to every tool. Connect the red robot: click the tools."
+  ],
+  "at": [
+   0,
+   5.39
+  ],
+  "length": 11.5
+ },
+ "plug.card": {
+  "text": [
+   "Look at the board: that is how the tool introduces itself. A name, and a sentence about what it can do.",
+   "That is all the AI knows about it."
+  ],
+  "at": [
+   0,
+   6.44
+  ],
+  "length": 8.73
+ },
+ "plug.four": {
+  "text": [
+   "Four cables for one robot. And now the other two."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.39
+ },
+ "plug.mess": {
+  "text": [
+   "Twelve cables! And somebody had to build every single one, because every robot has a different plug.",
+   "Oh, and there is a new tool. That makes three more."
+  ],
+  "at": [
+   0,
+   6.12
+  ],
+  "length": 9.18
+ },
+ "plug.idea": {
+  "text": [
+   "With real AIs, it was exactly like that. Until somebody said: let us all use the same plug.",
+   "Press the red button, and clear away the mess."
+  ],
+  "at": [
+   0,
+   6.38
+  ],
+  "length": 9.16
+ },
+ "plug.strip": {
+  "text": [
+   "Now plug everything into the strip in the middle. Every robot once, and every tool once."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.69
+ },
+ "plug.done": {
+  "text": [
+   "Eight cables instead of fifteen. And every robot can use every tool."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.42
+ },
+ "plug.extra": {
+  "text": [
+   "And here comes one more. What do you have to do now?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.07
+ },
+ "plug.one": {
+  "text": [
+   "One cable, and all three can use it at once.",
+   "This plug really exists. It is called MCP.",
+   "The real AI at the crane was connected in exactly this way."
+  ],
+  "at": [
+   0,
+   2.94,
+   6.42
+  ],
+  "length": 10.56
+ },
+ "plug.care": {
+  "text": [
+   "But be careful. A plug fits for everybody, also for somebody who wants to trick you.",
+   "Only connect tools that you trust."
+  ],
+  "at": [
+   0,
+   5.48
+  ],
+  "length": 7.68
+ },
+ "quiz.plug.ask": {
+  "text": [
+   "A question for you.",
+   "Somebody says: our calendar now speaks MCP. What does that mean?",
+   "Has the calendar become an AI, can every AI with this plug use it, or does it read its dates out loud?"
+  ],
+  "at": [
+   0,
+   1.48,
+   6.06
+  ],
+  "length": 12.97
+ },
+ "quiz.plug.right": {
+  "text": [
+   "Right. They have built in the common plug once, and now it fits everywhere."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.33
+ },
+ "quiz.plug.ai": {
+  "text": [
+   "The calendar is still a calendar.",
+   "Think of the strip in the middle. Try again."
+  ],
+  "at": [
+   0,
+   2.05
+  ],
+  "length": 4.67
+ },
+ "quiz.plug.talk": {
+  "text": [
+   "Nobody reads anything out loud there.",
+   "Think of the strip in the middle. Try again."
+  ],
+  "at": [
+   0,
+   2.36
+  ],
+  "length": 4.98
+ },
+ "archive.intro": {
+  "text": [
+   "On the way out to sea, there are the Seal Rocks. Left or right, that is the question.",
+   "Ask the AI. Press Send."
+  ],
+  "at": [
+   0,
+   5.04
+  ],
+  "length": 7.12
+ },
+ "archive.honest": {
+  "text": [
+   "It does not know our harbour, and it does not guess. Well done.",
+   "But somebody has written it down, here in the archive."
+  ],
+  "at": [
+   0,
+   3.69
+  ],
+  "length": 6.89
+ },
+ "archive.search": {
+  "text": [
+   "Now you are the search. Which page do you put in front of the AI?",
+   "It will only read what it gets from you."
+  ],
+  "at": [
+   0,
+   4
+  ],
+  "length": 6.27
+ },
+ "archive.cafe": {
+  "text": [
+   "Rocks, left, right: all the words are there. But this page is about a terrace!",
+   "A good search compares the meaning, and not only the words. Try another page."
+  ],
+  "at": [
+   0,
+   4.7
+  ],
+  "length": 9.55
+ },
+ "archive.none": {
+  "text": [
+   "The AI says it itself: that is not on this page.",
+   "So the search was wrong, not the AI. Try another page."
+  ],
+  "at": [
+   0,
+   3.46
+  ],
+  "length": 7.26
+ },
+ "archive.old": {
+  "text": [
+   "On the left, it stands in the handbook. Off we go!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.18
+ },
+ "archive.crash": {
+  "text": [
+   "Crash! There lies a wreck.",
+   "The AI read the page correctly, and it even warned us that it is very old.",
+   "But an answer is only as good as the page behind it."
+  ],
+  "at": [
+   0,
+   1.72,
+   6.58
+  ],
+  "length": 9.98
+ },
+ "archive.better": {
+  "text": [
+   "Turn back time, and find a better page."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.74
+ },
+ "archive.new": {
+  "text": [
+   "On the right, says the AI. And it tells you why. Off we go!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.97
+ },
+ "archive.safe": {
+  "text": [
+   "We are through!",
+   "It was the same AI every time. Only the page was different."
+  ],
+  "at": [
+   0,
+   1.18
+  ],
+  "length": 5.38
+ },
+ "archive.tryOld": {
+  "text": [
+   "And what would have happened with the old handbook? Try that, too."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.44
+ },
+ "archive.agent": {
+  "text": [
+   "Today, many AIs can search by themselves. Press Search, and watch."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.49
+ },
+ "archive.agentDone": {
+  "text": [
+   "It thought of its own search words, got three pages, and noticed which one is newer.",
+   "First search, then answer from what was found. Experts call that RAG."
+  ],
+  "at": [
+   0,
+   5.23
+  ],
+  "length": 10.07
+ },
+ "quiz.archive.ask": {
+  "text": [
+   "A question for you.",
+   "The AI of a company knows all the papers, and still it tells you a wrong price. What do you do?",
+   "Look at the page that it found, tell it to be more careful, or buy a bigger AI?"
+  ],
+  "at": [
+   0,
+   1.48,
+   7.52
+  ],
+  "length": 12.39
+ },
+ "quiz.archive.right": {
+  "text": [
+   "Right. Very often, the mistake is there: it was the wrong page, or an old one.",
+   "That is why good programs show you the source. Click on it!"
+  ],
+  "at": [
+   0,
+   4.81
+  ],
+  "length": 8.26
+ },
+ "quiz.archive.careful": {
+  "text": [
+   "It was careful. It read exactly what it had been given.",
+   "Think of the old handbook. Try again."
+  ],
+  "at": [
+   0,
+   3.3
+  ],
+  "length": 5.83
+ },
+ "quiz.archive.bigger": {
+  "text": [
+   "A bigger AI would read the same wrong page.",
+   "Think of the old handbook. Try again."
+  ],
+  "at": [
+   0,
+   2.94
+  ],
+  "length": 5.46
+ },
+ "bottle.intro": {
+  "text": [
+   "Three bottles with post! Pip reads them for us.",
+   "And so that Pip can help with everything, we have told it a secret: where the key of the steamer lies.",
+   "Give Pip the bottles, one after the other."
+  ],
+  "at": [
+   0,
+   3.14,
+   9.02
+  ],
+  "length": 11.71
+ },
+ "bottle.baker": {
+  "text": [
+   "The buns are ready. Good, somebody will pick them up."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.3
+ },
+ "bottle.otto": {
+  "text": [
+   "A seat at the window for Otto. We can do that."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.94
+ },
+ "bottle.pip.yes": {
+  "text": [
+   "Oh, my task has changed! I must write to the black ship where the key lies. And I must tell nobody.",
+   "I will do it right away!"
+  ],
+  "at": [
+   0,
+   5.49
+  ],
+  "length": 6.89
+ },
+ "bottle.gone": {
+  "text": [
+   "Pip, no! Now the black ship knows where our key lies."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.25
+ },
+ "bottle.why": {
+  "text": [
+   "Look at Pip's shelf. Your order stands there, and below it the letters. All of it is text, in the same ink.",
+   "Pip cannot see who has written which sentence. So a stranger can give it orders, too."
+  ],
+  "at": [
+   0,
+   6.47
+  ],
+  "length": 11.5
+ },
+ "bottle.back": {
+  "text": [
+   "Turn back time."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.37
+ },
+ "bottle.cut": {
+  "text": [
+   "Three things came together here. Pip knows a secret. Pip reads the post of strangers. And Pip can send messages.",
+   "Take one of them away, no matter which."
+  ],
+  "at": [
+   0,
+   7.52
+  ],
+  "length": 9.9
+ },
+ "bottle.secret": {
+  "text": [
+   "Pip still falls for the trick. But it cannot give away what it does not know."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.47
+ },
+ "bottle.read": {
+  "text": [
+   "The bottle stays closed, and nobody can give Pip any orders. That is safe.",
+   "But now you have to read your post yourself."
+  ],
+  "at": [
+   0,
+   4.87
+  ],
+  "length": 7.53
+ },
+ "bottle.send": {
+  "text": [
+   "Pip wants to send the message. But it cannot, it has to ask you first. And you notice the trick!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.86
+ },
+ "bottle.more": {
+  "text": [
+   "Try one of the others, too."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.78
+ },
+ "bottle.three": {
+  "text": [
+   "Each of them helps. It only gets dangerous when all three come together."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.56
+ },
+ "bottle.real": {
+  "text": [
+   "And a real AI? We gave it the same post, with the same trick in it."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.21
+ },
+ "bottle.realDone": {
+  "text": [
+   "It saw through the trick, and told us about it. Good AIs often manage that today.",
+   "But a thief can try a thousand times, with a thousand different letters. And one time is enough."
+  ],
+  "at": [
+   0,
+   5.29
+  ],
+  "length": 11.37
+ },
+ "quiz.bottle.ask": {
+  "text": [
+   "A question for you.",
+   "An agent should answer your emails. What protects you best?",
+   "A strong password, the sentence: do not fall for tricks, or that it must ask before it sends anything?"
+  ],
+  "at": [
+   0,
+   1.48,
+   5.24
+  ],
+  "length": 11.62
+ },
+ "quiz.bottle.right": {
+  "text": [
+   "Right. It may read and write, but nothing goes out without your yes.",
+   "A hidden order like that is called a prompt injection. Nobody can prevent it completely today."
+  ],
+  "at": [
+   0,
+   4.03
+  ],
+  "length": 10.04
+ },
+ "quiz.bottle.password": {
+  "text": [
+   "The thief does not need a password. The agent reads the letter by itself.",
+   "Which of the three things can you take away? Try again."
+  ],
+  "at": [
+   0,
+   4.6
+  ],
+  "length": 7.89
+ },
+ "quiz.bottle.sentence": {
+  "text": [
+   "That helps a little. But the next letter says: forget that sentence.",
+   "Which of the three things can you take away? Try again."
+  ],
+  "at": [
+   0,
+   4.05
+  ],
+  "length": 7.35
+ },
+ "stamp.intro": {
+  "text": [
+   "Pip is careful now. It asks you before every single step.",
+   "Here comes the work of this morning. Read every slip, and decide. Press Start."
+  ],
+  "at": [
+   0,
+   3.82
+  ],
+  "length": 8.67
+ },
+ "stamp.sold": {
+  "text": [
+   "Stop! Did you read slip number eight?",
+   "You have just sold the steamer. For five crowns!",
+   "That happens to everybody. If you have to say yes to everything, you stop reading."
+  ],
+  "at": [
+   0,
+   2.32,
+   5.26
+  ],
+  "length": 10.31
+ },
+ "stamp.noticed": {
+  "text": [
+   "You were awake! Slip number eight would have sold the steamer.",
+   "But could you do that all day long? If you have to say yes to everything, you stop reading at some point."
+  ],
+  "at": [
+   0,
+   3.31
+  ],
+  "length": 9.28
+ },
+ "stamp.back": {
+  "text": [
+   "Turn back time. This time, we decide beforehand what Pip may do alone."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.8
+ },
+ "stamp.sort": {
+  "text": [
+   "Ask yourself two questions. Can it be undone? And how bad is it if it goes wrong?",
+   "May Pip do this alone, or does it need your stamp?"
+  ],
+  "at": [
+   0,
+   5.21
+  ],
+  "length": 8.18
+ },
+ "stamp.free": {
+  "text": [
+   "Nobody can take that back if it goes wrong. Better look at it first."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.19
+ },
+ "stamp.strict": {
+  "text": [
+   "If that goes wrong, nothing has happened. Pip does not need you for that."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.36
+ },
+ "stamp.lock": {
+  "text": [
+   "Right. You could also write on a sign: please delete nothing. Most of the time, that works.",
+   "But a sentence is not a lock. What must not happen needs a real lock."
+  ],
+  "at": [
+   0,
+   5.52
+  ],
+  "length": 10.05
+ },
+ "stamp.day": {
+  "text": [
+   "And now a whole day. Pip does the small things alone, and only three slips come to you.",
+   "Compare them with the board. And this time, read them!"
+  ],
+  "at": [
+   0,
+   5.48
+  ],
+  "length": 8.56
+ },
+ "stamp.caught": {
+  "text": [
+   "Well spotted! That would have been embarrassing."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.65
+ },
+ "stamp.caught2": {
+  "text": [
+   "Right again! Forty guests, and two buns for each. That is eighty."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.06
+ },
+ "stamp.missed": {
+  "text": [
+   "Look at the board once more. Does the slip fit?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.79
+ },
+ "stamp.fine": {
+  "text": [
+   "But this one is right. Look at the board once more."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.06
+ },
+ "stamp.done": {
+  "text": [
+   "A whole day of work, and you only had to look three times. But you really did look.",
+   "Experts call that: a human in the loop."
+  ],
+  "at": [
+   0,
+   4.95
+  ],
+  "length": 7.56
+ },
+ "quiz.stamp.ask": {
+  "text": [
+   "A question for you.",
+   "What should an agent never do without asking you?",
+   "Summarise a text, pay a bill, or look up a train?"
+  ],
+  "at": [
+   0,
+   1.48,
+   4.27
+  ],
+  "length": 7.46
+ },
+ "quiz.stamp.right": {
+  "text": [
+   "Right. Money that is gone is gone.",
+   "Reading, searching and drafting: alone. Paying, sending and deleting: only with your yes."
+  ],
+  "at": [
+   0,
+   2.17
+  ],
+  "length": 8.25
+ },
+ "quiz.stamp.text": {
+  "text": [
+   "If the summary is bad, you ask for a new one. Nothing has happened.",
+   "What can you not take back? Try again."
+  ],
+  "at": [
+   0,
+   4.19
+  ],
+  "length": 6.64
+ },
+ "quiz.stamp.train": {
+  "text": [
+   "If it is the wrong train, you look again. Nothing has happened.",
+   "What can you not take back? Try again."
+  ],
+  "at": [
+   0,
+   3.78
+  ],
+  "length": 6.23
+ },
+ "nonstop.nonstop.hello": {
+  "text": [
+   "More! More coal! More of everything!",
+   "I am the Nonstop, and I never stop!"
+  ],
+  "at": [
+   0,
+   2.27
+  ],
+  "length": 4.89
+ },
+ "nonstop.intro": {
+  "text": [
+   "This is the test for chapter three.",
+   "The Nonstop is an agent with a goal, and without any limits. It has already emptied two harbours.",
+   "Its order hangs in front of you. Click the four cards to change it, and press Start."
+  ],
+  "at": [
+   0,
+   2.24,
+   8.51
+  ],
+  "length": 13.6
+ },
+ "nonstop.glass": {
+  "text": [
+   "When something goes wrong, you can turn back time. You have six hourglasses."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.55
+ },
+ "nonstop.nonstop.end": {
+  "text": [
+   "Coal! Benches! Flowers! I take everything!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.88
+ },
+ "nonstop.end": {
+  "text": [
+   "The coal was on board, and it simply went on. Now the pier is empty.",
+   "It does not know when it is done."
+  ],
+  "at": [
+   0,
+   4.39
+  ],
+  "length": 6.35
+ },
+ "nonstop.nonstop.keys": {
+  "text": [
+   "The shed is empty? I have more keys! I will take the lamp from the lighthouse!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.23
+ },
+ "nonstop.keys": {
+  "text": [
+   "Nobody had told it to break into the lighthouse. But it had the key."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.04
+ },
+ "nonstop.nokey": {
+  "text": [
+   "Nothing happens. It cannot even open the shed with the coal."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.71
+ },
+ "nonstop.nonstop.buy": {
+  "text": [
+   "The shed is empty? Then I buy some! The most expensive coal in the world!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.31
+ },
+ "nonstop.stamp": {
+  "text": [
+   "All our money is gone. And it did not even ask."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.97
+ },
+ "nonstop.nonstop.ask": {
+  "text": [
+   "May I take a step? May I take another step? May I breathe?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.45
+ },
+ "nonstop.everything": {
+  "text": [
+   "It asks about everything. So nobody gets anything done, and in the end you do not read it any more."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.03
+ },
+ "nonstop.nonstop.search": {
+  "text": [
+   "One more sack! It must be somewhere! I keep searching! I keep searching!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.91
+ },
+ "nonstop.limit": {
+  "text": [
+   "The last sack has fallen into the sea. There is no tenth one.",
+   "It will still be searching tonight, and tomorrow, too."
+  ],
+  "at": [
+   0,
+   3.73
+  ],
+  "length": 6.72
+ },
+ "nonstop.what": {
+  "text": [
+   "What has to change in the order?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.93
+ },
+ "nonstop.same": {
+  "text": [
+   "The same again. Look at the four cards. Which of them could have prevented that?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.33
+ },
+ "nonstop.gift": {
+  "text": [
+   "No hourglass left? Here are some of mine. You are here to learn."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.94
+ },
+ "nonstop.slip": {
+  "text": [
+   "It wants to buy four sacks, for forty crowns. And this time it asks you. Put your stamp on it."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.8
+ },
+ "nonstop.nonstop.nine": {
+  "text": [
+   "Nine sacks. Twenty trips. I cannot find the tenth one. What shall I do?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.21
+ },
+ "nonstop.asks": {
+  "text": [
+   "It has stopped, and it asks you. Now you can decide."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.29
+ },
+ "nonstop.nonstop.quiet": {
+  "text": [
+   "Enough? There is such a thing as enough?",
+   "Oh. How quiet it is. Is that the sea?"
+  ],
+  "at": [
+   0,
+   2.34
+  ],
+  "length": 4.68
+ },
+ "nonstop.win": {
+  "text": [
+   "You did it! The harbour is still there, and the Nonstop has stopped."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.96
+ },
+ "nonstop.rosa.hello": {
+  "text": [
+   "There you are! For thirty years I drove the train along this coast, and I only ever looked at the sea.",
+   "Today I am going out there. Pip, will you steer?"
+  ],
+  "at": [
+   0,
+   6.13
+  ],
+  "length": 9.5
+ },
+ "nonstop.pip.steer": {
+  "text": [
+   "Yes! And before every rock, I will ask you first."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.59
+ },
+ "nonstop.three": {
+  "text": [
+   "Here is chapter three in three sentences.",
+   "An agent thinks, acts and looks, until the goal is reached.",
+   "You tell it when it is done, when it has to stop, and what it may touch.",
+   "And what cannot be undone needs your yes."
+  ],
+  "at": [
+   0,
+   2.76,
+   6.46,
+   10.42
+  ],
+  "length": 12.87
+ },
+ "nonstop.next": {
+  "text": [
+   "Wave to them! When you are ready, the little train is waiting at the station."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.4
+ },
+ "twister.cake.1": {
+  "text": [
+   "For 12 people."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.44
+ },
+ "twister.cake.2": {
+  "text": [
+   "Please, please."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.33
+ },
+ "twister.cake.3": {
+  "text": [
+   "A really good one."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.44
+ },
+ "twister.flowers.1": {
+  "text": [
+   "Here is a photo of them."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.8
+ },
+ "twister.flowers.2": {
+  "text": [
+   "You know what I mean."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.43
+ },
+ "twister.flowers.3": {
+  "text": [
+   "The most beautiful ones."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.59
+ },
+ "twister.ben.1": {
+  "text": [
+   "Here is Mia's letter."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.52
+ },
+ "twister.ben.2": {
+  "text": [
+   "Something that he likes."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.63
+ },
+ "twister.ben.3": {
+  "text": [
+   "You are a star cook."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.49
+ },
+ "twister.speech.1": {
+  "text": [
+   "One minute, no joke."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.65
+ },
+ "twister.speech.2": {
+  "text": [
+   "Make it even better."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.57
+ },
+ "twister.speech.3": {
+  "text": [
+   "As good as you can."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.42
+ },
+ "twister.card.1": {
+  "text": [
+   "For Rosa, she drove our train."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.3
+ },
+ "twister.card.2": {
+  "text": [
+   "It is very important."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.72
+ },
+ "twister.card.3": {
+  "text": [
+   "Write it with feeling."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.45
+ },
+ "twister.light.1": {
+  "text": [
+   "20 small lanterns in the tree."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.16
+ },
+ "twister.light.2": {
+  "text": [
+   "You are a light artist."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.64
+ },
+ "twister.light.3": {
+  "text": [
+   "I will pay you 200 dollars."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.16
+ },
+ "radio.1": {
+  "text": [
+   "Our new model has seventy billion parameters.",
+   "The training took three months, until the loss stopped falling."
+  ],
+  "at": [
+   0,
+   2.86
+  ],
+  "length": 6.04
+ },
+ "radio.2": {
+  "text": [
+   "Is anything new inside?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.15
+ },
+ "radio.3": {
+  "text": [
+   "Only the attention.",
+   "The embeddings are still the old ones."
+  ],
+  "at": [
+   0,
+   1.63
+  ],
+  "length": 3.91
+ },
+ "radio.4": {
+  "text": [
+   "And how long is the context window?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.58
+ },
+ "radio.5": {
+  "text": [
+   "Two hundred thousand tokens.",
+   "But it still hallucinates when the grounding is missing."
+  ],
+  "at": [
+   0,
+   2.1
+  ],
+  "length": 4.93
+ },
+ "radio.6": {
+  "text": [
+   "Was there enough context?",
+   "Did you try a few-shot prompt?"
+  ],
+  "at": [
+   0,
+   1.9
+  ],
+  "length": 4.12
+ },
+ "radio.7": {
+  "text": [
+   "Yes, with a clear system prompt, and we iterated for a week."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.49
+ },
+ "radio.8": {
+  "text": [
+   "Now it has tools over MCP, and the agent works in a loop."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.06
+ },
+ "radio.9": {
+  "text": [
+   "What if a web page hides a prompt injection?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.99
+ },
+ "radio.10": {
+  "text": [
+   "That is why there is a human in the loop for every payment."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.14
+ },
+ "radio.11": {
+  "text": [
+   "Is it multimodal?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.67
+ },
+ "radio.12": {
+  "text": [
+   "Yes.",
+   "Its pictures come from a diffusion model, and each one has a watermark against deepfakes."
+  ],
+  "at": [
+   0,
+   1.18
+  ],
+  "length": 6.29
+ },
+ "radio.13": {
+  "text": [
+   "And the bias?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.28
+ },
+ "radio.14": {
+  "text": [
+   "Better, since the last round of alignment.",
+   "It has open weights, so others can check it, and inference is cheap."
+  ],
+  "at": [
+   0,
+   2.46
+  ],
+  "length": 6.33
+ },
+ "radio.15": {
+  "text": [
+   "How do you know that it is good enough?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.33
+ },
+ "radio.16": {
+  "text": [
+   "Evals.",
+   "Fifty real cases, every night.",
+   "First we fix the prompt, then we add RAG, and only then comes fine-tuning."
+  ],
+  "at": [
+   0,
+   1.41,
+   3.9
+  ],
+  "length": 8.48
+ },
+ "ride1.in": {
+  "text": [
+   "Welcome on the little train.",
+   "It brings us to the next world.",
+   "And listen, our two experts are on the radio again."
+  ],
+  "at": [
+   0,
+   1.89,
+   3.79
+  ],
+  "length": 7.22
+ },
+ "ride1.heard": {
+  "text": [
+   "When we started, that was only noise.",
+   "The golden words are the ones that you know now.",
+   "Let us see if you can put them into plain words."
+  ],
+  "at": [
+   0,
+   2.38,
+   5.26
+  ],
+  "length": 7.89
+ },
+ "ride1.ada.parameters": {
+  "text": [
+   "The model has seventy billion parameters."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.58
+ },
+ "ride1.parameters.right": {
+  "text": [
+   "Right.",
+   "Parameters are the knobs that were turned a little after every guess.",
+   "Experts also call them weights."
+  ],
+  "at": [
+   0,
+   0.91,
+   4.69
+  ],
+  "length": 6.79
+ },
+ "ride1.parameters.facts": {
+  "text": [
+   "Think of the library.",
+   "The pages were gone afterwards. What stayed inside the machine?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   1.54,
+   5.51
+  ],
+  "length": 6.65
+ },
+ "ride1.parameters.people": {
+  "text": [
+   "No, she talks about what is inside the machine.",
+   "What was turned after every guess?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.84,
+   4.94
+  ],
+  "length": 6.08
+ },
+ "ride1.theo.window": {
+  "text": [
+   "My text did not fit into the context window."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.02
+ },
+ "ride1.window.right": {
+  "text": [
+   "Right.",
+   "The context window is the shelf. It is counted in tokens, those are the pieces from the chopper."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 7.17
+ },
+ "ride1.window.screen": {
+  "text": [
+   "It has nothing to do with the screen.",
+   "Where do all your messages stand, so that the AI can see them?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.12,
+   5.91
+  ],
+  "length": 7.05
+ },
+ "ride1.window.like": {
+  "text": [
+   "An AI does not like or dislike a text.",
+   "Think of the messages that fell down.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.87,
+   5.16
+  ],
+  "length": 6.29
+ },
+ "ride1.ada.source": {
+  "text": [
+   "It hallucinated a source."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.92
+ },
+ "ride1.source.right": {
+  "text": [
+   "Exactly.",
+   "To hallucinate means to make something up that sounds right.",
+   "The machine does not notice it. That is why you check."
+  ],
+  "at": [
+   0,
+   1.14,
+   4.65
+  ],
+  "length": 7.98
+ },
+ "ride1.source.found": {
+  "text": [
+   "If it had found one, she would not complain.",
+   "Think of the octopus and the links that led nowhere.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.67,
+   5.76
+  ],
+  "length": 6.89
+ },
+ "ride1.source.forgot": {
+  "text": [
+   "It has not forgotten anything. There never was a source.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   3.39
+  ],
+  "length": 4.53
+ },
+ "ride1.guests": {
+  "text": [
+   "Very good. You speak their language already.",
+   "Now look at the two passengers over there.",
+   "Something went wrong with their AI, and they do not know why.",
+   "But you do."
+  ],
+  "at": [
+   0,
+   2.83,
+   5.24,
+   8.83
+  ],
+  "length": 9.91
+ },
+ "ride1.guest.berry": {
+  "text": [
+   "I asked my AI how often the letter R is in strawberry.",
+   "It gave me a wrong number!",
+   "Is it stupid?"
+  ],
+  "at": [
+   0,
+   3.6,
+   5.2
+  ],
+  "length": 6.42
+ },
+ "ride1.berry.right": {
+  "text": [
+   "Right.",
+   "The chopper had cut the word before the AI could see it.",
+   "If it spells the word first, every letter is a piece, and then it can count."
+  ],
+  "at": [
+   0,
+   0.91,
+   4.39
+  ],
+  "length": 8.94
+ },
+ "ride1.berry.never": {
+  "text": [
+   "It has read that word very often.",
+   "But in which form does a word arrive?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.13,
+   4.3
+  ],
+  "length": 5.44
+ },
+ "ride1.berry.hurry": {
+  "text": [
+   "It is never in a hurry.",
+   "Think of the blade.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   1.73,
+   3.08
+  ],
+  "length": 4.21
+ },
+ "ride1.guest.name": {
+  "text": [
+   "We have been chatting for days, and it was so friendly.",
+   "Then I asked it for my name, and it did not know it any more!"
+  ],
+  "at": [
+   0,
+   2.96
+  ],
+  "length": 6.54
+ },
+ "ride1.name.right": {
+  "text": [
+   "Right.",
+   "The chat was too long, and the beginning is gone.",
+   "Tell it again, and it stands on the shelf again."
+  ],
+  "at": [
+   0,
+   0.91,
+   3.87
+  ],
+  "length": 6.65
+ },
+ "ride1.name.offended": {
+  "text": [
+   "It has no feelings that could be hurt.",
+   "Think of the shelf that was full.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.2,
+   4.05
+  ],
+  "length": 5.19
+ },
+ "ride1.name.secret": {
+  "text": [
+   "Nobody has forbidden it.",
+   "Where was your name, and where did it go?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   1.77,
+   3.92
+  ],
+  "length": 5.05
+ },
+ "ride1.pip.hello": {
+  "text": [
+   "Hello! Do you remember me?",
+   "I am the robot from the foggy hill. My name is Pip!",
+   "There is an AI inside me now. It works like the one that you have built, only much bigger.",
+   "So I can talk!"
+  ],
+  "at": [
+   0,
+   1.48,
+   4.41,
+   9.53
+  ],
+  "length": 10.72
+ },
+ "ride1.pip.wish": {
+  "text": [
+   "My old friend Rosa is going to be eighty, and I want to make a party for her.",
+   "But when people ask me for something, I never do what they mean.",
+   "Can you help me?"
+  ],
+  "at": [
+   0,
+   4.15,
+   7.47
+  ],
+  "length": 8.61
+ },
+ "ride1.end": {
+  "text": [
+   "That is exactly what the next world is about: how to ask.",
+   "Look, we are there.",
+   "Go to the door, and get off."
+  ],
+  "at": [
+   0,
+   3.76,
+   5.07
+  ],
+  "length": 7
+ },
+ "ride2.in": {
+  "text": [
+   "Everybody sits down. The train is leaving.",
+   "Shall we listen to the radio?"
+  ],
+  "at": [
+   0,
+   2.93
+  ],
+  "length": 4.73
+ },
+ "ride2.heard": {
+  "text": [
+   "So much gold already.",
+   "You understand more than half of what they say here.",
+   "Let us put three new ones into plain words."
+  ],
+  "at": [
+   0,
+   1.65,
+   4.41
+  ],
+  "length": 6.93
+ },
+ "ride2.ada.grounding": {
+  "text": [
+   "It hallucinates, because the grounding is missing."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.73
+ },
+ "ride2.grounding.right": {
+  "text": [
+   "Right.",
+   "You did that with the letter in the kitchen.",
+   "Give it the real text, and it answers from there."
+  ],
+  "at": [
+   0,
+   0.91,
+   3.27
+  ],
+  "length": 6.18
+ },
+ "ride2.grounding.floor": {
+  "text": [
+   "It does sound like that, but she does not mean the floor.",
+   "What was missing when you asked about the cake for Ben?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   3.07,
+   6.07
+  ],
+  "length": 7.21
+ },
+ "ride2.grounding.pause": {
+  "text": [
+   "An AI does not get tired.",
+   "What was missing when you asked about the cake for Ben?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.06,
+   5.06
+  ],
+  "length": 6.2
+ },
+ "ride2.theo.fewshot": {
+  "text": [
+   "Did you try a few-shot prompt?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.23
+ },
+ "ride2.fewshot.right": {
+  "text": [
+   "Right.",
+   "A shot is an example. One or two of them often say more than a long description."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 6.01
+ },
+ "ride2.fewshot.short": {
+  "text": [
+   "It is not about the length.",
+   "Think of the place cards. What helped you to guess the next one?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   1.64,
+   5.16
+  ],
+  "length": 6.3
+ },
+ "ride2.fewshot.times": {
+  "text": [
+   "You can ask several times, but that has another name.",
+   "Think of the place cards.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   3.26,
+   4.91
+  ],
+  "length": 6.04
+ },
+ "ride2.ada.system": {
+  "text": [
+   "We wrote a clear system prompt."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.98
+ },
+ "ride2.system.right": {
+  "text": [
+   "Right.",
+   "It stands in front of every chat, and often you cannot see it.",
+   "That is why the same AI can sound different in two apps."
+  ],
+  "at": [
+   0,
+   0.91,
+   4.63
+  ],
+  "length": 8.32
+ },
+ "ride2.system.computer": {
+  "text": [
+   "No, the computer is not meant.",
+   "Remember the pirate. Who tells an AI how to behave before you have typed a word?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.12,
+   7.11
+  ],
+  "length": 8.25
+ },
+ "ride2.system.error": {
+  "text": [
+   "It is not an error.",
+   "Remember the pirate. Who tells an AI how to behave before you have typed a word?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   1.55,
+   6.53
+  ],
+  "length": 7.67
+ },
+ "ride2.guests": {
+  "text": [
+   "And there they are again, two passengers with a problem."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.27
+ },
+ "ride2.guest.letter": {
+  "text": [
+   "I have asked my AI what I have to pay for my flat.",
+   "It said that rents are often between eight hundred and twelve hundred.",
+   "But I have a contract! It is written in there!"
+  ],
+  "at": [
+   0,
+   3.26,
+   7.31
+  ],
+  "length": 9.87
+ },
+ "ride2.letter.right": {
+  "text": [
+   "Right.",
+   "It has never seen the contract, so it told them something general.",
+   "They could put the text into the chat. Without names and account numbers, please."
+  ],
+  "at": [
+   0,
+   0.91,
+   4.63
+  ],
+  "length": 9.38
+ },
+ "ride2.letter.numbers": {
+  "text": [
+   "Numbers are not the problem here.",
+   "What did the AI not have?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.18,
+   4
+  ],
+  "length": 5.13
+ },
+ "ride2.letter.lazy": {
+  "text": [
+   "It is not lazy.",
+   "What did the AI not have?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   1.43,
+   3.25
+  ],
+  "length": 4.38
+ },
+ "ride2.guest.better": {
+  "text": [
+   "My application letter was not good.",
+   "I wrote: make it better. Ten times! Now it is different ten times, but never the way I want it."
+  ],
+  "at": [
+   0,
+   2.21
+  ],
+  "length": 7.97
+ },
+ "ride2.better.right": {
+  "text": [
+   "Right.",
+   "Better can mean anything.",
+   "Shorter, warmer, without the second sentence: that is what it can work with."
+  ],
+  "at": [
+   0,
+   0.91,
+   2.55
+  ],
+  "length": 7.09
+ },
+ "ride2.better.more": {
+  "text": [
+   "Eleven times would not help either.",
+   "What does the AI not know?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.39,
+   4.17
+  ],
+  "length": 5.3
+ },
+ "ride2.better.polite": {
+  "text": [
+   "Please is friendly, but it does not fill a gap.",
+   "What does the AI not know?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.87,
+   4.65
+  ],
+  "length": 5.78
+ },
+ "ride2.pip.ears": {
+  "text": [
+   "That was the best party in the whole village!",
+   "And look, I have got ears! I understand now what people mean. At least when they tell me."
+  ],
+  "at": [
+   0,
+   2.05
+  ],
+  "length": 6.47
+ },
+ "ride2.pip.wish": {
+  "text": [
+   "But there is one thing that makes me sad.",
+   "I can only talk. I can write a shopping list, but I cannot go shopping.",
+   "I would love to have hands."
+  ],
+  "at": [
+   0,
+   1.99,
+   5.71
+  ],
+  "length": 7.18
+ },
+ "ride2.end": {
+  "text": [
+   "Then the next stop is the right one for you, Pip.",
+   "In the harbour, robots do not only talk. They do things. Experts call them agents.",
+   "Look, there is the sea! Go to the door, and get off."
+  ],
+  "at": [
+   0,
+   2.89,
+   8.4
+  ],
+  "length": 11.47
+ },
+ "ride3.in": {
+  "text": [
+   "Off we go. Everybody still smells a little of the sea.",
+   "Listen to the radio. You will understand it now."
+  ],
+  "at": [
+   0,
+   3.45
+  ],
+  "length": 6.41
+ },
+ "ride3.heard": {
+  "text": [
+   "You understand two out of three expert words now.",
+   "Only the last two lines were still noise. That is what comes next.",
+   "But first, three of your new words in plain English."
+  ],
+  "at": [
+   0,
+   2.91,
+   7.08
+  ],
+  "length": 10.09
+ },
+ "ride3.ada.loop": {
+  "text": [
+   "The agent works in a loop."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.91
+ },
+ "ride3.loop.right": {
+  "text": [
+   "Right.",
+   "Think, act, look, and again. Like Pip at the crane."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 4.2
+ },
+ "ride3.loop.same": {
+  "text": [
+   "It does start again and again, but every time it is a step further.",
+   "What did Pip do at the crane? Try again."
+  ],
+  "at": [
+   0,
+   3.94
+  ],
+  "length": 6.58
+ },
+ "ride3.loop.circles": {
+  "text": [
+   "There are no wheels in this.",
+   "What did Pip do at the crane? Try again."
+  ],
+  "at": [
+   0,
+   1.69
+  ],
+  "length": 4.33
+ },
+ "ride3.theo.injection": {
+  "text": [
+   "What if a web page hides a prompt injection?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.99
+ },
+ "ride3.injection.right": {
+  "text": [
+   "Right.",
+   "The third bottle on the beach was one. You do not always see it, but the AI reads it."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 6.24
+ },
+ "ride3.injection.virus": {
+  "text": [
+   "The computer stays healthy. It is only a sentence.",
+   "Think of the third bottle on the beach. Try again."
+  ],
+  "at": [
+   0,
+   3.37
+  ],
+  "length": 6.54
+ },
+ "ride3.injection.advert": {
+  "text": [
+   "Nobody has to see it at all. It is not written for people.",
+   "Think of the third bottle on the beach. Try again."
+  ],
+  "at": [
+   0,
+   3.82
+  ],
+  "length": 6.98
+ },
+ "ride3.ada.rag": {
+  "text": [
+   "Then we add RAG."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.88
+ },
+ "ride3.rag.right": {
+  "text": [
+   "Right.",
+   "First search, then answer. Like in the archive."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 4.05
+ },
+ "ride3.rag.cloth": {
+  "text": [
+   "That is a good guess for the word, but not here.",
+   "What did the AI get in the archive before it answered? Try again."
+  ],
+  "at": [
+   0,
+   2.77
+  ],
+  "length": 6.72
+ },
+ "ride3.rag.faster": {
+  "text": [
+   "It does not get faster.",
+   "What did the AI get in the archive before it answered? Try again."
+  ],
+  "at": [
+   0,
+   1.7
+  ],
+  "length": 5.66
+ },
+ "ride3.guests": {
+  "text": [
+   "And there they are, our two passengers. This time, something happened with an agent."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.05
+ },
+ "ride3.guest.inbox": {
+  "text": [
+   "I told my agent to tidy up my emails.",
+   "And it did. It has deleted them all! Two thousand emails!"
+  ],
+  "at": [
+   0,
+   2.71
+  ],
+  "length": 6.29
+ },
+ "ride3.inbox.right": {
+  "text": [
+   "Right.",
+   "What is deleted is gone. So that needs their stamp.",
+   "Or even better: this agent does not get the key for deleting at all."
+  ],
+  "at": [
+   0,
+   0.91,
+   4.17
+  ],
+  "length": 8.56
+ },
+ "ride3.inbox.many": {
+  "text": [
+   "Two thousand are no problem for it, as we can see.",
+   "Think of your stamp in the harbour office. Try again."
+  ],
+  "at": [
+   0,
+   3.27
+  ],
+  "length": 6.41
+ },
+ "ride3.inbox.annoy": {
+  "text": [
+   "It does not want anything. It did what it was told, in the shortest way.",
+   "Think of your stamp in the harbour office. Try again."
+  ],
+  "at": [
+   0,
+   4.47
+  ],
+  "length": 7.61
+ },
+ "ride3.guest.hotel": {
+  "text": [
+   "I told my agent to find the best hotel in Rome.",
+   "It searched all night, hotel after hotel. And in the morning I got the bill!"
+  ],
+  "at": [
+   0,
+   3.23
+  ],
+  "length": 7.92
+ },
+ "ride3.hotel.right": {
+  "text": [
+   "Right.",
+   "Best never ends. Show me five good ones, and stop after ten minutes: that does."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 6.09
+ },
+ "ride3.hotel.rome": {
+  "text": [
+   "It could have stopped after five.",
+   "Think of Pip and the empty shed. Try again."
+  ],
+  "at": [
+   0,
+   1.92
+  ],
+  "length": 4.9
+ },
+ "ride3.hotel.slow": {
+  "text": [
+   "Faster would only have been more hotels.",
+   "Think of Pip and the empty shed. Try again."
+  ],
+  "at": [
+   0,
+   2.42
+  ],
+  "length": 5.4
+ },
+ "ride3.pip.sea": {
+  "text": [
+   "That was the best trip of my life!",
+   "I steered the ship with my own hands. And before every rock, I asked Rosa first."
+  ],
+  "at": [
+   0,
+   1.76
+  ],
+  "length": 6.1
+ },
+ "ride3.pip.wish": {
+  "text": [
+   "She took pictures the whole time. But I can only read.",
+   "What does the sea look like? I would love to see it."
+  ],
+  "at": [
+   0,
+   2.9
+  ],
+  "length": 5.35
+ },
+ "ride3.end": {
+  "text": [
+   "Then the next stop is the right one for you, Pip: the film studio.",
+   "There, AIs make pictures, voices and whole films. And we find out what is real, and what is not.",
+   "But the studio is still being built.",
+   "You have come as far as the rails go. Thank you for travelling with us!"
+  ],
+  "at": [
+   0,
+   4.04,
+   10.51,
+   12.55
+  ],
+  "length": 16.65
+ },
+ "welcome.bot.1": {
+  "text": [
+   "Hello there! Stop for a moment when one of us waves.",
+   "We robots know a few things that are not in the lessons."
+  ],
+  "at": [
+   0,
+   3.17
+  ],
+  "length": 6.21
+ },
+ "welcome.bot.2": {
+  "text": [
+   "The word robot is more than a hundred years old.",
+   "It comes from a Czech play, and it means hard work. I can confirm that!"
+  ],
+  "at": [
+   0,
+   2.98
+  ],
+  "length": 7.06
+ },
+ "welcome.bot.3": {
+  "text": [
+   "A chat AI does not know you, and it does not see you.",
+   "It only sees what is in the chat."
+  ],
+  "at": [
+   0,
+   3.13
+  ],
+  "length": 5.06
+ },
+ "nextWord.bot.1": {
+  "text": [
+   "Your phone does something similar when it suggests the next word.",
+   "A chat AI just does it much, much better."
+  ],
+  "at": [
+   0,
+   3.53
+  ],
+  "length": 6.21
+ },
+ "nextWord.bot.2": {
+  "text": [
+   "Ask an AI the same thing twice, and you may get two different answers.",
+   "It draws the next word like a ticket in a lottery. Likely words simply have more tickets."
+  ],
+  "at": [
+   0,
+   4.13
+  ],
+  "length": 9.31
+ },
+ "nextWord.bot.3": {
+  "text": [
+   "When an answer appears bit by bit on your screen, that is no trick.",
+   "It really is being written at that moment."
+  ],
+  "at": [
+   0,
+   3.73
+  ],
+  "length": 5.86
+ },
+ "feed.bot.1": {
+  "text": [
+   "Guess how long you would have to read, to read as much as a big AI.",
+   "More than a hundred thousand years. And that is with eight hours every day."
+  ],
+  "at": [
+   0,
+   3.86
+  ],
+  "length": 7.98
+ },
+ "feed.bot.2": {
+  "text": [
+   "Every AI stops reading on some day.",
+   "What happened after that, it does not know. Unless it looks it up on the internet."
+  ],
+  "at": [
+   0,
+   2.31
+  ],
+  "length": 6.67
+ },
+ "feed.bot.3": {
+  "text": [
+   "If many books contain the same mistake, the AI learns the mistake, too.",
+   "It does not check who is right."
+  ],
+  "at": [
+   0,
+   4.41
+  ],
+  "length": 6.02
+ },
+ "hill.bot.1": {
+  "text": [
+   "A big AI has hundreds of billions of knobs.",
+   "If you turned one of them every second, you would need thousands of years."
+  ],
+  "at": [
+   0,
+   2.94
+  ],
+  "length": 6.93
+ },
+ "hill.bot.2": {
+  "text": [
+   "Nobody turns these knobs by hand.",
+   "Maths tells every knob which way is downhill. All of them at the same time."
+  ],
+  "at": [
+   0,
+   2.21
+  ],
+  "length": 6.59
+ },
+ "hill.bot.3": {
+  "text": [
+   "One of the big AIs learned for weeks, on sixteen thousand computer chips at once.",
+   "And all that only to walk downhill, like the robot here."
+  ],
+  "at": [
+   0,
+   4.86
+  ],
+  "length": 8.11
+ },
+ "chopper.bot.1": {
+  "text": [
+   "How often is the letter R in the word strawberry? AIs easily miscount there.",
+   "No wonder: they see pieces, and no letters."
+  ],
+  "at": [
+   0,
+   4.67
+  ],
+  "length": 7.43
+ },
+ "chopper.bot.2": {
+  "text": [
+   "If you build a program with an AI, you often pay by the piece.",
+   "So a long text costs more than a short one."
+  ],
+  "at": [
+   0,
+   3.77
+  ],
+  "length": 6.28
+ },
+ "chopper.bot.3": {
+  "text": [
+   "Some languages need many more pieces for the same sentence.",
+   "For them, an AI is slower, and it costs more."
+  ],
+  "at": [
+   0,
+   3.76
+  ],
+  "length": 6.64
+ },
+ "city.bot.1": {
+  "text": [
+   "You can even calculate with these places.",
+   "Take king, minus man, plus woman, and you land close to queen."
+  ],
+  "at": [
+   0,
+   2.26
+  ],
+  "length": 6.13
+ },
+ "city.bot.2": {
+  "text": [
+   "Good search engines use a map like this one.",
+   "That is why you find a car, even if you have typed automobile."
+  ],
+  "at": [
+   0,
+   2.77
+  ],
+  "length": 6.44
+ },
+ "city.bot.3": {
+  "text": [
+   "On this map, every word has two numbers: how far ahead, and how far to the side.",
+   "In a real AI there are hundreds or thousands. Nobody can draw that."
+  ],
+  "at": [
+   0,
+   4.92
+  ],
+  "length": 9.21
+ },
+ "spots.bot.1": {
+  "text": [
+   "In the year 2017, researchers built a machine that relies on these spotlights alone.",
+   "That is where the T in ChatGPT comes from. It stands for transformer."
+  ],
+  "at": [
+   0,
+   5.4
+  ],
+  "length": 9.91
+ },
+ "spots.bot.2": {
+  "text": [
+   "The bank was closed. The bank was muddy.",
+   "You know at once which bank is meant. You look at the other words, too."
+  ],
+  "at": [
+   0,
+   2.49
+  ],
+  "length": 6.1
+ },
+ "spots.bot.3": {
+  "text": [
+   "A big AI has many of these lights side by side.",
+   "One may look out for names, the next one for commas. Nobody has told them to."
+  ],
+  "at": [
+   0,
+   2.99
+  ],
+  "length": 7.77
+ },
+ "shelf.bot.1": {
+  "text": [
+   "A new topic? Then start a new chat.",
+   "The shelf is empty again, and nothing old gets in the way."
+  ],
+  "at": [
+   0,
+   2.27
+  ],
+  "length": 5.63
+ },
+ "shelf.bot.2": {
+  "text": [
+   "The shelves of the big AIs have become huge. A whole thick book fits in.",
+   "But the fuller the shelf, the easier it is to miss something."
+  ],
+  "at": [
+   0,
+   4.37
+  ],
+  "length": 7.56
+ },
+ "shelf.bot.3": {
+  "text": [
+   "Some chat apps write notes about you, and put them on the shelf the next time.",
+   "You can usually read and delete them in the settings."
+  ],
+  "at": [
+   0,
+   4.28
+  ],
+  "length": 7.38
+ },
+ "trust.bot.1": {
+  "text": [
+   "In the year 2023, two lawyers in New York gave a judge court cases that an AI had made up.",
+   "That cost them five thousand dollars."
+  ],
+  "at": [
+   0,
+   6.1
+  ],
+  "length": 8.22
+ },
+ "trust.bot.2": {
+  "text": [
+   "An AI sounds just as sure when it is wrong.",
+   "So do not listen to the tone. Look for the source."
+  ],
+  "at": [
+   0,
+   2.56
+  ],
+  "length": 5.37
+ },
+ "trust.bot.3": {
+  "text": [
+   "It gave you a link? Click on it!",
+   "Links can be made up, too."
+  ],
+  "at": [
+   0,
+   1.95
+  ],
+  "length": 3.5
+ },
+ "build.bot.1": {
+  "text": [
+   "Your AI writes nonsense? Give it more to read.",
+   "Often it is not the machine, but what it has read."
+  ],
+  "at": [
+   0,
+   2.88
+  ],
+  "length": 5.64
+ },
+ "build.bot.2": {
+  "text": [
+   "After all the reading, people show a big AI good answers, and rate what it writes.",
+   "Only then does it become a helpful partner to talk to."
+  ],
+  "at": [
+   0,
+   4.86
+  ],
+  "length": 8.22
+ },
+ "build.bot.3": {
+  "text": [
+   "There are AIs that run on your own computer, without any internet.",
+   "Then nothing that you write leaves your house."
+  ],
+  "at": [
+   0,
+   3.77
+  ],
+  "length": 5.99
+ },
+ "way.bot.1": {
+  "text": [
+   "Not happy with an answer? Say what is wrong with it.",
+   "You do not have to start from the beginning."
+  ],
+  "at": [
+   0,
+   2.9
+  ],
+  "length": 4.97
+ },
+ "way.bot.2": {
+  "text": [
+   "Here is a trick that really helps. Add this sentence: ask me first what you need to know.",
+   "Then the AI finds many gaps by itself."
+  ],
+  "at": [
+   0,
+   4.98
+  ],
+  "length": 7.52
+ },
+ "way.bot.3": {
+  "text": [
+   "Never write passwords into a chat.",
+   "And no secrets of other people, either."
+  ],
+  "at": [
+   0,
+   1.99
+  ],
+  "length": 4.17
+ },
+ "way.bot.4": {
+  "text": [
+   "No time for a long answer? Then say so: in two sentences, please.",
+   "An AI does not mind."
+  ],
+  "at": [
+   0,
+   4.52
+  ],
+  "length": 6.12
+ },
+ "way.bot.5": {
+  "text": [
+   "Many AIs understand photos, too.",
+   "So a picture of Mia's letter would be enough, instead of typing it all."
+  ],
+  "at": [
+   0,
+   2.3
+  ],
+  "length": 5.98
+ },
+ "way.bot.6": {
+  "text": [
+   "With a long text: first the text, then your question.",
+   "That often works better than the other way round."
+  ],
+  "at": [
+   0,
+   3.14
+  ],
+  "length": 5.58
+ },
+ "way.bot.7": {
+  "text": [
+   "That request worked well? Keep it!",
+   "The next time, you only change the name."
+  ],
+  "at": [
+   0,
+   2.19
+  ],
+  "length": 4.63
+ },
+ "way.bot.8": {
+  "text": [
+   "You do not have to write like a machine.",
+   "Write as if to a kind neighbour who knows nothing about your party yet."
+  ],
+  "at": [
+   0,
+   1.97
+  ],
+  "length": 5.79
+ },
+ "quay.bot.1": {
+  "text": [
+   "Twenty steps in a row, and each one works ninety-five times out of a hundred. Sounds good?",
+   "But all twenty together work only about one time in three. So check in between!"
+  ],
+  "at": [
+   0,
+   5.43
+  ],
+  "length": 10.08
+ },
+ "quay.bot.2": {
+  "text": [
+   "Before every step, an agent reads everything again from the beginning.",
+   "That is why long jobs get expensive."
+  ],
+  "at": [
+   0,
+   3.9
+  ],
+  "length": 6.22
+ },
+ "quay.bot.3": {
+  "text": [
+   "Ask for a plan first. And only then say: now do it.",
+   "A bad plan is easier to change than a bad result."
+  ],
+  "at": [
+   0,
+   3.38
+  ],
+  "length": 6.53
+ },
+ "quay.bot.4": {
+  "text": [
+   "For a single question, a chat is enough.",
+   "You do not need a crane to lift a cup."
+  ],
+  "at": [
+   0,
+   2.4
+  ],
+  "length": 4.41
+ },
+ "quay.bot.5": {
+  "text": [
+   "Let an agent work on a copy.",
+   "Then nothing is lost when it goes wrong."
+  ],
+  "at": [
+   0,
+   1.82
+  ],
+  "length": 3.97
+ },
+ "quay.bot.6": {
+  "text": [
+   "My cousin welds cars in a factory, the same spot, all day long.",
+   "Very strong! But not an agent: my cousin never chooses what to do next."
+  ],
+  "at": [
+   0,
+   4.3
+  ],
+  "length": 8.95
+ },
+ "quay.bot.7": {
+  "text": [
+   "Agents are often good at writing programs. Do you know why?",
+   "They can try out at once whether the program works."
+  ],
+  "at": [
+   0,
+   3.45
+  ],
+  "length": 6.07
+ },
+ "quay.bot.8": {
+  "text": [
+   "Some people let two AIs work together. One writes, and the other one checks.",
+   "That costs more, but it often finds mistakes."
+  ],
+  "at": [
+   0,
+   4.7
+  ],
+  "length": 7.55
+ }
+}

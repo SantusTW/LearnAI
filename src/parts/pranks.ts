@@ -1,8 +1,8 @@
 /** What the Wish-Twister makes of a wish: word for word, and in the silliest way. All of it is made up. */
 import { Group } from 'three';
-import type { WishId } from '../text/en-wishes.ts';
+import type { WishId } from '../text/en/wishes.ts';
 import { floatingSign } from '../world/signs.ts';
-import { text } from '../text/en.ts';
+import { text } from '../text/lang.ts';
 import { box } from './parts.ts';
 
 export interface Prank {
@@ -66,7 +66,7 @@ export function prank(id: WishId): Prank {
   } else if (id === 'card') {
     add(0.14, 4, 5.4, '#c3c5c0', 0, 2.3, 0);
     add(0.1, 3.6, 5, '#e6e6e2', -0.06, 2.3, 0);
-    const words = floatingSign('Dear Sir or Madam, we congratulate.', 1.5, { max: 0.3, weight: 600 }, 90, 4.4);
+    const words = floatingSign(t.stiff, 1.5, { max: 0.3, weight: 600 }, 90, 4.4);
     words.position.set(-0.5, 2.5, 0);
     g.add(words);
     say(5.4);

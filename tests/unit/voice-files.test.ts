@@ -1,21 +1,19 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import recordings from '../../src/data/voice.json';
-import wordTimes from '../../src/data/voice-words.json';
-import { BOOK_IDS, linesOf, textOf } from '../../src/data/books.ts';
-import { voiceEn } from '../../src/text/voice-en.ts';
-import { text } from '../../src/text/en.ts';
+import { BOOK_IDS, linesOf, textOf, wordsOf } from '../../src/data/books.ts';
+import { lang, pack, text, voice } from '../../src/text/lang.ts';
 
-const folder = new URL('../../public/voice/', import.meta.url);
+const { recordings, words: wordTimes } = pack;
+const folder = new URL(`../../public/voice/${lang}/`, import.meta.url);
 
 describe('recordings of the guide', () => {
-  it('match the written text, line by line (run scripts/voice.ts after changes)', () => {
+  it('match the written text, line by line (record again after changes, see README)', () => {
     const spoken = Object.fromEntries(Object.entries(recordings).map(([id, l]) => [id, l.text]));
-    expect(spoken).toEqual(voiceEn);
+    expect(spoken).toEqual(voice);
   });
   it('exist as files, with nothing left over', () => {
     const files = readdirSync(folder).sort();
-    expect(files).toEqual([...Object.keys(voiceEn), 'words'].map((id) => id + '.mp3').sort());
+    expect(files).toEqual([...Object.keys(voice), 'words'].map((id) => id + '.mp3').sort());
     for (const f of files) expect(statSync(new URL(f, folder)).size).toBeGreaterThan(3000);
   });
   it('have sentence times that fit into the recording', () => {
@@ -26,7 +24,7 @@ describe('recordings of the guide', () => {
     }
   });
   it('contain every word the machine can say', () => {
-    const words = new Set(textOf(BOOK_IDS).match(/[a-z]+/g));
+    const words = new Set(wordsOf(textOf(BOOK_IDS)).map((w) => w.toLowerCase()));
     expect(existsSync(new URL('words.mp3', folder))).toBe(true);
     expect([...words].filter((w) => !(w in wordTimes))).toEqual([]);
   });
@@ -39,7 +37,7 @@ describe('lessons', () => {
   it('have exactly one right answer per question, and a spoken reply for each', () => {
     for (const q of [text.quiz.twice, text.quiz.inside, text.quiz.search]) {
       expect(q.answers.filter((a) => a.right)).toHaveLength(1);
-      for (const a of q.answers) expect(a.reply! in voiceEn).toBe(true);
+      for (const a of q.answers) expect(a.reply! in voice).toBe(true);
     }
   });
 });

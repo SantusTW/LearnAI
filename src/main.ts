@@ -1,42 +1,26 @@
 import '@fontsource-variable/lexend/index.css';
 import './ui/style.css';
-import { Raycaster } from 'three';
-import { chosen } from './chapters.ts';
-import { askQuestion } from './parts/quiz.ts';
 import { loadSave } from './save.ts';
-import { text } from './text/en.ts';
-import { Ui } from './ui/ui.ts';
-import { Game } from './world/game.ts';
-import { loadFont } from './world/signs.ts';
+import { addressIn, lang, text, use, wanted } from './text/lang.ts';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#world')!;
 const overlay = document.querySelector<HTMLElement>('#ui')!;
 
+/** The language comes first: everything in begin.ts already speaks it while it is loaded. */
 async function start(): Promise<void> {
-  if (!matchMedia('(any-pointer: fine)').matches) {
-    new Ui(overlay).message(text.title.phone);
-    return;
-  }
-  const probe = document.createElement('canvas').getContext('webgl2');
-  if (!probe) {
-    new Ui(overlay).message(text.title.noWebgl);
-    return;
-  }
-  const chapter = chosen(location.search, loadSave().chapter);
-  const [world] = await Promise.all([chapter.load!(), loadFont()]);
-  const game = new Game(canvas, overlay, chapter, world);
-  game.rooms.push(...world.rooms(game));
-  game.restore();
-  game.title();
-  game.start();
-  // Handy in the browser console, and used by the browser tests.
-  Object.assign(window, { learnai: Object.assign(game, { tools: { askQuestion, text, Raycaster }, ready: false }) });
-  await world.ready?.(game);
-  Object.assign(game, { ready: true });
+  await use(wanted(location, loadSave().lang, navigator.languages));
+  const address = addressIn(lang, location.search);
+  if (address !== location.pathname + location.search) history.replaceState(null, '', address);
+  document.documentElement.lang = lang;
+  document.title = text.title.page;
+  canvas.ariaLabel = text.title.world;
+  const { begin } = await import('./begin.ts');
+  await begin(canvas, overlay);
 }
 
-start().catch((e: unknown) => {
+start().catch(async (e: unknown) => {
   console.error(e);
+  const { Ui } = await import('./ui/ui.ts');
   overlay.replaceChildren();
-  new Ui(overlay).message(text.title.broken + (e instanceof Error ? e.message : String(e)));
+  new Ui(overlay).message((text?.title.broken ?? '') + (e instanceof Error ? e.message : String(e)));
 });

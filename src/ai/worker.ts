@@ -1,5 +1,6 @@
 /** Runs the small models in the background, so the world never stutters while they learn. */
-import type { BookId } from '../data/books.ts';
+import { type BookId, readBooksIn } from '../data/books.ts';
+import type { Lang } from '../text/pack.ts';
 import { Brain, type Candidate, type Look, type SlowGuess } from './brain.ts';
 import { unpackInto } from './packed.ts';
 
@@ -23,6 +24,8 @@ export interface Request<K extends CallName = CallName> {
   args: Calls[K]['args'];
 }
 
+// The name of this thread says which language it reads.
+readBooksIn(self.name as Lang);
 const brains: Record<BrainName, Brain> = { trained: new Brain(7), fresh: new Brain(3), mine: new Brain(5) };
 
 const handlers: { [K in CallName]: (a: Calls[K]['args']) => Calls[K]['result'] } = {

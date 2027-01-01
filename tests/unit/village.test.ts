@@ -1,7 +1,6 @@
 /** Chapter 2 and the thread through all chapters: what is shown must be what a real AI said. */
 import { describe, expect, it } from 'vitest';
-import recorded from '../../src/data/answers.json';
-import { isKnown, partsOf, REASONS, TALK, WORD_IDS, WORDS, wordsKnown } from '../../src/data/expert-words.ts';
+import { isKnown, partsOf, REASON_ROOMS, WORD_IDS, WORDS, wordsKnown } from '../../src/data/expert-words.ts';
 import { secretsIn } from '../../src/data/private.ts';
 import { AI_NAME, answerTo, type Fact, FACTS, inviteId, QUESTIONS, RECORDED, REQUESTS, requestText, SHAPES, SPICES } from '../../src/data/requests.ts';
 import type { Question } from '../../src/parts/quiz.ts';
@@ -10,16 +9,16 @@ import { type Gap, tableFor } from '../../src/rooms/two/gaps.ts';
 import { MARKS } from '../../src/rooms/two/letter.ts';
 import { OWN, SAME } from '../../src/rooms/two/magic.ts';
 import { GUESSED, JOKES } from '../../src/rooms/two/steps.ts';
-import { text } from '../../src/text/en.ts';
-import { voiceEn } from '../../src/text/voice-en.ts';
+import { pack, text, voice } from '../../src/text/lang.ts';
 import { blocksOf, type Mark } from '../../src/world/paper.ts';
 
 const CHAPTER_1 = ['welcome', 'nextWord', 'feed', 'hill', 'chopper', 'city', 'spots', 'shelf', 'trust', 'build', 'boss'];
 const CHAPTER_2 = ['gaps', 'background', 'show', 'letter', 'steps', 'magic', 'desk', 'twister'];
+const CHAPTER_3 = ['lookout', 'crane', 'cargo', 'plug', 'archive', 'bottle', 'stamp', 'nonstop'];
 const said = (m: Mark) => (typeof m === 'string' ? m : m[0]);
 
 describe('recorded answers', () => {
-  const answers = recorded.answers as Record<string, { request: string; answer: string }>;
+  const { answers } = pack.answers;
 
   it('belong to exactly the requests that are shown', () => {
     expect(Object.keys(answers).sort()).toEqual(REQUESTS.map((r) => r.id).sort());
@@ -101,17 +100,18 @@ describe('your own request', () => {
   });
 });
 
-describe('questions in the village and in the train', () => {
+describe('questions in the village, in the harbour and in the train', () => {
   const all: [string, Question][] = [
     ...Object.entries(text.two.quiz) as [string, Question][],
-    ...([1, 2] as const).flatMap((n) => [...text.rides[n].questions, ...text.rides[n].guests].map((q, i): [string, Question] => [`ride ${n}, question ${i + 1}`, q as Question])),
+    ...Object.entries(text.three.quiz) as [string, Question][],
+    ...([1, 2, 3] as const).flatMap((n) => [...text.rides[n].questions, ...text.rides[n].guests].map((q, i): [string, Question] => [`ride ${n}, question ${i + 1}`, q as Question])),
   ];
   it('have exactly one right answer, and a spoken reply for each', () => {
-    expect(all.length).toBeGreaterThan(14);
+    expect(all.length).toBeGreaterThan(24);
     for (const [name, q] of all) {
       expect(q.answers.filter((a) => a.right), name).toHaveLength(1);
-      for (const a of q.answers) expect(a.reply! in voiceEn, `${name}: ${a.text}`).toBe(true);
-      expect(q.ask in voiceEn, name).toBe(true);
+      for (const a of q.answers) expect(a.reply! in voice, `${name}: ${a.text}`).toBe(true);
+      expect(q.ask in voice, name).toBe(true);
     }
   });
   it('do not always have the right answer in the same place', () => {
@@ -121,9 +121,9 @@ describe('questions in the village and in the train', () => {
 });
 
 describe('the talk of the experts', () => {
-  const built = [...CHAPTER_1, ...CHAPTER_2];
+  const built = [...CHAPTER_1, ...CHAPTER_2, ...CHAPTER_3];
   it('uses every word once, and only words from the list', () => {
-    const used = TALK.flatMap((l) => partsOf(l.text)).flatMap((p) => (p.word ? [p.word] : []));
+    const used = pack.expert.talk.flatMap((l) => partsOf(l.text)).flatMap((p) => (p.word ? [p.word] : []));
     expect([...used].sort()).toEqual([...WORD_IDS].sort());
   });
   it('names a room that exists for every word of the chapters that are built', () => {
@@ -131,15 +131,18 @@ describe('the talk of the experts', () => {
       const w = WORDS[id] as { chapter: number; room?: string };
       if (w.chapter === 1) expect(CHAPTER_1, id).toContain(w.room);
       else if (w.chapter === 2) expect(CHAPTER_2, id).toContain(w.room);
+      else if (w.chapter === 3) expect(CHAPTER_3, id).toContain(w.room);
       else expect(w.room, id).toBeUndefined();
     }
-    for (const r of REASONS) expect(built, r.says).toContain(r.room);
+    for (const r of REASON_ROOMS) expect(built).toContain(r);
+    expect(pack.expert.reasons).toHaveLength(REASON_ROOMS.length);
   });
   it('gets clearer with every chapter', () => {
-    const [none, one, two] = [[], CHAPTER_1, built].map((d) => wordsKnown(d).known.length);
+    const [none, one, two, three] = [[], CHAPTER_1, [...CHAPTER_1, ...CHAPTER_2], built].map((d) => wordsKnown(d).known.length);
     expect(none).toBe(0);
     expect(one).toBe(9);
     expect(two).toBe(15);
-    expect(isKnown('agent', built)).toBe(false);
+    expect(three).toBe(22);
+    expect(isKnown('diffusion', built)).toBe(false);
   });
 });

@@ -1,8 +1,9 @@
 /** The game's side of the background thread. */
+import { lang } from '../text/lang.ts';
 import type { CallName, Calls } from './worker.ts';
 
 export class BrainClient {
-  private readonly worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
+  private readonly worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: lang });
   private readonly waiting = new Map<number, { ok: (v: never) => void; fail: (e: Error) => void }>();
   private count = 0;
   /** The ready-trained machine has arrived. */
@@ -31,8 +32,8 @@ export class BrainClient {
 
   /** Loads the ready-trained machine for the first room. */
   async loadTrained(): Promise<void> {
-    const res = await fetch(import.meta.env.BASE_URL + 'trained.bin');
-    if (!res.ok) throw new Error(`Could not load the trained machine (${res.status}).`);
+    const res = await fetch(import.meta.env.BASE_URL + `trained-${lang}.bin`);
+    if (!res.ok) throw new Error(`trained-${lang}.bin, ${res.status}`);
     await this.call('load', { data: await res.arrayBuffer() });
     this.ready = true;
   }

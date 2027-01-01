@@ -7,18 +7,18 @@ import { Figure } from '../../parts/pip.ts';
 import type { VillageLife } from '../../parts/village-life.ts';
 import { PLOTS } from '../../places/village.ts';
 import { type Spice, SPICES, TOAST } from '../../data/requests.ts';
-import { text } from '../../text/en.ts';
+import { pack, text } from '../../text/lang.ts';
 import type { Game } from '../../world/game.ts';
 import { LOW } from '../../world/land.ts';
 import type { Mark } from '../../world/paper.ts';
 import { Sign } from '../../world/signs.ts';
-import { Place } from './place.ts';
+import { Place } from '../place.ts';
 
 const t = text.two.magic;
 /** In every toast without a fact: it would fit any grandmother. */
-export const SAME: readonly Mark[] = ['80 years filling our lives with love, wisdom', 'eight decades filling our lives with love, wisdom', 'may this year give back to you'];
+export const SAME: readonly Mark[] = pack.requests.marks.same;
 /** Only about Rosa. */
-export const OWN: readonly Mark[] = ['drove our village train for thirty years', 'There is a seat for everybody', 'making room for us', 'the best seat is yours'].map((m) => [m, 'gold'] as const);
+export const OWN: readonly Mark[] = pack.requests.marks.own.map((m) => [m, 'gold'] as const);
 /** How far the scale goes down for each of them. */
 const WEIGHT: Record<Spice, number> = { expert: 0.035, tip: 0.035, threat: 0.035, pirate: 0.02, fact: -0.5 };
 const SCALE = [6.9, -8] as const;
@@ -26,7 +26,7 @@ const ARM = 2.3;
 const HIGH = 4;
 const COLORS: Record<Spice, string> = { expert: '#a583b5', tip: '#8aa95c', threat: '#d0714f', pirate: '#4e9fb0', fact: '#edc35a' };
 
-export class Magic extends Place {
+export class Magic extends Place<VillageLife> {
   readonly board: Board;
   private readonly bottles: Pick<Spice>;
   private readonly beam = new Group();

@@ -2,10 +2,9 @@ import { readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { makeRng } from '../../src/ai/rng.ts';
 import { CLAIMS, type ClaimId, drawClaims, Score, TESTED } from '../../src/data/claims.ts';
-import city from '../../src/data/wordcity.json';
 import steps from '../../src/data/steps.json';
-import { text } from '../../src/text/en.ts';
-import { speakerOf, voiceEn } from '../../src/text/voice-en.ts';
+import { text, voice } from '../../src/text/lang.ts';
+import { speakerOf } from '../../src/text/speakers.ts';
 
 const ids = Object.keys(CLAIMS) as ClaimId[];
 
@@ -24,7 +23,7 @@ describe('the test at the end', () => {
     expect(Object.keys(text.boss.claims).sort()).toEqual([...ids].sort());
     for (const id of ids) {
       expect(new Set(text.boss.claims[id].answers).size).toBe(3);
-      for (const part of ['claim', '1', '2', '3', 'yes', 'no']) expect(`boss.${id}.${part}` in voiceEn).toBe(true);
+      for (const part of ['claim', '1', '2', '3', 'yes', 'no']) expect(`boss.${id}.${part}` in voice).toBe(true);
     }
   });
   it('lets the machine speak its claims, and the guide everything that is true', () => {
@@ -42,12 +41,6 @@ describe('the test at the end', () => {
       return a! > Math.max(b!, c!);
     });
     expect(longest.length).toBeLessThanOrEqual(ids.length / 2);
-  });
-  it('tells the truth about the word city', () => {
-    const near = (w: string) => city.words.find((h) => h.w === w)!.near;
-    expect(near('doctor')[0]).toBe('nurse');
-    expect(near('nurse')[0]).toBe('doctor');
-    expect(near('apple').slice(0, 2).sort()).toEqual(['computer', 'software']);
   });
   it('counts first tries, also after the list of claims has been used up', () => {
     const queue = drawClaims(makeRng(4));

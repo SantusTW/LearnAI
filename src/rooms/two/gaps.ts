@@ -5,11 +5,11 @@ import { box } from '../../parts/parts.ts';
 import { discard } from '../../parts/tools.ts';
 import type { VillageLife } from '../../parts/village-life.ts';
 import { PLOTS } from '../../places/village.ts';
-import { text } from '../../text/en.ts';
+import { text } from '../../text/lang.ts';
 import type { Game } from '../../world/game.ts';
 import { type Block, line, Paper, type Run } from '../../world/paper.ts';
 import { Sign } from '../../world/signs.ts';
-import { Place } from './place.ts';
+import { Place } from '../place.ts';
 
 const t = text.two.gaps;
 export type Gap = 'people' | 'high' | 'where';
@@ -30,7 +30,7 @@ export function tableFor(said: ReadonlySet<Gap>, turn: number): Table {
   return { people: said.has('people') ? 12 : guess(GUESSES.people), high: said.has('high') ? 0.75 : guess(GUESSES.high), spot: said.has('where') ? 'tree' : guess(GUESSES.spot) };
 }
 
-export class Gaps extends Place {
+export class Gaps extends Place<VillageLife> {
   override readonly pipAt = [0.2, -6.6] as const;
   /** What has been said so far. */
   readonly said = new Set<Gap>();

@@ -3,15 +3,14 @@
  * The machine speaks with single recorded words that are played one by one.
  */
 import stepTimes from '../data/steps.json';
-import type { Speaker } from '../text/voice-en.ts';
-import wordTimes from '../data/voice-words.json';
+import { lang, pack } from '../text/lang.ts';
+import type { Speaker } from '../text/speakers.ts';
 
 export type Ground = 'grass' | 'path' | 'stone' | 'wood';
 /** Where the player is, for what can be heard in the background. */
-export type Place = 'hall' | 'print' | 'library' | 'hill' | 'factory' | 'city' | 'theatre' | 'store' | 'lab' | 'workshop' | 'arena' | 'train' | 'village';
+export type Place = 'hall' | 'print' | 'library' | 'hill' | 'factory' | 'city' | 'theatre' | 'store' | 'lab' | 'workshop' | 'arena' | 'train' | 'village' | 'harbour';
 /** Start and length of every recorded step, left and right foot in turn. */
 const STEPS = stepTimes as unknown as Record<Ground, [number, number][]>;
-const WORDS = wordTimes as unknown as Record<string, [number, number]>;
 
 export class Sound {
   private ctx: BaseAudioContext | undefined;
@@ -184,6 +183,21 @@ export class Sound {
   rail(quiet: boolean): void { const l = quiet ? 0.05 : 0.11; [0, 0.13].forEach((at) => { this.note(92, at, 0.07, l, 'sine', 70); this.rustle(1100, at, 0.03, l * 0.9, 1); }); }
   whistle(): void { [[740, 0, 0.35], [880, 0, 0.35], [740, 0.45, 0.8], [880, 0.45, 0.8]].forEach(([f, at, long]) => this.note(f!, at!, long!, 0.12, 'triangle', f! * 0.985)); this.rustle(2600, 0, 1.2, 0.05, 0.6); }
   steam(): void { this.rustle(3600, 0, 1.3, 0.28, 0.4); this.rustle(2000, 0.1, 0.9, 0.15, 0.5); }
+  /** The horn of a big ship. */
+  horn(): void { [98, 147].forEach((f) => { this.note(f, 0, 1.7, 0.3, 'sawtooth', f * 0.985); this.note(f * 2, 0, 1.5, 0.1, 'triangle', f * 1.97); }); this.rustle(300, 0, 1.3, 0.12, 0.5); }
+  /** Time runs backwards: everything slides up again. */
+  rewind(): void { for (let i = 0; i < 16; i++) this.note(260 + i * 42, i * 0.06, 0.07, 0.17, 'triangle', 340 + i * 50); this.rustle(900, 0, 1, 0.16, 0.5); }
+  /** A rubber stamp comes down on paper. */
+  stamp(): void { this.note(120, 0, 0.12, 0.8, 'sine', 62); this.rustle(900, 0, 0.06, 1, 0.8); }
+  /** The bell of the harbour. */
+  ring(): void { [0, 0.55].forEach((at) => [660, 1320, 1990].forEach((f, i) => this.note(f, at, 1.1 - i * 0.25, 0.22 / (i + 1), 'sine'))); }
+  /** One more coin is gone. */
+  coin(): void { [1660, 2210].forEach((f, i) => this.note(f, i * 0.06, 0.16, 0.1, 'triangle')); }
+  /** The crane moves along its rail. */
+  motor(length = 0.8): void { this.note(74, 0, length, 0.3, 'sawtooth', 82); this.rustle(420, 0, length, 0.22, 0.7); }
+  gust(): void { this.rustle(700, 0, 0.9, 0.9, 0.5); this.rustle(1400, 0.15, 0.7, 0.5, 0.6); }
+  /** Thunder far away. */
+  thunder(): void { this.rustle(120, 0, 1.8, 1.6, 0.5, 'lowpass'); }
   door(): void { this.rustle(600, 0, 0.25, 0.4, 0.6); this.note(120, 0.25, 0.12, 0.5, 'sine', 70); [784, 988].forEach((f, i) => this.note(f, 0.32 + i * 0.14, 0.3, 0.14, 'sine')); }
   /** One of the giant keys at the entrance goes down. */
   key(): void { this.rustle(1700, 0, 0.03, 0.55, 1.1); this.note(210, 0.005, 0.07, 0.28, 'triangle', 150); this.rustle(900, 0.05, 0.04, 0.25, 0.9); }
@@ -212,6 +226,8 @@ export class Sound {
   /** Bounces off without doing anything. */
   clang(): void { [310, 467, 733].forEach((f) => this.note(f, 0, 0.5, 0.22, 'triangle', f * 0.99)); this.rustle(2600, 0, 0.05, 0.9, 1.2); }
   /** Something heavy lands. */
+  /** Something falls into water. */
+  splash(big: number): void { this.rustle(900, 0, 0.3, 1.1 * big, 0.5); this.rustle(2600, 0.05, 0.45, 0.6 * big, 0.5); this.note(240, 0, 0.16, 0.5 * big, 'sine', 90); }
   thump(): void { this.note(100, 0, 0.28, 0.9, 'sine', 42); this.rustle(420, 0, 0.18, 0.9, 0.6); }
   /** All the little robots in the arena are happy. */
   cheer(): void {
@@ -275,7 +291,14 @@ export class Sound {
     arena: [() => this.murmur(8, 0.045)],
     train: [() => this.note(1480, 0, 0.5, 0.03, 'sine')],
     village: [() => this.birdsong(), () => this.birdsong(), () => this.rustle(900, 0, 1.4, 0.05, 0.4)],
+    harbour: [() => this.wave(), () => this.wave(), () => this.gull(), () => this.gull(), () => this.bell()],
   };
+  /** Water runs up against the quay and back again. */
+  private wave(): void { this.rustle(620, 0, 1.5, 0.16, 0.4); this.rustle(1500, 0.5, 1.5, 0.08, 0.5); }
+  /** A gull cries, two or three times. */
+  gull(loud = 0.035): void { for (let i = 0, n = 2 + Math.floor(Math.random() * 2); i < n; i++) { const f = 1250 + Math.random() * 160; this.note(f, i * 0.34, 0.26, loud, 'sawtooth', f * 0.72); this.note(f * 1.5, i * 0.34, 0.2, loud * 0.5, 'triangle', f * 1.1); } }
+  /** A bell on a buoy, far out. */
+  private bell(): void { [0, 0.7].forEach((at) => { this.note(523, at, 0.8, 0.045, 'sine'); this.note(1320, at, 0.5, 0.02, 'sine'); }); }
   /** Many small voices far away. */
   private murmur(n: number, loud: number): void { for (let i = 0; i < n; i++) { const f = 300 + Math.random() * 320; this.note(f, Math.random() * 0.8, 0.13, loud, 'triangle', f * (0.85 + Math.random() * 0.4)); } }
   private birdsong(): void { const f = 2100 + Math.random() * 900; for (let i = 0, n = 2 + Math.floor(Math.random() * 3); i < n; i++) this.note(f, i * 0.16, 0.1, 0.07, 'sine', f * (i % 2 ? 0.82 : 1.25)); }
@@ -294,7 +317,7 @@ export class Sound {
 
   /** Loads a recording. Null if that is not possible, then subtitles have to do. */
   record(name: string): Promise<AudioBuffer | null> {
-    return this.fetch('voice/' + name);
+    return this.fetch(`voice/${lang}/${name}`);
   }
   private async fetch(path: string): Promise<AudioBuffer | null> {
     if (!this.ctx) return null;
@@ -314,7 +337,7 @@ export class Sound {
     const src = ctx.createBufferSource();
     const g = ctx.createGain();
     src.buffer = buffer;
-    src.connect(g).connect({ guide: this.guide!, boss: this.arena!, ai: this.robot!, pip: this.guide!, ada: this.radio!, theo: this.radio!, rosa: this.guide!, twister: this.arena!, guest: this.guide! }[who]);
+    src.connect(g).connect({ guide: this.guide!, boss: this.arena!, ai: this.robot!, pip: this.guide!, ada: this.radio!, theo: this.radio!, rosa: this.guide!, twister: this.arena!, nonstop: this.arena!, guest: this.guide!, bot: this.guide! }[who]);
     src.start();
     return () => {
       g.gain.setTargetAtTime(0, ctx.currentTime, 0.04);
@@ -323,8 +346,8 @@ export class Sound {
   }
   /** The machine says one word. Returns how long that takes in seconds. */
   async machineSays(word: string): Promise<number> {
-    const w = word.toLowerCase().replace(/[^a-z]/g, '');
-    const at = WORDS[w];
+    const w = word.toLowerCase().replace(/[^\p{L}]/gu, '');
+    const at = pack.words[w];
     if (!this.ctx) return 0.3;
     const all = await (this.words ??= this.record('words'));
     if (!at || !all) {

@@ -1,7 +1,7 @@
 /** Text inside the 3D world, drawn on small canvases. */
 import { CanvasTexture, Mesh, MeshBasicMaterial, PlaneGeometry, Sprite, SpriteMaterial, SRGBColorSpace } from 'three';
 
-const FONT = "'Lexend Variable', system-ui, sans-serif";
+export const FONT = "'Lexend Variable', system-ui, sans-serif";
 
 export interface Style {
   color?: string;
@@ -95,6 +95,13 @@ export class Sign extends Mesh<PlaneGeometry, MeshBasicMaterial> {
   }
 }
 
+/** Something drawn by hand, such as a map. Measured in pixels of its canvas. */
+export function picture(w: number, h: number, sharp: number, draw: (c: CanvasRenderingContext2D, wide: number, high: number) => void): Mesh {
+  const canvas = canvasFor(w, h, sharp);
+  draw(canvas.getContext('2d')!, canvas.width, canvas.height);
+  return new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ map: textureOf(canvas), transparent: true }));
+}
+
 /** A sign that always turns to the player. */
 export function floatingSign(words: string, height: number, style: Style = {}, sharp = 96, width?: number): Sprite {
   const w = width ?? height * Math.max(1.4, 0.62 * words.length * 0.62 + 0.7);
@@ -102,5 +109,31 @@ export function floatingSign(words: string, height: number, style: Style = {}, s
   paint(canvas, words, style);
   const s = new Sprite(new SpriteMaterial({ map: textureOf(canvas), transparent: true }));
   s.scale.set(w, height, 1);
+  return s;
+}
+
+let bubble: SpriteMaterial | undefined;
+/** Three dots in a speech bubble: somebody here has something to say. */
+export function speechBubble(height: number): Sprite {
+  if (!bubble) {
+    const canvas = canvasFor(1.25, 1, 96);
+    const c = canvas.getContext('2d')!;
+    c.fillStyle = '#fffaf0';
+    c.beginPath();
+    c.roundRect(4, 4, 112, 68, 26);
+    c.moveTo(44, 70);
+    c.lineTo(60, 92);
+    c.lineTo(74, 70);
+    c.fill();
+    c.fillStyle = '#26303a';
+    for (const x of [34, 60, 86]) {
+      c.beginPath();
+      c.arc(x, 38, 8, 0, Math.PI * 2);
+      c.fill();
+    }
+    bubble = new SpriteMaterial({ map: textureOf(canvas), transparent: true });
+  }
+  const s = new Sprite(bubble);
+  s.scale.set(height * 1.25, height, 1);
   return s;
 }

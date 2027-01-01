@@ -1,5 +1,6 @@
 /** Things that stand in the rooms: buttons, books, word pillars. */
 import { Box3, BoxGeometry, Group, Mesh, MeshLambertMaterial, Vector3 } from 'three';
+import { text } from '../text/lang.ts';
 import type { Game, Thing } from '../world/game.ts';
 import { bounce } from '../world/game.ts';
 import { floatingSign, Sign } from '../world/signs.ts';
@@ -138,7 +139,7 @@ export class WordPillar {
 
   show(chance: number): Promise<void> {
     const p = chance * 100;
-    this.percent.say(p < 1 ? '<1%' : `${Math.round(p)}%`);
+    this.percent.say((p < 1 ? '<1' : Math.round(p)) + text.percent);
     this.percent.visible = true;
     const from = this.height;
     const to = 0.06 + chance * TALL;

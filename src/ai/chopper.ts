@@ -11,21 +11,24 @@
 export const END = '¶';
 export const END_ID = 0;
 
-const LETTERS = "abcdefghijklmnopqrstuvwxyz0123456789 .,!?'";
-
-/** Words carry the space in front of them, punctuation stands alone. */
-function splitWords(text: string): string[] {
-  return text.toLowerCase().match(/ ?[a-z0-9']+|[.,!?]|¶| /g) ?? [];
+/** The letters a language is written with. */
+export interface Alphabet {
+  letters: string;
+  /** Capital letters count as small ones. Not in German, where they show what is a thing. */
+  small: boolean;
 }
+const SIGNS = "0123456789 .,!?'";
 
 export class Chopper {
   readonly pieces: string[];
   private readonly ids: Map<string, number>;
   private readonly rank: Map<string, number>;
   private readonly cache = new Map<string, number[]>();
+  private readonly alphabet: Alphabet;
 
-  constructor(merges: readonly (readonly [string, string])[]) {
-    this.pieces = [END, ...LETTERS];
+  constructor(alphabet: Alphabet, merges: readonly (readonly [string, string])[]) {
+    this.alphabet = alphabet;
+    this.pieces = [END, ...alphabet.letters, ...SIGNS];
     this.rank = new Map();
     const seen = new Set(this.pieces);
     merges.forEach(([a, b], i) => {
@@ -39,9 +42,9 @@ export class Chopper {
   }
 
   /** Learn pieces from text until every word that appears often enough is one piece. */
-  static learn(text: string, maxMerges = 2000, minCount = 2): Chopper {
+  static learn(alphabet: Alphabet, text: string, maxMerges = 2000, minCount = 2): Chopper {
     const counts = new Map<string, number>();
-    for (const w of splitWords(text)) {
+    for (const w of splitWords(alphabet, text)) {
       if (w !== END) counts.set(w, (counts.get(w) ?? 0) + 1);
     }
     const words = [...counts].map(([w, n]) => ({ parts: [...w], n }));
@@ -68,7 +71,7 @@ export class Chopper {
       merges.push([a, b]);
       for (const word of words) word.parts = joinPair(word.parts, a, b);
     }
-    return new Chopper(merges);
+    return new Chopper(alphabet, merges);
   }
 
   get size(): number {
@@ -77,7 +80,7 @@ export class Chopper {
 
   chop(text: string): number[] {
     const out: number[] = [];
-    for (const w of splitWords(text)) out.push(...this.chopWord(w));
+    for (const w of splitWords(this.alphabet, text)) out.push(...this.chopWord(w));
     return out;
   }
 
@@ -112,6 +115,11 @@ export class Chopper {
   }
 }
 
+/** Words carry the space in front of them, punctuation stands alone. */
+function splitWords({ letters, small }: Alphabet, text: string): string[] {
+  return (small ? text.toLowerCase() : text).match(new RegExp(` ?[${letters}0-9']+|[.,!?]|¶| `, 'g')) ?? [];
+}
+
 function joinPair(parts: string[], a: string, b: string): string[] {
   const out: string[] = [];
   for (let i = 0; i < parts.length; i++) {
@@ -125,11 +133,11 @@ function joinPair(parts: string[], a: string, b: string): string[] {
   return out;
 }
 
-/** Turn lower-case model text into something nice to read. */
+/** Begins every sentence with a capital letter. */
 export function pretty(text: string): string {
   return text
     .replaceAll(END, ' ')
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/(^|[.!?] )([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase());
+    .replace(/(^|[.!?] )(\p{Ll})/gu, (_, a: string, b: string) => a + b.toUpperCase());
 }

@@ -4,17 +4,17 @@ import { Pick, ROW } from '../../parts/cards.ts';
 import type { VillageLife } from '../../parts/village-life.ts';
 import { PLOTS } from '../../places/village.ts';
 import { CARDS, EXAMPLE, type Shape, SHAPES, SHOPPING } from '../../data/requests.ts';
-import { text } from '../../text/en.ts';
+import { pack, text } from '../../text/lang.ts';
 import type { Game } from '../../world/game.ts';
 import { line } from '../../world/paper.ts';
-import { Place } from './place.ts';
+import { Place } from '../place.ts';
 
 const t = text.two.show;
 type Guess = keyof typeof t.guesses;
 type Fit = keyof typeof t.fits;
 type Way = keyof typeof t.buttons;
 
-export class Show extends Place {
+export class Show extends Place<VillageLife> {
   readonly board: Board;
   private readonly guesses: Pick<Guess>;
   private readonly fits: Pick<Fit>;
@@ -104,7 +104,7 @@ export class Show extends Place {
       const s = await this.shapes.next(...all);
       seen.add(s);
       board.request.show([{ runs: [{ text: SHAPES[s], ink: 'mark' }, { text: ` ${SHOPPING}` }] }]);
-      await board.reply(`shape-${s}`, ['not specified']);
+      await board.reply(`shape-${s}`, pack.requests.marks.honest);
     }
     await this.tellNow('show.shapeDone');
     this.shapes.hide();

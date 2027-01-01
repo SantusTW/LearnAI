@@ -1,15 +1,23 @@
-import { answer, clickThing, doneRooms, enter, expect, goal, isDone, message, open, test } from './helpers.ts';
+import { answer, clickThing, doneRooms, enter, expect, goal, isDone, lang, message, open, test, text } from './helpers.ts';
 
-test('the whole lesson: three lost words, the apple, one question', async ({ page }) => {
+/** The lost words, in the order of the guide's lines, with a neighbour of each; the word with two meanings; and a word close to none of them. */
+const WORDS = {
+  en: { lost: [['puppy', 'dog'], ['violin', 'piano'], ['queen', 'princess']], riddle: 'apple', found: 'computer', far: 'bus', other: 'banana' },
+  de: { lost: [['Welpe', 'Hund'], ['Geige', 'Klavier'], ['Königin', 'Prinzessin']], riddle: 'Jaguar', found: 'Sportwagen', far: 'Bus', other: 'Hund' },
+} as const;
+
+test('the whole lesson: three lost words, the word with two meanings, one question', async ({ page }) => {
   await open(page);
-  await enter(page, 'Word city');
+  const { lost, riddle, found, far, other } = WORDS[lang];
+  const [[first, near], ...rest] = lost;
+  await enter(page, 'city');
   await page.waitForTimeout(700);
   await page.screenshot({ path: 'test-results/city-top.png' });
 
-  await clickThing(page, 'puppy', 3);
-  await expect(goal(page)).toContainText('Find a neighbour for “puppy”');
-  await clickThing(page, 'bus', 3);
-  await message(page, 'not close enough');
+  await clickThing(page, first, 3);
+  await expect(goal(page)).toContainText(text.city.find(first));
+  await clickThing(page, far, 3);
+  await message(page, text.city.wrong(first, far, 0).split(':')[0]!);
   await page.screenshot({ path: 'test-results/holding-word.png' });
 
   // What is carried must not hide the world: measure how much of the screen it covers.
@@ -30,23 +38,23 @@ test('the whole lesson: three lost words, the apple, one question', async ({ pag
   expect(covered.share).toBeLessThan(0.05);
   expect(covered.left).toBeGreaterThan(0.1);
 
-  await clickThing(page, 'dog', 3);
-  await expect(goal(page)).toContainText('2 lost words are left');
+  await clickThing(page, near, 3);
+  await expect(goal(page)).toContainText(text.city.left(2));
 
   // Dropping a word puts it back at the entrance.
-  await clickThing(page, 'violin', 3);
+  await clickThing(page, rest[0][0], 3);
   await page.keyboard.press('KeyQ');
-  await expect(goal(page)).toContainText('2 lost words are left');
-  for (const [word, neighbour] of [['violin', 'piano'], ['queen', 'princess']] as const) {
+  await expect(goal(page)).toContainText(text.city.left(2));
+  for (const [word, neighbour] of rest) {
     await clickThing(page, word, 3);
     await clickThing(page, neighbour, 3);
     await page.waitForFunction((w) => window.room('city').stands(w), word);
   }
-  await expect(goal(page)).toContainText('where does “apple” live?', { timeout: 15_000 });
-  await clickThing(page, 'banana', 3);
-  await clickThing(page, 'apple', 3);
-  await message(page, 'computer');
-  await expect(goal(page)).toContainText('answer the question');
+  await expect(goal(page)).toContainText(text.city.apple, { timeout: 15_000 });
+  await clickThing(page, other, 3);
+  await clickThing(page, riddle, 3);
+  await message(page, found);
+  await expect(goal(page)).toContainText(text.nextWord.question);
   await answer(page, 1, 'city-quiz');
   expect(await doneRooms(page)).toEqual([]);
   await answer(page, 2);

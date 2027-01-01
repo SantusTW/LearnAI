@@ -1,6 +1,7 @@
 /** "Next word" writes one word after the other, so it is a print shop. */
 import { CylinderGeometry, Mesh, MeshLambertMaterial, PlaneGeometry } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { pack } from '../text/lang.ts';
 import type { Decor } from '../world/decor.ts';
 import { Letters, paperStrip, TURN } from '../world/letters.ts';
 import { ladder } from '../world/props.ts';
@@ -14,7 +15,7 @@ export function printShop(d: Decor): Crew {
   d.checker(30, 29, 59, 67, 'concrete', 'cream', 2);
 
   // Endless strips of paper on both sides, with the words that this machine likes best.
-  const strip = paperStrip('the cat slept in the sun . the dog ran to the door . the little bird sang a song .');
+  const strip = paperStrip(pack.props.printed.strip);
   for (const [z, turn, way] of [[32.4, 0, 1], [64.6, Math.PI, -1]] as const) {
     const [x0, x1] = [34, 57];
     const high = 1.9;
@@ -78,13 +79,12 @@ export function printShop(d: Decor): Crew {
   }
 
   // Printed sheets that hang up to dry, and barrels full of ink.
-  const printed = ['cat', 'sun', 'door', 'bird', 'song', 'dog', 'tree', 'moon'];
   for (const x of [36.5, 46, 55.5]) {
     d.box(x, 2, 62.4, 0.16, 4, 0.16, '#8a5f34');
     d.stop(x, 62.4, x, 62.4);
   }
   d.box(46, 3.9, 62.4, 19, 0.05, 0.05, '#26303a');
-  printed.forEach((c, i) => {
+  pack.props.printed.sheets.forEach((c, i) => {
     const x = 38.2 + i * 2.25;
     d.box(x, 2.85, 62.4, 1.6, 2, 0.04, PAPER);
     d.box(x, 3.9, 62.4, 0.14, 0.24, 0.12, '#d0714f');

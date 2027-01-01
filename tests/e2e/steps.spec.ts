@@ -2,7 +2,7 @@ import { enter, expect, open, test } from './helpers.ts';
 
 test('footsteps fit the ground, and really play', async ({ page }) => {
   await open(page);
-  await enter(page, 'Next word');
+  await enter(page, 'nextWord');
   await page.waitForFunction(() => window.learnai.sound.steps !== null);
   const grounds = await page.evaluate(async () => {
     const g = window.learnai;

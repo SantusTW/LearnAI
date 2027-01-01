@@ -5,8 +5,7 @@ import { box, boxAt, makeBook } from '../parts/parts.ts';
 import { burst } from '../parts/giant.ts';
 import { askQuestion } from '../parts/quiz.ts';
 import { discard, throwFromHand, Tile } from '../parts/tools.ts';
-import { text } from '../text/en.ts';
-import type { VoiceId } from '../text/voice-en.ts';
+import { text, type VoiceId } from '../text/lang.ts';
 import type { Game } from '../world/game.ts';
 import { LOW, makeIsland, MID } from '../world/land.ts';
 import { laboratory } from '../places/lab.ts';
@@ -103,7 +102,7 @@ export class Trust extends Room {
     const { game } = this;
     ORDER.forEach((id, i) => {
       const z = Z + (i - 1) * 7.6;
-      const tile = new Tile(`“${t.says[id]}”`, 2.6, '#26303a', 6.8, { color: '#f5e6bf', max: 0.24, weight: 600 });
+      const tile = new Tile(text.quote(t.says[id]), 2.6, '#26303a', 6.8, { color: '#f5e6bf', max: 0.24, weight: 600 });
       tile.group.position.set(SCREENS, FLOOR + 3.3, z);
       const foot = box(0.6, 2, 0.6, '#55616f');
       foot.position.set(0.1, -2.3, 0);

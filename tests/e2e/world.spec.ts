@@ -1,5 +1,5 @@
 /** The scenery around the lessons: it must never be in the way. */
-import { enter, expect, open, test } from './helpers.ts';
+import { enter, expect, open, test, text } from './helpers.ts';
 
 type Spot = [number, number, number];
 /** What the player has to read or to watch in every room, next to everything that can be clicked. */
@@ -140,7 +140,9 @@ test('every place is alive', async ({ page }) => {
       const after = all();
       const moved = before.filter((p: number[], i: number) => Math.hypot(...p.map((v, k) => v - after[i][k])) > 0.3).length;
       const walk = room.crew.jobs.filter((j: { way: unknown[] }) => j.way.length > 1).length;
-      if (before.length === 0 || (walk > 0 && moved === 0)) found.push(`${id}: ${before.length} robots, ${moved} of ${walk} moved`);
+      // The arena belongs to the player and the machine.
+      if ((before.length === 0) !== (id === 'boss') || (walk > 0 && moved === 0)) found.push(`${id}: ${before.length} robots, ${moved} of ${walk} moved`);
+      if (id !== 'boss' && room.crew.facts.length < 3) found.push(`${id}: the robots have only ${room.crew.facts.length} facts`);
       if (!g.sound.small[room.around]?.length) found.push(`${id}: no sounds`);
     }
     return found;
@@ -186,7 +188,7 @@ test('nobody can climb out over the furniture', async ({ page }) => {
 
 test('robots go about their work and wave when somebody comes close', async ({ page }) => {
   await open(page);
-  await enter(page, 'Feed it');
+  await enter(page, 'feed');
   const places = () => page.evaluate(() => window.room('feed').crew.workers.map((w: { at: { x: number; y: number; z: number } }) => ({ ...w.at })));
   const before = await places();
   await page.waitForTimeout(6000);
@@ -194,6 +196,8 @@ test('robots go about their work and wave when somebody comes close', async ({ p
   const moved = before.map((p: { x: number; y: number; z: number }, i: number) => Math.hypot(p.x - after[i].x, p.y - after[i].y, p.z - after[i].z) > 0.3);
   // Two of them sit or stand at a desk.
   expect(moved.filter(Boolean)).toHaveLength(3);
+  // Whoever has nothing to tell still waves.
+  await page.evaluate(() => { window.room('feed').crew.hushed = () => true; });
   await page.evaluate(() => window.learnai.player.put(73.5, 26, 42, 0.35, -0.1));
   await expect.poll(() => page.evaluate(() => window.room('feed').crew.workers[3].greeting), { timeout: 20_000 }).toBeGreaterThan(1);
   await page.waitForTimeout(600);
@@ -203,7 +207,7 @@ test('robots go about their work and wave when somebody comes close', async ({ p
 test('gears, words and robots stand still for people who want less movement', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page);
-  await enter(page, 'Feed it');
+  await enter(page, 'feed');
   const all = () => page.evaluate(() => {
     const g = window.learnai;
     const moving = [...g.stage.scene.children, ...g.land.children].filter((o: { isInstancedMesh?: boolean }) => o.isInstancedMesh).map((o: { instanceMatrix: { array: Float32Array } }) => [...o.instanceMatrix.array].reduce((a, b) => a + b, 0));
@@ -212,4 +216,49 @@ test('gears, words and robots stand still for people who want less movement', as
   const before = await all();
   await page.waitForTimeout(1500);
   expect(await all()).toEqual(before);
+});
+
+test('a robot tells a fact when somebody stops next to it, and makes room for the lesson', async ({ page }) => {
+  await open(page);
+  // Only one robot lives here.
+  await enter(page, 'hill');
+  const state = () => page.evaluate(() => {
+    const { crew } = window.room('hill');
+    const { guide } = window.learnai;
+    return { left: crew.facts.length, telling: crew.workers.filter((w: { telling: number | null }) => w.telling !== null).length, said: (guide.said.get('hill') ?? []).filter((id: string) => id.includes('.bot.')), who: guide.speaker };
+  });
+  /** Right in front of a robot, looking at it, or with the back to it. */
+  const stand = (back = false) => page.evaluate((back) => {
+    const g = window.learnai;
+    const { x, z } = window.room('hill').crew.workers[0].at;
+    const ground = (a: number, b: number) => { let y = 30; while (!g.grid.solid(Math.floor(a), y - 1, Math.floor(b))) y--; return y; };
+    const level = ground(x, z);
+    const [a, b] = [[2.5, 0], [-2.5, 0], [0, 2.5], [0, -2.5]].map(([a, b]) => [x + a!, z + b!] as const).find(([a, b]) => Math.abs(ground(a, b) - level) < 2)!;
+    g.player.put(a, ground(a, b), b, Math.atan2(x - a, z - b) + (back ? 0 : Math.PI), -0.2);
+  }, back);
+  await page.evaluate(() => window.learnai.guide.settled());
+  // Nobody talks to a back.
+  await stand(true);
+  await page.waitForTimeout(3500);
+  expect(await state()).toMatchObject({ left: 3, telling: 0, said: [] });
+  // At normal speed there is time to look at it.
+  await page.evaluate(() => { window.learnai.guide.speed = 1.001; });
+  await stand();
+  await expect.poll(async () => (await state()).telling, { timeout: 15_000 }).toBe(1);
+  expect(await state()).toMatchObject({ left: 3, said: ['hill.bot.1'], who: 'bot' });
+  await page.waitForTimeout(2600);
+  await expect(page.locator('.caption')).toContainText(text.speakers.bot);
+  await page.screenshot({ path: 'test-results/bot-tells.png' });
+  // The lesson goes on: it is quiet at once, and keeps the fact for later.
+  const first = await page.evaluate(() => {
+    const { guide } = window.learnai;
+    void guide.say('hill.end');
+    return guide.speaker;
+  });
+  expect(first).not.toBe('bot');
+  await expect.poll(async () => (await state()).telling).toBe(0);
+  expect((await state()).left).toBe(3);
+  // After a pause it begins again, and now it can finish.
+  await page.evaluate(() => { window.learnai.guide.speed = 30; });
+  await expect.poll(async () => { await stand(); return (await state()).left; }, { timeout: 30_000, intervals: [1500] }).toBe(2);
 });

@@ -5,12 +5,11 @@
 import { BackSide, BoxGeometry, Color, Group, Mesh, MeshBasicMaterial, MeshLambertMaterial } from 'three';
 import { makeRng } from '../ai/rng.ts';
 import { CHAPTERS } from '../chapters.ts';
-import { isKnown, partsOf, TALK, wordsKnown } from '../data/expert-words.ts';
+import { isKnown, partsOf, wordsKnown } from '../data/expert-words.ts';
 import { box, boxAt } from '../parts/parts.ts';
 import { Figure, makePip, type Part } from '../parts/pip.ts';
 import { askQuestion } from '../parts/quiz.ts';
-import { text } from '../text/en.ts';
-import type { VoiceId } from '../text/voice-en.ts';
+import { pack, text, type VoiceId } from '../text/lang.ts';
 import type { Card } from '../ui/ui.ts';
 import { Swarm } from '../world/boxes.ts';
 import type { Game, Thing } from '../world/game.ts';
@@ -27,7 +26,7 @@ const Z = MID + 0.5;
 const SKY = '#bfe0e2';
 const TREES = 46;
 
-const PARTS: Record<1 | 2, readonly Part[]> = { 1: ['voice'], 2: ['voice', 'ears'] };
+const PARTS: Record<1 | 2 | 3, readonly Part[]> = { 1: ['voice'], 2: ['voice', 'ears'], 3: ['voice', 'ears', 'hands'] };
 const GUESTS = ['#6c86b8', '#a583b5'];
 
 export class Ride extends Room {
@@ -44,7 +43,7 @@ export class Ride extends Room {
   readonly bridge = null;
   protected readonly lines: readonly string[];
   protected readonly after: string;
-  private readonly n: 1 | 2;
+  private readonly n: 1 | 2 | 3;
   private readonly x: number;
   private readonly floor: number;
   private readonly inside = new Group();
@@ -62,7 +61,7 @@ export class Ride extends Room {
   private clack = 0;
 
   /** `n` is the chapter that has just been finished. `x` is the back wall of the wagon. */
-  constructor(game: Game, n: 1 | 2, { x, floor }: { x: number; floor: number }) {
+  constructor(game: Game, n: 1 | 2 | 3, { x, floor }: { x: number; floor: number }) {
     super(game);
     this.n = n;
     this.x = x;
@@ -181,11 +180,25 @@ export class Ride extends Room {
     const ground = new Mesh(new BoxGeometry(220, 1, 200), flat('#9dbb78'));
     ground.position.set(mid, floor - 2.6, Z);
     outside.add(sky, ground);
+    // From the second ride on, the sea lies on the left. The land stays on the right.
+    const coast = this.n > 1;
+    if (coast) {
+      const sea = new Mesh(new BoxGeometry(220, 1, 100), flat('#63b0c2'));
+      sea.position.set(mid, floor - 2.5, Z - 62);
+      const sand = new Mesh(new BoxGeometry(220, 1, 3), flat('#e3d0ab'));
+      sand.position.set(mid, floor - 2.45, Z - 13);
+      outside.add(sea, sand);
+      const foam = Array.from({ length: 26 }, (_, i) => ({ at: i * 8.3, z: -17 - ((i * 37) % 70), w: 3 + (i % 4) * 2 }));
+      const white = new Swarm(foam.map(() => '#eaf6f4'), new MeshBasicMaterial({ fog: false }));
+      this.moving.push((way) => foam.forEach((f, i) => white.put(i, wrap(f.at, way * 3.4, 216), floor - 1.96, Z + f.z, f.w, 0.06, 0.3)));
+      outside.add(white.mesh);
+    }
+    const side = (near: number) => (coast || rng() > 0.5 ? 1 : -1) * near;
     const rng = makeRng(77 + this.n);
     // Far hills go by slowly, trees in the middle faster, and poles at the track very fast.
-    const hills = Array.from({ length: 22 }, () => ({ at: rng() * 220, z: (rng() > 0.5 ? 1 : -1) * (60 + rng() * 25), w: 26 + rng() * 30, h: 10 + rng() * 16 }));
+    const hills = Array.from({ length: 22 }, () => ({ at: rng() * 220, z: side(60 + rng() * 25), w: 26 + rng() * 30, h: 10 + rng() * 16 }));
     const far = new Swarm(hills.map((_, i) => ['#a9c79a', '#9abf9a', '#b5cfa0'][i % 3]!), new MeshBasicMaterial({ fog: false }));
-    const trees = Array.from({ length: TREES }, () => ({ at: rng() * 180, z: (rng() > 0.5 ? 1 : -1) * (13 + rng() * 32), h: 2.5 + rng() * 2.5 }));
+    const trees = Array.from({ length: TREES }, () => ({ at: rng() * 180, z: side(13 + rng() * 32), h: 2.5 + rng() * 2.5 }));
     const crowns = new Swarm(trees.map((_, i) => ['#7ba067', '#6d9159', '#eab7ae', '#8aa95c'][i % 4]!), new MeshLambertMaterial());
     const trunks = new Swarm(trees.map(() => '#a5784a'), new MeshLambertMaterial());
     const poles = new Swarm(Array.from({ length: 8 }, () => '#8d6247'), new MeshLambertMaterial());
@@ -217,7 +230,7 @@ export class Ride extends Room {
     const { known, of } = wordsKnown(done);
     const blocks: Block[] = [{ runs: [{ text: t.count(known.length, of), ink: 'gold' }], size: 0.9 }];
     for (let i = from; i <= to; i++) {
-      const l = TALK[i - 1]!;
+      const l = pack.expert.talk[i - 1]!;
       const runs: Run[] = partsOf(l.text).map((p) => ({ text: p.text, ink: p.word ? (isKnown(p.word, done) ? 'gold' : 'noise') : now === i ? 'bold' : 'plain' }));
       blocks.push({ runs: [{ text: `${t.who[l.who]}: `, ink: 'soft' }, ...runs], above: 0.45 });
     }
@@ -258,11 +271,11 @@ export class Ride extends Room {
     this.next(4, t.pip);
     void this.pip.hop(2, 0.4);
     if (n === 1) await this.tellNow('ride1.pip.hello', 'ride1.pip.wish');
-    else {
+    else if (n === 2) {
       this.pip.give('ears');
       game.sound.win();
       await this.tellNow('ride2.pip.ears', 'ride2.pip.wish');
-    }
+    } else await this.tellNow('ride3.pip.sea', 'ride3.pip.wish');
     void this.tell(id('end'));
     await game.tween(3, (k) => (this.speed = 1 - k));
     game.sound.steam();

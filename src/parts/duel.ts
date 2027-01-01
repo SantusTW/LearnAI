@@ -1,5 +1,6 @@
 /** Throwing answers at a giant machine: three blocks on stands, one of them gets through the shields. */
 import { Group, type Sprite, Vector3 } from 'three';
+import { text } from '../text/lang.ts';
 import { shuffle } from '../data/claims.ts';
 import { type Game, rayBox, type Thing } from '../world/game.ts';
 import { floatingSign } from '../world/signs.ts';
@@ -130,7 +131,7 @@ export class Duel {
       reach: 16,
       hint: () => (this.thrown && game.held?.id !== id ? place.lift(words) : null),
       use: () => {
-        game.take({ kind: 'answer', id, name: `“${words}”`, object: cube, size: 0.16, putBack: home });
+        game.take({ kind: 'answer', id, name: text.quote(words), object: cube, size: 0.16, putBack: home });
         sign.visible = false;
         game.guide.hush();
         place.onLift();

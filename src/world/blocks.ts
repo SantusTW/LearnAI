@@ -46,6 +46,8 @@ const KINDS = {
 export type BlockName = keyof typeof KINDS;
 const NAMES = Object.keys(KINDS) as BlockName[];
 
+export const colorOf = (name: BlockName): string => KINDS[name].top;
+
 /** Block number 0 is air, so names start at 1. */
 export const BLOCK_LIST: readonly (BlockKind | null)[] = [null, ...NAMES.map((n) => KINDS[n])];
 export const blockId = (name: BlockName): number => NAMES.indexOf(name) + 1;

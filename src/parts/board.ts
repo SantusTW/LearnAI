@@ -1,7 +1,7 @@
 /** The big board of chapter 2: on the left what was asked, on the right what a real AI answered. */
 import { AI_NAME, answerTo, RECORDED } from '../data/requests.ts';
 import type { Frame } from '../places/frame.ts';
-import { text } from '../text/en.ts';
+import { text } from '../text/lang.ts';
 import { type Block, blocksOf, line, type Mark, Paper } from '../world/paper.ts';
 import { Sign } from '../world/signs.ts';
 

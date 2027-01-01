@@ -1,15 +1,18 @@
 /**
- * Lays out the word city from GloVe word data (public domain, PDDL licence).
- * Usage: node scripts/wordcity.ts <glove text file>
+ * Lays out the word city of one language.
+ *   node scripts/wordcity.ts <glove text file> en     GloVe (public domain, PDDL licence)
+ *   node scripts/wordcity.ts <german.model> de        GermanWordEmbeddings by Andreas Müller (MIT licence)
  *
- * Every word is a list of 50 numbers learned from Wikipedia and news text.
+ * Every word is a list of numbers learned from Wikipedia and news text: 50 in English, 300 in German.
  * t-SNE flattens them to a map that keeps similar words together, then each
  * word gets the closest free building lot.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { makeRng } from '../src/ai/rng.ts';
 
-const GROUPS: Record<string, string> = {
+type Groups = Record<string, string>;
+/** The same districts in every language, so that the houses keep their colours. */
+const ENGLISH: Groups = {
   animals: 'cat dog puppy kitten horse cow pig sheep goat chicken duck rabbit mouse lion tiger elephant bear wolf monkey snake',
   sea: 'fish shark whale dolphin turtle ocean beach island',
   food: 'bread cheese butter milk egg rice soup cake pie chocolate sugar salt meat pasta',
@@ -33,8 +36,37 @@ const GROUPS: Record<string, string> = {
   computers: 'computer internet software keyboard screen phone',
   royal: 'king queen prince princess castle crown',
 };
-/** Taken out of the city. The player finds their place. */
-const LOST = ['puppy', 'violin', 'strawberry', 'queen'];
+const GERMAN: Groups = {
+  animals: 'Katze Hund Welpe Kätzchen Pferd Kuh Schwein Schaf Ziege Huhn Ente Kaninchen Maus Löwe Tiger Elefant Bär Affe Schlange Jaguar',
+  sea: 'Fisch Hai Wal Delfin Schildkröte Meer Strand Insel',
+  food: 'Brot Käse Butter Milch Ei Reis Suppe Kuchen Torte Schokolade Zucker Salz Fleisch Nudeln',
+  fruit: 'Apfel Banane Zitrone Erdbeere Kirsche Pfirsich Tomate Kartoffel Zwiebel Karotte',
+  weather: 'Sonne Regen Schnee Wind Sturm Wolke Sommer Winter Frühling Herbst Nebel Donner',
+  music: 'Musik Lied Gitarre Klavier Geige Schlagzeug Trompete Sänger Konzert Orchester Tanz',
+  sport: 'Fußball Tennis Basketball Tor Mannschaft Spieler Trainer Schwimmen Eishockey Meister',
+  travel: 'Auto Lastwagen Bus Zug Fahrrad Flugzeug Boot Schiff Motorrad Taxi Fahrer Straße Sportwagen',
+  family: 'Mutter Vater Schwester Bruder Sohn Tochter Großmutter Onkel Tante Baby Ehefrau Ehemann',
+  feelings: 'glücklich traurig wütend ängstlich stolz einsam Liebe Freude Angst Hoffnung',
+  body: 'Kopf Hand Fuß Bein Arm Auge Nase Mund Ohr Finger Knie',
+  home: 'Haus Zimmer Küche Tür Fenster Tisch Stuhl Bett Sofa Dach Garten',
+  school: 'Schule Lehrer Schüler Buch Unterricht Universität Bleistift Papier Prüfung Bibliothek',
+  places: 'Frankreich Paris Deutschland Berlin Italien Rom Japan Tokio Spanien Madrid',
+  health: 'Arzt Ärztin Krankenhaus Patient Medizin Krankheit',
+  numbers: 'eins zwei drei vier fünf sechs sieben',
+  colours: 'rot blau grün gelb schwarz weiß lila braun rosa orange',
+  clothes: 'Hemd Schuhe Kleid Hut Mantel Hose Jacke Socken',
+  space: 'Mond Stern Planet Rakete Erde Mars',
+  money: 'Geld Bank Preis Markt Euro Laden kaufen verkaufen',
+  computers: 'Computer Internet Software Tastatur Bildschirm Handy',
+  royal: 'König Königin Prinz Prinzessin Schloss Krone',
+};
+const CITIES = {
+  /** `lost` is taken out of the city. The player finds their place. */
+  en: { groups: ENGLISH, lost: ['puppy', 'violin', 'strawberry', 'queen'], show: ['apple', 'orange', 'star', 'mouse'] },
+  de: { groups: GERMAN, lost: ['Welpe', 'Geige', 'Königin'], show: ['Jaguar', 'Bank', 'Maus', 'Arzt', 'Tor'] },
+};
+const lang = (process.argv[3] ?? 'en') as keyof typeof CITIES;
+const { groups: GROUPS, lost: LOST, show: SHOW } = CITIES[lang];
 const LOTS = 17;
 
 const words: string[] = [];
@@ -44,11 +76,25 @@ const N = words.length;
 if (new Set(words).size !== N) throw new Error('duplicate word');
 
 const table = new Map<string, number[]>();
-const wanted = new Set(words);
-for (const line of readFileSync(process.argv[2]!, 'utf8').split('\n')) {
+/** The German word data writes ae, oe, ue and ss. */
+const inData = (w: string) => (lang === 'de' ? w.replace(/[äöüßÄÖÜ]/g, (c) => ({ ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss', Ä: 'Ae', Ö: 'Oe', Ü: 'Ue' })[c]!) : w);
+const wanted = new Map(words.map((w) => [inData(w), w]));
+if (process.argv[2]!.endsWith('.model')) {
+  // The binary format of word2vec: a word, a space, and its numbers as bytes.
+  const data = readFileSync(process.argv[2]!);
+  let at = data.indexOf(10) + 1;
+  const [count, numbers] = data.toString('utf8', 0, at).trim().split(' ').map(Number) as [number, number];
+  for (let i = 0; i < count; i++) {
+    const end = data.indexOf(32, at);
+    const w = wanted.get(data.toString('utf8', at, end).trim());
+    at = end + 1;
+    if (w && !table.has(w)) table.set(w, Array.from({ length: numbers }, (_, k) => data.readFloatLE(at + k * 4)));
+    at += numbers * 4;
+  }
+} else for (const line of readFileSync(process.argv[2]!, 'utf8').split('\n')) {
   const cut = line.indexOf(' ');
-  const w = line.slice(0, cut);
-  if (wanted.has(w)) table.set(w, line.slice(cut + 1).trim().split(' ').map(Number));
+  const w = wanted.get(line.slice(0, cut));
+  if (w) table.set(w, line.slice(cut + 1).trim().split(' ').map(Number));
 }
 const missing = words.filter((w) => !table.has(w));
 if (missing.length) throw new Error('not in word data: ' + missing.join(', '));
@@ -146,7 +192,7 @@ const lost = LOST.map((w) => {
   const i = words.indexOf(w);
   return { w, like: Object.fromEntries(words.map((o, j) => [o, Math.round(sim[i]![j]! * 100)] as const).filter(([o]) => o !== w)) };
 });
-writeFileSync(new URL('../src/data/wordcity.json', import.meta.url), JSON.stringify({ lots: LOTS, groups: Object.keys(GROUPS), words: out, lost }));
+writeFileSync(new URL(`../src/text/${lang}/wordcity.json`, import.meta.url), JSON.stringify({ lots: LOTS, groups: Object.keys(GROUPS), words: out, lost }));
 
 // --- report ---------------------------------------------------------------
 const at = new Map(out.map((o) => [`${o.x},${o.z}`, o]));
@@ -154,4 +200,4 @@ for (let z = 0; z < LOTS; z++) console.log(Array.from({ length: LOTS }, (_, x) =
 const dist = (a: string, b: string) => { const p = out.find((o) => o.w === a)!, q = out.find((o) => o.w === b)!; return Math.hypot(p.x - q.x, p.z - q.z); };
 const near = out.flatMap((o) => o.near.slice(0, 3).map((n) => dist(o.w, n)));
 console.log('words', N, '| average distance to 3 closest words, in lots:', (near.reduce((a, b) => a + b) / near.length).toFixed(2), '| to any word:', (out.flatMap((a) => out.map((b) => dist(a.w, b.w))).reduce((a, b) => a + b) / N / N).toFixed(2));
-for (const w of [...LOST, 'apple', 'orange', 'star', 'mouse']) { const o = out.find((q) => q.w === w)!; console.log(w.padEnd(11), o.near.map((n) => `${n} (${dist(w, n).toFixed(1)})`).join(', ')); }
+for (const w of [...LOST, ...SHOW]) { const o = out.find((q) => q.w === w)!; console.log(w.padEnd(11), o.near.map((n) => `${n} (${dist(w, n).toFixed(1)})`).join(', ')); }

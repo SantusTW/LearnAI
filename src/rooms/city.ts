@@ -1,29 +1,23 @@
 import { BoxGeometry, CylinderGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial, type Sprite, Vector3 } from 'three';
-import data from '../data/wordcity.json';
 import { box, boxAt } from '../parts/parts.ts';
 import { askQuestion } from '../parts/quiz.ts';
-import { text } from '../text/en.ts';
-import type { VoiceId } from '../text/voice-en.ts';
+import { pack, text } from '../text/lang.ts';
 import type { BlockName } from '../world/blocks.ts';
 import type { Game } from '../world/game.ts';
 import { FLOOR, LOW, makeIsland, MID } from '../world/land.ts';
+import { cityMap, districts, streetSigns } from '../places/streets.ts';
 import { garden, town, windows } from '../places/town.ts';
 import { Decor } from '../world/decor.ts';
 import { floatingSign, Sign } from '../world/signs.ts';
 import { AHEAD, Room } from './room.ts';
 
 const t = text.city;
-interface House {
-  w: string;
-  g: number;
-  x: number;
-  z: number;
-  near: string[];
-}
-const HOUSES = data.words as House[];
+const data = pack.city;
+const HOUSES = data.words;
+type House = (typeof HOUSES)[number];
 /** The words the player brings home, and what the guide says about each. */
-const STORIES: Record<string, VoiceId> = { puppy: 'city.puppy', violin: 'city.violin', queen: 'city.queen' };
-const LOST = (data.lost as unknown as { w: string; like: Record<string, number> }[]).filter((l) => l.w in STORIES);
+const { lost: STORIES, riddle: RIDDLE, streets: STREETS } = pack.props;
+const LOST = data.lost.filter((l) => l.w in STORIES);
 /** Well below the entrance, so the coloured districts can be seen from there. */
 const GROUND = LOW;
 /** West end of the island. */
@@ -34,6 +28,8 @@ const Z0 = MID - Math.floor((data.lots * LOT) / 2) + 1;
 /** A house counts as a neighbour if it is one of the five closest words. */
 const CLOSE = 5;
 const SIGN_RANGE = 30;
+/** The names of the streets lead the way, so they can be read from farther away. */
+const STREET_RANGE = 62;
 const HINT_AFTER = 45;
 /** Houses are low, so that the names of the next streets can be read over the roofs. */
 const TALL = 1;
@@ -52,6 +48,7 @@ export class City extends Room {
   override readonly bridgeFloor = GROUND;
   protected readonly after = t.done;
   private readonly signs = new Map<string, Sprite>();
+  private readonly streets: Sprite[];
   private readonly links = new Group();
   private readonly beacon: Mesh;
   private homeless = LOST.length;
@@ -78,6 +75,14 @@ export class City extends Room {
       if (taken.has(`${x},${z}`)) continue;
       garden(decor, X0 + x * LOT, Z0 + z * LOT, (x * 5 + z * 3) % 7);
     }
+    const list = districts(data, STREETS);
+    this.streets = streetSigns(decor, list, X0, Z0, LOT);
+    // On the hedge, to the right of the stairs.
+    const map = cityMap(data, list, 3.9, t.map, t.here);
+    map.position.set(W + 9.2, FLOOR, MID + 7);
+    map.rotation.y = Math.atan2(-1, -0.75);
+    grid.fill(W + 8, FLOOR, MID + 7, W + 8, FLOOR + 3, MID + 8, 'barrier');
+    game.stage.scene.add(map);
     this.crew = town(decor);
     this.beacon = new Mesh(new CylinderGeometry(0.7, 0.7, 40, 12, 1, true), new MeshBasicMaterial({ color: '#fff3c4', transparent: true, opacity: 0.45, side: DoubleSide, depthWrite: false, fog: false }));
     this.beacon.visible = false;
@@ -108,16 +113,18 @@ export class City extends Room {
     game.stage.scene.add(sign, leg);
 
     LOST.forEach((l, i) => {
-      const z = MID + 0.5 + [-6.5, -4.2, 4.2][i]!;
+      // Two beside the stairs, one to the left. The map to the right stays free.
+      const x = W + [8.6, 8.6, 7.4][i]!;
+      const z = MID + 0.5 + [-3.3, 3.3, -6][i]!;
       const stand = box(1, 1, 1, '#55616f');
-      stand.position.set(W + 7.5, FLOOR + 0.5, z);
+      stand.position.set(x, FLOOR + 0.5, z);
       const cube = new Group();
       const body = box(0.62, 0.62, 0.62, '#edc35a', 0.25);
       const label = floatingSign(l.w, 0.42, { back: '#fbf4e6', weight: 700 });
       label.position.y = 0.62;
       cube.add(body, label);
       const home = () => {
-        cube.position.set(W + 7.5, FLOOR + 1.45, z);
+        cube.position.set(x, FLOOR + 1.45, z);
         cube.rotation.set(0, 0, 0);
         game.stage.scene.add(cube);
       };
@@ -126,11 +133,11 @@ export class City extends Room {
       let there = true;
       const thing = {
         name: l.w,
-        box: boxAt(W + 7.5, FLOOR, z, 1.1, 2.3, 1.1),
+        box: boxAt(x, FLOOR, z, 1.1, 2.3, 1.1),
         solid: true,
         hint: () => (there && game.held?.id !== l.w ? t.lift(l.w) : null),
         use: () => {
-          game.take({ kind: 'word', id: l.w, name: `“${l.w}”`, object: cube, size: 0.22, putBack: () => { home(); if (!this.done) this.say = this.step === 1 ? t.take : t.left(this.homeless); } });
+          game.take({ kind: 'word', id: l.w, name: text.quote(l.w), object: cube, size: 0.22, putBack: () => { home(); if (!this.done) this.say = this.step === 1 ? t.take : t.left(this.homeless); } });
           this.tries = 0;
           this.searching = 0;
           if (this.done) return;
@@ -209,11 +216,11 @@ export class City extends Room {
     const near = h.near.filter((w) => this.stands(w)).slice(0, 3);
     this.connect(h, near);
     game.sound.tap();
-    if (h.w === 'apple' && this.riddle) void this.solve(near);
+    if (h.w === RIDDLE && this.riddle) void this.solve(near);
     else game.ui.toast(t.near(h.w, near));
   }
 
-  /** The apple is found. Explain, ask one question, done. */
+  /** The word with two meanings is found. Explain, ask one question, done. */
   private async solve(near: string[]): Promise<void> {
     this.riddle = false;
     this.beacon.visible = false;
@@ -225,11 +232,11 @@ export class City extends Room {
     this.game.finish(this);
     await this.tell('city.end');
   }
-  /** The player is looking for the apple. */
+  /** The player is looking for the word with two meanings. */
   private riddle = false;
 
   protected override async lesson(): Promise<void> {
-    if (!this.done) await this.tellNow('city.intro');
+    if (!this.done) await this.tellNow('city.intro', 'city.streets');
   }
 
   private async settle(home: House): Promise<void> {
@@ -296,9 +303,10 @@ export class City extends Room {
     for (const [w, s] of this.signs) {
       s.visible = this.stands(w) && Math.hypot(s.position.x - at.x, s.position.z - at.z) < SIGN_RANGE;
     }
+    for (const s of this.streets) s.visible = Math.hypot(s.position.x - at.x, s.position.z - at.z) < STREET_RANGE;
     // After a while, or after three wrong tries, a light shows the way.
     const lost = this.lostInHand();
-    const wanted = lost?.w ?? (this.riddle ? 'apple' : null);
+    const wanted = lost?.w ?? (this.riddle ? RIDDLE : null);
     if (!wanted) {
       this.beacon.visible = false;
       return;

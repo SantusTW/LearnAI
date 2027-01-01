@@ -1,7 +1,7 @@
 /** The party on the village square. Every finished place adds something to it. */
 import { Group, Mesh, MeshLambertMaterial, type Object3D } from 'three';
 import { Frame } from '../places/frame.ts';
-import { text } from '../text/en.ts';
+import { text } from '../text/lang.ts';
 import { Swarm } from '../world/boxes.ts';
 import type { Game } from '../world/game.ts';
 import { LOW } from '../world/land.ts';

@@ -4,7 +4,7 @@ import { loadRealChopper, type Piece } from '../ai/real-chopper.ts';
 import { box, boxAt } from '../parts/parts.ts';
 import { askQuestion } from '../parts/quiz.ts';
 import { Buttons, discard, Tile } from '../parts/tools.ts';
-import { text } from '../text/en.ts';
+import { text } from '../text/lang.ts';
 import type { Game } from '../world/game.ts';
 import { factory } from '../places/factory.ts';
 import { Decor } from '../world/decor.ts';
@@ -116,7 +116,7 @@ export class ChopperRoom extends Room {
         solid: true,
         reach: 9,
         hint: () => (this.used.has(word) || !this.given || game.held?.id === word ? null : t.lift(word)),
-        use: () => game.take({ kind: 'text', id: word, name: `“${word}”`, object: cube, size: 0.22, putBack: home }),
+        use: () => game.take({ kind: 'text', id: word, name: text.quote(word), object: cube, size: 0.22, putBack: home }),
       });
     });
   }
@@ -152,7 +152,7 @@ export class ChopperRoom extends Room {
     this.next(2, t.blind);
     await this.chop(t.secret, true);
     await askQuestion(game, this.id, text.quiz.blind, 1.3);
-    await this.reveal('r');
+    await this.reveal(t.letter);
     game.ui.toast(t.revealed, 7);
     await this.tellNow('chop.reveal');
 
@@ -291,7 +291,7 @@ export class ChopperRoom extends Room {
   private async reveal(letter: string): Promise<void> {
     await this.chop(t.secret);
     this.shown.traverse((o) => {
-      if (o.name !== letter) return;
+      if (o.name.toLowerCase() !== letter) return;
       const body = o.children[0] as ReturnType<typeof box>;
       body.material.color.set('#c0442a');
       body.material.emissive.set('#c0442a');

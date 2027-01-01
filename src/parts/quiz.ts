@@ -1,6 +1,6 @@
 /** A question with three answers that float in front of the player. Answering is a click in the world. */
 import { Box3, Sprite, SpriteMaterial, Vector3 } from 'three';
-import type { VoiceId } from '../text/voice-en.ts';
+import type { VoiceId } from '../text/lang.ts';
 import type { Game, Thing } from '../world/game.ts';
 import { floatingSign } from '../world/signs.ts';
 

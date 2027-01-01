@@ -1,5 +1,6 @@
 /** The entrance: a giant keyboard. The player has just been typed in and walks over the keys. */
 import { MeshLambertMaterial } from 'three';
+import { pack } from '../text/lang.ts';
 import { Swarm } from '../world/boxes.ts';
 import type { Decor } from '../world/decor.ts';
 import { MID } from '../world/land.ts';
@@ -11,24 +12,20 @@ const Z = MID + 0.5;
 const PITCH = 2.7;
 const KEY = 2.5;
 export const PLATE = 18;
-const ROWS: readonly (readonly [number, readonly string[]])[] = [
-  [PLATE + PITCH, ['1', '2', '3', '4', '5', '6', '7']],
-  [PLATE, ['Q', 'W', 'E', '', 'R', 'T', 'Y']],
-  [PLATE - PITCH, ['A', 'S', 'D', 'F', 'G', 'H', 'J']],
-  [PLATE - PITCH * 2, ['Z', 'X', 'C', 'V', 'B', 'N', 'M']],
-];
+const { keys: LETTERS, wideKeys: WIDE } = pack.props;
+const ROWS = [['1', '2', '3', '4', '5', '6', '7'], ...LETTERS];
 /** How far a key stands out, and how far it goes down. */
 const UP = 0.16;
 const DOWN = 0.015;
 
 export function entrance(d: Decor): Crew {
   const keys: { x: number; z: number; w: number; name: string; down: number }[] = [];
-  for (const [x, names] of ROWS) names.forEach((name, i) => name && keys.push({ x, z: Z + (i - 3) * PITCH, w: KEY, name, down: 0 }));
+  ROWS.forEach((names, row) => names.forEach((name, i) => name && keys.push({ x: PLATE + PITCH * (1 - row), z: Z + (i - 3) * PITCH, w: KEY, name, down: 0 })));
   const near = PLATE - PITCH * 3;
-  keys.push({ x: near, z: Z, w: PITCH * 5 - 0.2, name: 'Space', down: 0 }, { x: near, z: Z - PITCH * 3, w: KEY, name: 'Shift', down: 0 }, { x: near, z: Z + PITCH * 3, w: KEY, name: 'Esc', down: 0 });
+  keys.push({ x: near, z: Z, w: PITCH * 5 - 0.2, name: WIDE.space, down: 0 }, { x: near, z: Z - PITCH * 3, w: KEY, name: WIDE.shift, down: 0 }, { x: near, z: Z + PITCH * 3, w: KEY, name: 'Esc', down: 0 });
 
   const caps = new Swarm(keys.map((k) => (k.name.length > 1 ? '#cfd6d2' : '#f6edda')), new MeshLambertMaterial());
-  const letters = new Letters([...keys.map((k) => k.name), 'Enter']);
+  const letters = new Letters([...keys.map((k) => k.name), WIDE.enter]);
   caps.mesh.receiveShadow = true;
   d.add(caps.mesh, letters.mesh);
   letters.put(keys.length, PLATE, d.floor + 0.14, Z, 0.95, TURN.ground);

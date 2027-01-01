@@ -1,6 +1,6 @@
 /** Pip, the little robot that travels with the player, and other robots who have something to say. */
 import { Group, type Mesh, type MeshLambertMaterial, Vector3 } from 'three';
-import type { Speaker } from '../text/voice-en.ts';
+import type { Speaker } from '../text/speakers.ts';
 import type { Game } from '../world/game.ts';
 import { floatingSign } from '../world/signs.ts';
 import { box } from './parts.ts';

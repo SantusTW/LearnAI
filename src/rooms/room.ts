@@ -1,4 +1,4 @@
-import type { VoiceId } from '../text/voice-en.ts';
+import type { VoiceId } from '../text/lang.ts';
 import type { Place } from '../ui/sound.ts';
 import type { Card } from '../ui/ui.ts';
 import type { Game, RoomLike } from '../world/game.ts';
@@ -56,7 +56,7 @@ export abstract class Room implements RoomLike {
   enter(): void {
     if (this.started) return;
     this.started = true;
-    for (const p of this.lines) this.game.guide.prepare(p);
+    for (const p of [...this.lines, `${this.id}.bot.`]) this.game.guide.prepare(p);
     void this.lesson();
   }
   /** The room from beginning to end. Starts when the player walks in for the first time. */

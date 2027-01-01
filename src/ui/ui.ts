@@ -2,7 +2,7 @@
 import type { Known } from '../data/expert-words.ts';
 import type { SaveData, Settings } from '../save.ts';
 import { COFFEE_CODE } from '../parts/coffee.ts';
-import { text } from '../text/en.ts';
+import { type Lang, lang, LANGS, LANGUAGES, text } from '../text/lang.ts';
 
 type Child = Node | string;
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', ...children: Child[]): HTMLElementTagNameMap[K] {
@@ -38,6 +38,7 @@ export interface TitleInfo {
   stops: { id: number; address: string | null; done: boolean }[];
   words: Known;
   onStart: () => void;
+  onLang: (l: Lang) => void;
 }
 export interface MenuInfo {
   words: Known;
@@ -47,6 +48,7 @@ export interface MenuInfo {
   cards: Card[];
   save: SaveData;
   onSettings: (s: Settings) => void;
+  onLang: (l: Lang) => void;
   onReset: () => void;
   onClose: () => void;
 }
@@ -66,6 +68,9 @@ export class Ui {
   /** Set by whoever shows the meter in this frame. */
   meterWanted = false;
   private readonly fade = el('div', 'fade');
+  /** Lies over the world while somebody looks through a telescope, and while time runs backwards. */
+  private readonly lens = el('div', 'lens');
+  private readonly past = el('div', 'past', el('i'));
   private layer: HTMLElement | null = null;
   private goalKey = '';
   private hintKey = '';
@@ -77,9 +82,15 @@ export class Ui {
     this.toastBox.setAttribute('role', 'status');
     const [name, number, bar, knobs] = this.meterParts;
     this.meterBox.append(name, number, el('div', 'bar', bar), knobs);
-    root.append(this.cross, this.goalBox, this.hintBox, this.heldBox, this.meterBox, el('div', 'below', this.toastBox, this.captionBox), this.fade);
+    root.append(this.lens, this.past, this.cross, this.goalBox, this.hintBox, this.heldBox, this.meterBox, el('div', 'below', this.toastBox, this.captionBox), this.fade);
   }
 
+  scope(on: boolean): void {
+    this.root.classList.toggle('scope', on);
+  }
+  rewinding(on: boolean): void {
+    this.root.classList.toggle('rewind', on);
+  }
   playing(on: boolean): void {
     this.root.classList.toggle('playing', on);
   }
@@ -237,7 +248,7 @@ export class Ui {
     }
     const map = el('nav', 'map', stops, el('p', '', t.words(info.words.known.length, info.words.of)));
     map.setAttribute('aria-label', t.map);
-    this.show(el('div', 'layer title', el('div', 'intro', el('h1', '', t.name), el('p', 'line', t.lines[info.chapter - 1] ?? t.lines[0]!), el('p', 'chapter', t.chapter(info.chapter, text.chapters[info.chapter - 1]!)), start, keys), el('div', 'foot', map, coffee())));
+    this.show(el('div', 'layer title', el('div', 'intro', el('h1', '', t.name), el('p', 'line', t.lines[info.chapter - 1] ?? t.lines[0]!), el('p', 'chapter', t.chapter(info.chapter, text.chapters[info.chapter - 1]!)), start, keys), languages(info.onLang), el('div', 'foot', map, coffee())));
   }
 
   message(what: string): void {
@@ -272,7 +283,7 @@ export class Ui {
     const words = el('dl', 'words');
     for (const w of info.words.known) words.append(el('div', '', el('dt', '', w.word), el('dd', '', w.plain)));
     const why = el('div', 'found');
-    for (const r of info.why) why.append(el('details', '', el('summary', '', `“${r.says}”`), el('p', '', r.why, ' ', el('b', '', u.tip), ` ${r.try}`)));
+    for (const r of info.why) why.append(el('details', '', el('summary', '', text.quote(r.says)), el('p', '', r.why, ' ', el('b', '', u.tip), ` ${r.try}`)));
     const toMap = button(u.map, 'plain', info.onMap);
 
     const s = { ...info.save.settings };
@@ -310,11 +321,23 @@ export class Ui {
         el('h3', '', u.found), found,
         el('h3', '', `${u.words} (${info.words.known.length}/${info.words.of})`), info.words.known.length ? words : el('p', 'quiet', u.noWords),
         el('h3', '', u.why), info.why.length ? why : el('p', 'quiet', u.noWhy),
-        el('h3', '', u.settings), el('div', 'settings', slider(u.mouse, 'mouse', 0.2, 3, 0.1), slider(u.angle, 'angle', 55, 100, 1), slider(u.volume, 'volume', 0, 1, 0.05), slider(u.voice, 'voice', 0, 1, 0.05), el('label', '', el('span', '', u.captions), captions)),
+        el('h3', '', u.settings), el('div', 'settings', el('div', 'row', el('span', '', u.language), languages(info.onLang)), slider(u.mouse, 'mouse', 0.2, 3, 0.1), slider(u.angle, 'angle', 55, 100, 1), slider(u.volume, 'volume', 0, 1, 0.05), slider(u.voice, 'voice', 0, 1, 0.05), el('label', '', el('span', '', u.captions), captions)),
         el('div', 'ends', toMap, reset, credits))),
       resume,
     );
   }
+}
+
+/** All languages, each in its own words. There is room for many. */
+function languages(choose: (l: Lang) => void): HTMLElement {
+  const list = el('select', '', ...LANGS.map((l) => Object.assign(el('option', '', LANGUAGES[l]), { value: l, lang: l })));
+  list.value = lang;
+  list.setAttribute('aria-label', text.ui.language);
+  list.addEventListener('change', () => choose(list.value as Lang));
+  const row = el('div', 'langs');
+  row.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3.4 8.5h17.2M3.4 15.5h17.2"/></svg>';
+  row.append(list);
+  return row;
 }
 
 /** For people who want to say thank you: a link, and the same as a code for the phone. */

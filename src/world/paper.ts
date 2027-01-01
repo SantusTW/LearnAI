@@ -73,14 +73,23 @@ export class Paper extends Mesh<PlaneGeometry, MeshBasicMaterial> {
     this.draw(words);
   }
 
-  /** Writes word by word, the way an AI does. Resolves when everything stands there, or something else does. */
-  async write(game: Game, blocks: readonly Block[], perSecond = 14): Promise<void> {
+  /**
+   * Writes word by word, the way an AI does. Resolves when everything stands there, or something else
+   * does. If only the last part is `fresh`, everything before it is there from the beginning.
+   */
+  async write(game: Game, blocks: readonly Block[], perSecond = 14, fresh?: readonly Block[]): Promise<void> {
+    let before = 0;
+    if (fresh) {
+      this.layout(fresh);
+      before = -this.total;
+    }
     this.layout(blocks);
+    if (fresh) before += this.total;
     const mine = ++this.turn;
-    let shown = 0;
-    this.draw(0);
-    await game.tween(this.total / perSecond, (k) => {
-      const now = Math.ceil(k * this.total);
+    let shown = before;
+    this.draw(before);
+    await game.tween((this.total - before) / perSecond, (k) => {
+      const now = before + Math.ceil(k * (this.total - before));
       if (mine !== this.turn || now === shown) return;
       if (Math.floor(now / 2) !== Math.floor(shown / 2)) game.sound.type();
       shown = now;
@@ -98,14 +107,22 @@ export class Paper extends Mesh<PlaneGeometry, MeshBasicMaterial> {
       const items: Item[] = [];
       let n = 0;
       let y = pad;
+      // Every column of a table is as wide as its longest word needs. What is left is shared.
+      const rows = blocks.filter((b) => b.cells);
+      const needs = (rows[0]?.cells ?? []).map((_, i) => Math.max(...rows.map((b) => {
+        c.font = this.font(b.head ? 'bold' : 'plain', size * (b.size ?? 1));
+        return c.measureText(b.cells![i] ?? '').width;
+      })) + size * 1.1);
+      const spare = (w - pad * 2 - needs.reduce((a, b) => a + b, 0)) / (needs.length || 1);
+      if (spare < 0 && size > 9) continue;
+      const starts = needs.map((_, i) => pad + needs.slice(0, i).reduce((a, b) => a + b + spare, 0));
       for (const b of blocks) {
         const s = size * (b.size ?? 1);
         const high = s * 1.42;
         y += (b.above ?? 0) * size;
         if (b.cells) {
-          const col = (w - pad * 2) / b.cells.length;
           n++;
-          b.cells.forEach((text, i) => items.push({ x: pad + col * i + s * 0.3, y: y + high * 0.6, w: 0, size: s, text, ink: b.head ? 'bold' : 'plain', n }));
+          b.cells.forEach((text, i) => items.push({ x: (starts[i] ?? pad) + s * 0.3, y: y + high * 0.6, w: (needs[i] ?? 0) - size * 1.1, size: s, text, ink: b.head ? 'bold' : 'plain', n }));
           items.push({ x: pad, y: y + high * 1.16, w: w - pad * 2, size: s, text: '', ink: 'soft', n, shape: 'rule' });
           y += high * 1.24;
           continue;

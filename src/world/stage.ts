@@ -151,7 +151,7 @@ export class Stage {
     this.soft.color.copy(mix('#dcefff', '#c3b2e0', e));
     this.soft.groundColor.copy(mix('#c9a983', '#b9846c', e));
     if (this.clouds) (this.clouds.material as MeshBasicMaterial).color.copy(mix('#fffaf0', '#ffc8ac', e));
-    this.toSun.copy(SUN).lerp(LOW_SUN, e).normalize();
+    this.toSun.copy(SUN).lerp(look.lowSun ? new Vector3(...look.lowSun).normalize() : LOW_SUN, e).normalize();
     this.sun.position.copy(this.sun.target.position).addScaledVector(this.toSun, 70);
     this.shadowsChanged();
   }

@@ -1,21 +1,34 @@
 /** The guide: speaks a line, shows it as subtitles, and remembers what was said. */
-import recordings from '../data/voice.json';
-import { type Speaker, speakerOf, voiceEn, type VoiceId } from '../text/voice-en.ts';
+import { pack, voice, type VoiceId } from '../text/lang.ts';
+import type { Spoken } from '../text/pack.ts';
+import { type Speaker, speakerOf } from '../text/speakers.ts';
 import type { Sound } from './sound.ts';
 
-interface Line {
-  text: string[];
-  /** When each sentence starts, in seconds. */
-  at: number[];
-  length: number;
-}
-const LINES = recordings as Record<string, Line>;
 /** How long to wait for a recording before going on with subtitles only. */
 const PATIENCE = 1.5;
+/** Whoever has heard this share of an aside knows what it is about. */
+const ENOUGH = 0.7;
+
+/** A line without a recording still has subtitles, as long as it takes to read them. */
+function silent(text: string[]): Spoken {
+  const long = text.map((t) => 0.8 + t.length * 0.06);
+  return { text, at: long.map((_, i) => long.slice(0, i).reduce((a, b) => a + b, 0)), length: long.reduce((a, b) => a + b, 0) };
+}
 
 interface Job {
   id: VoiceId;
   end: () => void;
+  /** Not part of a lesson: makes room as soon as the lesson goes on. */
+  aside?: boolean;
+}
+
+interface Running {
+  job: Job;
+  line: Spoken;
+  t: number;
+  /** When its recording began. Null without one. */
+  from: number | null;
+  stop: () => void;
 }
 
 export class Guide {
@@ -24,7 +37,7 @@ export class Guide {
   private readonly sound: Sound;
   private readonly show: (sentence: string | null, who?: Speaker) => void;
   private readonly queue: Job[] = [];
-  private current: { job: Job; line: Line; t: number; from: number | null; stop: () => void } | null = null;
+  private current: Running | null = null;
   private readonly loaded = new Map<VoiceId, Promise<AudioBuffer | null>>();
   private starting = false;
   /** Counts line starts, so that a late recording can tell that it is not wanted any more. */
@@ -32,6 +45,8 @@ export class Guide {
   private loading: Job | null = null;
   private quiet: (() => void)[] = [];
   private last: VoiceId[] = [];
+  /** Seconds since the last word. */
+  quietFor = 0;
   /** Everything said so far, by room, to read again. */
   readonly said = new Map<string, VoiceId[]>();
 
@@ -40,8 +55,13 @@ export class Guide {
     this.show = show;
   }
 
+  /** A lesson is going on. Asides do not count, nothing waits for them. */
   get talking(): boolean {
-    return this.current !== null || this.queue.length > 0 || this.starting;
+    return (this.current !== null && !this.current.job.aside) || this.queue.length > 0 || this.starting;
+  }
+  /** Somebody can be heard, no matter who. */
+  get busy(): boolean {
+    return this.talking || this.current !== null;
   }
 
   /** Whose voice can be heard right now. */
@@ -51,7 +71,7 @@ export class Guide {
 
   /** Fetch recordings early, so that the voice does not come late. */
   prepare(prefix: string): void {
-    for (const id of Object.keys(voiceEn) as VoiceId[]) if (id.startsWith(prefix)) void this.load(id);
+    for (const id of Object.keys(voice) as VoiceId[]) if (id.startsWith(prefix)) void this.load(id);
   }
   private load(id: VoiceId): Promise<AudioBuffer | null> {
     let p = this.loaded.get(id);
@@ -66,10 +86,24 @@ export class Guide {
 
   /** Say these lines after what is being said now. Resolves when they are over or skipped. */
   say(...ids: VoiceId[]): Promise<void> {
+    this.dismiss();
     this.last = ids;
     const all = Promise.all(ids.map((id) => new Promise<void>((end) => this.queue.push({ id, end }))));
     this.advance();
     return all.then(() => {});
+  }
+  /** Only if nobody speaks, and only until the lesson goes on. Tells whether it was heard. */
+  async aside(id: VoiceId): Promise<boolean> {
+    const { turn } = this;
+    const buffer = await this.recording(id);
+    if (this.busy || turn !== this.turn) return false;
+    let line: Running | undefined;
+    await new Promise<void>((end) => (line = this.begin({ id, end, aside: true }, buffer)));
+    return line!.t / line!.line.length > ENOUGH;
+  }
+  /** The player walks on, so the aside ends. */
+  dismiss(): void {
+    if (this.current?.job.aside) this.cut();
   }
   /** Something new happened: stop talking about the old thing. */
   now(...ids: VoiceId[]): Promise<void> {
@@ -100,6 +134,11 @@ export class Guide {
   }
   /** Skip the line that is being said. */
   skip(): void {
+    // Nobody wants to hear that again.
+    if (this.current) this.current.t = this.current.line.length;
+    this.cut();
+  }
+  private cut(): void {
     this.current?.stop();
     this.finishLine();
   }
@@ -113,16 +152,24 @@ export class Guide {
     if (!job) return;
     this.starting = true;
     this.loading = job;
-    const wait = this.speed > 1 ? Promise.resolve(null) : Promise.race([this.load(job.id), new Promise<null>((r) => setTimeout(r, PATIENCE * 1000, null))]);
     const turn = ++this.turn;
-    void wait.then((buffer) => {
+    void this.recording(job.id).then((buffer) => {
       // Hushed while the recording was still loading.
       if (turn !== this.turn) return;
       this.starting = false;
       this.loading = null;
-      const line = LINES[job.id]!;
-      this.current = { job, line, t: 0, from: buffer ? this.sound.now : null, stop: buffer ? this.sound.speak(buffer, speakerOf(job.id)) : () => {} };
+      this.begin(job, buffer);
     });
+  }
+  /** Null if it takes too long: then there are only subtitles. */
+  private recording(id: VoiceId): Promise<AudioBuffer | null> {
+    if (this.speed > 1) return Promise.resolve(null);
+    return Promise.race([this.load(id), new Promise<null>((r) => setTimeout(r, PATIENCE * 1000, null))]);
+  }
+  private begin(job: Job, buffer: AudioBuffer | null): Running {
+    const line = pack.recordings[job.id] ?? silent(voice[job.id]);
+    const stop = buffer ? this.sound.speak(buffer, speakerOf(job.id)) : () => {};
+    return (this.current = { job, line, t: 0, from: buffer ? this.sound.now : null, stop });
   }
   private finishLine(): void {
     const { current } = this;
@@ -136,6 +183,7 @@ export class Guide {
 
   update(dt: number): void {
     const c = this.current;
+    this.quietFor = this.busy ? 0 : this.quietFor + dt;
     if (!c) return;
     c.t = c.from === null ? c.t + dt * this.speed : this.sound.now - c.from;
     if (c.t >= c.line.length + 0.15) {

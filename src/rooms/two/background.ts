@@ -4,24 +4,20 @@ import { Card3, ROW } from '../../parts/cards.ts';
 import type { VillageLife } from '../../parts/village-life.ts';
 import { PLOTS } from '../../places/village.ts';
 import { type Fact, FACTS, INVITE, inviteId } from '../../data/requests.ts';
-import { text } from '../../text/en.ts';
+import { pack, text } from '../../text/lang.ts';
 import type { Game } from '../../world/game.ts';
 import type { Mark, Run } from '../../world/paper.ts';
-import { Place } from './place.ts';
+import { Place } from '../place.ts';
 
 const t = text.two.background;
 const FACT_IDS = Object.keys(FACTS) as Fact[];
 /** What the AI had to leave open, or got wrong because nobody had told it. */
-export const HOLES: readonly Mark[] = ['my birthday party', 'her birthday party', '[date]', '[time]', '[address]', '[name/number]', '[name/phone]', '[to be added]', 'Date:', 'Time:', 'Place:'].map((m) => [m, 'gap'] as const);
+export const HOLES: readonly Mark[] = pack.requests.marks.holes.map((m) => [m, 'gap'] as const);
 /** What can only come from the player. */
-export const KNOWN: Record<Fact, readonly string[]> = {
-  who: ['Grandma Rosa\'s 80th birthday', 'Rosa\'s 80th birthday', 'my grandmother', 'a wonderful woman'],
-  where: ['Saturday at 3 pm', 'under the big lime tree on the village square'],
-  why: ['For thirty years she drove our little village train', 'Rosa drove our little village train for thirty years', 'bring a memory of a ride with her', 'All aboard', 'our favourite driver'],
-};
+export const KNOWN = pack.requests.marks.known;
 export const marksFor = (facts: readonly Fact[]): Mark[] => [...facts.flatMap((f) => KNOWN[f]), ...HOLES];
 
-export class Background extends Place {
+export class Background extends Place<VillageLife> {
   readonly told = new Set<Fact>();
   readonly board: Board;
   private readonly cards: Record<Fact, Card3>;

@@ -70,9 +70,6 @@ export function arena(d: Decor, inside: (x: number, z: number) => boolean): { cr
   for (let x = W + 29; x < W + 128; x += 1.5) d.box(x, 0.02, RAILS, 0.5, 0.1, 2.8, '#8d6247');
   d.box(W + 86, -0.5, RAILS, 84, 0.9, 3.4, '#c98a4b');
 
-  const crew = d.finish([
-    { color: '#d0714f', tool: 'flag', way: [{ x: W + 7.5, z: 42.4, face: [...MACHINE], wait: Infinity, doing: 'stamp' }] },
-    { color: '#4a9c95', tool: 'flag', way: [{ x: W + 7.5, z: 54.6, face: [...MACHINE], wait: Infinity, doing: 'stamp' }] },
-  ]);
-  return { crew, crowd };
+  // Nobody but the crowd: the floor belongs to the player and the machine.
+  return { crew: d.finish([]), crowd };
 }

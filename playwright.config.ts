@@ -15,5 +15,11 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     launchOptions: { args: ['--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist'] },
   },
+  // Every lesson is played in every language. The name of a project is the language. What has nothing to
+  // do with language (the scenery, the steps) is tested once.
+  projects: [
+    { name: 'en', use: { locale: 'en-US' } },
+    { name: 'de', use: { locale: 'de-DE' }, testIgnore: ['**/world.spec.ts', '**/outdoors.spec.ts', '**/steps.spec.ts'] },
+  ],
   webServer: { command: 'npx vite build && npx vite preview --port 4173 --strictPort', url: 'http://localhost:4173/LearnAI/', reuseExistingServer: false },
 });

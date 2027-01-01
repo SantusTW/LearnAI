@@ -5,29 +5,31 @@ import { Chopper, END, pretty } from '../../src/ai/chopper.ts';
 import { choose, TinyModel } from '../../src/ai/model.ts';
 import { pack, unpackInto } from '../../src/ai/packed.ts';
 import { makeRng } from '../../src/ai/rng.ts';
-import { BOOK_IDS, textOf } from '../../src/data/books.ts';
+import { alphabet, BOOK_IDS, textOf } from '../../src/data/books.ts';
+import { lang } from '../../src/text/lang.ts';
+import { facts } from './facts.ts';
 
 describe('chopper', () => {
   const chopper = sharedChopper();
 
   it('glues chopped text back to the original', () => {
-    const texts = [textOf(BOOK_IDS), ' the strawberry was 7 years old!', " don't zzyzx, ok?", 'a  b'];
+    const texts = [textOf(BOOK_IDS), ...facts.odd];
     for (const t of texts) expect(chopper.glue(chopper.chop(t))).toBe(t);
   });
 
   it('keeps every word of the books in one piece and cuts unknown words', () => {
-    const words = new Set(textOf(BOOK_IDS).replaceAll(END, ' ').match(/ [a-z]+/g));
+    const words = new Set(textOf(BOOK_IDS).replaceAll(END, ' ').match(/ \p{L}+/gu));
     const cut = [...words].filter((w) => chopper.chop(w).length > 1);
     expect(cut).toEqual([]);
-    expect(chopper.chop(' strawberry').length).toBeGreaterThan(1);
+    expect(chopper.chop(facts.unknown).length).toBeGreaterThan(1);
   });
 
   it('learns the same pieces every time', () => {
-    expect(Chopper.learn(textOf(BOOK_IDS), 2000, 1).pieces).toEqual(chopper.pieces);
+    expect(Chopper.learn(alphabet(), textOf(BOOK_IDS), 2000, 1).pieces).toEqual(chopper.pieces);
   });
 
   it('writes capitals for reading', () => {
-    expect(pretty(' the cat sat. it slept!¶')).toBe('The cat sat. It slept!');
+    expect(pretty(facts.reading[0])).toBe(facts.reading[1]);
   });
 });
 
@@ -71,17 +73,16 @@ describe('model', () => {
     b.study(150);
     b.empty();
     expect(b.read).toEqual([]);
-    expect(b.next('the', 1)[0]!.chance).toBeLessThan(0.05);
+    expect(b.next(facts.article, 1)[0]!.chance).toBeLessThan(0.05);
   });
 });
 
 describe('ready-trained machine', () => {
   it('fits the current books and predicts sensibly', () => {
-    const file = readFileSync(new URL('../../public/trained.bin', import.meta.url));
+    const file = readFileSync(new URL(`../../public/trained-${lang}.bin`, import.meta.url));
     const b = new Brain(1);
     unpackInto(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength), b.model.weights);
-    expect(b.next('the cat sat on the', 1)[0]!.piece).toBe(' mat');
-    expect(b.next('the robot flew to the', 1)[0]!.piece).toBe(' moon');
+    for (const [start, piece] of facts.trained) expect(b.next(start, 1)[0]!.piece).toBe(piece);
   });
 
   it('survives packing', () => {
