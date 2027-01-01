@@ -1,0 +1,178 @@
+/** Camera, light, sky and drawing. */
+import {
+  AmbientLight, BackSide, BoxGeometry, Color, DirectionalLight, Fog, HemisphereLight, InstancedMesh, Matrix4, Mesh,
+  MeshBasicMaterial, PCFShadowMap, PerspectiveCamera, Scene, ShaderMaterial, SphereGeometry, Vector3, WebGLRenderer,
+} from 'three';
+import { makeRng } from '../ai/rng.ts';
+
+const HORIZON = '#f9e2c4';
+/** Between horizon and top, so that orange and blue do not mix to grey. */
+const HAZE = '#e3efe4';
+const ZENITH = '#62aecb';
+const MIST = '#e6e2d8';
+const HAZY = new Color(MIST);
+const NIGHT = new Color('#2a2233');
+const SUN = new Vector3(-0.45, 0.8, 0.42).normalize();
+const SHADOW_REACH = 34;
+
+/** How far the camera sees, normally and in thick fog. */
+const CLEAR = 400;
+const BLIND = 14;
+
+export class Stage {
+  readonly scene = new Scene();
+  readonly camera = new PerspectiveCamera(72, 1, 0.05, CLEAR);
+  readonly renderer: WebGLRenderer;
+  private readonly sun = new DirectionalLight('#fff0d6', 2.3);
+  private readonly sky: Mesh;
+  private readonly clouds: InstancedMesh;
+  private readonly soft = new HemisphereLight('#dcefff', '#c9a983', 1.5);
+  private readonly even = new AmbientLight('#fff', 0.25);
+  private readonly fog = new Fog(HORIZON, 60, 190);
+  /** How the current room wants it: thick fog and dusk, both from 0 to 1. */
+  private wanted = { mist: 0, dusk: 0 };
+  private mist = 0;
+  private dusk = 0;
+  private quality = Math.min(window.devicePixelRatio, 2);
+  private slow = 0;
+  private fast = 0;
+
+  constructor(canvas: HTMLCanvasElement) {
+    this.renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = PCFShadowMap;
+    this.renderer.shadowMap.autoUpdate = false;
+    this.scene.fog = this.fog;
+
+    this.scene.add(this.soft, this.even, this.sun, this.sun.target);
+    this.sun.castShadow = true;
+    this.sun.shadow.mapSize.set(2048, 2048);
+    this.sun.shadow.normalBias = 0.04;
+    this.sun.shadow.bias = -0.0004;
+    const cam = this.sun.shadow.camera;
+    cam.left = cam.bottom = -SHADOW_REACH;
+    cam.right = cam.top = SHADOW_REACH;
+    cam.near = 1;
+    cam.far = 140;
+
+    this.sky = new Mesh(
+      new SphereGeometry(300, 24, 16),
+      new ShaderMaterial({
+        side: BackSide,
+        depthWrite: false,
+        uniforms: { low: { value: new Color(HORIZON) }, middle: { value: new Color(HAZE) }, high: { value: new Color(ZENITH) }, haze: { value: new Color(MIST) }, mist: { value: 0 }, dusk: { value: 0 } },
+        vertexShader: 'varying float h; void main() { h = normalize(position).y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: 'uniform vec3 low; uniform vec3 middle; uniform vec3 high; uniform vec3 haze; uniform float mist; uniform float dusk; varying float h; void main() { vec3 day = mix(mix(low, middle, smoothstep(-0.02, 0.24, h)), high, smoothstep(0.12, 0.8, h)); vec3 night = mix(vec3(0.16, 0.12, 0.19), vec3(0.035, 0.05, 0.11), smoothstep(-0.02, 0.4, h)); gl_FragColor = vec4(mix(mix(day, night, dusk), haze, mist), 1.0); \n#include <colorspace_fragment>\n }',
+      }),
+    );
+    this.clouds = makeClouds();
+    this.scene.add(this.sky, this.clouds);
+    this.resize();
+    window.addEventListener('resize', () => this.resize());
+  }
+
+  private resize(): void {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    this.renderer.setPixelRatio(this.quality);
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+  }
+
+  setViewAngle(degrees: number): void {
+    this.camera.fov = degrees;
+    this.camera.updateProjectionMatrix();
+  }
+
+  /** Set anew with every frame, so it fades away in every other room. */
+  mood(mist: number, dusk: number): void {
+    this.wanted = { mist, dusk };
+  }
+  /** How thick the mist is right now, 0 to 1. */
+  get misty(): number {
+    return this.mist;
+  }
+  private fade(dt: number): void {
+    const near = Math.min(1, dt * 1.6);
+    this.mist += (this.wanted.mist - this.mist) * near;
+    this.dusk += (this.wanted.dusk - this.dusk) * near;
+    const m = this.mist < 0.004 ? 0 : this.mist;
+    const d = this.dusk < 0.004 ? 0 : this.dusk;
+    this.fog.near = 60 + (0.5 - 60) * m;
+    this.fog.far = 190 * (10 / 190) ** m;
+    this.fog.color.set(HORIZON).lerp(NIGHT, d).lerp(HAZY, m);
+    // Behind thick fog there is nothing to see, so nothing is drawn there.
+    const see = m > 0.97 ? BLIND : CLEAR;
+    this.renderer.setClearColor(this.fog.color);
+    if (see !== this.camera.far) {
+      this.camera.far = see;
+      this.camera.updateProjectionMatrix();
+    }
+    this.sun.intensity = 2.3 * (1 - 0.93 * d) * (1 - 0.6 * m);
+    this.soft.intensity = 1.5 * (1 - 0.62 * d);
+    this.even.intensity = 0.25 + 0.3 * m;
+    const { uniforms } = this.sky.material as ShaderMaterial;
+    uniforms.mist!.value = m;
+    uniforms.dusk!.value = d;
+    (this.clouds.material as MeshBasicMaterial).opacity = 0.8 * (1 - m) * (1 - 0.85 * d);
+  }
+
+  /** Something moved that throws a shadow. */
+  shadowsChanged(): void {
+    this.renderer.shadowMap.needsUpdate = true;
+  }
+
+  draw(dt: number): void {
+    this.fade(dt);
+    const eye = this.camera.position;
+    this.sky.position.copy(eye);
+    this.clouds.position.x = ((this.clouds.position.x + dt * 0.5 + 60) % 120) - 60;
+    // The shadow area follows the player in steps, so edges do not flicker.
+    const grid = 8;
+    const tx = Math.round(eye.x / grid) * grid;
+    const tz = Math.round(eye.z / grid) * grid;
+    if (this.sun.target.position.x !== tx || this.sun.target.position.z !== tz) {
+      this.sun.target.position.set(tx, 22, tz);
+      this.sun.position.copy(this.sun.target.position).addScaledVector(SUN, 70);
+      this.shadowsChanged();
+    }
+    this.renderer.render(this.scene, this.camera);
+    this.adapt(dt);
+  }
+
+  /** Draw fewer pixels on slow computers, more again when there is room. */
+  private adapt(dt: number): void {
+    if (dt > 0.25) return;
+    this.slow = dt > 1 / 45 ? this.slow + 1 : Math.max(0, this.slow - 1);
+    this.fast = dt < 1 / 57 ? this.fast + 1 : 0;
+    const best = Math.min(window.devicePixelRatio, 2);
+    if (this.slow > 40 && this.quality > 0.6) {
+      this.quality = Math.max(0.6, this.quality * 0.8);
+      this.slow = 0;
+      this.resize();
+    } else if (this.fast > 900 && this.quality < best) {
+      this.quality = Math.min(best, this.quality * 1.15);
+      this.fast = 0;
+      this.resize();
+    }
+  }
+}
+
+function makeClouds(): InstancedMesh {
+  const rng = makeRng(12);
+  const mesh = new InstancedMesh(new BoxGeometry(1, 1, 1), new MeshBasicMaterial({ color: '#fffaf0', fog: false, transparent: true, opacity: 0.8 }), 90);
+  const m = new Matrix4();
+  for (let i = 0; i < 30; i++) {
+    const x = rng() * 360 - 80;
+    const z = rng() * 340 - 120;
+    const y = 58 + rng() * 16;
+    for (let j = 0; j < 3; j++) {
+      m.makeScale(7 + rng() * 9, 2.4 + rng() * 1.6, 5 + rng() * 6);
+      m.setPosition(x + j * 5 + rng() * 4, y + rng() * 1.8, z + rng() * 5);
+      mesh.setMatrixAt(i * 3 + j, m);
+    }
+  }
+  mesh.frustumCulled = false;
+  return mesh;
+}

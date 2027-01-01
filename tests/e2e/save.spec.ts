@@ -1,0 +1,149 @@
+import { answer, enter, expect, goal, open, test } from './helpers.ts';
+
+test('progress is kept, shown in the menu and can be deleted', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!sessionStorage.getItem('once')) localStorage.setItem('learnai', JSON.stringify({ version: 2, done: ['welcome', 'nextWord'], settings: { angle: 90 } }));
+    sessionStorage.setItem('once', '1');
+  });
+  await open(page);
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(goal(page)).toContainText('never read anything');
+  expect(await page.evaluate(() => [window.learnai.stage.camera.fov, window.learnai.grid.solid(28, 25, 48), window.learnai.grid.solid(63, 25, 48), window.learnai.grid.solid(105, 25, 48)])).toEqual([90, true, true, false]);
+
+  await page.keyboard.press('KeyM');
+  await expect(page.locator('.menu .found summary').first()).toHaveText('It writes one piece at a time');
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: 'test-results/menu.png' });
+  const reset = page.locator('.menu .plain');
+  await reset.click();
+  await reset.click();
+  await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
+  expect(await page.evaluate(() => window.learnai.save.done)).toEqual([]);
+});
+
+test('broken saved data does not stop the game', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('learnai', '{oops'));
+  await open(page);
+  await enter(page, 'Next word');
+  await expect(goal(page)).toContainText('You are the AI');
+});
+
+test('the guide can be skipped, repeated, read, and subtitles switched off', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => { window.learnai.guide.speed = 1.001; });
+  await enter(page, 'Word city');
+  const caption = page.locator('.caption');
+  await expect(caption).toContainText('Every piece has a number now');
+  await page.keyboard.press('KeyX');
+  await expect(caption).not.toHaveClass(/show/);
+  await page.keyboard.press('KeyT');
+  await expect(caption).toContainText('Every piece has a number now');
+  await page.keyboard.press('KeyH');
+  await expect(page.locator('.note')).toContainText('So the machine gives every word a place');
+  await page.locator('.note button').click();
+  await page.mouse.move(640, 360);
+  await page.keyboard.press('KeyM');
+  await page.getByLabel('Subtitles').uncheck();
+  await page.getByRole('button', { name: 'Back to the world' }).click();
+  await page.waitForTimeout(200);
+  await expect(caption).not.toHaveClass(/show/);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('learnai')!).settings.captions)).toBe(false);
+});
+
+test('the guide really plays its recordings, in step with the subtitles', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => { window.learnai.guide.speed = 1; });
+  await enter(page, 'Word city');
+  // A start time from the sound clock means that a recording is playing.
+  await page.waitForFunction(() => window.learnai.guide.current?.from > 0, null, { timeout: 5000 });
+  const line = await page.evaluate(() => {
+    const c = window.learnai.guide.current;
+    return { second: c.line.at[1], text: c.line.text[1], from: c.from };
+  });
+  await expect(page.locator('.caption')).toHaveText(line.text, { timeout: 10_000 });
+  const heard = await page.evaluate((from) => window.learnai.sound.now - from, line.from);
+  expect(heard).toBeGreaterThan(line.second - 0.05);
+  expect(heard).toBeLessThan(line.second + 0.6);
+  // The menu pauses the voice, and it goes on afterwards.
+  await page.keyboard.press('KeyM');
+  await page.waitForTimeout(150);
+  const at = await page.evaluate(() => window.learnai.sound.now);
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => window.learnai.sound.now)).toBeCloseTo(at, 1);
+  await page.getByRole('button', { name: 'Back to the world' }).click();
+  await expect.poll(() => page.evaluate(() => window.learnai.sound.now)).toBeGreaterThan(at + 0.2);
+});
+
+test('a question comes back into view when the player turns away', async ({ page }) => {
+  await open(page);
+  await enter(page, 'Next word');
+  await page.evaluate(async () => {
+    const g = window.learnai;
+    const { askQuestion } = g.tools;
+    (window as any).asked = askQuestion(g, 'nextWord', g.tools.text.quiz.twice); // eslint-disable-line @typescript-eslint/no-explicit-any
+    await new Promise((r) => setTimeout(r, 200));
+    g.player.yaw += 2.6;
+  });
+  await page.waitForTimeout(1300);
+  const angle = await page.evaluate(() => {
+    const g = window.learnai;
+    const c = [...g.things].find((t) => t.name === 'answer 2').box.getCenter(g.player.at.clone()).sub(g.stage.camera.position);
+    return Math.abs(c.normalize().angleTo(g.player.direction(c.clone())));
+  });
+  expect(angle).toBeLessThan(0.35);
+  await answer(page, 2);
+});
+
+test('nobody can fall off or leave the islands', async ({ page }) => {
+  await open(page);
+  await enter(page, 'Next word');
+  // Run and jump against the edge in 12 directions.
+  const lowest = await page.evaluate(async () => {
+    const g = window.learnai;
+    let low = Infinity;
+    for (const room of g.rooms) for (let i = 0; i < 12; i++) {
+      g.player.put(room.spawn.x, room.spawn.y, room.spawn.z, (i * Math.PI) / 6);
+      for (let f = 0; f < 60 * 16; f++) g.player.update(1 / 60, { forward: 1, right: 0, jump: f % 40 === 0, run: true });
+      low = Math.min(low, g.player.at.y);
+    }
+    return low;
+  });
+  expect(lowest).toBeGreaterThanOrEqual(13);
+});
+
+test('every room can be reached on foot, once the bridges are open', async ({ page }) => {
+  await open(page);
+  const reached = () => page.evaluate(() => {
+    const g = window.learnai;
+    const { grid } = g;
+    // Somebody 2 blocks tall who can climb one block at a time.
+    const stand = (x: number, y: number, z: number) => grid.solid(x, y - 1, z) && !grid.solid(x, y, z) && !grid.solid(x, y + 1, z);
+    const { spawn } = g.rooms[0];
+    const queue = [[Math.floor(spawn.x), spawn.y, Math.floor(spawn.z)]];
+    const seen = new Set([queue[0]!.join()]);
+    for (const [x, y, z] of queue as [number, number, number][]) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) for (const up of [1, 0, -1, -2, -3]) {
+      if (up === 1 && grid.solid(x, y + 2, z)) continue;
+      const [i, j, k] = [x + a, y + up, z + b];
+      if (!stand(i, j, k)) continue;
+      const key = [i, j, k].join();
+      if (!seen.has(key)) {
+        seen.add(key);
+        queue.push([i, j, k]);
+      }
+      break;
+    }
+    return g.rooms.filter((r: { spawn: { x: number; y: number; z: number } }) => seen.has([Math.floor(r.spawn.x), r.spawn.y, Math.floor(r.spawn.z)].join())).map((r: { id: string }) => r.id);
+  });
+  expect(await reached()).toEqual(['welcome']);
+  await page.evaluate(() => window.learnai.rooms.forEach((r: { openWay?: (now: boolean) => void }) => r.openWay?.(true)));
+  await page.waitForTimeout(300);
+  expect(await reached()).toEqual(['welcome', 'nextWord', 'feed', 'hill', 'chopper', 'city', 'spots', 'shelf', 'trust', 'build', 'boss']);
+});
+
+test('phones get a clear message', async ({ browser }) => {
+  const c = await browser.newContext({ baseURL: 'http://localhost:4173/LearnAI/', hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
+  const p = await c.newPage();
+  await p.goto('./');
+  await expect(p.getByText('needs a keyboard and a mouse')).toBeVisible();
+  await c.close();
+});

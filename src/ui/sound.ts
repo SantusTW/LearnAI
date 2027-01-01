@@ -1,0 +1,282 @@
+/**
+ * Footsteps and voices are recordings, everything else is made here.
+ * The machine speaks with single recorded words that are played one by one.
+ */
+import stepTimes from '../data/steps.json';
+import type { Speaker } from '../text/voice-en.ts';
+import wordTimes from '../data/voice-words.json';
+
+export type Ground = 'grass' | 'path' | 'stone' | 'wood';
+/** Start and length of every recorded step, left and right foot in turn. */
+const STEPS = stepTimes as unknown as Record<Ground, [number, number][]>;
+const WORDS = wordTimes as unknown as Record<string, [number, number]>;
+
+export class Sound {
+  private ctx: BaseAudioContext | undefined;
+  private fx: GainNode | undefined;
+  private air: GainNode | undefined;
+  private robot: AudioNode | undefined;
+  private guide: GainNode | undefined;
+  private arena: AudioNode | undefined;
+  private noise: AudioBuffer | undefined;
+  private words: Promise<AudioBuffer | null> | undefined;
+  private levels = { sounds: 0.7, voice: 1 };
+  private steps: AudioBuffer | null = null;
+  private foot = 0;
+  private lastStep = [-1, -1];
+  private bird = 5;
+
+  /** A given context is only for tests. The game starts its own after the first click. */
+  constructor(given?: BaseAudioContext) {
+    if (given) this.build(given);
+  }
+
+  /** Browsers only allow sound after a click. */
+  wake(): void {
+    try {
+      if (!this.ctx) this.build(new AudioContext());
+      this.pause(false);
+    } catch {
+      // No sound device: the game works silently, with subtitles.
+    }
+  }
+  pause(on: boolean): void {
+    if (!(this.ctx instanceof AudioContext)) return;
+    void (on ? this.ctx.suspend() : this.ctx.resume());
+  }
+  setLevels(sounds: number, voice: number): void {
+    this.levels = { sounds, voice };
+    if (this.fx) this.fx.gain.value = sounds;
+    if (this.air) this.air.gain.value = sounds;
+    if (this.guide) this.guide.gain.value = voice;
+  }
+
+  private build(ctx: BaseAudioContext): void {
+    this.ctx = ctx;
+    const gain = (v: number, to: AudioNode) => {
+      const g = ctx.createGain();
+      g.gain.value = v;
+      g.connect(to);
+      return g;
+    };
+    // Keeps many sounds at once from distorting.
+    const limit = ctx.createDynamicsCompressor();
+    limit.threshold.value = -9;
+    limit.ratio.value = 8;
+    limit.connect(ctx.destination);
+    this.fx = gain(this.levels.sounds, limit);
+    this.air = gain(this.levels.sounds, limit);
+    this.guide = gain(this.levels.voice, limit);
+    // The Know-It-All stands in a big arena: more bass and an echo.
+    const bass = ctx.createBiquadFilter();
+    bass.type = 'lowshelf';
+    bass.frequency.value = 260;
+    bass.gain.value = 5;
+    const echo = ctx.createDelay(1);
+    echo.delayTime.value = 0.17;
+    const fading = gain(0.3, echo);
+    bass.connect(this.guide);
+    bass.connect(echo);
+    echo.connect(fading);
+    echo.connect(gain(0.22, this.guide));
+    this.arena = bass;
+
+    this.noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const d = this.noise.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+
+    // The machine's voice: a small speaker with a metallic buzz.
+    const band = ctx.createBiquadFilter();
+    band.type = 'bandpass';
+    band.frequency.value = 1300;
+    band.Q.value = 0.6;
+    const ring = gain(0.55, this.guide);
+    const buzz = ctx.createOscillator();
+    buzz.frequency.value = 62;
+    buzz.connect(gain(0.45, ring.gain as unknown as AudioNode));
+    buzz.start();
+    band.connect(ring);
+    this.robot = gain(1.5, band);
+    this.wind();
+    this.ready = this.fetch('sounds/steps').then((b) => void (this.steps = b));
+  }
+  /** Done when the footsteps are loaded. */
+  ready: Promise<void> = Promise.resolve();
+
+  // --- building blocks -------------------------------------------------------
+
+  private note(freq: number, at: number, length: number, loud: number, type: OscillatorType = 'triangle', to = freq): void {
+    if (!this.ctx || !this.fx) return;
+    const t = this.ctx.currentTime + at;
+    const osc = this.ctx.createOscillator();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    osc.frequency.exponentialRampToValueAtTime(to, t + length);
+    osc.connect(this.shape(t, length, loud));
+    osc.start(t);
+    osc.stop(t + length + 0.02);
+  }
+  private rustle(freq: number, at: number, length: number, loud: number, width = 0.8, kind: BiquadFilterType = 'bandpass'): void {
+    if (!this.ctx || !this.fx || !this.noise) return;
+    const t = this.ctx.currentTime + at;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noise;
+    const f = this.ctx.createBiquadFilter();
+    f.type = kind;
+    f.frequency.value = freq;
+    f.Q.value = width;
+    src.connect(f).connect(this.shape(t, length, loud));
+    src.start(t, Math.random() * 1.5, length + 0.02);
+  }
+  private shape(t: number, length: number, loud: number): GainNode {
+    const g = this.ctx!.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(loud, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    g.connect(this.fx!);
+    return g;
+  }
+
+  // --- moving around ---------------------------------------------------------
+
+  /** One recorded step. Never the same one twice in a row, and always a little different. */
+  step(ground: Ground, hard = 1, after = 0, pitch = 1): void {
+    if (!this.ctx || !this.fx || !this.steps) return;
+    this.foot ^= 1;
+    const all = STEPS[ground];
+    const free = all.map((_, i) => i).filter((i) => i % 2 === this.foot && i !== this.lastStep[this.foot]);
+    const i = free[Math.floor(Math.random() * free.length)]!;
+    this.lastStep[this.foot] = i;
+    const [start, length] = all[i]!;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.steps;
+    src.playbackRate.value = pitch * (0.95 + Math.random() * 0.1);
+    const g = this.ctx.createGain();
+    g.gain.value = 0.75 * hard * (0.85 + Math.random() * 0.3);
+    src.connect(g).connect(this.fx);
+    src.start(this.ctx.currentTime + after, start, length);
+  }
+  /** Pushing off with one foot. */
+  jump(ground: Ground): void { this.step(ground, 0.8, 0, 1.15); }
+  /** Both feet, one just after the other, heavier than a step. */
+  land(ground: Ground): void { this.step(ground, 1.4, 0, 0.86); this.step(ground, 1.1, 0.035, 0.9); }
+
+  // --- things ----------------------------------------------------------------
+
+  tap(): void { this.rustle(2200, 0, 0.04, 0.9, 1.2); this.note(340, 0, 0.1, 0.6, 'triangle', 230); }
+  button(): void { this.note(160, 0, 0.1, 0.7, 'square', 85); this.rustle(1500, 0, 0.05, 1.1, 1.2); this.note(520, 0.08, 0.14, 0.45, 'triangle', 570); }
+  lift(): void { this.rustle(2600, 0, 0.1, 0.9, 0.7); [392, 587].forEach((f, i) => this.note(f, 0.03 + i * 0.07, 0.2, 0.5, 'triangle', f * 1.04)); }
+  putBack(): void { [494, 330].forEach((f, i) => this.note(f, i * 0.07, 0.13, 0.28)); this.note(110, 0.1, 0.1, 0.4, 'sine', 65); }
+  swallow(): void { this.note(330, 0, 0.35, 0.4, 'sawtooth', 70); this.rustle(500, 0.12, 0.3, 0.45, 0.8); this.note(75, 0.36, 0.2, 0.55, 'sine', 45); }
+  plank(i: number): void { this.note(170 + i * 14, 0, 0.13, 0.5, 'triangle', 110 + i * 14); this.rustle(800, 0, 0.05, 0.25); }
+  /** A likelier word sounds higher. */
+  pillar(chance: number, i: number): void { this.note(196 + chance * 560, i * 0.07, 0.34, 0.5, 'triangle', 210 + chance * 620); }
+  knob(i: number): void { for (let n = 0; n < 5; n++) this.rustle(2800, i * 0.05 + n * 0.055, 0.028, 1.5, 1.6); }
+  tick(good: number): void { this.rustle(3000, 0, 0.02, 0.8, 1.4); this.note(260 + good * 520, 0, 0.06, 0.24, 'square'); }
+  no(): void { this.note(196, 0, 0.16, 0.42, 'square', 180); this.note(147, 0.15, 0.24, 0.42, 'square', 130); }
+  good(): void { [523, 659, 784].forEach((f, i) => this.note(f, i * 0.08, 0.32, 0.36)); }
+  win(): void { [392, 523, 659, 784, 1047].forEach((f, i) => this.note(f, i * 0.1, 0.5, 0.36)); }
+
+  // --- the test ----------------------------------------------------------------
+
+  /** A block flies through the air. */
+  toss(): void { this.rustle(700, 0, 0.3, 0.7, 0.7); this.rustle(1500, 0.08, 0.35, 0.45, 0.7); }
+  /** A shield breaks into pieces. */
+  shatter(): void {
+    this.note(90, 0, 0.35, 0.9, 'sine', 40);
+    this.rustle(1800, 0, 0.25, 1.3, 0.5);
+    for (let i = 0; i < 7; i++) this.note(1300 + Math.random() * 1900, 0.03 + i * 0.045, 0.16, 0.16, 'triangle');
+  }
+  /** Bounces off without doing anything. */
+  clang(): void { [310, 467, 733].forEach((f) => this.note(f, 0, 0.5, 0.22, 'triangle', f * 0.99)); this.rustle(2600, 0, 0.05, 0.9, 1.2); }
+  /** Something heavy lands. */
+  thump(): void { this.note(100, 0, 0.28, 0.9, 'sine', 42); this.rustle(420, 0, 0.18, 0.9, 0.6); }
+  /** A deep roll while something huge wakes up or falls. */
+  rumble(length = 1.6): void { this.rustle(85, 0, length, 3, 0.5, 'lowpass'); this.note(55, 0, length, 0.5, 'sine', 38); }
+
+  /** The blade comes down. */
+  chop(): void { this.rustle(3200, 0, 0.05, 1.5, 0.6); this.note(720, 0.012, 0.09, 0.3, 'triangle', 640); this.note(130, 0.02, 0.14, 0.9, 'sine', 60); }
+  /** A lamp is switched on. */
+  lamp(): void { this.rustle(3600, 0, 0.018, 1.1, 1.6); this.note(880, 0.03, 0.4, 0.16, 'sine', 890); }
+  /** One hop of the little robot. */
+  hop(size: number): void { this.note(420 - size * 180, 0, 0.12, 0.3, 'triangle', 560 - size * 200); this.rustle(700, 0.05, 0.06, 0.5); }
+
+  // --- the air ---------------------------------------------------------------
+
+  private wind(): void {
+    const ctx = this.ctx!;
+    const src = ctx.createBufferSource();
+    src.buffer = this.noise!;
+    src.loop = true;
+    const low = ctx.createBiquadFilter();
+    low.type = 'lowpass';
+    low.frequency.value = 330;
+    const g = ctx.createGain();
+    g.gain.value = 0.2;
+    const slow = ctx.createOscillator();
+    slow.frequency.value = 0.09;
+    const depth = ctx.createGain();
+    depth.gain.value = 0.09;
+    slow.connect(depth).connect(g.gain);
+    src.connect(low).connect(g).connect(this.air!);
+    src.start();
+    slow.start();
+  }
+  /** Now and then a bird. */
+  live(dt: number): void {
+    this.bird -= dt;
+    if (this.bird > 0) return;
+    this.bird = 7 + Math.random() * 12;
+    const f = 2100 + Math.random() * 900;
+    for (let i = 0, n = 2 + Math.floor(Math.random() * 3); i < n; i++) this.note(f, i * 0.16, 0.1, 0.12, 'sine', f * (i % 2 ? 0.82 : 1.25));
+  }
+
+  // --- voices ----------------------------------------------------------------
+
+  /** Loads a recording. Null if that is not possible, then subtitles have to do. */
+  record(name: string): Promise<AudioBuffer | null> {
+    return this.fetch('voice/' + name);
+  }
+  private async fetch(path: string): Promise<AudioBuffer | null> {
+    if (!this.ctx) return null;
+    try {
+      const res = await fetch(`${import.meta.env.BASE_URL}${path}.mp3`);
+      return res.ok ? await this.ctx.decodeAudioData(await res.arrayBuffer()) : null;
+    } catch {
+      return null;
+    }
+  }
+  get now(): number {
+    return this.ctx?.currentTime ?? 0;
+  }
+  /** Plays the guide or somebody else. Returns a way to stop it softly. */
+  speak(buffer: AudioBuffer, who: Speaker = 'guide'): () => void {
+    const ctx = this.ctx!;
+    const src = ctx.createBufferSource();
+    const g = ctx.createGain();
+    src.buffer = buffer;
+    src.connect(g).connect({ guide: this.guide!, boss: this.arena!, ai: this.robot! }[who]);
+    src.start();
+    return () => {
+      g.gain.setTargetAtTime(0, ctx.currentTime, 0.04);
+      src.stop(ctx.currentTime + 0.2);
+    };
+  }
+  /** The machine says one word. Returns how long that takes in seconds. */
+  async machineSays(word: string): Promise<number> {
+    const w = word.toLowerCase().replace(/[^a-z]/g, '');
+    const at = WORDS[w];
+    if (!this.ctx) return 0.3;
+    const all = await (this.words ??= this.record('words'));
+    if (!at || !all) {
+      // Pieces that are not words are only a beep.
+      if (w) this.note(150 + (w.charCodeAt(0) % 9) * 22, 0, 0.13, 0.2, 'square');
+      return 0.2;
+    }
+    const src = this.ctx.createBufferSource();
+    src.buffer = all;
+    src.connect(this.robot!);
+    src.start(0, Math.max(0, at[0] - 0.02), at[1] + 0.06);
+    return at[1];
+  }
+}
