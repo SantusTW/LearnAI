@@ -25,6 +25,9 @@ export interface Island {
   seed: number;
   /** Height of the unseen wall around the island, higher where the player can climb. */
   wall?: number;
+  /** What the low edge is made of, and what is below the floor: first two layers, then the rest. */
+  rim?: BlockName;
+  under?: readonly [BlockName, BlockName];
 }
 
 export function makeIsland(grid: Grid, i: Island): (x: number, z: number) => boolean {
@@ -42,11 +45,11 @@ export function makeIsland(grid: Grid, i: Island): (x: number, z: number) => boo
     const deep = Math.max(1, Math.round((1 - far(x, z)) * i.depth + bump * 2.4 + 1.5));
     const top = i.floor - 1;
     grid.set(x, top, z, i.ground);
-    for (let d = 1; d <= deep; d++) grid.set(x, top - d, z, d <= 2 ? 'soil' : 'rock');
+    for (let d = 1; d <= deep; d++) grid.set(x, top - d, z, (i.under ?? ['soil', 'rock'])[d <= 2 ? 0 : 1]);
     const edge = !inside(x + 1, z) || !inside(x - 1, z) || !inside(x, z + 1) || !inside(x, z - 1);
     if (edge) {
-      // A low hedge to see, and an unseen wall above it so nobody falls off.
-      grid.set(x, i.floor, z, 'hedge');
+      // A low hedge or railing to see, and an unseen wall above it so nobody falls off.
+      grid.set(x, i.floor, z, i.rim ?? 'hedge');
       for (let h = 1; h <= (i.wall ?? 4); h++) grid.set(x, i.floor + h, z, 'barrier');
     }
   }

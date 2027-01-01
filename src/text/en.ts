@@ -61,6 +61,7 @@ export const en = {
   welcome: {
     name: 'The entrance',
     sign: 'You are now very small. Ahead of you is an AI, the kind people chat with. Walk in.',
+    honest: 'Gears and robots are only decoration. Inside a real AI, there is nothing but numbers.',
     goal: 'Move the mouse to look around. Walk to the glowing plate with W A S D.',
     done: 'The bridge is open. Walk across.',
   },

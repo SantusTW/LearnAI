@@ -28,7 +28,7 @@ export class ChopperRoom extends Room {
   readonly from = W - 3;
   readonly to = W + 41;
   readonly spawn = { x: W + 5, y: FLOOR, z: Z, yaw: AHEAD, pitch: 0.05 };
-  protected readonly bridge = [W + 36, W + 45] as const;
+  readonly bridge = [W + 36, W + 45] as const;
   protected readonly lines = ['chop.', 'quiz.chop.'];
   protected readonly after = t.done;
   private readonly buttons: Buttons<'spell' | 'type'>;

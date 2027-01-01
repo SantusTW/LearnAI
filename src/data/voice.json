@@ -4,15 +4,19 @@
    "Hello! I am your guide.",
    "In front of you is an AI, the kind that people chat with.",
    "We will walk through it together, and I will show you how it works.",
+   "The gears and the little robots are only decoration.",
+   "Inside a real AI, there is nothing but numbers.",
    "Move the mouse to look around, and walk to the yellow plate."
   ],
   "at": [
    0,
    1.72,
    5.31,
-   8.83
+   8.83,
+   12.1,
+   15.52
   ],
-  "length": 12.29
+  "length": 18.99
  },
  "welcome.bridge": {
   "text": [

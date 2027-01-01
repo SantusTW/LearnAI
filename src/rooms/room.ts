@@ -1,4 +1,5 @@
 import type { VoiceId } from '../text/voice-en.ts';
+import type { Place } from '../ui/sound.ts';
 import type { Card } from '../ui/ui.ts';
 import type { Game, RoomLike } from '../world/game.ts';
 import { FLOOR, layBridge } from '../world/land.ts';
@@ -12,9 +13,10 @@ export abstract class Room implements RoomLike {
   abstract readonly to: number;
   abstract readonly spawn: RoomLike['spawn'];
   /** Where the next bridge starts and ends, if there is a next room. */
-  protected abstract readonly bridge: readonly [number, number] | null;
+  abstract readonly bridge: readonly [number, number] | null;
   /** Height the player walks on. */
-  protected readonly bridgeFloor: number = FLOOR;
+  readonly bridgeFloor: number = FLOOR;
+  readonly around: Place = 'hall';
   protected readonly game: Game;
   /** Beginnings of the recordings this room needs. */
   protected abstract readonly lines: readonly string[];

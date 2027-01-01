@@ -14,7 +14,7 @@ export class Welcome extends Room {
   readonly from = 0;
   readonly to = 27;
   readonly spawn = { x: 8, y: FLOOR, z: MID + 0.5, yaw: AHEAD };
-  protected readonly bridge = [22, 31] as const;
+  readonly bridge = [22, 31] as const;
   protected readonly after = text.welcome.done;
   private readonly plate = box(2.6, 0.12, 2.6, '#edc35a', 0.5);
 
@@ -28,11 +28,13 @@ export class Welcome extends Room {
     tree(grid, 15, FLOOR, 55, 'hedge', 3);
     grid.fill(15, FLOOR, 40, 15, FLOOR + 1, 45, 'cream');
     grid.fill(15, FLOOR + 2, 40, 15, FLOOR + 3, 45, 'cream');
-    const sign = new Sign(5.4, 2.9, text.welcome.sign, { max: 0.17 });
-    sign.rotation.y = -Math.PI / 2;
-    sign.position.set(14.98, FLOOR + 2.2, 43);
+    const sign = new Sign(5.4, 2.5, text.welcome.sign, { max: 0.19 });
+    const honest = new Sign(5.4, 0.9, text.welcome.honest, { max: 0.28, color: '#7c543b' });
+    sign.position.set(14.98, FLOOR + 2.6, 43);
+    honest.position.set(14.98, FLOOR + 0.75, 43);
+    sign.rotation.y = honest.rotation.y = -Math.PI / 2;
     this.plate.position.set(18, FLOOR + 0.06, MID + 0.5);
-    game.stage.scene.add(sign, this.plate);
+    game.stage.scene.add(sign, honest, this.plate);
   }
 
   protected override async lesson(): Promise<void> {

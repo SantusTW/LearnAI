@@ -45,8 +45,8 @@ export class City extends Room {
   readonly from = W - 3;
   readonly to = W + 103;
   readonly spawn = { x: W + 4.5, y: FLOOR, z: MID + 0.5, yaw: AHEAD, pitch: -0.2 };
-  protected readonly bridge = [W + 98, W + 109] as const;
-  protected override readonly bridgeFloor = GROUND;
+  readonly bridge = [W + 98, W + 109] as const;
+  override readonly bridgeFloor = GROUND;
   protected readonly after = t.done;
   private readonly signs = new Map<string, Sprite>();
   private readonly links = new Group();

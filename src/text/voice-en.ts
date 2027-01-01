@@ -3,7 +3,7 @@
  * After changing a line, run scripts/voice.ts so that the recording matches.
  */
 export const voiceEn = {
-  'welcome.hello': ['Hello! I am your guide.', 'In front of you is an AI, the kind that people chat with.', 'We will walk through it together, and I will show you how it works.', 'Move the mouse to look around, and walk to the yellow plate.'],
+  'welcome.hello': ['Hello! I am your guide.', 'In front of you is an AI, the kind that people chat with.', 'We will walk through it together, and I will show you how it works.', 'The gears and the little robots are only decoration.', 'Inside a real AI, there is nothing but numbers.', 'Move the mouse to look around, and walk to the yellow plate.'],
   'welcome.bridge': ['Good.', 'The bridge is open. Come with me.'],
 
   'word.intro': ['When you ask a chat AI something, the answer appears word by word.', 'That is because it really writes one word at a time.', 'Let us find out how that feels.', 'Today, you are the AI.'],

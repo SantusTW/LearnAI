@@ -38,7 +38,7 @@ export class Boss extends Room {
   readonly from = W - 5;
   readonly to = Infinity;
   readonly spawn = { x: W + 4.5, y: FLOOR, z: Z, yaw: AHEAD, pitch: 0.1 };
-  protected readonly bridge = null;
+  readonly bridge = null;
   protected readonly lines = ['boss.'];
   protected readonly after = t.done;
   /** What is being asked, also for the browser tests. */

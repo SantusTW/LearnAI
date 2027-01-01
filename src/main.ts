@@ -1,5 +1,6 @@
 import '@fontsource-variable/lexend/index.css';
 import './ui/style.css';
+import { Raycaster } from 'three';
 import { Boss } from './rooms/boss.ts';
 import { Build } from './rooms/build.ts';
 import { ChopperRoom } from './rooms/chopper.ts';
@@ -37,11 +38,12 @@ async function start(): Promise<void> {
     new Welcome(game), nextWord, new Feed(game), new Hill(game), new ChopperRoom(game), new City(game),
     new Spots(game), new ShelfRoom(game), new Trust(game), new Build(game), new Boss(game),
   );
+  game.hall.cables(game.rooms.flatMap((r) => (r.bridge ? [{ from: r.bridge[0], to: r.bridge[1], floor: r.bridgeFloor }] : [])));
   game.restore();
   game.title();
   game.start();
   // Handy in the browser console, and used by the browser tests.
-  Object.assign(window, { learnai: Object.assign(game, { tools: { askQuestion, text } }) });
+  Object.assign(window, { learnai: Object.assign(game, { tools: { askQuestion, text, Raycaster } }) });
   await game.brains.loadTrained();
   nextWord.loaded();
 }

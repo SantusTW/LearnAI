@@ -42,8 +42,8 @@ export class Build extends Room {
   readonly from = W - 3;
   readonly to = W + 51;
   readonly spawn = { x: W + 5, y: FLOOR, z: Z, yaw: AHEAD, pitch: 0.08 };
-  protected readonly bridge = [W + 46, W + 57] as const;
-  protected override readonly bridgeFloor = FLOOR;
+  readonly bridge = [W + 46, W + 57] as const;
+  override readonly bridgeFloor = FLOOR;
   protected readonly lines = ['build.'];
   protected readonly after = t.done;
   private readonly screen: Sign;

@@ -7,6 +7,8 @@ import type { Speaker } from '../text/voice-en.ts';
 import wordTimes from '../data/voice-words.json';
 
 export type Ground = 'grass' | 'path' | 'stone' | 'wood';
+/** Where the player is, for what can be heard in the background. */
+export type Place = 'hall' | 'library';
 /** Start and length of every recorded step, left and right foot in turn. */
 const STEPS = stepTimes as unknown as Record<Ground, [number, number][]>;
 const WORDS = wordTimes as unknown as Record<string, [number, number]>;
@@ -24,7 +26,7 @@ export class Sound {
   private steps: AudioBuffer | null = null;
   private foot = 0;
   private lastStep = [-1, -1];
-  private bird = 5;
+  private nextSmall = 5;
 
   /** A given context is only for tests. The game starts its own after the first click. */
   constructor(given?: BaseAudioContext) {
@@ -222,14 +224,24 @@ export class Sound {
     src.start();
     slow.start();
   }
-  /** Now and then a bird. */
-  live(dt: number): void {
-    this.bird -= dt;
-    if (this.bird > 0) return;
-    this.bird = 7 + Math.random() * 12;
-    const f = 2100 + Math.random() * 900;
-    for (let i = 0, n = 2 + Math.floor(Math.random() * 3); i < n; i++) this.note(f, i * 0.16, 0.1, 0.12, 'sine', f * (i % 2 ? 0.82 : 1.25));
+  /** Now and then something quiet that belongs to this place. Nothing while the guide speaks. */
+  live(dt: number, place: Place, hush: boolean): void {
+    this.nextSmall -= dt;
+    if (this.nextSmall > 0 || hush) return;
+    this.nextSmall = 4 + Math.random() * 7;
+    (place === 'library' ? [() => this.page(), () => this.page(), () => this.shelved()] : [() => this.gear(), () => this.chime()])
+      .sort(() => Math.random() - 0.5)[0]!();
   }
+  /** Somebody turns a page. */
+  private page(): void { this.rustle(3400, 0, 0.16, 0.16, 0.6); this.rustle(2300, 0.11, 0.22, 0.2, 0.6); }
+  /** A book is put back on a shelf. */
+  private shelved(): void { this.rustle(900, 0, 0.12, 0.14, 0.7); this.note(120, 0.1, 0.12, 0.13, 'sine', 80); }
+  /** A big gear far away: two heavy clicks. */
+  private gear(): void { for (const at of [0, 0.42]) { this.note(92, at, 0.3, 0.13, 'sine', 70); this.rustle(520, at, 0.09, 0.12, 0.8); } }
+  /** Light runs along the board far below. */
+  private chime(): void { const f = 660 + Math.random() * 300; [1, 1.5, 2].forEach((k, i) => this.note(f * k, i * 0.13, 0.5, 0.035, 'sine')); }
+  /** A little robot says hello. */
+  greet(): void { [620, 830, 740].forEach((f, i) => this.note(f, i * 0.09, 0.09, 0.12, 'triangle', f * 1.08)); }
 
   // --- voices ----------------------------------------------------------------
 

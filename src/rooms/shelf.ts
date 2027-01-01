@@ -39,8 +39,8 @@ export class ShelfRoom extends Room {
   readonly from = W - 3;
   readonly to = W + 41;
   readonly spawn = { x: W + 6, y: FLOOR, z: Z, yaw: AHEAD, pitch: 0.05 };
-  protected readonly bridge = [W + 36, W + 45] as const;
-  protected override readonly bridgeFloor = FLOOR;
+  readonly bridge = [W + 36, W + 45] as const;
+  override readonly bridgeFloor = FLOOR;
   protected readonly lines = ['shelf.', 'quiz.shelf.'];
   protected readonly after = t.done;
   private readonly shelf: Message[] = [];

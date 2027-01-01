@@ -38,8 +38,8 @@ export class Spots extends Room {
   readonly from = W - 5;
   readonly to = W + 39;
   readonly spawn = { x: W + 7, y: FLOOR, z: Z, yaw: AHEAD, pitch: 0.12 };
-  protected readonly bridge = [W + 34, W + 43] as const;
-  protected override readonly bridgeFloor = FLOOR;
+  readonly bridge = [W + 34, W + 43] as const;
+  override readonly bridgeFloor = FLOOR;
   protected readonly lines = ['spot.', 'quiz.spot.'];
   protected readonly after = t.done;
   private words: Word[] = [];

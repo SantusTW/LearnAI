@@ -35,8 +35,8 @@ export class Trust extends Room {
   readonly from = W - 3;
   readonly to = W + 43;
   readonly spawn = { x: W + 5, y: FLOOR, z: Z, yaw: AHEAD, pitch: 0.06 };
-  protected readonly bridge = [W + 38, W + 47] as const;
-  protected override readonly bridgeFloor = FLOOR;
+  readonly bridge = [W + 38, W + 47] as const;
+  override readonly bridgeFloor = FLOOR;
   protected readonly lines = ['trust.', 'quiz.trust.'];
   protected readonly after = t.done;
   private readonly screens = new Group();

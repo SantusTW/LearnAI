@@ -6,10 +6,12 @@ import { text } from '../text/en.ts';
 import type { VoiceId } from '../text/voice-en.ts';
 import { voiceEn } from '../text/voice-en.ts';
 import { Guide } from '../ui/guide.ts';
-import { type Ground, Sound } from '../ui/sound.ts';
+import { type Ground, type Place, Sound } from '../ui/sound.ts';
 import { type Card, Ui } from '../ui/ui.ts';
 import { blockId } from './blocks.ts';
 import { Grid } from './grid.ts';
+import { Hall } from './hall.ts';
+import { MACHINE } from './looks.ts';
 import { BlockMeshes } from './mesher.ts';
 import { Player } from './player.ts';
 import { Stage } from './stage.ts';
@@ -49,6 +51,11 @@ export interface RoomLike {
   readonly to: number;
   readonly spawn: { x: number; y: number; z: number; yaw: number; pitch?: number };
   readonly goal: { text: string; step: number; steps: number };
+  /** Decides what can be heard in the background. */
+  readonly around: Place;
+  /** The bridge to the next room, and the height of its floor. */
+  readonly bridge: readonly [number, number] | null;
+  readonly bridgeFloor: number;
   done: boolean;
   update(dt: number): void;
   /** The player walked in. */
@@ -71,8 +78,9 @@ const REACH = 7;
 /** Meters per footstep. */
 const STRIDE = 2.05;
 const GRASSY = new Set([blockId('grass'), blockId('soil'), blockId('hedge')]);
-const WOODEN = blockId('plank');
+const WOODEN = new Set([blockId('plank'), blockId('parquet'), blockId('walnut'), blockId('carpet')]);
 const SANDY = blockId('path');
+const SOFT = blockId('carpet');
 
 export class Game {
   readonly grid = new Grid(552, 50, 96);
@@ -91,6 +99,10 @@ export class Game {
   target: Thing | null = null;
   time = 0;
   mode: Mode = 'title';
+  /** What surrounds all rooms. */
+  readonly hall: Hall;
+  /** A setting of the computer, for people who get dizzy or distracted. */
+  readonly lessMovement = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /** Tests let animations and pauses run faster. */
   hurry = 1;
 
@@ -109,7 +121,8 @@ export class Game {
 
   constructor(canvas: HTMLCanvasElement, ui: HTMLElement) {
     this.canvas = canvas;
-    this.stage = new Stage(canvas);
+    this.stage = new Stage(canvas, MACHINE);
+    this.hall = new Hall(this.stage.scene, this.lessMovement);
     this.ui = new Ui(ui);
     this.guide = new Guide(this.sound, (s, who) => this.ui.caption(s, who === 'boss' ? text.boss.speaker : who === 'ai' ? text.ui.theAi : ''));
     this.blocks = new BlockMeshes(this.grid);
@@ -160,7 +173,7 @@ export class Game {
     if (this.mode === 'play') {
       this.walk(dt);
       this.guide.update(dt);
-      this.sound.live(dt);
+      this.sound.live(dt, this.room.around, this.guide.talking);
     }
     const room = this.room;
     if (this.mode === 'play' && room !== this.inRoom) {
@@ -184,6 +197,7 @@ export class Game {
       cam.rotation.set(this.player.pitch, this.player.yaw, 0, 'YXZ');
     }
     for (const f of this.everyFrame) f(dt);
+    this.hall.update(dt, this.stage.dim);
     cam.updateMatrixWorld();
     this.aim();
     if (this.blocks.update()) this.stage.shadowsChanged();
@@ -218,17 +232,20 @@ export class Game {
     const run = this.keys.has('ShiftLeft') || this.keys.has('ShiftRight');
     if (this.walked > STRIDE * (run ? 1.35 : 1)) {
       this.walked %= STRIDE;
-      this.sound.step(this.ground(), run ? 1.25 : 1);
+      this.sound.step(this.ground(), (run ? 1.25 : 1) * (this.soft ? 0.45 : 1), 0, this.soft ? 0.85 : 1);
     }
   }
   /** What the player walks on. At an edge, half a foot in the air, it stays what it was. */
   ground(): Ground {
     const { x, y, z } = this.player.at;
     const id = this.grid.get(Math.floor(x), Math.floor(y - 0.5), Math.floor(z));
-    if (id) this.under = id === WOODEN ? 'wood' : id === SANDY ? 'path' : GRASSY.has(id) ? 'grass' : 'stone';
+    if (id) this.soft = id === SOFT;
+    if (id) this.under = WOODEN.has(id) ? 'wood' : id === SANDY ? 'path' : GRASSY.has(id) ? 'grass' : 'stone';
     return this.under;
   }
   private under: Ground = 'grass';
+  /** On a carpet, steps are quieter and deeper. */
+  private soft = false;
 
   // --- looking and clicking ------------------------------------------------
 

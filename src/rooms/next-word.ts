@@ -28,7 +28,7 @@ export class NextWord extends Room {
   readonly from = 27;
   readonly to = 62;
   readonly spawn = { x: 36, y: FLOOR, z: MID + 0.5, yaw: AHEAD, pitch: 0.12 };
-  protected readonly bridge = [58, 67] as const;
+  readonly bridge = [58, 67] as const;
   protected readonly after = t.done;
   private readonly pillars: WordPillar[];
   private readonly board: Sign;

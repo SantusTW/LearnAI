@@ -32,7 +32,7 @@ export class Hill extends Room {
   readonly from = W - 4;
   readonly to = W + 52;
   readonly spawn = { x: W + 4.5, y: FLOOR, z: MID + 0.5, yaw: AHEAD, pitch: -0.1 };
-  protected readonly bridge = [E - 1, E + 8] as const;
+  readonly bridge = [E - 1, E + 8] as const;
   protected readonly lines = ['hill.', 'quiz.hill.'];
   protected readonly after = t.done;
   private readonly robot = new Group();
