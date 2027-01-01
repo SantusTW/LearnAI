@@ -1,4 +1,6 @@
 /** Progress and settings, kept in the player's own browser. */
+import { type Lang, LANGS } from './text/pack.ts';
+
 export interface Settings {
   mouse: number;
   angle: number;
@@ -14,6 +16,8 @@ export interface SaveData {
   settings: Settings;
   /** The chapter that was visited last. */
   chapter?: number;
+  /** Missing until the player has chosen one. Then the language of the browser counts. */
+  lang?: Lang;
 }
 
 const KEY = 'learnai';
@@ -35,6 +39,7 @@ export function readSave(raw: string | null): SaveData {
     version: 2,
     done: Array.isArray(data.done) ? data.done.filter((d) => typeof d === 'string') : [],
     ...(typeof data.chapter === 'number' && Number.isInteger(data.chapter) ? { chapter: data.chapter } : {}),
+    ...(LANGS.includes(data.lang as Lang) ? { lang: data.lang as Lang } : {}),
     settings: {
       mouse: clamp(s.mouse, 0.2, 3, DEFAULTS.mouse),
       angle: clamp(s.angle, 55, 100, DEFAULTS.angle),

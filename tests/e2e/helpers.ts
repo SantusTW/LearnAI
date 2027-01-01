@@ -1,13 +1,23 @@
 import { expect, type Page, test as base } from '@playwright/test';
+import { text, use } from '../../src/text/lang.ts';
+import type { Lang } from '../../src/text/pack.ts';
 
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 declare global {
   interface Window { learnai: Any; messages: string[]; lines: string[]; room: (id: string) => Any }
 }
 
+/** All texts in the language that is being tested. Only use them inside a test: before, they are not loaded yet. */
+export { lang, pack, text, voice } from '../../src/text/lang.ts';
+
 /** Fails a test on any error in the page, not only on failed checks. */
-export const test = base.extend<{ page: Page }>({
-  page: async ({ page }, use) => {
+export const test = base.extend<{ page: Page }, { words: void }>({
+  // Every lesson is played in every language, see playwright.config.ts.
+  words: [async ({}, go, info) => { // eslint-disable-line no-empty-pattern
+    await use(info.project.name as Lang);
+    await go();
+  }, { scope: 'worker', auto: true }],
+  page: async ({ page }, go) => {
     // Never remove this: without it the tests take over the real mouse.
     await page.addInitScript({ path: 'tests/e2e/fake-mouse-capture.js' });
     // A test that hangs should say so soon.
@@ -15,7 +25,7 @@ export const test = base.extend<{ page: Page }>({
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.stack ?? e.message));
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-    await use(page);
+    await go(page);
     expect(errors).toEqual([]);
   },
 });
@@ -51,11 +61,19 @@ export async function open(page: Page, chapter?: number): Promise<void> {
 
 /** Goes to a room the way a player does: through the menu. */
 export async function enter(page: Page, room: string): Promise<void> {
+  const names = text as unknown as Record<string, { name: string }>;
+  const two = text.two as unknown as Record<string, { name: string }>;
   await page.locator('button.main').click();
   await page.mouse.move(640, 360);
   await page.keyboard.press('KeyM');
-  await page.getByRole('button', { name: room }).click();
+  await page.getByRole('button', { name: (names[room] ?? two[room])!.name }).click();
   await page.mouse.move(640, 360);
+  // Coming from the button, the pretended mouse has turned the head. A captured mouse cannot do that.
+  await page.evaluate((room) => {
+    const g = window.learnai;
+    const { yaw, pitch = 0 } = g.rooms.find((r: Any) => r.id === room).spawn;
+    Object.assign(g.player, { yaw, pitch });
+  }, room);
 }
 
 export const goal = (page: Page) => page.locator('.goal p');

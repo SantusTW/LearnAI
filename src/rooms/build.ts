@@ -4,8 +4,7 @@ import { BOOK_IDS, type BookId } from '../data/books.ts';
 import { Inside, type Way } from '../parts/inside.ts';
 import { box, boxAt, makeBook } from '../parts/parts.ts';
 import { Buttons, throwFromHand } from '../parts/tools.ts';
-import { text } from '../text/en.ts';
-import type { VoiceId } from '../text/voice-en.ts';
+import { text, type VoiceId } from '../text/lang.ts';
 import type { Game } from '../world/game.ts';
 import { LOW, makeIsland, MID } from '../world/land.ts';
 import { workshop } from '../places/workshop.ts';
@@ -288,7 +287,7 @@ export class Build extends Room {
     if (held?.kind === 'part' && !this.put.has(place)) {
       if (held.id !== place) {
         game.sound.no();
-        game.ui.toast(t.wrong(held.name, t.clues[place].toLowerCase()), 7);
+        game.ui.toast(t.wrong(held.name, lower(t.clues[place])), 7);
         return;
       }
       this.put.add(place);
@@ -442,7 +441,7 @@ export class Build extends Room {
       const piece = look.text.slice(words.length).trim();
       words = look.text;
       // Punctuation belongs to the word before it.
-      if (/[a-z]/.test(piece)) added++;
+      if (/\p{L}/u.test(piece)) added++;
       const over = /[.!?]$/.test(words);
       show(over ? '' : ' …');
       const length = await game.sound.machineSays(piece);
@@ -456,3 +455,5 @@ export class Build extends Room {
   }
 }
 const big = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** Only the first letter: German nouns keep their capitals. */
+const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);

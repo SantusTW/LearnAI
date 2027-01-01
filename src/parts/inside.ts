@@ -1,7 +1,7 @@
 /** A window into the machine: everything that really happens while it writes one piece. */
 import { DataTexture, Group, LinearFilter, Mesh, MeshBasicMaterial, NearestFilter, PlaneGeometry, SRGBColorSpace, Vector3 } from 'three';
 import type { Look } from '../ai/brain.ts';
-import { text } from '../text/en.ts';
+import { num, text } from '../text/lang.ts';
 import type { Game } from '../world/game.ts';
 import { Sign } from '../world/signs.ts';
 import { box } from './parts.ts';
@@ -160,7 +160,7 @@ export class Inside {
       look.seen.forEach((s, i) => {
         const colors = plate(1.1, 1.1, paint(s.place, 4, [245, 235, 215], 2));
         colors.position.y = -0.72;
-        const some = new Sign(Math.max(2.1, tiles[i]!.w), 0.34, `${s.place.slice(0, 3).map((n) => n.toFixed(1).replace('-', '−')).join('  ')} …`, { color: '#fbf4e6', max: 0.8 }, 110);
+        const some = new Sign(Math.max(2.1, tiles[i]!.w), 0.34, `${s.place.slice(0, 3).map((n) => num(n, 1).replace('-', '−')).join('  ')} …`, { color: '#fbf4e6', max: 0.8 }, 110);
         some.rotation.y = -Math.PI / 2;
         some.position.y = -1.5;
         below(i, colors, some);

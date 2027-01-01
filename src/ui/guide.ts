@@ -1,15 +1,9 @@
 /** The guide: speaks a line, shows it as subtitles, and remembers what was said. */
-import recordings from '../data/voice.json';
-import { type Speaker, speakerOf, voiceEn, type VoiceId } from '../text/voice-en.ts';
+import { pack, voice, type VoiceId } from '../text/lang.ts';
+import type { Spoken } from '../text/pack.ts';
+import { type Speaker, speakerOf } from '../text/speakers.ts';
 import type { Sound } from './sound.ts';
 
-interface Line {
-  text: string[];
-  /** When each sentence starts, in seconds. */
-  at: number[];
-  length: number;
-}
-const LINES = recordings as Record<string, Line>;
 /** How long to wait for a recording before going on with subtitles only. */
 const PATIENCE = 1.5;
 
@@ -24,7 +18,7 @@ export class Guide {
   private readonly sound: Sound;
   private readonly show: (sentence: string | null, who?: Speaker) => void;
   private readonly queue: Job[] = [];
-  private current: { job: Job; line: Line; t: number; from: number | null; stop: () => void } | null = null;
+  private current: { job: Job; line: Spoken; t: number; from: number | null; stop: () => void } | null = null;
   private readonly loaded = new Map<VoiceId, Promise<AudioBuffer | null>>();
   private starting = false;
   /** Counts line starts, so that a late recording can tell that it is not wanted any more. */
@@ -51,7 +45,7 @@ export class Guide {
 
   /** Fetch recordings early, so that the voice does not come late. */
   prepare(prefix: string): void {
-    for (const id of Object.keys(voiceEn) as VoiceId[]) if (id.startsWith(prefix)) void this.load(id);
+    for (const id of Object.keys(voice) as VoiceId[]) if (id.startsWith(prefix)) void this.load(id);
   }
   private load(id: VoiceId): Promise<AudioBuffer | null> {
     let p = this.loaded.get(id);
@@ -120,7 +114,7 @@ export class Guide {
       if (turn !== this.turn) return;
       this.starting = false;
       this.loading = null;
-      const line = LINES[job.id]!;
+      const line = pack.recordings[job.id]!;
       this.current = { job, line, t: 0, from: buffer ? this.sound.now : null, stop: buffer ? this.sound.speak(buffer, speakerOf(job.id)) : () => {} };
     });
   }

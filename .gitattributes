@@ -1,4 +1,6 @@
 * text=auto eol=lf
 *.mp3 binary
+*.flac binary
+*.bin binary
 # Every byte counts here.
 public/pieces.txt -text

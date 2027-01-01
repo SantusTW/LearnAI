@@ -1,9 +1,7 @@
 import { BoxGeometry, CylinderGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial, type Sprite, Vector3 } from 'three';
-import data from '../data/wordcity.json';
 import { box, boxAt } from '../parts/parts.ts';
 import { askQuestion } from '../parts/quiz.ts';
-import { text } from '../text/en.ts';
-import type { VoiceId } from '../text/voice-en.ts';
+import { pack, text } from '../text/lang.ts';
 import type { BlockName } from '../world/blocks.ts';
 import type { Game } from '../world/game.ts';
 import { FLOOR, LOW, makeIsland, MID } from '../world/land.ts';
@@ -13,17 +11,12 @@ import { floatingSign, Sign } from '../world/signs.ts';
 import { AHEAD, Room } from './room.ts';
 
 const t = text.city;
-interface House {
-  w: string;
-  g: number;
-  x: number;
-  z: number;
-  near: string[];
-}
-const HOUSES = data.words as House[];
+const data = pack.city;
+const HOUSES = data.words;
+type House = (typeof HOUSES)[number];
 /** The words the player brings home, and what the guide says about each. */
-const STORIES: Record<string, VoiceId> = { puppy: 'city.puppy', violin: 'city.violin', queen: 'city.queen' };
-const LOST = (data.lost as unknown as { w: string; like: Record<string, number> }[]).filter((l) => l.w in STORIES);
+const { lost: STORIES, riddle: RIDDLE } = pack.props;
+const LOST = data.lost.filter((l) => l.w in STORIES);
 /** Well below the entrance, so the coloured districts can be seen from there. */
 const GROUND = LOW;
 /** West end of the island. */
@@ -130,7 +123,7 @@ export class City extends Room {
         solid: true,
         hint: () => (there && game.held?.id !== l.w ? t.lift(l.w) : null),
         use: () => {
-          game.take({ kind: 'word', id: l.w, name: `“${l.w}”`, object: cube, size: 0.22, putBack: () => { home(); if (!this.done) this.say = this.step === 1 ? t.take : t.left(this.homeless); } });
+          game.take({ kind: 'word', id: l.w, name: text.quote(l.w), object: cube, size: 0.22, putBack: () => { home(); if (!this.done) this.say = this.step === 1 ? t.take : t.left(this.homeless); } });
           this.tries = 0;
           this.searching = 0;
           if (this.done) return;
@@ -209,11 +202,11 @@ export class City extends Room {
     const near = h.near.filter((w) => this.stands(w)).slice(0, 3);
     this.connect(h, near);
     game.sound.tap();
-    if (h.w === 'apple' && this.riddle) void this.solve(near);
+    if (h.w === RIDDLE && this.riddle) void this.solve(near);
     else game.ui.toast(t.near(h.w, near));
   }
 
-  /** The apple is found. Explain, ask one question, done. */
+  /** The word with two meanings is found. Explain, ask one question, done. */
   private async solve(near: string[]): Promise<void> {
     this.riddle = false;
     this.beacon.visible = false;
@@ -225,7 +218,7 @@ export class City extends Room {
     this.game.finish(this);
     await this.tell('city.end');
   }
-  /** The player is looking for the apple. */
+  /** The player is looking for the word with two meanings. */
   private riddle = false;
 
   protected override async lesson(): Promise<void> {
@@ -298,7 +291,7 @@ export class City extends Room {
     }
     // After a while, or after three wrong tries, a light shows the way.
     const lost = this.lostInHand();
-    const wanted = lost?.w ?? (this.riddle ? 'apple' : null);
+    const wanted = lost?.w ?? (this.riddle ? RIDDLE : null);
     if (!wanted) {
       this.beacon.visible = false;
       return;

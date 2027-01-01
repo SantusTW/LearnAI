@@ -4,7 +4,7 @@ import { Card3, ROW } from '../../parts/cards.ts';
 import { PushButton } from '../../parts/parts.ts';
 import type { VillageLife } from '../../parts/village-life.ts';
 import { PLOTS } from '../../places/village.ts';
-import { text } from '../../text/en.ts';
+import { text } from '../../text/lang.ts';
 import type { Game } from '../../world/game.ts';
 import { type Block, line, Paper } from '../../world/paper.ts';
 import { Sign } from '../../world/signs.ts';

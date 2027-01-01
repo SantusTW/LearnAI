@@ -4,7 +4,7 @@ import { DOOR, makeTrain } from '../../parts/train.ts';
 import { boxAt } from '../../parts/parts.ts';
 import type { VillageLife } from '../../parts/village-life.ts';
 import { buildVillage } from '../../places/village.ts';
-import { text } from '../../text/en.ts';
+import { text } from '../../text/lang.ts';
 import { TRACK } from '../../world/countryside.ts';
 import type { Game, RoomLike } from '../../world/game.ts';
 import { LOW } from '../../world/land.ts';

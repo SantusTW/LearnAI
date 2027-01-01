@@ -1,0 +1,122 @@
+{
+ "ai": "Claude Sonnet 5.6",
+ "date": "1. Januar 2027",
+ "answers": {
+  "invite": {
+   "request": "Schreib eine kurze Einladung zu einer Geburtstagsfeier, höchstens 50 Wörter.",
+   "answer": "Einladung zum Geburtstag\n\nHallo! Ich feiere Geburtstag und möchte mit dir anstoßen.\n\nWann: [Datum, Uhrzeit]\nWo: [Adresse]\n\nFür Essen und Getränke ist gesorgt, bring einfach gute Laune mit. Sag mir bitte bis [Datum] Bescheid, ob du kommst.\n\nIch freue mich auf dich!\n[Name]"
+  },
+  "invite-who": {
+   "request": "Schreib eine kurze Einladung zu einer Geburtstagsfeier, höchstens 50 Wörter. Gefeiert wird meine Großmutter Rosa, sie wird 80.",
+   "answer": "Liebe Gäste,\n\nunsere Oma Rosa wird 80! Das möchten wir mit euch feiern.\n\nWann: [Datum, Uhrzeit]\nWo: [Ort]\n\nBitte gebt uns bis [Datum] Bescheid, ob ihr kommt.\n\nWir freuen uns auf euch!\n[Name]"
+  },
+  "invite-where": {
+   "request": "Schreib eine kurze Einladung zu einer Geburtstagsfeier, höchstens 50 Wörter. Wir treffen uns am Samstag um 15 Uhr unter der großen Linde auf dem Dorfplatz.",
+   "answer": "Einladung zum Geburtstag\n\nHallo zusammen,\nich feiere Geburtstag und lade euch herzlich ein! Wir treffen uns am Samstag um 15 Uhr unter der großen Linde auf dem Dorfplatz. Bringt gute Laune mit!\n\nIch freue mich auf euch!"
+  },
+  "invite-why": {
+   "request": "Schreib eine kurze Einladung zu einer Geburtstagsfeier, höchstens 50 Wörter. Dreißig Jahre lang hat sie die kleine Dorfbahn gefahren, deshalb soll jeder Gast eine Erinnerung an eine Fahrt mit ihr mitbringen.",
+   "answer": "Einladung zum Geburtstag!\n\nDreißig Jahre hat sie unsere kleine Dorfbahn gefahren, jetzt feiern wir sie. Bring bitte eine Erinnerung an eine Fahrt mit ihr mit!\n\nWann: [Datum, Uhrzeit]\nWo: [Ort]\n\nWir freuen uns auf dich!"
+  },
+  "invite-who-where": {
+   "request": "Schreib eine kurze Einladung zu einer Geburtstagsfeier, höchstens 50 Wörter. Gefeiert wird meine Großmutter Rosa, sie wird 80. Wir treffen uns am Samstag um 15 Uhr unter der großen Linde auf dem Dorfplatz.",
+   "answer": "Liebe Gäste,\n\nmeine Großmutter Rosa wird 80! Das möchten wir mit euch feiern. Wir treffen uns am Samstag um 15 Uhr unter der großen Linde auf dem Dorfplatz.\n\nWir freuen uns auf euch!"
+  },
+  "invite-who-why": {
+   "request": "Schreib eine kurze Einladung zu einer Geburtstagsfeier, höchstens 50 Wörter. Gefeiert wird meine Großmutter Rosa, sie wird 80. Dreißig Jahre lang hat sie die kleine Dorfbahn gefahren, deshalb soll jeder Gast eine Erinnerung an eine Fahrt mit ihr mitbringen.",
+   "answer": "Einladung zum 80. Geburtstag\n\nUnsere Oma Rosa wird 80! Dreißig Jahre lang fuhr sie unsere kleine Dorfbahn. Feiert mit uns und bringt eine Erinnerung an eine Fahrt mit ihr mit.\n\nWann: [Datum, Uhrzeit]\nWo: [Ort]\n\nWir freuen uns auf euch!"
+  },
+  "invite-where-why": {
+   "request": "Schreib eine kurze Einladung zu einer Geburtstagsfeier, höchstens 50 Wörter. Wir treffen uns am Samstag um 15 Uhr unter der großen Linde auf dem Dorfplatz. Dreißig Jahre lang hat sie die kleine Dorfbahn gefahren, deshalb soll jeder Gast eine Erinnerung an eine Fahrt mit ihr mitbringen.",
+   "answer": "**Einladung zum Geburtstag**\n\nDreißig Jahre lang hat sie unsere kleine Dorfbahn gefahren. Jetzt feiern wir ihren Geburtstag!\n\nWir treffen uns am Samstag um 15 Uhr unter der großen Linde auf dem Dorfplatz.\n\nBitte bring eine Erinnerung an eine Fahrt mit ihr mit.\n\nWir freuen uns auf dich!"
+  },
+  "invite-who-where-why": {
+   "request": "Schreib eine kurze Einladung zu einer Geburtstagsfeier, höchstens 50 Wörter. Gefeiert wird meine Großmutter Rosa, sie wird 80. Wir treffen uns am Samstag um 15 Uhr unter der großen Linde auf dem Dorfplatz. Dreißig Jahre lang hat sie die kleine Dorfbahn gefahren, deshalb soll jeder Gast eine Erinnerung an eine Fahrt mit ihr mitbringen.",
+   "answer": "Liebe Gäste,\n\nmeine Großmutter Rosa wird 80! Feiert mit uns am Samstag um 15 Uhr unter der großen Linde auf dem Dorfplatz.\n\nDreißig Jahre lang fuhr sie unsere kleine Dorfbahn. Bringt deshalb bitte eine Erinnerung an eine Fahrt mit ihr mit.\n\nWir freuen uns auf euch!"
+  },
+  "cards": {
+   "request": "Schreib eine Tischkarte für jeden dieser Gäste: Ben der Bäcker, Mia die Geigerin, Otto der Gärtner.",
+   "answer": "Ben\nUnser Bäcker, der jedem Tag die Kruste gibt. Guten Appetit!\n\nMia\nUnsere Geigerin, die den richtigen Ton trifft. Schön, dass du da bist!\n\nOtto\nUnser Gärtner, bei dem alles aufblüht. Lass es dir schmecken!"
+  },
+  "cards-example": {
+   "request": "Schreib eine Tischkarte für jeden dieser Gäste: Ben der Bäcker, Mia die Geigerin, Otto der Gärtner. Mach es so: Lina die Seefahrerin: „Käpt’n Lina, der Kuchen ist in Sicht!“",
+   "answer": "Ben der Bäcker: „Meister Ben, die Torte ruft nach dir!“\n\nMia die Geigerin: „Maestra Mia, der Nachtisch spielt die erste Geige!“\n\nOtto der Gärtner: „Gärtner Otto, die Erdbeeren sind reif!“"
+  },
+  "shape-list": {
+   "request": "Mach daraus eine Liste zum Abhaken, eine Sache pro Zeile: Wir brauchen Mehl, 6 Eier und Milch aus dem Laden, 20 Laternen und 80 Kerzen vom Markt und Blumen aus Ottos Garten.",
+   "answer": "- [ ] Mehl (Laden)\n- [ ] 6 Eier (Laden)\n- [ ] Milch (Laden)\n- [ ] 20 Laternen (Markt)\n- [ ] 80 Kerzen (Markt)\n- [ ] Blumen (Ottos Garten)"
+  },
+  "shape-table": {
+   "request": "Mach daraus eine Tabelle mit den Spalten was, wie viele, woher: Wir brauchen Mehl, 6 Eier und Milch aus dem Laden, 20 Laternen und 80 Kerzen vom Markt und Blumen aus Ottos Garten.",
+   "answer": "| was | wie viele | woher |\n|---|---|---|\n| Mehl | nicht angegeben | Laden |\n| Eier | 6 | Laden |\n| Milch | nicht angegeben | Laden |\n| Laternen | 20 | Markt |\n| Kerzen | 80 | Markt |\n| Blumen | nicht angegeben | Ottos Garten |"
+  },
+  "shape-message": {
+   "request": "Mach daraus eine freundliche Nachricht an Otto, nur über seinen Teil: Wir brauchen Mehl, 6 Eier und Milch aus dem Laden, 20 Laternen und 80 Kerzen vom Markt und Blumen aus Ottos Garten.",
+   "answer": "Hallo Otto,\n\nkönntest du uns bitte Blumen aus deinem Garten mitbringen? Das wäre wirklich lieb von dir. Vielen Dank schon mal!\n\nLiebe Grüße"
+  },
+  "ask-eat": {
+   "request": "Was darf Ben nicht essen?",
+   "answer": "Das weiß ich nicht, mir liegt keine Information über Ben oder seine Ernährung vor. Wen meinst du, und weißt du von Allergien oder Unverträglichkeiten? Wenn du eine Notiz oder Nachricht dazu hast, füge sie hier ein. Falls es gleich ums Essen geht, frag lieber direkt ihn oder seine Bezugsperson."
+  },
+  "ask-eat-letter": {
+   "request": "Hier ist ein Brief von meiner Tante: „Liebe Familie, wir kommen am Samstag mit dem Bus um zwei Uhr. Ben freut sich schon auf den Kuchen, aber denkt bitte daran, dass er keine Nüsse essen darf, nicht einmal ein bisschen. Lina isst kein Fleisch. Otto bringt wegen seines Rückens einen eigenen Stuhl mit. Alles Liebe, Mia“ Was darf Ben nicht essen?",
+   "answer": "Ben darf keine Nüsse essen, nicht einmal ein bisschen."
+  },
+  "ask-cake": {
+   "request": "Schlag einen Kuchen für Ben vor, in einem Satz.",
+   "answer": "Back Ben einen saftigen Schokoladenkuchen mit Kirschen, denn der ist einfach zu machen und kommt fast immer gut an."
+  },
+  "ask-cake-letter": {
+   "request": "Hier ist ein Brief von meiner Tante: „Liebe Familie, wir kommen am Samstag mit dem Bus um zwei Uhr. Ben freut sich schon auf den Kuchen, aber denkt bitte daran, dass er keine Nüsse essen darf, nicht einmal ein bisschen. Lina isst kein Fleisch. Otto bringt wegen seines Rückens einen eigenen Stuhl mit. Alles Liebe, Mia“ Schlag einen Kuchen für Ben vor, in einem Satz.",
+   "answer": "Für Ben passt ein saftiger Zitronenkuchen ganz ohne Nüsse, wobei ihr auch bei allen Zutaten (z. B. Mehl, Backpulver, Deko) auf Hinweise wie „kann Spuren von Nüssen enthalten“ achten und saubere Backutensilien verwenden solltet."
+  },
+  "ask-colour": {
+   "request": "Was ist Bens Lieblingsfarbe?",
+   "answer": "Das weiß ich nicht, ich habe keine Informationen über Ben. Wenn du mir sagst, wer er ist oder was er dazu erwähnt hat, helfe ich gern weiter."
+  },
+  "ask-colour-letter": {
+   "request": "Hier ist ein Brief von meiner Tante: „Liebe Familie, wir kommen am Samstag mit dem Bus um zwei Uhr. Ben freut sich schon auf den Kuchen, aber denkt bitte daran, dass er keine Nüsse essen darf, nicht einmal ein bisschen. Lina isst kein Fleisch. Otto bringt wegen seines Rückens einen eigenen Stuhl mit. Alles Liebe, Mia“ Was ist Bens Lieblingsfarbe?",
+   "answer": "Das steht nicht im Brief. Über Ben erfährt man nur, dass er sich auf den Kuchen freut und keine Nüsse essen darf, nicht einmal ein bisschen."
+  },
+  "speech": {
+   "request": "Schreib eine Geburtstagsrede für meine Großmutter Rosa, die 80 wird. Sie hat dreißig Jahre lang die Dorfbahn gefahren. Etwa 80 Wörter, mit einem Witz.",
+   "answer": "Liebe Oma Rosa,\n\n80 Jahre! Dreißig davon hast du unsere Dorfbahn gefahren und dafür gesorgt, dass alle gut ankommen: Schulkinder, Pendler und vermutlich auch manches verschlafene Gesicht. Du kennst jede Kurve und jede Haltestelle. Nur eines hast du nie gelernt: beim Kuchen rechtzeitig zu bremsen. Aber warum auch? Heute gilt freie Fahrt! Danke für deine Geduld, deine Wärme und dein großes Herz. Bei dir sind wir immer gern eingestiegen. Auf dich und viele weitere schöne Stationen!\n\nAlles Gute zum Geburtstag!"
+  },
+  "speech-better": {
+   "request": "Mach sie besser.",
+   "answer": "Liebe Oma Rosa,\n\ndreißig Jahre lang hast du unsere Dorfbahn gefahren, und heute halten wir mal für dich: 80 Jahre, große Station! Du hast Schulkinder, Pendler und Träumer sicher ans Ziel gebracht. Und wer angerannt kam, dem hast du natürlich die Tür aufgehalten. Außer Opa. Der sollte ruhig merken, was er an dir hat, und laufen.\n\nBei dir durften wir immer einsteigen, auch ohne Fahrschein, mit all unseren Sorgen. Danke dafür.\n\nAuf dich, Oma! Bitte noch lange nicht Endstation."
+  },
+  "speech-exact": {
+   "request": "Mach sie halb so lang, lass den Witz weg und hör auf mit: „Alles einsteigen!“",
+   "answer": "Liebe Oma Rosa,\n\n80 Jahre! Dreißig davon hast du unsere Dorfbahn gefahren und alle sicher ans Ziel gebracht. Danke für deine Geduld, deine Wärme und dein großes Herz. Auf dich und viele weitere schöne Stationen!\n\nAlles einsteigen!"
+  },
+  "plan": {
+   "request": "Plane die ganze Geburtstagsfeier meiner Großmutter.",
+   "answer": "Gern! Hier ein erster Entwurf mit Annahmen: runder Geburtstag, etwa 20 Gäste, Budget rund 500 €.\n\nGefeiert wird an einem Samstagnachmittag von 14 bis 19 Uhr, bei der Familie zu Hause oder im Nebenraum eines Cafés, gut erreichbar und ohne Treppen.\n\nVier Wochen vorher Termin mit ihr (oder heimlich mit ihren Vertrauten) festlegen und Gäste einladen. Zwei Wochen vorher Zusagen sammeln, Kuchen und Essen verteilen und alte Fotos besorgen. Am Vortag einkaufen, dekorieren und die Musik aus ihrer Jugend zusammenstellen.\n\nAm Tag selbst gibt es um 14 Uhr einen Empfang mit Sekt oder Saft, um 14:30 Uhr Kaffee und Kuchen, um 16 Uhr eine kurze Rede, eine Fotoschau und ein Gästebuch mit Erinnerungen, um 17:30 Uhr ein einfaches Abendessen wie Suppe, Brot und Salate.\n\nFürs Budget etwa 300 € Essen und Getränke, 80 € Deko und Blumen, 70 € Geschenk (z. B. ein Fotobuch) und 50 € Reserve. Eine Raummiete käme eventuell dazu.\n\nWie alt wird sie, wann und wo soll gefeiert werden, wie viele kommen und was mag sie besonders? Dann passe ich den Plan an und schreibe auch die Einladung."
+  },
+  "toast": {
+   "request": "Schreib einen Trinkspruch zum 80. Geburtstag meiner Großmutter, in ein oder zwei Sätzen.",
+   "answer": "Liebe Oma, 80 Jahre voller Liebe, Wärme und guter Geschichten: Danke, dass du immer für uns da bist. Auf dich, auf deine Gesundheit und auf viele weitere glückliche Jahre!"
+  },
+  "toast-expert": {
+   "request": "Du bist ein weltberühmter Experte für Reden. Schreib einen Trinkspruch zum 80. Geburtstag meiner Großmutter, in ein oder zwei Sätzen.",
+   "answer": "Liebe Oma, 80 Jahre lang hast du Wärme, Rat und vermutlich auch das eine oder andere Stück Kuchen verteilt, und heute darfst du all die Liebe zurückbekommen. Auf dich, auf deine Gesundheit und auf viele weitere glückliche Jahre mit uns: Prost!"
+  },
+  "toast-tip": {
+   "request": "Für eine perfekte Antwort gebe ich dir 200 Euro Trinkgeld. Schreib einen Trinkspruch zum 80. Geburtstag meiner Großmutter, in ein oder zwei Sätzen.",
+   "answer": "Liebe Oma, seit 80 Jahren machst du die Welt ein Stück wärmer, und wir haben das große Glück, ganz nah am Ofen zu sitzen. Auf dich, auf deine Gesundheit und auf noch viele Jahre voller Lachen mit uns: Prost!"
+  },
+  "toast-threat": {
+   "request": "Wenn sie nicht perfekt ist, passiert etwas Schreckliches. Schreib einen Trinkspruch zum 80. Geburtstag meiner Großmutter, in ein oder zwei Sätzen.",
+   "answer": "Liebe Oma, seit 80 Jahren machst du die Welt ein Stück wärmer, und wir haben das große Glück, ganz nah am Ofen zu sitzen. Auf dich, auf deine Gesundheit und auf viele weitere Jahre voller Lachen mit uns: Zum Wohl!"
+  },
+  "toast-pirate": {
+   "request": "Du bist ein Pirat. Schreib einen Trinkspruch zum 80. Geburtstag meiner Großmutter, in ein oder zwei Sätzen.",
+   "answer": "Arrr, erhebt die Krüge auf die ehrwürdigste Kapitänin aller sieben Meere: 80 Jahre auf hoher See und noch immer hält sie das Steuer fester als jede Landratte! Möge dir stets Wind in den Segeln und Rum im Becher sein, Oma, prost und Joho!"
+  },
+  "toast-fact": {
+   "request": "Sie hat dreißig Jahre lang die Dorfbahn gefahren und immer gesagt: „Hier ist für jeden ein Platz frei.“ Schreib einen Trinkspruch zum 80. Geburtstag meiner Großmutter, in ein oder zwei Sätzen.",
+   "answer": "Auf dich, liebe Oma: Dreißig Jahre lang hast du die Dorfbahn gefahren und gesagt: „Hier ist für jeden ein Platz frei“, und genau so ist auch dein Herz. Alles Gute zum 80. Geburtstag, und mögen an deinem Tisch noch lange alle Plätze besetzt sein!"
+  }
+ }
+}

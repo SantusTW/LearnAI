@@ -2,7 +2,7 @@
 import type { Known } from '../data/expert-words.ts';
 import type { SaveData, Settings } from '../save.ts';
 import { COFFEE_CODE } from '../parts/coffee.ts';
-import { text } from '../text/en.ts';
+import { type Lang, lang, LANGS, LANGUAGES, text } from '../text/lang.ts';
 
 type Child = Node | string;
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', ...children: Child[]): HTMLElementTagNameMap[K] {
@@ -38,6 +38,7 @@ export interface TitleInfo {
   stops: { id: number; address: string | null; done: boolean }[];
   words: Known;
   onStart: () => void;
+  onLang: (l: Lang) => void;
 }
 export interface MenuInfo {
   words: Known;
@@ -47,6 +48,7 @@ export interface MenuInfo {
   cards: Card[];
   save: SaveData;
   onSettings: (s: Settings) => void;
+  onLang: (l: Lang) => void;
   onReset: () => void;
   onClose: () => void;
 }
@@ -237,7 +239,7 @@ export class Ui {
     }
     const map = el('nav', 'map', stops, el('p', '', t.words(info.words.known.length, info.words.of)));
     map.setAttribute('aria-label', t.map);
-    this.show(el('div', 'layer title', el('div', 'intro', el('h1', '', t.name), el('p', 'line', t.lines[info.chapter - 1] ?? t.lines[0]!), el('p', 'chapter', t.chapter(info.chapter, text.chapters[info.chapter - 1]!)), start, keys), el('div', 'foot', map, coffee())));
+    this.show(el('div', 'layer title', el('div', 'intro', el('h1', '', t.name), el('p', 'line', t.lines[info.chapter - 1] ?? t.lines[0]!), el('p', 'chapter', t.chapter(info.chapter, text.chapters[info.chapter - 1]!)), start, keys), languages(info.onLang), el('div', 'foot', map, coffee())));
   }
 
   message(what: string): void {
@@ -272,7 +274,7 @@ export class Ui {
     const words = el('dl', 'words');
     for (const w of info.words.known) words.append(el('div', '', el('dt', '', w.word), el('dd', '', w.plain)));
     const why = el('div', 'found');
-    for (const r of info.why) why.append(el('details', '', el('summary', '', `“${r.says}”`), el('p', '', r.why, ' ', el('b', '', u.tip), ` ${r.try}`)));
+    for (const r of info.why) why.append(el('details', '', el('summary', '', text.quote(r.says)), el('p', '', r.why, ' ', el('b', '', u.tip), ` ${r.try}`)));
     const toMap = button(u.map, 'plain', info.onMap);
 
     const s = { ...info.save.settings };
@@ -310,11 +312,24 @@ export class Ui {
         el('h3', '', u.found), found,
         el('h3', '', `${u.words} (${info.words.known.length}/${info.words.of})`), info.words.known.length ? words : el('p', 'quiet', u.noWords),
         el('h3', '', u.why), info.why.length ? why : el('p', 'quiet', u.noWhy),
-        el('h3', '', u.settings), el('div', 'settings', slider(u.mouse, 'mouse', 0.2, 3, 0.1), slider(u.angle, 'angle', 55, 100, 1), slider(u.volume, 'volume', 0, 1, 0.05), slider(u.voice, 'voice', 0, 1, 0.05), el('label', '', el('span', '', u.captions), captions)),
+        el('h3', '', u.settings), el('div', 'settings', el('div', 'row', el('span', '', u.language), languages(info.onLang)), slider(u.mouse, 'mouse', 0.2, 3, 0.1), slider(u.angle, 'angle', 55, 100, 1), slider(u.volume, 'volume', 0, 1, 0.05), slider(u.voice, 'voice', 0, 1, 0.05), el('label', '', el('span', '', u.captions), captions)),
         el('div', 'ends', toMap, reset, credits))),
       resume,
     );
   }
+}
+
+/** One button for each language, in its own words. */
+function languages(choose: (l: Lang) => void): HTMLElement {
+  const row = el('div', 'langs', ...LANGS.map((l) => {
+    const b = button(LANGUAGES[l], l === lang ? 'on' : '', () => l !== lang && choose(l));
+    b.lang = l;
+    b.setAttribute('aria-pressed', String(l === lang));
+    return b;
+  }));
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', text.ui.language);
+  return row;
 }
 
 /** For people who want to say thank you: a link, and the same as a code for the phone. */

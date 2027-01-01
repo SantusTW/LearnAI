@@ -3,10 +3,8 @@ import type { Scenery, World } from '../worlds/world.ts';
 import { Box3, BoxGeometry, EdgesGeometry, Group, LineBasicMaterial, LineSegments, type Object3D, Sprite, Vector3 } from 'three';
 import { BrainClient } from '../ai/client.ts';
 import { loadSave, store } from '../save.ts';
-import { text } from '../text/en.ts';
+import { type Lang, text, voice, type VoiceId } from '../text/lang.ts';
 import { reasonsKnown, wordsKnown } from '../data/expert-words.ts';
-import type { VoiceId } from '../text/voice-en.ts';
-import { voiceEn } from '../text/voice-en.ts';
 import { addressOf, CHAPTERS, type Chapter } from '../chapters.ts';
 import { Guide } from '../ui/guide.ts';
 import { type Ground, type Place, Sound } from '../ui/sound.ts';
@@ -400,7 +398,17 @@ export class Game {
         this.goTo(begun ? next : this.rooms[0]!);
         this.play();
       },
+      onLang: (l) => this.speak(l),
     });
+  }
+  /** Another language is another set of words, voices and books, so the page starts again. */
+  private speak(l: Lang): void {
+    this.save.lang = l;
+    store(this.save);
+    const here = new URL(location.href);
+    here.searchParams.delete('lang');
+    if (here.href === location.href) location.reload();
+    else location.replace(here);
   }
   /** The train has arrived: the next world is another page. */
   travel(chapter: number): void {
@@ -452,6 +460,7 @@ export class Game {
         store(this.save);
         this.applySettings();
       },
+      onLang: (l) => this.speak(l),
       onReset: () => {
         this.save.done = [];
         store(this.save);
@@ -463,7 +472,7 @@ export class Game {
 
   /** What the guide said in this room, to read in peace. */
   readAgain(): void {
-    const lines = (this.guide.said.get(this.room.id) ?? []).map((id) => voiceEn[id].join(' '));
+    const lines = (this.guide.said.get(this.room.id) ?? []).map((id) => voice[id].join(' '));
     this.layer(() => this.ui.note(this.room.name, lines.length ? lines : [text.ui.nothingSaid], () => this.play()));
   }
 

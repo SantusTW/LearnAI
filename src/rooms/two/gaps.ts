@@ -5,7 +5,7 @@ import { box } from '../../parts/parts.ts';
 import { discard } from '../../parts/tools.ts';
 import type { VillageLife } from '../../parts/village-life.ts';
 import { PLOTS } from '../../places/village.ts';
-import { text } from '../../text/en.ts';
+import { text } from '../../text/lang.ts';
 import type { Game } from '../../world/game.ts';
 import { type Block, line, Paper, type Run } from '../../world/paper.ts';
 import { Sign } from '../../world/signs.ts';

@@ -1,6 +1,6 @@
 /** A little coffee stand with a code to scan, for people who want to say thank you. */
 import { Group, LinearMipmapLinearFilter, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace, TextureLoader } from 'three';
-import { text } from '../text/en.ts';
+import { text } from '../text/lang.ts';
 import type { Game, Thing } from '../world/game.ts';
 import { Sign } from '../world/signs.ts';
 import { box, boxAt } from './parts.ts';

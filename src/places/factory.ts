@@ -1,6 +1,6 @@
 /** The chopper cuts words into pieces with numbers. Around it is a factory that sends these pieces on. */
 import { Mesh, MeshLambertMaterial, BoxGeometry, Group } from 'three';
-import { PARCELS } from '../data/river.ts';
+import { pack } from '../text/lang.ts';
 import { Swarm } from '../world/boxes.ts';
 import type { Decor } from '../world/decor.ts';
 import { Letters, TURN } from '../world/letters.ts';
@@ -22,7 +22,8 @@ export function factory(d: Decor): Crew {
   const loop = n * GAP;
   const crates = new Swarm(Array.from({ length: n * 2 }, (_, i) => WOOD[i % 3]!));
   const bands = new Swarm(Array.from({ length: n * 2 }, () => '#8a6236'));
-  const labels = new Letters(Array.from({ length: n * 2 }, (_, i) => PARCELS[i % PARCELS.length]!).flatMap(([text, id]) => [text, String(id)]));
+  const { parcels } = pack.props;
+  const labels = new Letters(Array.from({ length: n * 2 }, (_, i) => parcels[i % parcels.length]!).flatMap(([text, id]) => [text, String(id)]));
   const slats = new Swarm(Array.from({ length: 62 }, () => '#566372'));
   d.add(crates.mesh, bands.mesh, labels.mesh, slats.mesh);
   for (const [z, face] of [[29.5, 1], [67.5, -1]] as const) {

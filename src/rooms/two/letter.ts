@@ -6,19 +6,15 @@ import { box } from '../../parts/parts.ts';
 import type { VillageLife } from '../../parts/village-life.ts';
 import { PLOTS } from '../../places/village.ts';
 import { type Ask, LETTER, QUESTIONS } from '../../data/requests.ts';
-import { text } from '../../text/en.ts';
+import { pack, text } from '../../text/lang.ts';
 import type { Game, Thing } from '../../world/game.ts';
-import { line, type Mark, runsOf } from '../../world/paper.ts';
+import { line, runsOf } from '../../world/paper.ts';
 import { Place } from './place.ts';
 
 const t = text.two.letter;
-export const MARKS: Record<string, readonly Mark[]> = {
-  'ask-eat': ['I don\'t know'], 'ask-eat-letter': ['any nuts, not even a little'],
-  'ask-cake': [['chocolate fudge cake', 'gap']], 'ask-cake-letter': ['nut-free', 'checking every ingredient label'],
-  'ask-colour-letter': ['The letter doesn\'t say'],
-};
-/** The sentences in the letter that the answers come from. */
-const SOURCE: Partial<Record<Ask, string>> = { eat: 'he must not eat any nuts, not even a little', cake: 'he must not eat any nuts, not even a little' };
+export const MARKS = pack.requests.marks.answers;
+/** The sentence in the letter that the answers come from. */
+const SOURCE: Partial<Record<Ask, string>> = { eat: pack.requests.marks.source, cake: pack.requests.marks.source };
 
 export class Letter extends Place {
   readonly board: Board;

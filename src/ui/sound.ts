@@ -3,15 +3,14 @@
  * The machine speaks with single recorded words that are played one by one.
  */
 import stepTimes from '../data/steps.json';
-import type { Speaker } from '../text/voice-en.ts';
-import wordTimes from '../data/voice-words.json';
+import { lang, pack } from '../text/lang.ts';
+import type { Speaker } from '../text/speakers.ts';
 
 export type Ground = 'grass' | 'path' | 'stone' | 'wood';
 /** Where the player is, for what can be heard in the background. */
 export type Place = 'hall' | 'print' | 'library' | 'hill' | 'factory' | 'city' | 'theatre' | 'store' | 'lab' | 'workshop' | 'arena' | 'train' | 'village';
 /** Start and length of every recorded step, left and right foot in turn. */
 const STEPS = stepTimes as unknown as Record<Ground, [number, number][]>;
-const WORDS = wordTimes as unknown as Record<string, [number, number]>;
 
 export class Sound {
   private ctx: BaseAudioContext | undefined;
@@ -294,7 +293,7 @@ export class Sound {
 
   /** Loads a recording. Null if that is not possible, then subtitles have to do. */
   record(name: string): Promise<AudioBuffer | null> {
-    return this.fetch('voice/' + name);
+    return this.fetch(`voice/${lang}/${name}`);
   }
   private async fetch(path: string): Promise<AudioBuffer | null> {
     if (!this.ctx) return null;
@@ -323,8 +322,8 @@ export class Sound {
   }
   /** The machine says one word. Returns how long that takes in seconds. */
   async machineSays(word: string): Promise<number> {
-    const w = word.toLowerCase().replace(/[^a-z]/g, '');
-    const at = WORDS[w];
+    const w = word.toLowerCase().replace(/[^\p{L}]/gu, '');
+    const at = pack.words[w];
     if (!this.ctx) return 0.3;
     const all = await (this.words ??= this.record('words'));
     if (!at || !all) {

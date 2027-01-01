@@ -1,23 +1,23 @@
-import { answer, clickThing, doneRooms, enter, expect, goal, isDone, look, message, open, spoken, test } from './helpers.ts';
+import { answer, clickThing, doneRooms, enter, expect, goal, isDone, look, message, open, spoken, test, text } from './helpers.ts';
 
 const RIGHT: Record<string, string> = { party: 'use', mail: 'use', report: 'check', train: 'check', medicine: 'not', password: 'not' };
 
 test('the whole lesson: a guess, the book, six jobs', async ({ page }) => {
   await open(page);
-  await enter(page, 'Trust or check?');
+  await enter(page, 'trust');
   await page.waitForTimeout(300);
   await page.screenshot({ path: 'test-results/trust-start.png' });
   await clickThing(page, 'answer blood', 8);
-  await message(page, 'Are you sure?');
-  await expect(goal(page)).toContainText('Take the book');
+  await message(page, text.trust.wrongGut);
+  await expect(goal(page)).toContainText(text.trust.look);
   await clickThing(page, 'book', 3);
   await clickThing(page, 'answer blood', 6);
-  await message(page, 'carries oxygen with copper');
+  await message(page, text.trust.pages.blood);
   await clickThing(page, 'answer age', 6);
-  await message(page, 'Not thirty!');
+  await message(page, text.trust.pages.age);
   await page.waitForTimeout(500);
   await look(page, 'trust-stamps', [410, 15, 48.5], [421, 18, 48.5]);
-  await expect(goal(page)).toContainText('jobs left');
+  await expect(goal(page)).toContainText(text.trust.left(6).trim());
   await page.waitForTimeout(400);
 
   let first = true;
@@ -44,5 +44,5 @@ test('the whole lesson: a guess, the book, six jobs', async ({ page }) => {
   await page.keyboard.down('KeyW');
   await page.waitForFunction(() => window.learnai.player.at.x > 446);
   await page.keyboard.up('KeyW');
-  await expect(page.locator('.goal h2')).toHaveText('Build your AI');
+  await expect(page.locator('.goal h2')).toHaveText(text.build.name);
 });

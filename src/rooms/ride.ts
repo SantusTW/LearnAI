@@ -5,12 +5,11 @@
 import { BackSide, BoxGeometry, Color, Group, Mesh, MeshBasicMaterial, MeshLambertMaterial } from 'three';
 import { makeRng } from '../ai/rng.ts';
 import { CHAPTERS } from '../chapters.ts';
-import { isKnown, partsOf, TALK, wordsKnown } from '../data/expert-words.ts';
+import { isKnown, partsOf, wordsKnown } from '../data/expert-words.ts';
 import { box, boxAt } from '../parts/parts.ts';
 import { Figure, makePip, type Part } from '../parts/pip.ts';
 import { askQuestion } from '../parts/quiz.ts';
-import { text } from '../text/en.ts';
-import type { VoiceId } from '../text/voice-en.ts';
+import { pack, text, type VoiceId } from '../text/lang.ts';
 import type { Card } from '../ui/ui.ts';
 import { Swarm } from '../world/boxes.ts';
 import type { Game, Thing } from '../world/game.ts';
@@ -217,7 +216,7 @@ export class Ride extends Room {
     const { known, of } = wordsKnown(done);
     const blocks: Block[] = [{ runs: [{ text: t.count(known.length, of), ink: 'gold' }], size: 0.9 }];
     for (let i = from; i <= to; i++) {
-      const l = TALK[i - 1]!;
+      const l = pack.expert.talk[i - 1]!;
       const runs: Run[] = partsOf(l.text).map((p) => ({ text: p.text, ink: p.word ? (isKnown(p.word, done) ? 'gold' : 'noise') : now === i ? 'bold' : 'plain' }));
       blocks.push({ runs: [{ text: `${t.who[l.who]}: `, ink: 'soft' }, ...runs], above: 0.45 });
     }

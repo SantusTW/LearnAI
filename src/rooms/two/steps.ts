@@ -7,7 +7,7 @@ import { discard } from '../../parts/tools.ts';
 import type { VillageLife } from '../../parts/village-life.ts';
 import { PLOTS } from '../../places/village.ts';
 import { type Change, CHANGES, SPEECH, WHOLE_PLAN } from '../../data/requests.ts';
-import { text } from '../../text/en.ts';
+import { pack, text } from '../../text/lang.ts';
 import type { Game } from '../../world/game.ts';
 import { line, type Mark } from '../../world/paper.ts';
 import { Sign } from '../../world/signs.ts';
@@ -15,12 +15,8 @@ import { Place } from './place.ts';
 
 const t = text.two.steps;
 /** What nobody had told the AI. */
-export const GUESSED: readonly Mark[] = ['at home', 'about 20 guests', '1–4 pm', '$250–400', 'a warm main dish', 'the weekend nearest her birthday'].map((m) => [m, 'gap'] as const);
-export const JOKES: Partial<Record<string, readonly Mark[]>> = {
-  speech: [['Naturally, the cake is running late.', 'gap']],
-  'speech-better': [['Please try not to tell us how to drive.', 'gap']],
-  'speech-exact': ['All aboard!'],
-};
+export const GUESSED: readonly Mark[] = pack.requests.marks.guessed.map((m) => [m, 'gap'] as const);
+export const JOKES = pack.requests.marks.jokes;
 const TOWER = [7.6, -7.4] as const;
 const BLOCK = 1.05;
 const COLORS = ['#4a9c95', '#edc35a', '#6c86b8', '#d0714f', '#a583b5'];

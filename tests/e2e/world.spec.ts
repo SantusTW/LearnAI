@@ -186,7 +186,7 @@ test('nobody can climb out over the furniture', async ({ page }) => {
 
 test('robots go about their work and wave when somebody comes close', async ({ page }) => {
   await open(page);
-  await enter(page, 'Feed it');
+  await enter(page, 'feed');
   const places = () => page.evaluate(() => window.room('feed').crew.workers.map((w: { at: { x: number; y: number; z: number } }) => ({ ...w.at })));
   const before = await places();
   await page.waitForTimeout(6000);
@@ -203,7 +203,7 @@ test('robots go about their work and wave when somebody comes close', async ({ p
 test('gears, words and robots stand still for people who want less movement', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page);
-  await enter(page, 'Feed it');
+  await enter(page, 'feed');
   const all = () => page.evaluate(() => {
     const g = window.learnai;
     const moving = [...g.stage.scene.children, ...g.land.children].filter((o: { isInstancedMesh?: boolean }) => o.isInstancedMesh).map((o: { instanceMatrix: { array: Float32Array } }) => [...o.instanceMatrix.array].reduce((a, b) => a + b, 0));

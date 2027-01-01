@@ -1,16 +1,18 @@
 /** Ties chopper, books and model together. Runs in the training thread and in tests. */
-import { BOOK_IDS, textOf, type BookId } from '../data/books.ts';
-import { Chopper, END_ID, pretty } from './chopper.ts';
+import { alphabet, BOOK_IDS, textOf, type BookId } from '../data/books.ts';
+import { type Alphabet, Chopper, END_ID, pretty } from './chopper.ts';
 import { choose, DEFAULT_SHAPE, Lessons, temper, TinyModel } from './model.ts';
 import { makeRng, type Rng } from './rng.ts';
 
 export const BATCH = 32;
 export const LEARN_RATE = 0.006;
 
-let shared: Chopper | undefined;
-/** The one chopper everybody uses. It learned its pieces from all books. */
+const shared = new Map<Alphabet, Chopper>();
+/** The one chopper everybody uses. It learned its pieces from all books of this language. */
 export function sharedChopper(): Chopper {
-  return (shared ??= Chopper.learn(textOf(BOOK_IDS), 2000, 1));
+  const a = alphabet();
+  if (!shared.has(a)) shared.set(a, Chopper.learn(a, textOf(BOOK_IDS), 2000, 1));
+  return shared.get(a)!;
 }
 
 export const KNOBS = 8;
@@ -164,9 +166,10 @@ export class Brain {
 }
 
 /** Whole words of the books, the only ones the machine may guess in slow motion. */
-let wordIds: Set<number> | undefined;
+const wordIds = new WeakMap<Chopper, Set<number>>();
 function realWords(chopper: Chopper): Set<number> {
-  return (wordIds ??= new Set((textOf(BOOK_IDS).match(/ [a-z]+/g) ?? []).map((w) => chopper.idOf(w)!)));
+  if (!wordIds.has(chopper)) wordIds.set(chopper, new Set((textOf(BOOK_IDS).match(/ \p{L}+/gu) ?? []).map((w) => chopper.idOf(w)!)));
+  return wordIds.get(chopper)!;
 }
 
 /** In the books every word follows a space, so a prompt has to start with one too. */

@@ -3,7 +3,7 @@ import { KNOBS } from '../ai/brain.ts';
 import { BOOK_IDS, linesOf, storiesOf, type BookId } from '../data/books.ts';
 import { box, boxAt, makeBook, PushButton } from '../parts/parts.ts';
 import { askQuestion } from '../parts/quiz.ts';
-import { text } from '../text/en.ts';
+import { num, text } from '../text/lang.ts';
 import { library } from '../places/library.ts';
 import type { Place } from '../ui/sound.ts';
 import { Decor } from '../world/decor.ts';
@@ -410,4 +410,4 @@ export class Feed extends Room {
 /** Which of the three predictions comes true. */
 const MADE_UP = 2;
 const upper = (s: string) => s[0]!.toUpperCase() + s.slice(1);
-const tiny = (chance: number) => (chance * 100).toFixed(2) + '%';
+const tiny = (chance: number) => `${num(chance * 100, 2)}${text.percent}`;

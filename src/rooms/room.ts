@@ -1,4 +1,4 @@
-import type { VoiceId } from '../text/voice-en.ts';
+import type { VoiceId } from '../text/lang.ts';
 import type { Place } from '../ui/sound.ts';
 import type { Card } from '../ui/ui.ts';
 import type { Game, RoomLike } from '../world/game.ts';

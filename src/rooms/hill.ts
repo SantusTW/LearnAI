@@ -3,8 +3,7 @@ import { Group, Mesh, MeshBasicMaterial, PlaneGeometry, type Sprite, Vector3 } f
 import { box } from '../parts/parts.ts';
 import { askQuestion } from '../parts/quiz.ts';
 import { Buttons } from '../parts/tools.ts';
-import { text } from '../text/en.ts';
-import type { VoiceId } from '../text/voice-en.ts';
+import { text, type VoiceId } from '../text/lang.ts';
 import type { Game } from '../world/game.ts';
 import { BOTTOM, E, heightAt, mistakesAt, type Size, SIZES, type Spot, START, stepDown, VALLEY, W, WRONG, Z0, Z1 } from '../data/valley.ts';
 import { FLOOR, makeIsland, MID, tree } from '../world/land.ts';

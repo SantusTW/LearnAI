@@ -58,6 +58,8 @@ As in chapter 2, nothing is invented where a real recording is possible:
 
 - The player must always have something to do. Watching for longer than about ten seconds is too long.
 - Turning back time has to work in every place in the same way, with the same button.
+- Every text, every spoken line and every recorded run in English **and** German, from the first sample on.
+  The German runs are recorded in German, not translated.
 - It has to look different from the village: water, morning mist, cranes, gulls, ships that come and go.
 
 ## Sources

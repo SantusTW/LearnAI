@@ -1,7 +1,6 @@
 /** What holds the village together: Pip shows the way, the party grows, and the day goes by. */
 import type { Place } from '../rooms/two/place.ts';
-import { text } from '../text/en.ts';
-import type { VoiceId } from '../text/voice-en.ts';
+import { text, type VoiceId } from '../text/lang.ts';
 import type { Game } from '../world/game.ts';
 import { LOW } from '../world/land.ts';
 import { Party, rosaLook, SQUARE } from './party.ts';

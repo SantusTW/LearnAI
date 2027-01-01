@@ -3,7 +3,7 @@ import { Group, type Mesh, Vector3 } from 'three';
 import { box, boxAt } from '../parts/parts.ts';
 import { askQuestion } from '../parts/quiz.ts';
 import { discard, lightCone, Tile, tileWidth } from '../parts/tools.ts';
-import { text } from '../text/en.ts';
+import { pack, text } from '../text/lang.ts';
 import type { Game, Thing } from '../world/game.ts';
 import { LOW, makeIsland, MID } from '../world/land.ts';
 import { theatre } from '../places/theatre.ts';
@@ -23,8 +23,8 @@ const LIT = '#ffd766';
 const HIGH = 1.25;
 const GAP = 0.28;
 /** How far the light of each word pulls. Two good words are enough. */
-const PULL = { hits: -0.5, ball: -0.55, dark: 0.5, cave: 0.6, sleeps: 0.5 } as Record<string, number>;
-/** Half the length of the rail on which "bat" moves. */
+const { first: FIRST, second: SECOND, word: TWICE, pull: PULL } = pack.props.spots;
+/** Half the length of the rail on which the word with two meanings moves. */
 const RAIL = 6.5;
 
 interface Word {
@@ -96,7 +96,7 @@ export class Spots extends Room {
       more.position.set(-0.4, 2, side * (RAIL + 1.8));
       rail.add(house, sign, more);
     }
-    const name = new Tile('bat', 1.2, LIT, 1.9);
+    const name = new Tile(TWICE, 1.2, LIT, 1.9);
     name.paint(LIT, 0.5);
     bat.add(name.group);
     bat.position.y = 1.75;
@@ -115,9 +115,9 @@ export class Spots extends Room {
     // 1. What comes next?
     void this.tellNow('spot.intro');
     const last = top.length + bottom.length - 1;
-    await this.find(last, 'cat', () => t.other.dog);
+    await this.find(last, FIRST, () => t.other.second);
     this.say = t.first;
-    await this.fill(last, 'cat');
+    await this.fill(last, FIRST);
     await this.tellNow('spot.first');
 
     // One word changes.
@@ -126,8 +126,8 @@ export class Spots extends Room {
     this.beams.clear();
     await this.fill(last, '?');
     await this.fill(top.length, swap);
-    await this.find(last, 'dog', () => t.other.cat);
-    await this.fill(last, 'dog');
+    await this.find(last, SECOND, () => t.other.first);
+    await this.fill(last, SECOND);
     await this.tellNow('spot.second');
 
     // 2. The same word in two sentences.
@@ -173,11 +173,11 @@ export class Spots extends Room {
         return;
       }
       this.game.sound.no();
-      this.game.ui.toast(w === 'cat' || w === 'dog' ? close() : t.weak(w));
+      this.game.ui.toast(w === FIRST || w === SECOND ? close() : t.weak(w));
     }
   }
 
-  /** The lights pull "bat" to one side, until it has arrived. */
+  /** The lights pull the word to one side, until it has arrived. */
   private async meaning(): Promise<void> {
     this.want = 0;
     this.beams.clear();

@@ -1,0 +1,77 @@
+/** The talk of the two experts, its words in plain English, and why things go wrong. */
+import type { Pack } from '../pack.ts';
+
+export const expert: Pack['expert'] = {
+  words: {
+    model: { word: 'model', plain: 'The trained machine itself: all its knobs together.' },
+    training: { word: 'training', plain: 'Guess the next word, compare, turn the knobs a little. Billions of times.' },
+    parameters: { word: 'parameters', plain: 'The knobs inside the machine. People also call them weights.' },
+    loss: { word: 'loss', plain: 'How wrong the guesses are. Training walks downhill, towards less loss.' },
+    token: { word: 'token', plain: 'One piece of text, often a part of a word. Length and price are counted in tokens.' },
+    embedding: { word: 'embedding', plain: 'The place of a word on the map. Close together means used in a similar way.' },
+    attention: { word: 'attention', plain: 'The spotlights: how much each word looks at the other words.' },
+    window: { word: 'context window', plain: 'The shelf: how much text it can see at the same time.' },
+    hallucinate: { word: 'hallucinate', plain: 'To make something up that sounds right.' },
+
+    prompt: { word: 'prompt', plain: 'What you write to the AI: your request with everything that belongs to it.' },
+    context: { word: 'context', plain: 'What it has to know about your situation, because it cannot know it by itself.' },
+    fewShot: { word: 'few-shot', plain: 'Showing one or more examples in the request, instead of only describing.' },
+    grounding: { word: 'grounding', plain: 'Giving it the real text, so that it answers from there and not from memory.' },
+    iterate: { word: 'iterate', plain: 'To improve in small steps: look, say what to change, look again.' },
+    system: { word: 'system prompt', plain: 'A request that stays in front of every chat, often written by the company behind the app. It sets the role and the rules.' },
+
+    tools: { word: 'tools', plain: 'Things an AI may use, such as a search, a calendar or a calculator.' },
+    mcp: { word: 'MCP', plain: 'One common plug, so that every tool fits every AI.' },
+    agent: { word: 'agent', plain: 'An AI that works towards a goal by itself, step by step, with tools.' },
+    loop: { word: 'loop', plain: 'Think, act, look at the result, and again.' },
+    injection: { word: 'prompt injection', plain: 'A hidden order in a text that the AI reads for you.' },
+    human: { word: 'human in the loop', plain: 'A person has to say yes before something important happens.' },
+    rag: { word: 'RAG', plain: 'First search for the right pages, then answer with them on the shelf.' },
+
+    multimodal: { word: 'multimodal', plain: 'It works with pictures and sound too, not only with text.' },
+    diffusion: { word: 'diffusion', plain: 'Making a picture by removing noise, step by step.' },
+    watermark: { word: 'watermark', plain: 'A hidden sign in a picture that says: made by an AI.' },
+    deepfake: { word: 'deepfake', plain: 'A faked picture, voice or film of a real person.' },
+
+    bias: { word: 'bias', plain: 'Unfairness that it has learned from its texts.' },
+    alignment: { word: 'alignment', plain: 'Training that makes it behave the way people want.' },
+    open: { word: 'open weights', plain: 'Everybody may download the knobs and run the AI at home.' },
+    inference: { word: 'inference', plain: 'Using a trained AI. Every answer needs computers and power.' },
+
+    evals: { word: 'evals', plain: 'A fixed set of test cases that shows if it got better or worse.' },
+    tuning: { word: 'fine-tuning', plain: 'Training a finished model a little further, with your own examples.' },
+  },
+  talk: [
+    { who: 'ada', text: 'Our new {model|model} has seventy billion {parameters|parameters}. The {training|training} took three months, until the {loss|loss} stopped falling.' },
+    { who: 'theo', text: 'Is anything new inside?' },
+    { who: 'ada', text: 'Only the {attention|attention}. The {embedding|embeddings} are still the old ones.' },
+    { who: 'theo', text: 'And how long is the {window|context window}?' },
+    { who: 'ada', text: 'Two hundred thousand {token|tokens}. But it still {hallucinate|hallucinates} when the {grounding|grounding} is missing.' },
+    { who: 'theo', text: 'Was there enough {context|context}? Did you try a {fewShot|few-shot} {prompt|prompt}?' },
+    { who: 'ada', text: 'Yes, with a clear {system|system prompt}, and we {iterate|iterated} for a week.' },
+    { who: 'ada', text: 'Now it has {tools|tools} over {mcp|MCP}, and the {agent|agent} works in a {loop|loop}.' },
+    { who: 'theo', text: 'What if a web page hides a {injection|prompt injection}?' },
+    { who: 'ada', text: 'That is why there is a {human|human in the loop} for every payment.' },
+    { who: 'theo', text: 'Is it {multimodal|multimodal}?' },
+    { who: 'ada', text: 'Yes. Its pictures come from a {diffusion|diffusion} model, and each one has a {watermark|watermark} against {deepfake|deepfakes}.' },
+    { who: 'theo', text: 'And the {bias|bias}?' },
+    { who: 'ada', text: 'Better, since the last round of {alignment|alignment}. It has {open|open weights}, so others can check it, and {inference|inference} is cheap.' },
+    { who: 'theo', text: 'How do you know that it is good enough?' },
+    { who: 'ada', text: '{evals|Evals}. Fifty real cases, every night. First we fix the prompt, then we add {rag|RAG}, and only then comes {tuning|fine-tuning}.' },
+  ],
+  /** What people say when something went wrong, and why it did. In the order of REASON_ROOMS. */
+  reasons: [
+    { says: 'I get a different answer every time.', why: 'It picks by chance among the likely words.', try: 'Ask again and take the best one.' },
+    { says: 'It sounds sure, and it is wrong.', why: 'It writes what is likely, not what is true.', try: 'Check what matters somewhere else.' },
+    { says: 'It does not know yesterday\'s news.', why: 'It knows what it has read, and the reading has ended.', try: 'Let it search, or give it the text.' },
+    { says: 'It cannot count the letters in a word.', why: 'It sees pieces, not letters.', try: 'Let it spell the word first.' },
+    { says: 'It took the wrong meaning of a word.', why: 'No other word nearby decided it.', try: 'Add a word that makes it clear.' },
+    { says: 'It has forgotten what I told it.', why: 'It fell off the shelf, or this is a new chat.', try: 'Say it again.' },
+    { says: 'It made something that nobody asked for.', why: 'There was a gap in the request, and it guessed.', try: 'Close the gap.' },
+    { says: 'The text could be from anybody.', why: 'It knows nothing about you and your situation.', try: 'Tell it who it is for, and why.' },
+    { says: 'It never looks the way I want.', why: 'You have described it, but not shown it.', try: 'Give it an example.' },
+    { says: 'It invented something about my letter.', why: 'It has never seen the letter.', try: 'Put the whole text into the chat.' },
+    { says: 'The long plan is full of mistakes.', why: 'One early mistake, and everything else stands on it.', try: 'Go step by step, and check every step.' },
+    { says: 'I called it an expert, and nothing got better.', why: 'A role changes the tone, not what it knows.', try: 'Add a fact instead.' },
+  ],
+};

@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { clickThing, doneRooms, enter, expect, goal, isDone, open, test } from './helpers.ts';
+import { clickThing, doneRooms, enter, expect, goal, isDone, open, test, text, voice } from './helpers.ts';
 
 const BOSS = 'boss';
 /** Waits for the next claim and returns which one it is. */
@@ -36,21 +36,21 @@ const coffee = (page: Page) => page.evaluate(() => [...window.learnai.things].so
 test('the whole test: one wrong answer comes back, eight true ones win', async ({ page }) => {
   test.setTimeout(60_000);
   await open(page);
-  await enter(page, 'The Know-It-All');
+  await enter(page, 'boss');
   const first = await claim(page);
-  await expect(goal(page)).toContainText('Pick up the true answer');
+  await expect(goal(page)).toContainText(text.boss.task);
   await page.screenshot({ path: 'test-results/boss-claim.png' });
 
   // Taking one, putting it back, taking another one.
   await clickThing(page, 'answer 1', 5);
-  await expect(goal(page)).toContainText('click to throw');
+  await expect(goal(page)).toContainText(text.boss.throwIt);
   await page.keyboard.press('KeyQ');
   expect(await page.evaluate(() => window.learnai.held)).toBeNull();
   await clickThing(page, 'answer 3', 5);
   await clickThing(page, 'answer 2', 5);
   expect(await page.evaluate(() => window.learnai.held.id)).toBe('1');
   await toss(page);
-  await expect(goal(page)).toContainText('will come back');
+  await expect(goal(page)).toContainText(text.boss.back);
   // The shields close up in front of the head, and open again. None of them breaks.
   const wall = () => page.evaluate((i) => window.room(i).machine.wall, BOSS);
   await expect.poll(wall).toBeGreaterThan(0.95);
@@ -78,7 +78,7 @@ test('the whole test: one wrong answer comes back, eight true ones win', async (
   await page.context().route('https://buymeacoffee.com/**', (r) => r.fulfill({ contentType: 'text/html', body: 'coffee' }));
   const tab = page.context().waitForEvent('page');
   await clickThing(page, 'coffee', 4);
-  await expect(await tab).toHaveURL('https://buymeacoffee.com/santustw');
+  await expect(await tab).toHaveURL(text.coffee.link);
   await (await tab).close();
   await page.bringToFront();
   const [right, weakest] = await score(page);
@@ -89,7 +89,7 @@ test('the whole test: one wrong answer comes back, eight true ones win', async (
   await page.screenshot({ path: 'test-results/boss-score.png' });
 
   // Once more, with other claims.
-  await clickThing(page, 'Fight again', 3);
+  await clickThing(page, text.boss.again, 3);
   await claim(page);
   expect(await coffee(page)).toBe(false);
   expect(await page.evaluate((b) => window.room(b).machine.shields.length, BOSS)).toBe(8);
@@ -101,21 +101,21 @@ test('walking off in the middle does not break the test, and later it can be pla
   });
   await open(page);
   // From the last room over the last bridge, on foot.
-  await enter(page, 'Build your AI');
+  await enter(page, 'build');
   await page.evaluate(() => window.learnai.player.put(490, 15, 48.5, -Math.PI / 2));
   await page.keyboard.down('KeyW');
   await page.waitForFunction(() => window.learnai.player.at.x > 507);
   await page.keyboard.up('KeyW');
-  await expect(page.locator('.goal h2')).toHaveText('The Know-It-All');
+  await expect(page.locator('.goal h2')).toHaveText(text.boss.name);
 
   await claim(page);
   await clickThing(page, 'answer 1', 5);
   await page.keyboard.press('KeyM');
-  await page.getByRole('button', { name: 'Feed it' }).click();
+  await page.getByRole('button', { name: text.feed.name }).click();
   await page.mouse.move(640, 360);
   expect(await page.evaluate(() => window.learnai.held)).toBeNull();
   await page.keyboard.press('KeyM');
-  await page.getByRole('button', { name: 'The Know-It-All' }).click();
+  await page.getByRole('button', { name: text.boss.name }).click();
   await page.mouse.move(640, 360);
   await throwAnswer(page, 1);
   await page.waitForFunction((b) => window.room(b).machine.shields.length === 7, BOSS);
@@ -126,21 +126,21 @@ test('walking off in the middle does not break the test, and later it can be pla
     localStorage.setItem('learnai', JSON.stringify({ ...s, done: [...s.done, 'boss'] }));
   });
   await open(page);
-  await enter(page, 'The Know-It-All');
-  await expect(goal(page)).toContainText('Chapter 1 finished');
+  await enter(page, 'boss');
+  await expect(goal(page)).toContainText(text.boss.done);
   expect(await page.evaluate((b) => window.room(b).machine, BOSS)).toBeNull();
-  await clickThing(page, 'Fight again', 3);
+  await clickThing(page, text.boss.again, 3);
   await claim(page);
 });
 
 test('subtitles show who is speaking', async ({ page }) => {
   await open(page);
   await page.evaluate(() => { window.learnai.guide.speed = 1.001; });
-  await enter(page, 'The Know-It-All');
-  await expect(page.locator('.caption')).toContainText('Stop right there!');
-  await expect(page.locator('.caption b')).toHaveText('Know-It-All');
+  await enter(page, 'boss');
+  await expect(page.locator('.caption')).toContainText(voice['boss.says.hello']![0]!);
+  await expect(page.locator('.caption b')).toHaveText(text.speakers.boss);
   await page.waitForFunction(() => window.room('boss').machine.shields.every((s: { visible: boolean }) => s.visible));
   await page.keyboard.press('KeyX');
-  await expect(page.locator('.caption')).toContainText('This is the test for chapter one.');
+  await expect(page.locator('.caption')).toContainText(voice['boss.intro']![0]!);
   await expect(page.locator('.caption b')).toHaveCount(0);
 });

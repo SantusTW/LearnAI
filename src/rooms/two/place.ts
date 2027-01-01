@@ -3,7 +3,7 @@ import type { VillageLife } from '../../parts/village-life.ts';
 import { Frame, type Plot } from '../../places/frame.ts';
 import { PushButton } from '../../parts/parts.ts';
 import { askQuestion, type Question } from '../../parts/quiz.ts';
-import type { VoiceId } from '../../text/voice-en.ts';
+import type { VoiceId } from '../../text/lang.ts';
 import type { Card } from '../../ui/ui.ts';
 import type { Game } from '../../world/game.ts';
 import { LOW } from '../../world/land.ts';

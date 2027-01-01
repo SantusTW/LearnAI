@@ -5,8 +5,7 @@ import { CoffeeStand } from '../parts/coffee.ts';
 import { type Block, Duel } from '../parts/duel.ts';
 import { Giant, KNOW_IT_ALL } from '../parts/giant.ts';
 import { box, boxAt, PushButton } from '../parts/parts.ts';
-import { text } from '../text/en.ts';
-import type { VoiceId } from '../text/voice-en.ts';
+import { text, type VoiceId } from '../text/lang.ts';
 import type { Game } from '../world/game.ts';
 import { LOW, makeIsland, MID } from '../world/land.ts';
 import { arena, RAILS } from '../places/arena.ts';
@@ -226,7 +225,7 @@ export class Boss extends Room {
     const { claim, answers } = t.claims[id];
     this.now = id;
     this.say = t.listen;
-    this.showClaim(`“${claim}”`);
+    this.showClaim(text.quote(claim));
     await this.tellNow(`boss.${id}.claim` as VoiceId);
     const hit = this.duel!.offer(answers);
     this.say = broken === 0 ? t.task : `${t.left(SHIELDS - broken)} ${t.task}`;

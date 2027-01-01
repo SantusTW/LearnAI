@@ -1,7 +1,7 @@
 import { entrance, PLATE } from '../places/entrance.ts';
 import type { Card } from '../ui/ui.ts';
 import { box } from '../parts/parts.ts';
-import { text } from '../text/en.ts';
+import { text } from '../text/lang.ts';
 import type { Game } from '../world/game.ts';
 import { Decor } from '../world/decor.ts';
 import { FLOOR, makeIsland, MID } from '../world/land.ts';

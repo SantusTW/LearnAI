@@ -8,6 +8,9 @@ sit at a table with AI experts and follow the talk.
 
 **You hear two experts talk on the radio, and understand nothing. At the end you sit at their table.**
 
+Everything exists in English and German, as text and as speech. A new chapter is only finished when both
+languages are (see "Two languages, always" in the [README](../README.md)).
+
 Three things run through every chapter, and they belong together:
 
 1. **The expert talk.** The same conversation comes back after every chapter. Words you have not met
@@ -40,7 +43,7 @@ Three things run through every chapter, and they belong together:
 
 ## The expert talk
 
-The talk as it is in the game (`src/data/expert-words.ts`). Each word lights up once its room is done;
+The talk as it is in the game (`src/text/en/expert.ts`, `src/text/de/expert.ts`). Each word lights up once its room is done;
 the number is the chapter.
 
 > **Ada:** Our new *model* (1) has seventy billion *parameters* (1). The *training* (1) took three months, until the *loss* (1) stopped falling.
@@ -75,7 +78,7 @@ Build your AI, The Know-It-All.
 *An AI cannot read your mind. What you leave out, it guesses.* Grandma Rosa turns 80. For thirty years she
 drove the little train. Pip walks ahead and shows the way, but every place can be entered at any time. With
 every finished place the party on the square grows, and the afternoon turns into evening. All answers on the
-boards were recorded from a real AI, word for word (`src/data/answers.json`).
+boards were recorded from a real AI, word for word, once in English and once in German.
 
 | Place | You | Expert words |
 |---|---|---|

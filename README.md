@@ -5,6 +5,9 @@ You do not read about it, you walk through it: a 3D block world in the browser w
 room is one part of an AI. A voice guides you while you play, with subtitles, and at the end of
 every room you answer a question yourself. So you hear it, read it and do it.
 
+**In English and German, in text and speech.** The game starts in the language of your browser. You can
+change it on the start screen and in the menu.
+
 ## Chapter 1: How AI works
 
 | Room | You | You find out |
@@ -44,8 +47,9 @@ six chapters is in [docs/journey.md](docs/journey.md).
 ## What is real
 
 The machines in chapter 1 are real: a very small language model learns in your browser while you watch.
-The answers in chapter 2 are real too: they were recorded from a real AI and are shown word for word, with
-its name and the date. What was made up for the game says so.
+In German it learns from German books, and the German word city is built from German word data.
+The answers in chapter 2 are real too: they were recorded from a real AI, in each language, and are shown
+word for word, with its name and the date. What was made up for the game says so.
 Nothing you do or write leaves your computer.
 
 ## Run it on your computer
@@ -65,17 +69,29 @@ The game captures the mouse so you can look around. **Esc gives it back.**
 | Command | What it does |
 |---|---|
 | `npm run typecheck` | checks the types |
-| `npm test` | tests the model, movement and saving |
-| `npm run e2e` | builds the site and plays all rooms in a hidden Chrome |
-| `node scripts/answers.ts` | asks a real AI again after changing `src/data/requests.ts`; the script explains what it needs |
-| `npm run pretrain` | trains the machine of room 1 again; needed after changing the books |
-| `node scripts/voice.ts <voice tool>` | records the voices again after changing `src/text/voice-en.ts`; the script explains how to get the voice tool |
+| `npm test` | tests the model, the texts, movement and saving, once per language |
+| `npm run e2e` | builds the site and plays all rooms in a hidden Chrome, in every language; add `--project=de` for only one |
+| `node scripts/answers.ts <Claude program> en\|de` | asks a real AI again after changing `requests.ts` of a language; the script explains what it needs |
+| `npm run pretrain en\|de` | trains the machine of room 1 again; needed after changing the books of a language |
+| `node scripts/voice.ts <voice tool> en\|de` | records what changed in the spoken lines of a language; the script explains how to get the voice tool |
 
 - `src/ai` the language model, without any 3D
 - `src/world` blocks, light, movement
 - `src/worlds` one file per chapter: its surroundings and its rooms, `src/chapters.ts` lists them
 - `src/rooms` one file per room, `src/rooms/two` those of chapter 2, `src/places` what they look like
-- `src/text/en.ts` every text on the screen, `src/text/voice-en.ts` everything the guide says; copy both to add a language
+- `src/text/en`, `src/text/de` everything that depends on the language, in one folder each
+
+### Two languages, always
+
+Nothing is finished until it exists in English **and** German, as text on the screen and as a spoken line.
+No text stands in the code of a room, only in `src/text`. The types make sure that no text is missing, and
+the tests that every line has a recording, in both languages.
+
+A language is more than translated sentences. It also has its own books for the little machines
+(`books.ts`), its own word city (`wordcity.json`, made by `scripts/wordcity.ts`), its own recorded answers
+(`answers.json`), and examples that work in it: "strawberry" has three R, "Erdbeere" has four E.
+To add one, copy `src/text/en`, translate it, add it to `src/text/pack.ts` and `src/text/lang.ts`, and the
+types and tests say what is missing.
 
 Browser tests must keep `tests/e2e/fake-mouse-capture.js`. Without it they take over the real mouse.
 
@@ -84,10 +100,12 @@ Browser tests must keep `tests/e2e/fake-mouse-capture.js`. Without it they take 
 The full licence texts are in `public/licences.txt`, which is part of the site.
 
 Word city uses [GloVe](https://nlp.stanford.edu/projects/glove/) word data (Pennington, Socher and
-Manning, 2014), public domain under the PDDL. The pieces and numbers in the chopper room are `cl100k_base`,
+Manning, 2014), public domain under the PDDL, and in German
+[GermanWordEmbeddings](https://github.com/devmount/GermanWordEmbeddings) by Andreas Müller, under the MIT license. The pieces and numbers in the chopper room are `cl100k_base`,
 the ones OpenAI published for GPT-4 in [tiktoken](https://github.com/openai/tiktoken), under the MIT license. The footsteps are recordings, all public domain (CC0),
 cut and made equally loud: grass and stone from
 [Fantozzi's Footsteps](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone), gravel by
 [Ali_6868](https://freesound.org/people/Ali_6868/packs/21608/), wood from
-[Kenney's RPG sounds](https://kenney.nl/assets/rpg-audio). The voices were made with
-[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), under the Apache 2.0 license. The typeface is Lexend, under the SIL Open Font License.
+[Kenney's RPG sounds](https://kenney.nl/assets/rpg-audio). The voices are made by a computer,
+the English ones with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) and the German ones with
+[Qwen3-TTS](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base), both under the Apache 2.0 license. The typeface is Lexend, under the SIL Open Font License.

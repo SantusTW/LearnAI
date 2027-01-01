@@ -2,7 +2,7 @@
 import { BoxGeometry, Mesh, MeshLambertMaterial } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { makeRng } from '../ai/rng.ts';
-import { text } from '../text/en.ts';
+import { text } from '../text/lang.ts';
 import type { BlockName } from '../world/blocks.ts';
 import { Decor } from '../world/decor.ts';
 import type { Game, RoomLike } from '../world/game.ts';

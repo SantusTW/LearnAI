@@ -41,6 +41,8 @@ export class TinyModel {
   private readonly p: Numbers;
   private readonly dh: Numbers;
   private readonly dx: Numbers;
+  /** The pieces it is looking at. */
+  private readonly seen: Int32Array;
 
   constructor(shape: ModelShape, rng: Rng, Kind: Float32ArrayConstructor | Float64ArrayConstructor = Float32Array) {
     this.shape = shape;
@@ -60,6 +62,7 @@ export class TinyModel {
     this.p = new Kind(vocab);
     this.dh = new Kind(hidden);
     this.dx = new Kind(input);
+    this.seen = new Int32Array(context);
     this.forget(rng);
   }
 
@@ -98,12 +101,21 @@ export class TinyModel {
     return this.run(ids, at);
   }
 
+  /** The pieces before a place. With a new story, everything from the last one is forgotten. */
+  private look(ids: ArrayLike<number>, end: number): void {
+    let over = false;
+    for (let c = this.seen.length - 1, at = end - 1; c >= 0; c--, at--) {
+      over ||= at < 0 || ids[at] === END_ID;
+      this.seen[c] = over ? END_ID : ids[at]!;
+    }
+  }
+
   private run(ids: ArrayLike<number>, end: number): Numbers {
     const { vocab, context, dims, hidden } = this.shape;
     const { weights: w, x, h, p } = this;
+    this.look(ids, end);
     for (let c = 0; c < context; c++) {
-      const at = end - context + c;
-      const id = at >= 0 ? ids[at]! : END_ID;
+      const id = this.seen[c]!;
       for (let d = 0; d < dims; d++) x[c * dims + d] = w[id * dims + d]!;
     }
     const input = context * dims;
@@ -157,8 +169,7 @@ export class TinyModel {
       }
     }
     for (let c = 0; c < context; c++) {
-      const from = at - context + c;
-      const id = from >= 0 ? ids[from]! : END_ID;
+      const id = this.seen[c]!;
       for (let d = 0; d < dims; d++) g[id * dims + d]! += dx[c * dims + d]!;
     }
     return loss;

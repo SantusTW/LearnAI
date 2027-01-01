@@ -1,7 +1,7 @@
 import { pretty } from '../ai/chopper.ts';
 import { PushButton, WordPillar } from '../parts/parts.ts';
 import { askQuestion } from '../parts/quiz.ts';
-import { text } from '../text/en.ts';
+import { text } from '../text/lang.ts';
 import type { Game } from '../world/game.ts';
 import { printShop } from '../places/printshop.ts';
 import { Decor } from '../world/decor.ts';

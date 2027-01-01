@@ -1,7 +1,7 @@
 /**
  * Records the answers of a real AI for chapter 2, with the Claude program on your own computer.
- *   node scripts/answers.ts <path to claude> [all]
- * Every request in src/data/requests.ts is sent once, from an empty folder and without tools.
+ *   node scripts/answers.ts <path to claude> en|de [all]
+ * Every request in src/data/requests.ts is sent once, in the chosen language, from an empty folder and without tools.
  * Nothing is changed in the answers. Only requests that are new or different are sent again,
  * unless "all" is given.
  *
@@ -9,18 +9,24 @@
  * repeat anything of that are refused, because everything here becomes public.
  */
 import { spawn } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir, userInfo } from 'node:os';
 import { join } from 'node:path';
-import { REQUESTS, type Recording, type Request, SETUP } from '../src/data/requests.ts';
+import type { Recording, Request } from '../src/data/requests.ts';
+import { type Lang, LANGS, use } from '../src/text/lang.ts';
 
 const MODEL = 'claude-sonnet-5-6';
 const NAME = 'Claude Sonnet 5.6';
 const AT_ONCE = 4;
-const [program, all] = process.argv.slice(2);
-if (!program) throw new Error('usage: node scripts/answers.ts <path to claude> [all]');
+const [program, lang, all] = process.argv.slice(2);
+if (!program || !LANGS.includes(lang as Lang)) throw new Error(`usage: node scripts/answers.ts <path to claude> ${LANGS.join('|')} [all]`);
+// A new language has no answers yet.
+const file = new URL(`../src/text/${lang}/answers.json`, import.meta.url);
+if (!existsSync(file)) writeFileSync(file, '{ "ai": "", "date": "", "answers": {} }\n');
+await use(lang as Lang);
+const { REQUESTS, SETUP } = await import('../src/data/requests.ts');
+const { pack } = await import('../src/text/lang.ts');
 
-const file = new URL('../src/data/answers.json', import.meta.url);
 const old = JSON.parse(readFileSync(file, 'utf8')) as { answers: Record<string, Recording> };
 const answers: Record<string, Recording> = {};
 const folder = mkdtempSync(join(tmpdir(), 'answers-'));
@@ -49,9 +55,10 @@ function ask(text: string): Promise<string> {
 }
 
 async function record(r: Request): Promise<void> {
-  const before = r.after ? answers[r.after]! : null;
+  const before = r.after ? answers[r.after] : null;
+  if (r.after && !before) throw new Error(`has to wait for ${r.after}`);
   // A chat app sends the whole conversation again with every message. So does this.
-  const text = before ? `Our conversation so far.\n\nMe: ${before.request}\n\nYou: ${before.answer}\n\nMe: ${r.text}\n\nWrite only your next answer.` : r.text;
+  const text = before ? pack.requests.again(before.request, before.answer, r.text) : r.text;
   const had = old.answers[r.id];
   const same = had?.request === r.text && (!r.after || old.answers[r.after]?.answer === before!.answer);
   if (!all && same) {
@@ -59,20 +66,29 @@ async function record(r: Request): Promise<void> {
     return;
   }
   const answer = await ask(text);
-  if (PRIVATE.test(answer)) throw new Error(`${r.id}: the answer contains something private`);
+  if (PRIVATE.test(answer)) throw new Error('the answer contains something private');
   answers[r.id] = { request: r.text, answer };
   console.log(r.id);
 }
 
+let failed = 0;
 try {
   for (const round of [REQUESTS.filter((r) => !r.after), REQUESTS.filter((r) => r.after)]) {
     const queue = [...round];
     await Promise.all(Array.from({ length: AT_ONCE }, async () => {
-      for (let r = queue.shift(); r; r = queue.shift()) await record(r);
+      for (let r = queue.shift(); r; r = queue.shift()) {
+        try {
+          await record(r);
+        } catch (e) {
+          failed++;
+          console.error(`${r.id}: ${e instanceof Error ? e.message : String(e)}`);
+        }
+      }
     }));
   }
-  const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-  writeFileSync(file, JSON.stringify({ ai: NAME, date, answers: Object.fromEntries(REQUESTS.map((r) => [r.id, answers[r.id]])) }, null, 1) + '\n');
+  const date = new Date().toLocaleDateString(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'long', year: 'numeric' });
+  writeFileSync(file, JSON.stringify({ ai: NAME, date, answers: Object.fromEntries(REQUESTS.filter((r) => answers[r.id]).map((r) => [r.id, answers[r.id]])) }, null, 1) + '\n');
 } finally {
   rmSync(folder, { recursive: true, force: true });
 }
+if (failed) throw new Error(`${failed} requests have no answer. Run this again, and only they are sent.`);
