@@ -12,7 +12,7 @@ import { line, type Mark, runsOf } from '../../world/paper.ts';
 import { Place } from './place.ts';
 
 const t = text.two.letter;
-const MARKS: Record<string, readonly Mark[]> = {
+export const MARKS: Record<string, readonly Mark[]> = {
   'ask-eat': ['I don\'t know'], 'ask-eat-letter': ['any nuts, not even a little'],
   'ask-cake': [['chocolate fudge cake', 'gap']], 'ask-cake-letter': ['nut-free', 'checking every ingredient label'],
   'ask-colour-letter': ['The letter doesn\'t say'],

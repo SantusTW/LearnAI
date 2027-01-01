@@ -123,6 +123,7 @@ export class Frame {
       if (list.empty) continue;
       const mesh = list.build(undefined, shape);
       mesh.receiveShadow = true;
+      mesh.name = 'decor';
       this.group.add(mesh);
     }
     if (!this.shining.empty) this.group.add(this.shining.build(this.game.scenery.glowing()));

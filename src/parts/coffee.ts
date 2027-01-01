@@ -18,8 +18,8 @@ export class CoffeeStand {
   private readonly body = new Group();
   private readonly thing: Thing;
 
-  /** Faces -x, where the player comes from. Hidden at first. */
-  constructor(game: Game, x: number, y: number, z: number) {
+  /** Faces the player, who comes from -x, or from +x if `back` is set. Hidden at first. */
+  constructor(game: Game, x: number, y: number, z: number, back = false) {
     this.game = game;
     const { body } = this;
     const put = (w: number, h: number, d: number, color: string, px: number, py: number, pz: number, glow = 0) => {
@@ -59,6 +59,7 @@ export class CoffeeStand {
     put(0.3, 0.06, 0.3, '#55616f', -0.28, COUNTER + 0.37, 1.14);
 
     body.position.set(x, y, z);
+    if (back) body.rotation.y = Math.PI;
     body.visible = false;
     game.stage.scene.add(body);
     // Only the counter can be clicked: a hint over the code would hide it from the phone.

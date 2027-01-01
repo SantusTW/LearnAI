@@ -196,7 +196,7 @@ export function buildVillage(game: Game, room: RoomLike): Crew {
   return d.finish([
     stroll(18, 56, 50.2, '#6c86b8', { speed: 1 }),
     stroll(86, 122, 45.9, '#8aa95c', { speed: 1.2 }),
-    { color: '#a583b5', speed: 0.9, way: [{ x: 17, z: 36, load: 'broom', wait: 2 }, { x: 17, z: 60, wait: 2 }] },
+    { color: '#a583b5', speed: 0.9, way: [{ x: 16.4, z: 34, load: 'broom', wait: 2 }, { x: 16.4, z: 45, wait: 2 }] },
     { color: '#edc35a', speed: 1, way: [{ x: 60, z: 53, load: 'cart', wait: 2 }, { x: 46, z: 51.4 }, { x: 46, z: 52.6, wait: 3 }, { x: 60, z: 53 }] },
   ]);
 }

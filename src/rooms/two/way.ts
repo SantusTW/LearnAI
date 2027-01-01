@@ -1,4 +1,5 @@
 /** The streets between the places. Nothing to finish here: Pip shows the way, and the party grows. */
+import { CoffeeStand } from '../../parts/coffee.ts';
 import { DOOR, makeTrain } from '../../parts/train.ts';
 import { boxAt } from '../../parts/parts.ts';
 import type { VillageLife } from '../../parts/village-life.ts';
@@ -37,7 +38,7 @@ export class Way extends Room {
     this.train.position.set(TRACK, LOW, 48.5);
     game.stage.scene.add(this.train);
     game.things.add({
-      name: 'train', box: boxAt(TRACK, LOW, 48.5, 2.9, 4.4, 13), reach: 12, hint: () => (life.next || life.special ? null : text.rides.on),
+      name: 'train', box: boxAt(TRACK, LOW, 48.5 + DOOR, 2.9, 4.4, 7), reach: 12, hint: () => (life.next || life.special ? null : text.rides.on),
       use: () => {
         game.sound.door();
         game.goTo(game.rooms.find((r) => r.id === 'ride2')!);
@@ -47,7 +48,14 @@ export class Way extends Room {
     sign.position.set(TRACK + 2, LOW + 5.2, 48.5 + DOOR);
     sign.visible = false;
     game.stage.scene.add(sign);
-    game.everyFrame.add(() => (sign.visible = !life.next && !life.special));
+    // At the end of the story the train can leave, and there is coffee.
+    const coffee = new CoffeeStand(game, 15.2, LOW, 54.6, true);
+    game.everyFrame.add(() => {
+      const over = !life.next && !life.special;
+      if (over === sign.visible) return;
+      sign.visible = over;
+      coffee.show(over);
+    });
   }
 
   /** Everything that belongs to no other room. */
@@ -56,7 +64,7 @@ export class Way extends Room {
   }
   override get goal(): { text: string; step: number; steps: number } {
     const { life } = this;
-    return { text: this.heard || life.done ? life.after : t.start, step: Math.min(life.places.length, life.done + 1), steps: life.places.length };
+    return { text: this.heard || life.done ? life.after : t.start, step: life.done + 1, steps: life.places.length };
   }
   protected override async lesson(): Promise<void> {
     const { life } = this;

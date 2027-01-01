@@ -12,7 +12,7 @@ Three things run through every chapter, and they belong together:
 
 1. **The expert talk.** The same conversation comes back after every chapter. Words you have not met
    yet are only noise. Words you have learned light up. So you can *see* how much more you understand:
-   "7 of 24 expert words".
+   "9 of 32 expert words".
 2. **Pip.** The little robot from the Foggy hill travels with you. Every chapter gives Pip one new part,
    in the order in which real AI systems are built. At the end of each chapter, Pip lacks something,
    and that is the reason for the next one.
@@ -40,21 +40,27 @@ Three things run through every chapter, and they belong together:
 
 ## The expert talk
 
-Each word lights up after the chapter in brackets.
+The talk as it is in the game (`src/data/expert-words.ts`). Each word lights up once its room is done;
+the number is the chapter.
 
-> **Ada:** Our new *model* has seventy billion *parameters* (1). The *training* (1) took three months.
+> **Ada:** Our new *model* (1) has seventy billion *parameters* (1). The *training* (1) took three months, until the *loss* (1) stopped falling.
+> **Theo:** Is anything new inside?
+> **Ada:** Only the *attention* (1). The *embeddings* (1) are still the old ones.
 > **Theo:** And how long is the *context window* (1)?
 > **Ada:** Two hundred thousand *tokens* (1). But it still *hallucinates* (1) when the *grounding* (2) is missing.
-> **Theo:** Did you try *few-shot* *prompting* (2)?
-> **Ada:** Yes, with a clear *system prompt* (2). Then we gave it *tools* (3), and now the *agent* (3) works in a *loop* (3).
+> **Theo:** Was there enough *context* (2)? Did you try a *few-shot* (2) *prompt* (2)?
+> **Ada:** Yes, with a clear *system prompt* (2), and we *iterated* (2) for a week.
+> **Ada:** Now it has *tools* (3) over *MCP* (3), and the *agent* (3) works in a *loop* (3).
 > **Theo:** What if a web page hides a *prompt injection* (3)?
 > **Ada:** That is why there is a *human in the loop* (3) for every payment.
 > **Theo:** Is it *multimodal* (4)?
-> **Ada:** It can see. The pictures come from a *diffusion* model (4), and each one has a *watermark* (4).
+> **Ada:** Yes. Its pictures come from a *diffusion* (4) model, and each one has a *watermark* (4) against *deepfakes* (4).
 > **Theo:** And the *bias* (5)?
-> **Ada:** Better since the last round of *alignment* (5). The *weights* are *open* (5), so others can check.
+> **Ada:** Better, since the last round of *alignment* (5). It has *open weights* (5), so others can check it, and *inference* (5) is cheap.
 > **Theo:** How do you know that it is good enough?
-> **Ada:** *Evals* (6). Fifty real cases, every night. First we improve the prompt, then *RAG* (3), and only then *fine-tuning* (6).
+> **Ada:** *Evals* (6). Fifty real cases, every night. First we fix the prompt, then we add *RAG* (3), and only then comes *fine-tuning* (6).
+
+After chapter 1 a player understands 9 of these 32 words, after chapter 2 it is 15.
 
 ## The six chapters
 
@@ -64,19 +70,21 @@ Next word, Feed it, Foggy hill, The chopper, Word city, Spotlights, The short sh
 Build your AI, The Know-It-All.
 **Expert words:** model, token, training, parameters, loss, embedding, attention, context window, hallucination.
 
-### 2. How to ask: the village, you prepare a party
+### 2. How to ask: the village, you prepare a party (done)
 
 *An AI cannot read your mind. What you leave out, it guesses.* Grandma Rosa turns 80. For thirty years she
-drove the little train.
+drove the little train. Pip walks ahead and shows the way, but every place can be entered at any time. With
+every finished place the party on the square grows, and the afternoon turns into evening. All answers on the
+boards were recorded from a real AI, word for word (`src/data/answers.json`).
 
 | Place | You | Expert words |
 |---|---|---|
 | The gaps (carpenter) | let Pip build a table and close the gaps in your request | prompt |
 | Background (post office) | add what only you know to an invitation | context |
-| Show it (painter) | are the AI yourself, first without and then with an example | few-shot, output format |
+| Show it (painter) | are the AI yourself, first without and then with an example | few-shot |
 | Bring the letter (kitchen) | ask about an allergy without and with the letter | grounding |
-| Bit by bit (square) | plan in steps, and say exactly what to change | prompt chaining, iterating |
-| Magic words (market) | weigh famous tricks against one missing fact | system prompt, role |
+| Step by step (square) | see Pip's tower of guesses fall, check every block, and say exactly what to change | iterating |
+| Magic words (market) | weigh famous tricks against one missing fact | system prompt |
 | Your own request (your desk) | write one for your real life | |
 | The Wish-Twister (stage) | win against a genie that fulfils every wish in the silliest way | |
 
@@ -162,4 +170,4 @@ The list grows with the chapters. Each reason has been *experienced* in a room, 
 | "It made something nobody asked for." | There was a gap, and it guessed. | The gaps |
 | "It never looks the way I want." | You described it instead of showing it. | Show it |
 | "It invented something about my contract." | It never saw the contract. | Bring the letter |
-| "The long plan is full of mistakes." | One early mistake, and everything stands on it. | Bit by bit |
+| "The long plan is full of mistakes." | One early mistake, and everything stands on it. | Step by step |

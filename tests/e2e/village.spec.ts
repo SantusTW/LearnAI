@@ -286,6 +286,10 @@ test('the Wish-Twister, and the party after it', async ({ page }) => {
   await spoken(page, 'twister.next');
   await expect.poll(train, { timeout: 20_000 }).not.toBeNull();
   await look(page, 'two-evening', [58, 15, 47], [75, 20, 48]);
+  // At the station, the train and the coffee stand are waiting.
+  await look(page, 'two-station', [26, 15, 47], [10, 17.4, 46]);
+  await look(page, 'two-coffee', [18.5, 15, 54.6], [15, 17.1, 54.6]);
+  expect(await page.evaluate(() => [...window.learnai.things].some((t) => t.name === 'coffee'))).toBe(true);
   await page.evaluate(() => window.learnai.goTo(window.room('way')));
   await clickThing(page, 'train', 8);
   await expect(page.locator('.goal h2')).toHaveText('The little train');

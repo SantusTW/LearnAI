@@ -25,7 +25,7 @@ test('no furniture and no robot hides a task', async ({ page }) => {
     const g = window.learnai;
     const at = (x: number, y: number, z: number) => g.player.at.clone().set(x, y, z);
     const ray = new g.tools.Raycaster();
-    const scenery = g.stage.scene.children.filter((o: { isInstancedMesh?: boolean; name: string }) => o.isInstancedMesh || o.name === 'decor');
+    const scenery = [...g.stage.scene.children, ...g.land.children].filter((o: { isInstancedMesh?: boolean; name: string }) => o.isInstancedMesh || o.name === 'decor');
     g.stage.scene.updateMatrixWorld(true);
     const found: string[] = [];
     const looked: Record<string, number> = {};
@@ -93,7 +93,7 @@ test('robots stay on the floor, out of walls and out of the furniture', async ({
     const g = window.learnai;
     const ray = new g.tools.Raycaster();
     g.stage.scene.updateMatrixWorld(true);
-    const decor = g.stage.scene.children.filter((o: { isInstancedMesh?: boolean; name: string }) => o.isInstancedMesh || o.name === 'decor');
+    const decor = [...g.stage.scene.children, ...g.land.children].filter((o: { isInstancedMesh?: boolean; name: string }) => o.isInstancedMesh || o.name === 'decor');
     return ids.flatMap((id) => {
       const { crew } = window.room(id);
       return crew.jobs.flatMap((j: { sits?: boolean; way: { x: number; y?: number; z: number }[] }, n: number) => j.sits ? [] : j.way.flatMap((a, i) => {
@@ -206,7 +206,7 @@ test('gears, words and robots stand still for people who want less movement', as
   await enter(page, 'Feed it');
   const all = () => page.evaluate(() => {
     const g = window.learnai;
-    const moving = g.stage.scene.children.filter((o: { isInstancedMesh?: boolean }) => o.isInstancedMesh).map((o: { instanceMatrix: { array: Float32Array } }) => [...o.instanceMatrix.array].reduce((a, b) => a + b, 0));
+    const moving = [...g.stage.scene.children, ...g.land.children].filter((o: { isInstancedMesh?: boolean }) => o.isInstancedMesh).map((o: { instanceMatrix: { array: Float32Array } }) => [...o.instanceMatrix.array].reduce((a, b) => a + b, 0));
     return [...moving, ...window.room('feed').crew.workers.map((w: { at: { x: number; z: number } }) => w.at.x + w.at.z)];
   });
   const before = await all();

@@ -18,7 +18,7 @@ const CALLS: Partial<Record<string, VoiceId>> = {
 /** In front of the table. */
 const HER_PLACE = [SQUARE.x + 2, LOW, SQUARE.z + 3.6] as const;
 /** From the afternoon to the evening, one step for every finished place. */
-const DUSK = [0, 0, 0.04, 0.08, 0.13, 0.19, 0.26, 0.34, 0.5];
+const EVENING = [0, 0.06, 0.14, 0.24, 0.36, 0.5, 0.66, 0.82, 1];
 
 export class VillageLife {
   readonly pip: Figure;
@@ -49,7 +49,9 @@ export class VillageLife {
     return this.special ?? (this.next ? t.follow(this.next.name) : t.train);
   }
   mood(): void {
-    this.game.stage.mood(0, DUSK[this.done]!);
+    const evening = EVENING[this.done]!;
+    // Dark enough for the lanterns only at the very end.
+    this.game.stage.mood(0, evening === 1 ? 0.14 : 0, evening);
   }
 
   /** After saved progress is back: Pip waits where the story goes on. */

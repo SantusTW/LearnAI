@@ -15,8 +15,8 @@ import { Place } from './place.ts';
 
 const t = text.two.steps;
 /** What nobody had told the AI. */
-const GUESSED: readonly Mark[] = ['at home', 'about 20 guests', '1–4 pm', '$250–400', 'a warm main dish', 'the weekend nearest her birthday'].map((m) => [m, 'gap'] as const);
-const JOKES: Partial<Record<string, readonly Mark[]>> = {
+export const GUESSED: readonly Mark[] = ['at home', 'about 20 guests', '1–4 pm', '$250–400', 'a warm main dish', 'the weekend nearest her birthday'].map((m) => [m, 'gap'] as const);
+export const JOKES: Partial<Record<string, readonly Mark[]>> = {
   speech: [['Naturally, the cake is running late.', 'gap']],
   'speech-better': [['Please try not to tell us how to drive.', 'gap']],
   'speech-exact': ['All aboard!'],

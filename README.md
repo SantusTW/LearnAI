@@ -20,10 +20,33 @@ every room you answer a question yourself. So you hear it, read it and do it.
 | Build your AI | put all parts together, feed it books, let it write | how everything works together |
 | The Know-It-All | throw true answers at a giant machine that is always wrong | what you remember from the rooms |
 
-Chapters on prompting and on agents will follow.
+## Chapter 2: How to ask
 
-The machines are real: a very small language model learns in your browser while you watch.
-Nothing you do leaves your computer.
+A village, where you prepare a birthday party with the help of an AI.
+
+| Place | You | You find out |
+|---|---|---|
+| The gaps | let a robot build a table, first with almost no order | what you leave out, the AI guesses |
+| Background | add what only you know to an invitation | it needs to know who it is for, and why |
+| Show it | play the AI yourself, without and with an example | one example says more than a description |
+| Bring the letter | ask about an allergy, without and with the letter | give it the text instead of hoping that it knows |
+| Step by step | check a tower of guesses block by block | small steps, and say exactly what to change |
+| Magic words | weigh famous tricks against one true sentence | there are no magic words, information counts |
+| Your own request | write one for your real life and take it with you | how to use all of this |
+| The Wish-Twister | throw the missing piece at a genie that gets every wish wrong | what you remember from the places |
+
+## One thread through the whole game
+
+A little train connects the chapters. On its radio, two experts talk about AI. At the beginning it is
+noise. Every word that you have learned lights up, until you can follow the whole talk. The plan for all
+six chapters is in [docs/journey.md](docs/journey.md).
+
+## What is real
+
+The machines in chapter 1 are real: a very small language model learns in your browser while you watch.
+The answers in chapter 2 are real too: they were recorded from a real AI and are shown word for word, with
+its name and the date. What was made up for the game says so.
+Nothing you do or write leaves your computer.
 
 ## Run it on your computer
 
@@ -44,12 +67,14 @@ The game captures the mouse so you can look around. **Esc gives it back.**
 | `npm run typecheck` | checks the types |
 | `npm test` | tests the model, movement and saving |
 | `npm run e2e` | builds the site and plays all rooms in a hidden Chrome |
+| `node scripts/answers.ts` | asks a real AI again after changing `src/data/requests.ts`; the script explains what it needs |
 | `npm run pretrain` | trains the machine of room 1 again; needed after changing the books |
 | `node scripts/voice.ts <voice tool>` | records the voices again after changing `src/text/voice-en.ts`; the script explains how to get the voice tool |
 
 - `src/ai` the language model, without any 3D
 - `src/world` blocks, light, movement
-- `src/rooms` one file per room
+- `src/worlds` one file per chapter: its surroundings and its rooms, `src/chapters.ts` lists them
+- `src/rooms` one file per room, `src/rooms/two` those of chapter 2, `src/places` what they look like
 - `src/text/en.ts` every text on the screen, `src/text/voice-en.ts` everything the guide says; copy both to add a language
 
 Browser tests must keep `tests/e2e/fake-mouse-capture.js`. Without it they take over the real mouse.

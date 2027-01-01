@@ -202,7 +202,8 @@ export class Game {
     this.ui.meterWanted = false;
     room.update(dt);
     if (!this.ui.meterWanted) this.ui.meter(null);
-    this.ui.goal({ room: room.name, ...room.goal, done: room.done });
+    const { goal } = room;
+    this.ui.goal({ room: room.name, ...goal, done: room.done || goal.step > goal.steps });
 
     const cam = this.stage.camera;
     if (this.mode === 'title') {
