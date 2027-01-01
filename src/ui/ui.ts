@@ -1,0 +1,278 @@
+/** Everything flat on the screen: goal, hints, cards, menu. Plain HTML. */
+import type { SaveData, Settings } from '../save.ts';
+import { text } from '../text/en.ts';
+
+type Child = Node | string;
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', ...children: Child[]): HTMLElementTagNameMap[K] {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  e.append(...children);
+  return e;
+}
+function button(label: string, cls: string, click: () => void): HTMLButtonElement {
+  const b = el('button', cls, label);
+  b.type = 'button';
+  b.addEventListener('click', click);
+  return b;
+}
+
+export interface Goal {
+  room: string;
+  text: string;
+  step: number;
+  steps: number;
+  done: boolean;
+}
+export interface Card {
+  name: string;
+  body: string;
+  deeper: string;
+  real: string;
+}
+export interface MenuInfo {
+  rooms: { name: string; done: boolean; go: () => void }[];
+  cards: Card[];
+  save: SaveData;
+  onSettings: (s: Settings) => void;
+  onReset: () => void;
+  onClose: () => void;
+}
+
+export class Ui {
+  private readonly root: HTMLElement;
+  private readonly goalBox = el('section', 'goal');
+  private readonly hintBox = el('div', 'hint');
+  private readonly heldBox = el('div', 'held');
+  private readonly toastBox = el('div', 'toast');
+  private readonly captionBox = el('div', 'caption');
+  captionsOn = true;
+  private readonly cross = el('div', 'cross');
+  private readonly meterBox = el('div', 'meter');
+  private readonly meterParts = [el('span'), el('strong'), el('i'), el('div', 'knobs')] as const;
+  private meterKey = '';
+  /** Set by whoever shows the meter in this frame. */
+  meterWanted = false;
+  private readonly fade = el('div', 'fade');
+  private layer: HTMLElement | null = null;
+  private goalKey = '';
+  private hintKey = '';
+  private toastTimer = 0;
+
+  constructor(root: HTMLElement) {
+    this.root = root;
+    this.goalBox.setAttribute('aria-live', 'polite');
+    this.toastBox.setAttribute('role', 'status');
+    const [name, number, bar, knobs] = this.meterParts;
+    this.meterBox.append(name, number, el('div', 'bar', bar), knobs);
+    root.append(this.cross, this.goalBox, this.hintBox, this.heldBox, this.meterBox, el('div', 'below', this.toastBox, this.captionBox), this.fade);
+  }
+
+  playing(on: boolean): void {
+    this.root.classList.toggle('playing', on);
+  }
+
+  goal(g: Goal): void {
+    const key = JSON.stringify(g);
+    if (key === this.goalKey) return;
+    this.goalKey = key;
+    const dots = el('div', 'dots');
+    for (let i = 1; i <= g.steps; i++) dots.append(el('i', g.done || i < g.step ? 'full' : i === g.step ? 'now' : ''));
+    const head = el('header', '', el('h2', '', g.room));
+    if (g.steps > 1) {
+      dots.setAttribute('role', 'img');
+      dots.setAttribute('aria-label', g.done ? text.ui.done : text.ui.step(g.step, g.steps));
+      head.append(dots);
+    }
+    this.goalBox.replaceChildren(head, el('p', '', g.text), el('footer', '', el('kbd', '', 'T'), ` ${text.ui.again} `, el('kbd', '', 'X'), ` ${text.ui.skip} `, el('kbd', '', 'H'), ` ${text.ui.readKey}`));
+    this.goalBox.classList.remove('fresh');
+    void this.goalBox.offsetWidth;
+    this.goalBox.classList.add('fresh');
+  }
+
+  hint(what: string | null): void {
+    const key = what ?? '';
+    if (key === this.hintKey) return;
+    this.hintKey = key;
+    this.cross.classList.toggle('on', what !== null);
+    this.hintBox.classList.toggle('show', what !== null);
+    if (what !== null) this.hintBox.replaceChildren(el('kbd', '', text.ui.click), ` ${what}`);
+  }
+
+  held(what: string | null, readable: boolean): void {
+    this.heldBox.classList.toggle('show', what !== null);
+    if (what === null) return;
+    this.heldBox.replaceChildren(el('strong', '', text.ui.holding(what)), el('span', '', text.ui.drop));
+    if (readable) this.heldBox.append(el('span', '', text.ui.read));
+  }
+
+  toast(message: string, seconds = 5): void {
+    this.toastBox.textContent = message;
+    this.toastBox.classList.add('show');
+    clearTimeout(this.toastTimer);
+    this.toastTimer = window.setTimeout(() => this.toastBox.classList.remove('show'), seconds * 1000);
+  }
+
+  /** Subtitles. A name in front if somebody else than the guide speaks. */
+  caption(sentence: string | null, who = ''): void {
+    const on = sentence !== null && this.captionsOn;
+    this.captionBox.classList.toggle('show', on);
+    const key = who + '|' + sentence;
+    if (!on || this.captionKey === key) return;
+    this.captionKey = key;
+    this.captionBox.classList.toggle('other', who !== '');
+    this.captionBox.replaceChildren(...(who ? [el('b', '', who)] : []), sentence);
+  }
+  private captionKey = '';
+
+  /** A number with a bar at the top of the screen. Null hides it. */
+  meter(label: string | null, value = 0, of = 100): void {
+    this.meterWanted = label !== null;
+    const key = label === null ? '' : `${label} ${value}`;
+    if (key === this.meterKey) return;
+    this.meterKey = key;
+    this.meterBox.classList.toggle('show', label !== null);
+    if (label === null) return;
+    const [name, number, bar] = this.meterParts;
+    name.textContent = label;
+    number.textContent = String(value);
+    bar.style.width = `${(100 * value) / of}%`;
+  }
+
+  /**
+   * Knobs below the meter. `at` is how far each one is turned, in degrees. `from` shows
+   * how far the last turn went. The best place is at the top, marked only if `best` is true.
+   */
+  knobs(list: readonly { at: number; from?: number }[], best: boolean): void {
+    const row = this.meterParts[3];
+    if (row.childElementCount !== list.length) {
+      row.replaceChildren(...list.map((_, i) => {
+        const one = el('div');
+        one.innerHTML = '<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46"/><path class="best"/><path class="turn"/><g><circle r="30"/><line y1="-10" y2="-42"/></g></svg>';
+        one.append(el('span', '', text.ui.knob(i + 1)));
+        return one;
+      }));
+    }
+    const slice = (a: number, b: number, r: number) => {
+      const [x, y] = [a, b].map((d) => [Math.sin((d * Math.PI) / 180) * r, -Math.cos((d * Math.PI) / 180) * r].map((n) => n.toFixed(1)).join(' ')) as [string, string];
+      return `M0 0L${x}A${r} ${r} 0 ${Math.abs(b - a) > 180 ? 1 : 0} ${b > a ? 1 : 0} ${y}Z`;
+    };
+    list.forEach(({ at, from }, i) => {
+      const svg = row.children[i]!.firstElementChild!;
+      svg.querySelector('.best')!.setAttribute('d', best ? slice(-16, 16, 46) : '');
+      svg.querySelector('.turn')!.setAttribute('d', from === undefined || Math.abs(at - from) < 1 ? '' : slice(from, at, 46));
+      svg.querySelector('g')!.setAttribute('transform', `rotate(${at.toFixed(1)})`);
+    });
+  }
+
+  /** Asks for a short text. */
+  ask(name: string, label: string, go: string, longest: number, onDone: (what: string | null) => void): void {
+    const input = el('input');
+    Object.assign(input, { type: 'text', maxLength: longest, autocomplete: 'off', spellcheck: false });
+    const form = el('form', 'ask', el('label', '', label, input), el('button', 'main', go), button(text.ui.close, 'plain', () => onDone(null)));
+    form.addEventListener('keydown', (e) => {
+      // The world must not hear it, or it would open the menu.
+      if (e.code !== 'Escape') return;
+      e.stopPropagation();
+      onDone(null);
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const what = input.value.trim();
+      if (what) onDone(what);
+      else input.focus();
+    });
+    this.show(el('div', 'layer', el('article', 'card note', el('h2', '', name), form)), input);
+  }
+
+  blink(): void {
+    this.fade.classList.remove('go');
+    void this.fade.offsetWidth;
+    this.fade.classList.add('go');
+  }
+
+  get open(): boolean {
+    return this.layer !== null;
+  }
+
+  close(): void {
+    this.layer?.remove();
+    this.layer = null;
+  }
+
+  private show(layer: HTMLElement, focus?: HTMLElement): void {
+    this.close();
+    this.layer = layer;
+    this.root.append(layer);
+    focus?.focus({ preventScroll: true });
+  }
+
+  title(canContinue: boolean, onStart: () => void): void {
+    const t = text.title;
+    const keys = el('dl', 'keys');
+    for (const [k, what] of t.keys) keys.append(el('div', '', el('dt', '', ...k.split(' ').map((c) => el('kbd', '', c))), el('dd', '', what)));
+    const start = button(canContinue ? t.resume : t.start, 'main', onStart);
+    this.show(el('div', 'layer title', el('div', 'intro', el('h1', '', t.name), el('p', 'line', t.line), start, el('p', 'chapter', t.chapter), keys)));
+  }
+
+  message(what: string): void {
+    this.show(el('div', 'layer title', el('div', 'intro', el('h1', '', text.title.name), el('p', 'line', what))));
+  }
+
+  note(name: string, lines: string[], onClose: () => void): void {
+    const ok = button(text.ui.close, 'main', onClose);
+    this.show(el('div', 'layer', el('article', 'card note', el('h2', '', name), el('div', 'pages', ...lines.map((l) => el('p', '', l))), ok)), ok);
+  }
+
+  menu(info: MenuInfo): void {
+    const u = text.ui;
+    const rooms = el('ul', 'rooms');
+    for (const r of info.rooms) rooms.append(el('li', '', button((r.done ? '✓ ' : '') + r.name, r.done ? 'room done' : 'room', r.go)));
+    const found = el('div', 'found');
+    if (info.cards.length === 0) found.append(el('p', 'quiet', u.nothingYet));
+    for (const c of info.cards) found.append(el('details', '', el('summary', '', c.name), el('p', '', c.body), more(c)));
+
+    const s = { ...info.save.settings };
+    const slider = (label: string, key: 'mouse' | 'angle' | 'volume' | 'voice', min: number, max: number, step: number) => {
+      const input = el('input');
+      Object.assign(input, { type: 'range', min: String(min), max: String(max), step: String(step) });
+      input.value = String(s[key]);
+      input.addEventListener('input', () => {
+        s[key] = Number(input.value);
+        info.onSettings({ ...s });
+      });
+      return el('label', '', el('span', '', label), input);
+    };
+    const captions = el('input');
+    captions.type = 'checkbox';
+    captions.checked = s.captions;
+    captions.addEventListener('change', () => {
+      s.captions = captions.checked;
+      info.onSettings({ ...s });
+    });
+    const reset = button(u.reset, 'plain', () => {
+      if (reset.dataset.sure) info.onReset();
+      else {
+        reset.dataset.sure = '1';
+        reset.textContent = u.resetSure;
+      }
+    });
+    const resume = button(u.resume, 'main', info.onClose);
+    const credits = el('a', 'credits', u.credits);
+    Object.assign(credits, { href: `${import.meta.env.BASE_URL}licences.txt`, target: '_blank', rel: 'noopener' });
+    this.show(
+      el('div', 'layer', el('article', 'card menu',
+        el('h2', '', u.menu), resume,
+        el('h3', '', u.rooms), rooms,
+        el('h3', '', u.found), found,
+        el('h3', '', u.settings), el('div', 'settings', slider(u.mouse, 'mouse', 0.2, 3, 0.1), slider(u.angle, 'angle', 55, 100, 1), slider(u.volume, 'volume', 0, 1, 0.05), slider(u.voice, 'voice', 0, 1, 0.05), el('label', '', el('span', '', u.captions), captions)),
+        el('div', 'ends', reset, credits))),
+      resume,
+    );
+  }
+}
+
+function more(c: Card): HTMLElement {
+  return el('div', 'more',
+    el('details', '', el('summary', '', text.ui.deeper), el('p', '', c.deeper)),
+    el('details', '', el('summary', '', text.ui.real), el('p', '', c.real)));
+}
