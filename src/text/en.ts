@@ -46,6 +46,7 @@ export const en = {
     captions: 'Subtitles',
     reset: 'Delete my progress',
     resetSure: 'Click again to delete everything',
+    credits: 'Credits and licences',
     deeper: 'Go deeper',
     real: 'Is this real?',
     close: 'Close',
@@ -466,8 +467,8 @@ export const en = {
     feed: {
       name: 'It learns from what it reads',
       body: 'You just trained an AI. It started with random settings, guessed the next word in the books again and again, and changed its settings a little after every guess. Nobody told it any rules. It can only sound like what it has read, and it answers even when it knows nothing about the question.',
-      deeper: 'The number behind the mistake meter is called the loss, and the settings are called weights. Chat AIs read an enormous amount of text this way. After that they are trained further on good example answers and on ratings of their answers, which is how they learn to be helpful in a conversation.',
-      real: 'Yes. The machine really started empty and really learned in your browser while you watched. A chat AI needs months and huge data centres, because it has far more settings and far more to read.',
+      deeper: 'The number behind the mistake meter is called the loss, and the settings are called weights. Chat AIs read an enormous amount of text this way. After that they are trained further on good example answers and on ratings of their answers, which is how they learn to be helpful in a conversation. And although no pages are kept: passages that a big AI has read very often, it can sometimes repeat word for word.',
+      real: 'Yes. The machine really started empty and really learned in your browser while you watched. A big chat AI needs weeks or months in huge data centres, because it has far more settings and far more to read.',
     },
     city: {
       name: 'It turns words into places',

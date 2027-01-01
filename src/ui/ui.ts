@@ -257,13 +257,15 @@ export class Ui {
       }
     });
     const resume = button(u.resume, 'main', info.onClose);
+    const credits = el('a', 'credits', u.credits);
+    Object.assign(credits, { href: `${import.meta.env.BASE_URL}licences.txt`, target: '_blank', rel: 'noopener' });
     this.show(
       el('div', 'layer', el('article', 'card menu',
         el('h2', '', u.menu), resume,
         el('h3', '', u.rooms), rooms,
         el('h3', '', u.found), found,
         el('h3', '', u.settings), el('div', 'settings', slider(u.mouse, 'mouse', 0.2, 3, 0.1), slider(u.angle, 'angle', 55, 100, 1), slider(u.volume, 'volume', 0, 1, 0.05), slider(u.voice, 'voice', 0, 1, 0.05), el('label', '', el('span', '', u.captions), captions)),
-        reset)),
+        el('div', 'ends', reset, credits))),
       resume,
     );
   }

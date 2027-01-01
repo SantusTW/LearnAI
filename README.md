@@ -56,6 +56,8 @@ Browser tests must keep `tests/e2e/fake-mouse-capture.js`. Without it they take 
 
 ## Sources
 
+The full licence texts are in `public/licences.txt`, which is part of the site.
+
 Word city uses [GloVe](https://nlp.stanford.edu/projects/glove/) word data (Pennington, Socher and
 Manning, 2014), public domain under the PDDL. The pieces and numbers in the chopper room are `cl100k_base`,
 the ones OpenAI published for GPT-4 in [tiktoken](https://github.com/openai/tiktoken), under the MIT license. The footsteps are recordings, all public domain (CC0),

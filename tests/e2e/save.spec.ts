@@ -14,6 +14,15 @@ test('progress is kept, shown in the menu and can be deleted', async ({ page }) 
   await expect(page.locator('.menu .found summary').first()).toHaveText('It writes one piece at a time');
   await page.waitForTimeout(500);
   await page.screenshot({ path: 'test-results/menu.png' });
+  const credits = page.getByRole('link', { name: 'Credits and licences' });
+  // At the very end of the menu, below the settings.
+  const bottom = (await page.locator('.menu .settings').boundingBox())!;
+  for (const end of [credits, page.locator('.menu .plain')]) expect((await end.boundingBox())!.y).toBeGreaterThan(bottom.y + bottom.height);
+  await credits.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: 'test-results/menu-end.png' });
+  const file = await page.request.get(new URL((await credits.getAttribute('href'))!, page.url()).href);
+  expect(file.headers()['content-type']).toContain('text/plain');
+  expect(await file.text()).toContain('SIL OPEN FONT LICENSE');
   const reset = page.locator('.menu .plain');
   await reset.click();
   await reset.click();
