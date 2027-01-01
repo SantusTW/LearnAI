@@ -81,7 +81,7 @@ export class Decor {
       mesh.receiveShadow = true;
       group.add(mesh);
     }
-    if (!this.shining.empty) group.add(this.shining.build(game.hall.glowing()));
+    if (!this.shining.empty) group.add(this.shining.build(game.scenery.glowing()));
     game.stage.scene.add(group);
   }
 

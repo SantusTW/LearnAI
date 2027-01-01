@@ -21,9 +21,9 @@ export const test = base.extend<{ page: Page }>({
 });
 export { expect };
 
-export async function open(page: Page): Promise<void> {
-  await page.goto('./');
-  await page.waitForFunction(() => window.learnai?.brains.ready);
+export async function open(page: Page, chapter?: number): Promise<void> {
+  await page.goto(chapter ? `./?chapter=${chapter}` : './');
+  await page.waitForFunction(() => window.learnai?.ready);
   // Same lesson, but the guide and all pauses are fast.
   await page.evaluate(() => {
     window.learnai.guide.speed = 30;

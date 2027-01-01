@@ -17,14 +17,14 @@ test('progress is kept, shown in the menu and can be deleted', async ({ page }) 
   const credits = page.getByRole('link', { name: 'Credits and licences' });
   // At the very end of the menu, below the settings.
   const bottom = (await page.locator('.menu .settings').boundingBox())!;
-  for (const end of [credits, page.locator('.menu .plain')]) expect((await end.boundingBox())!.y).toBeGreaterThan(bottom.y + bottom.height);
+  for (const end of [credits, ...(await page.locator('.menu .plain').all())]) expect((await end.boundingBox())!.y).toBeGreaterThan(bottom.y + bottom.height);
   await credits.scrollIntoViewIfNeeded();
   await page.screenshot({ path: 'test-results/menu-end.png' });
   const file = await page.request.get(new URL((await credits.getAttribute('href'))!, page.url()).href);
   expect(file.headers()['content-type']).toContain('text/plain');
   expect(await file.text()).toContain('SIL OPEN FONT LICENSE');
   for (const icon of await page.locator('head link[rel*="icon"]').all()) expect((await page.request.get(new URL((await icon.getAttribute('href'))!, page.url()).href)).headers()['content-type']).toContain('image/');
-  const reset = page.locator('.menu .plain');
+  const reset = page.getByRole('button', { name: /Delete my progress|again to delete/i });
   await reset.click();
   await reset.click();
   await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();

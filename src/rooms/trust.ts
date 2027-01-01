@@ -2,7 +2,7 @@
 import { DoubleSide, Group, Mesh, MeshBasicMaterial, PlaneGeometry, Vector3 } from 'three';
 import { shuffle } from '../data/claims.ts';
 import { box, boxAt, makeBook } from '../parts/parts.ts';
-import { burst } from '../parts/know-it-all.ts';
+import { burst } from '../parts/giant.ts';
 import { askQuestion } from '../parts/quiz.ts';
 import { discard, throwFromHand, Tile } from '../parts/tools.ts';
 import { text } from '../text/en.ts';

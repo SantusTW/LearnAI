@@ -11,6 +11,8 @@ const MACHINE = [W + 31.5, 48.5] as const;
 const FIRST = 17;
 const DEEP = 1.9;
 const ROWS = 5;
+/** The line on which the train comes in. */
+export const RAILS = 62.5;
 const FLAGS = ['#d0714f', '#4a9c95', '#edc35a', '#6c86b8'];
 
 /** In which row a place is. Free are the way in and everything near the machine. */
@@ -49,7 +51,7 @@ export function arena(d: Decor, inside: (x: number, z: number) => boolean): { cr
     const a = (i / 14) * Math.PI * 2 + 0.22;
     const r = FIRST + ROWS * DEEP - 1.6;
     const [x, z] = [MIDDLE[0] + Math.cos(a) * r, MIDDLE[1] + Math.sin(a) * r];
-    if (!inside(Math.floor(x), Math.floor(z)) || x > W + 41 || Math.abs(z - 48.5) < 5) continue;
+    if (!inside(Math.floor(x), Math.floor(z)) || x > W + 41 || Math.abs(z - 48.5) < 5 || (x > W + 24 && z > 56)) continue;
     const base = Math.max(0, rowAt(x, z) + 1);
     d.box(x, base + 3.4, z, 0.2, 6.8, 0.2, '#b48450');
     d.box(x, base + 6.9, z, 0.36, 0.36, 0.36, '#edc35a');
@@ -62,6 +64,11 @@ export function arena(d: Decor, inside: (x: number, z: number) => boolean): { cr
       flag.position.set(x + Math.sin(turn) * 1.2, d.floor + base + 5.9, z + Math.cos(turn) * 1.2);
     });
   }
+
+  // Rails for the little train that comes when the test is won.
+  for (const z of [RAILS - 0.8, RAILS + 0.8]) d.box(W + 78, 0.08, z, 100, 0.16, 0.16, '#55616f');
+  for (let x = W + 29; x < W + 128; x += 1.5) d.box(x, 0.02, RAILS, 0.5, 0.1, 2.8, '#8d6247');
+  d.box(W + 86, -0.5, RAILS, 84, 0.9, 3.4, '#c98a4b');
 
   const crew = d.finish([
     { color: '#d0714f', tool: 'flag', way: [{ x: W + 7.5, z: 42.4, face: [...MACHINE], wait: Infinity, doing: 'stamp' }] },

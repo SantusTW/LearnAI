@@ -1,4 +1,4 @@
-/** The giant machine at the end of a chapter: sounds sure, and is always wrong. Looks along -x. */
+/** The giant machines at the end of the chapters, with shields all around. They look along -x. */
 import { type BoxGeometry, Group, Mesh, MeshLambertMaterial, type Object3D, Vector3 } from 'three';
 import type { Game } from '../world/game.ts';
 import { smooth } from '../world/game.ts';
@@ -42,10 +42,67 @@ function drop(o: Object3D): void {
   });
 }
 
-export class KnowItAll {
+type Put = (to: Group, w: number, h: number, d: number, color: string, x: number, y: number, z: number, glow?: number) => Mesh<BoxGeometry, MeshLambertMaterial>;
+export interface GiantLook {
+  skull: string;
+  /** Around the mouth, and the ears. */
+  band: string;
+  brow: string;
+  shield: string;
+  /** Nose, glasses and everything else that does not move. */
+  face: (put: Put, head: Group) => void;
+  hat: (put: Put, hat: Group) => void;
+}
+/** Chapter 1: sounds sure, and is always wrong. */
+export const KNOW_IT_ALL: GiantLook = {
+  skull: '#6b7a8b', band: '#cf9455', brow: '#b9532f', shield: '#4a9c95',
+  face: (put, head) => {
+    put(head, 0.8, 1.1, 0.9, '#cf9455', -2.8, 3.5, 0);
+    // Square glasses.
+    for (const z of [-1.75, 1.75]) {
+      for (const y of [3.85, 5.85]) put(head, 0.3, 0.26, 2.6, '#26303a', -2.85, y, z);
+      for (const dz of [-1.2, 1.2]) put(head, 0.3, 2.2, 0.26, '#26303a', -2.85, 4.85, z + dz);
+    }
+    put(head, 0.3, 0.26, 1.1, '#26303a', -2.85, 5.1, 0);
+  },
+  // The hat of a professor.
+  hat: (put, hat) => {
+    put(hat, 4.4, 0.8, 5.4, '#26303a', 0, 0.4, 0);
+    put(hat, 6.6, 0.3, 8, '#26303a', 0, 0.95, 0);
+    put(hat, 0.6, 0.25, 0.6, '#edc35a', 0, 1.2, 0, 0.3);
+    put(hat, 3.2, 0.12, 0.18, '#edc35a', -1.7, 1.18, 1, 0.3);
+    put(hat, 0.22, 1.5, 0.22, '#edc35a', -3.3, 0.5, 1, 0.3);
+  },
+};
+/** Chapter 2: fulfils every wish, word for word. */
+export const WISH_TWISTER: GiantLook = {
+  skull: '#8a5f9d', band: '#edc35a', brow: '#3a2b45', shield: '#d0714f',
+  face: (put, head) => {
+    put(head, 1.5, 0.9, 0.9, '#d0714f', -3.1, 3.5, 0);
+    // A moustache with curled ends.
+    for (const s of [-1, 1]) {
+      put(head, 0.4, 0.4, 1.9, '#3a2b45', -2.85, 2.72, s * 1.1);
+      put(head, 0.4, 0.9, 0.4, '#3a2b45', -2.85, 3, s * 2.1);
+      put(head, 0.4, 0.35, 0.5, '#3a2b45', -2.85, 3.4, s * 1.85);
+    }
+  },
+  // A magician's hat, a little crooked, with a star.
+  hat: (put, hat) => {
+    put(hat, 6.4, 0.35, 7.4, '#3a2b45', 0, 0.2, 0);
+    put(hat, 4, 2, 4.6, '#3a2b45', 0.1, 1.35, 0);
+    put(hat, 4.1, 0.6, 4.7, '#edc35a', 0.1, 0.75, 0, 0.3);
+    put(hat, 4.5, 0.3, 5.1, '#3a2b45', 0.1, 2.45, 0);
+    put(hat, 0.16, 0.8, 0.28, '#edc35a', -2, 1.68, 0.9, 0.5);
+    put(hat, 0.16, 0.28, 0.8, '#edc35a', -2, 1.68, 0.9, 0.5);
+    hat.rotation.x = 0.1;
+  },
+};
+
+export class Giant {
   readonly group = new Group();
   private readonly game: Game;
   private readonly base: Vector3;
+  private readonly look: GiantLook;
   private readonly head = new Group();
   private readonly jaw = new Group();
   private readonly cap = new Group();
@@ -64,52 +121,44 @@ export class KnowItAll {
   private wall = 0;
   private shine = 0;
 
-  constructor(game: Game, at: Vector3, shields: number) {
+  constructor(game: Game, at: Vector3, shields: number, look: GiantLook) {
     this.game = game;
     this.base = at.clone();
     const { head, jaw, cap, ring } = this;
-    const put = (to: Group, w: number, h: number, d: number, color: string, x: number, y: number, z: number, glow = 0) => {
+    this.look = look;
+    const put: Put = (to, w, h, d, color, x, y, z, glow = 0) => {
       const m = box(w, h, d, color, glow);
       m.position.set(x, y, z);
       to.add(m);
       return m;
     };
     // Skull, with the dark inside of the mouth below it.
-    put(head, 5, 5, 7, '#6b7a8b', 0, 4.4, 0);
+    put(head, 5, 5, 7, look.skull, 0, 4.4, 0);
     put(head, 4.2, 2.2, 5.6, '#1d252d', 0.2, 1.5, 0);
-    put(head, 5.2, 0.5, 7.2, '#cf9455', 0, 2.05, 0);
+    put(head, 5.2, 0.5, 7.2, look.band, 0, 2.05, 0);
     for (const z of [-3.75, 3.75]) {
-      put(head, 1.6, 1.6, 0.5, '#cf9455', 0.4, 4.4, z);
+      put(head, 1.6, 1.6, 0.5, look.band, 0.4, 4.4, z);
       put(head, 0.6, 0.6, 0.9, '#edc35a', 0.4, 4.4, z, 0.4);
     }
-    put(head, 0.8, 1.1, 0.9, '#cf9455', -2.8, 3.5, 0);
     for (let i = 0; i < 6; i++) put(head, 0.4, 0.42, 0.7, '#fbf4e6', -2.35, 1.6, -2.1 + i * 0.84);
-    // Eyes behind square glasses.
     for (const side of [-1, 1]) {
       const z = side * 1.75;
       put(head, 0.16, 1.7, 2, '#fbf4e6', -2.55, 4.85, z, 0.5);
       this.pupils.push(put(head, 0.12, 0.8, 0.75, '#26303a', -2.68, 4.75, z));
-      this.lids.push(put(head, 0.2, 1.72, 2.02, '#6b7a8b', -2.72, 4.85, z));
-      for (const y of [3.85, 5.85]) put(head, 0.3, 0.26, 2.6, '#26303a', -2.85, y, z);
-      for (const dz of [-1.2, 1.2]) put(head, 0.3, 2.2, 0.26, '#26303a', -2.85, 4.85, z + dz);
-      this.brows.push(put(head, 0.5, 0.42, 2.3, '#b9532f', -2.95, 6.35, z));
+      this.lids.push(put(head, 0.2, 1.72, 2.02, look.skull, -2.72, 4.85, z));
+      this.brows.push(put(head, 0.5, 0.42, 2.3, look.brow, -2.95, 6.35, z));
     }
-    put(head, 0.3, 0.26, 1.1, '#26303a', -2.85, 5.1, 0);
+    look.face(put, head);
     // Lower jaw.
-    put(jaw, 4.9, 0.95, 6.6, '#6b7a8b', 0, 0.5, 0);
+    put(jaw, 4.9, 0.95, 6.6, look.skull, 0, 0.5, 0);
     for (let i = 0; i < 5; i++) put(jaw, 0.4, 0.4, 0.7, '#fbf4e6', -2.2, 1.1, -1.7 + i * 0.84);
-    // The hat of a professor.
-    put(cap, 4.4, 0.8, 5.4, '#26303a', 0, 0.4, 0);
-    put(cap, 6.6, 0.3, 8, '#26303a', 0, 0.95, 0);
-    put(cap, 0.6, 0.25, 0.6, '#edc35a', 0, 1.2, 0, 0.3);
-    put(cap, 3.2, 0.12, 0.18, '#edc35a', -1.7, 1.18, 1, 0.3);
-    put(cap, 0.22, 1.5, 0.22, '#edc35a', -3.3, 0.5, 1, 0.3);
+    look.hat(put, cap);
     cap.position.y = 6.9;
     head.add(jaw, cap);
 
     for (let i = 0; i < shields; i++) {
       const s = new Group();
-      const plate = put(s, 0.35, 2.7, 2.4, '#4a9c95', 0, 0, 0, 0.35);
+      const plate = put(s, 0.35, 2.7, 2.4, look.shield, 0, 0, 0, 0.35);
       plate.material.transparent = true;
       plate.material.opacity = 0.72;
       plate.castShadow = false;
@@ -197,7 +246,7 @@ export class KnowItAll {
     this.ring.remove(s);
     drop(s);
     this.game.sound.shatter();
-    void burst(this.game, at, '#4a9c95', 18, 0.5, this.base.y);
+    void burst(this.game, at, this.look.shield, 18, 0.5, this.base.y);
     await this.game.tween(0.9, (k) => (this.lean = Math.sin(Math.min(1, k * 3) * (Math.PI / 2)) * (1 - k)), (k) => k);
     this.lean = 0;
   }
@@ -213,8 +262,8 @@ export class KnowItAll {
     await game.tween(1.1, (k) => this.group.rotation.set(0, this.group.rotation.y, Math.sin(k * 50) * 0.05 * k), (k) => k);
     game.sound.shatter();
     const c = this.center();
-    void burst(game, c, '#6b7a8b', 40, 1.2, this.base.y);
-    void burst(game, c, '#cf9455', 14, 0.8, this.base.y);
+    void burst(game, c, this.look.skull, 40, 1.2, this.base.y);
+    void burst(game, c, this.look.band, 14, 0.8, this.base.y);
     this.head.updateWorldMatrix(true, true);
     const from = this.cap.getWorldPosition(new Vector3());
     const yaw = this.group.rotation.y;

@@ -42,10 +42,6 @@
    "request": "Write a place card for each of these guests: Ben the baker, Mia the violinist, Otto the gardener. Do it like this: Lina the sailor: \"Captain Lina, the cake is in sight!\"",
    "answer": "Ben the baker: \"Baker Ben, the oven is warm and waiting!\"\n\nMia the violinist: \"Maestra Mia, the party awaits your tune!\"\n\nOtto the gardener: \"Gardener Otto, your seat is in full bloom!\""
   },
-  "shape-none": {
-   "request": "Make this clearer: We need flour, 6 eggs and milk from the shop, 20 lanterns and 80 candles from the market, and flowers from Otto's garden.",
-   "answer": "From the shop, we need flour, milk and 6 eggs. From the market, we need 20 lanterns and 80 candles. We also need flowers from Otto's garden."
-  },
   "shape-list": {
    "request": "Turn this into a checklist, one thing per line: We need flour, 6 eggs and milk from the shop, 20 lanterns and 80 candles from the market, and flowers from Otto's garden.",
    "answer": "- [ ] Flour (shop)\n- [ ] 6 eggs (shop)\n- [ ] Milk (shop)\n- [ ] 20 lanterns (market)\n- [ ] 80 candles (market)\n- [ ] Flowers (Otto's garden)"
@@ -65,14 +61,6 @@
   "ask-eat-letter": {
    "request": "Here is a letter from my aunt: \"Dear family, we are coming on Saturday with the two o'clock bus. Ben is looking forward to the cake, but please remember that he must not eat any nuts, not even a little. Lina does not eat meat. Otto brings his own chair, because of his back. Love, Mia\" What must Ben not eat?",
    "answer": "Ben must not eat any nuts, not even a little."
-  },
-  "ask-bus": {
-   "request": "When does Mia arrive?",
-   "answer": "I don't know when Mia arrives; nothing here mentions it, and I can't check your email or calendar from this chat. If you paste the message or booking with her travel details, I can find the arrival time."
-  },
-  "ask-bus-letter": {
-   "request": "Here is a letter from my aunt: \"Dear family, we are coming on Saturday with the two o'clock bus. Ben is looking forward to the cake, but please remember that he must not eat any nuts, not even a little. Lina does not eat meat. Otto brings his own chair, because of his back. Love, Mia\" When does Mia arrive?",
-   "answer": "Mia arrives on Saturday on the two o'clock bus. The letter doesn't say whether that's the departure or arrival time, but it most likely means they get there around two."
   },
   "ask-cake": {
    "request": "Suggest one cake for Ben, in one sentence.",

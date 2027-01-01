@@ -8,7 +8,7 @@ import wordTimes from '../data/voice-words.json';
 
 export type Ground = 'grass' | 'path' | 'stone' | 'wood';
 /** Where the player is, for what can be heard in the background. */
-export type Place = 'hall' | 'print' | 'library' | 'hill' | 'factory' | 'city' | 'theatre' | 'store' | 'lab' | 'workshop' | 'arena';
+export type Place = 'hall' | 'print' | 'library' | 'hill' | 'factory' | 'city' | 'theatre' | 'store' | 'lab' | 'workshop' | 'arena' | 'train' | 'village';
 /** Start and length of every recorded step, left and right foot in turn. */
 const STEPS = stepTimes as unknown as Record<Ground, [number, number][]>;
 const WORDS = wordTimes as unknown as Record<string, [number, number]>;
@@ -20,6 +20,7 @@ export class Sound {
   private robot: AudioNode | undefined;
   private guide: GainNode | undefined;
   private arena: AudioNode | undefined;
+  private radio: AudioNode | undefined;
   private noise: AudioBuffer | undefined;
   private words: Promise<AudioBuffer | null> | undefined;
   private levels = { sounds: 0.7, voice: 1 };
@@ -82,6 +83,16 @@ export class Sound {
     echo.connect(fading);
     echo.connect(gain(0.22, this.guide));
     this.arena = bass;
+    // Voices from a radio have no low and no high notes.
+    const low = ctx.createBiquadFilter();
+    low.type = 'highpass';
+    low.frequency.value = 420;
+    const high = ctx.createBiquadFilter();
+    high.type = 'lowpass';
+    high.frequency.value = 3200;
+    low.connect(high);
+    high.connect(gain(1.35, this.guide));
+    this.radio = low;
 
     this.noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
     const d = this.noise.getChannelData(0);
@@ -167,6 +178,13 @@ export class Sound {
 
   tap(): void { this.rustle(2200, 0, 0.04, 0.9, 1.2); this.note(340, 0, 0.1, 0.6, 'triangle', 230); }
   button(): void { this.note(160, 0, 0.1, 0.7, 'square', 85); this.rustle(1500, 0, 0.05, 1.1, 1.2); this.note(520, 0.08, 0.14, 0.45, 'triangle', 570); }
+  /** An AI writes another word. */
+  type(): void { this.rustle(3200, 0, 0.018, 0.22, 1.3); }
+  /** The wheels of the train cross a gap between two rails. */
+  rail(quiet: boolean): void { const l = quiet ? 0.05 : 0.11; [0, 0.13].forEach((at) => { this.note(92, at, 0.07, l, 'sine', 70); this.rustle(1100, at, 0.03, l * 0.9, 1); }); }
+  whistle(): void { [[740, 0, 0.35], [880, 0, 0.35], [740, 0.45, 0.8], [880, 0.45, 0.8]].forEach(([f, at, long]) => this.note(f!, at!, long!, 0.12, 'triangle', f! * 0.985)); this.rustle(2600, 0, 1.2, 0.05, 0.6); }
+  steam(): void { this.rustle(3600, 0, 1.3, 0.28, 0.4); this.rustle(2000, 0.1, 0.9, 0.15, 0.5); }
+  door(): void { this.rustle(600, 0, 0.25, 0.4, 0.6); this.note(120, 0.25, 0.12, 0.5, 'sine', 70); [784, 988].forEach((f, i) => this.note(f, 0.32 + i * 0.14, 0.3, 0.14, 'sine')); }
   /** One of the giant keys at the entrance goes down. */
   key(): void { this.rustle(1700, 0, 0.03, 0.55, 1.1); this.note(210, 0.005, 0.07, 0.28, 'triangle', 150); this.rustle(900, 0.05, 0.04, 0.25, 0.9); }
   lift(): void { this.rustle(2600, 0, 0.1, 0.9, 0.7); [392, 587].forEach((f, i) => this.note(f, 0.03 + i * 0.07, 0.2, 0.5, 'triangle', f * 1.04)); }
@@ -255,6 +273,8 @@ export class Sound {
     lab: [() => { for (let i = 0; i < 5; i++) { const f = 320 + Math.random() * 260; this.note(f, i * 0.11, 0.07, 0.11, 'sine', f * 1.7); } }, () => [2350, 3120].forEach((f, i) => this.note(f, i * 0.03, 0.35, 0.05, 'sine'))],
     workshop: [() => [0, 0.34].forEach((at) => { this.note(880, at, 0.09, 0.07, 'triangle', 760); this.rustle(1900, at, 0.03, 0.22, 1.2); }), () => [0, 0.22, 0.44].forEach((at) => this.rustle(2600, at, 0.16, 0.09, 0.7))],
     arena: [() => this.murmur(8, 0.045)],
+    train: [() => this.note(1480, 0, 0.5, 0.03, 'sine')],
+    village: [() => this.birdsong(), () => this.birdsong(), () => this.rustle(900, 0, 1.4, 0.05, 0.4)],
   };
   /** Many small voices far away. */
   private murmur(n: number, loud: number): void { for (let i = 0; i < n; i++) { const f = 300 + Math.random() * 320; this.note(f, Math.random() * 0.8, 0.13, loud, 'triangle', f * (0.85 + Math.random() * 0.4)); } }
@@ -294,7 +314,7 @@ export class Sound {
     const src = ctx.createBufferSource();
     const g = ctx.createGain();
     src.buffer = buffer;
-    src.connect(g).connect({ guide: this.guide!, boss: this.arena!, ai: this.robot! }[who]);
+    src.connect(g).connect({ guide: this.guide!, boss: this.arena!, ai: this.robot!, pip: this.guide!, ada: this.radio!, theo: this.radio!, rosa: this.guide!, twister: this.arena!, guest: this.guide! }[who]);
     src.start();
     return () => {
       g.gain.setTargetAtTime(0, ctx.currentTime, 0.04);

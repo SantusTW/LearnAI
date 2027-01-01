@@ -63,7 +63,7 @@ export function workshop(d: Decor): Crew {
   for (const x of [W + 12, W + 33]) for (const z of [28.6, 69]) hangingLamp(boxes, glow, x, floor + 9.6, z, 88);
 
   // Sparks where somebody is welding.
-  const sparks = new Swarm(Array.from({ length: 14 }, () => '#ffffff'), d.game.hall.glowing('#fff1b0'));
+  const sparks = new Swarm(Array.from({ length: 14 }, () => '#ffffff'), d.game.scenery.glowing('#fff1b0'));
   d.add(sparks.mesh);
   d.moves((_, time) => {
     const on = (time % 5.2) < 2.6;

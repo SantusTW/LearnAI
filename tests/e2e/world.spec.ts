@@ -175,7 +175,8 @@ test('nobody can climb out over the furniture', async ({ page }) => {
           queue.push([i, j, k]);
         }
       }
-      sizes.push(seen.size);
+      // The wagon of the train is small.
+      if (!room.id.startsWith('ride')) sizes.push(seen.size);
     }
     return { found: found.slice(0, 10), least: Math.min(...sizes) };
   });

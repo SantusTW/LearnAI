@@ -40,7 +40,9 @@ export class Welcome extends Room {
   }
 
   protected override async lesson(): Promise<void> {
-    if (!this.done) await this.tellNow('welcome.hello');
+    if (this.done) return;
+    this.game.guide.prepare('radio.');
+    await this.tellNow('welcome.hello', 'radio.1', 'radio.5', 'welcome.promise', 'welcome.start');
   }
 
   override update(): void {

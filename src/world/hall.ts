@@ -5,11 +5,12 @@
  */
 import {
   BoxGeometry, BufferAttribute, type BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, CylinderGeometry, InstancedMesh, Matrix4,
-  Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, Quaternion, RepeatWrapping, type Scene, SRGBColorSpace, TubeGeometry, Vector3,
+  Mesh, MeshBasicMaterial, MeshLambertMaterial, type Object3D, PlaneGeometry, Quaternion, RepeatWrapping, SRGBColorSpace, TubeGeometry, Vector3,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { makeRng } from '../ai/rng.ts';
 import { riverWords } from '../data/river.ts';
+import type { Lamp, Scenery } from '../worlds/world.ts';
 import { Boxes } from './boxes.ts';
 import { MID } from './land.ts';
 import { Letters } from './letters.ts';
@@ -44,16 +45,16 @@ export interface Span {
   floor: number;
 }
 
-export class Hall {
+export class Hall implements Scenery {
   private readonly moving: ((dt: number, time: number) => void)[] = [];
   /** Things that shine by themselves, and how they look by day. */
-  private readonly lights: { material: MeshBasicMaterial; day: Color }[] = [];
-  private readonly scene: Scene;
+  private readonly lights: Lamp[] = [];
+  private readonly scene: Object3D;
   private time = 0;
   /** People who want less movement get a hall that stands still. */
   private readonly still: boolean;
 
-  constructor(scene: Scene, still: boolean) {
+  constructor(scene: Object3D, still: boolean) {
     this.scene = scene;
     this.still = still;
     this.walls();

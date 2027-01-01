@@ -53,7 +53,7 @@ export function laboratory(d: Decor): Crew {
     d.round(x, 7.3, z, 0.5, 0.7, '#edc35a');
     d.stop(x - 1.2, z - 1.2, x + 1.2, z + 1.2, 7);
   }
-  const bubbles = new Swarm(Array.from({ length: 30 }, () => '#ffffff'), d.game.hall.glowing('#ffffff'));
+  const bubbles = new Swarm(Array.from({ length: 30 }, () => '#ffffff'), d.game.scenery.glowing('#ffffff'));
   d.add(bubbles.mesh);
   d.moves((_, time) => {
     for (let i = 0; i < 30; i++) {

@@ -63,7 +63,9 @@ export async function askQuestion(game: Game, room: string, q: Question, lift = 
   };
 
   return new Promise((done) => {
+    game.asking++;
     const finish = () => {
+      game.asking--;
       game.everyFrame.delete(place);
       for (const s of [title, ...signs]) {
         scene.remove(s);

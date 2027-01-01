@@ -12,6 +12,8 @@ export interface SaveData {
   version: 2;
   done: string[];
   settings: Settings;
+  /** The chapter that was visited last. */
+  chapter?: number;
 }
 
 const KEY = 'learnai';
@@ -32,6 +34,7 @@ export function readSave(raw: string | null): SaveData {
   return {
     version: 2,
     done: Array.isArray(data.done) ? data.done.filter((d) => typeof d === 'string') : [],
+    ...(typeof data.chapter === 'number' && Number.isInteger(data.chapter) ? { chapter: data.chapter } : {}),
     settings: {
       mouse: clamp(s.mouse, 0.2, 3, DEFAULTS.mouse),
       angle: clamp(s.angle, 55, 100, DEFAULTS.angle),

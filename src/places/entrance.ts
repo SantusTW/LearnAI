@@ -65,7 +65,7 @@ export function entrance(d: Decor): Crew {
     d.light(x - 0.4, 6.1, Z, 0.16, 0.3, 1.4);
   }
   ring.forEach(([dz, up], i) => d.round(27.2, up, Z + dz, 0.55, 8.4, CABLES[i]!, [0, 0, Math.PI / 2]));
-  const sparks = new Swarm(Array.from({ length: 12 }, () => '#ffffff'), d.game.hall.glowing('#fff6d8'));
+  const sparks = new Swarm(Array.from({ length: 12 }, () => '#ffffff'), d.game.scenery.glowing('#fff6d8'));
   d.add(sparks.mesh);
   d.moves((_, time) => {
     for (let i = 0; i < 12; i++) {

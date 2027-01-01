@@ -24,7 +24,6 @@ export const CARDS = 'Write a place card for each of these guests: Ben the baker
 export const EXAMPLE = 'Do it like this: Lina the sailor: "Captain Lina, the cake is in sight!"';
 export const SHOPPING = 'We need flour, 6 eggs and milk from the shop, 20 lanterns and 80 candles from the market, and flowers from Otto\'s garden.';
 export const SHAPES = {
-  none: 'Make this clearer:',
   list: 'Turn this into a checklist, one thing per line:',
   table: 'Turn this into a table with the columns what, how many, where:',
   message: 'Turn this into a friendly message to Otto, only about his part:',
@@ -35,7 +34,6 @@ export type Shape = keyof typeof SHAPES;
 export const LETTER = 'Dear family, we are coming on Saturday with the two o\'clock bus. Ben is looking forward to the cake, but please remember that he must not eat any nuts, not even a little. Lina does not eat meat. Otto brings his own chair, because of his back. Love, Mia';
 export const QUESTIONS = {
   eat: 'What must Ben not eat?',
-  bus: 'When does Mia arrive?',
   cake: 'Suggest one cake for Ben, in one sentence.',
   colour: 'What is Ben\'s favourite colour?',
 } as const;

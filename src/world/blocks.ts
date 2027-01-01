@@ -10,6 +10,8 @@ const kind = (top: string, side = top, visible = true): BlockKind => ({ top, sid
 
 const KINDS = {
   barrier: kind('#000', '#000', false),
+  /** A wooden floor that is drawn by something else. */
+  boards: kind('#000', '#000', false),
   grass: kind('#9dbb78', '#a58a60'),
   soil: kind('#a58a60'),
   rock: kind('#b3a898', '#a89c8b'),
