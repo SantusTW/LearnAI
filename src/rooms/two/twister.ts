@@ -1,12 +1,14 @@
-/** The test of chapter 2. The Wish-Twister fulfils every wish word for word, until somebody closes the gaps. */
-import { Sprite, Vector3 } from 'three';
+/**
+ * The test of chapter 2. The Wish-Twister fulfils every wish word for word, until somebody closes the
+ * gaps. The way to him leads over water: every row of stones is a wish, and only one stone carries.
+ */
+import { type Sprite, Vector3 } from 'three';
 import { shuffle } from '../../data/claims.ts';
-import { type Block, Duel } from '../../parts/duel.ts';
 import { Giant, WISH_TWISTER } from '../../parts/giant.ts';
-import { box, boxAt } from '../../parts/parts.ts';
 import { type Prank, prank } from '../../parts/pranks.ts';
 import { discard } from '../../parts/tools.ts';
 import type { VillageLife } from '../../parts/village-life.ts';
+import { WishPath } from '../../parts/wish-path.ts';
 import { PLOTS } from '../../places/village.ts';
 import type { WishId } from '../../text/en/wishes.ts';
 import { text, type VoiceId } from '../../text/lang.ts';
@@ -16,18 +18,22 @@ import { Place } from './place.ts';
 
 const t = text.two.twister;
 export const WISHES = Object.keys(t.wishes) as WishId[];
-const AWAY = 20;
+const AWAY = 23.4;
+/** How big he is after so many closed gaps. In the end he is smaller than the player. */
+const SIZES = [0.85, 0.7, 0.56, 0.43, 0.31, 0.21, 0.11] as const;
+/** Where his jokes appear: to the side, forward, and how big. They come closer together with him. */
+const JOKES = [[10, -17, 1], [10, -19, 0.9], [9, -20, 0.8], [7.6, -20.5, 0.62], [6.2, -21.5, 0.48], [5, -22.6, 0.4]] as const;
 
 export class Twister extends Place {
-  override readonly pipAt = [-9.6, -1.5] as const;
+  override readonly pipAt = [-9.6, -0.6] as const;
   /** Which wish is being asked, also for the browser tests. */
   now: WishId | null = null;
-  machine: Giant | null;
-  private duel: Duel | null = null;
+  readonly machine: Giant;
+  readonly path: WishPath;
   private readonly home: Vector3;
-  private readonly stands: Vector3[];
   private sign: Sprite | null = null;
   private joke: (Prank & { time: number }) | null = null;
+  private time = 0;
   /** How many wishes were right at the first try. */
   score = 0;
 
@@ -35,7 +41,6 @@ export class Twister extends Place {
     super(game, life, { id: 'twister', name: t.name, card: text.two.cards.twister, plot: PLOTS.twister, steps: WISHES.length + 1, say: t.listen });
     const f = this.frame;
     this.home = f.point(0, 0, -AWAY);
-    this.stands = [-5, 0, 5].map((x) => f.point(x, 0, -10));
     // The stage: curtains at the back, lamps, and a low edge.
     for (let i = -13; i <= 13; i++) f.box(i, 6.2, -25.6 + (i % 2 ? 0.16 : 0), 1, 12.4, 0.4, i % 2 ? '#9a3038' : '#86262f');
     f.box(0, 12.7, -25.3, 27.6, 1, 0.8, '#edc35a');
@@ -45,133 +50,141 @@ export class Twister extends Place {
         f.box(s * 12.6, 3.1, -3 - i * 5, 0.18, 6.2, 0.18, '#47525f');
         f.box(s * 12.5, 6.4, -3 - i * 5, 0.7, 0.5, 0.7, '#55616f');
         f.light(s * 12.3, 6.1, -3 - i * 5, 0.5, 0.2, 0.5, '#fff3d4');
-        f.stop(s * 12.6, -3 - i * 5, s * 12.6, -3 - i * 5, 6);
       }
     }
-    // Nobody walks into the machine, or into what it makes.
-    f.stop(-14, -27, 13, -13.5, 8);
-    for (const s of this.stands) {
-      const stand = box(1.5, 1, 1.5, '#55616f');
-      stand.position.set(s.x, s.y + 0.5, s.z);
-      game.stage.scene.add(stand);
-      game.things.add({ name: 'stand', box: boxAt(s.x, s.y, s.z, 1.5, 1, 1.5), solid: true, hint: () => null, use: () => {} });
-    }
+    // Nobody walks around the water, or through the curtain.
+    f.stop(-13, -27, -13, -3, 8);
+    f.stop(12, -27, 12, -3, 8);
+    f.stop(-12, -27, 11, -26, 8);
     f.place();
-    this.machine = new Giant(game, this.home, WISHES.length, WISH_TWISTER);
+    this.wall(true);
+    this.machine = new Giant(game, this.home, 0, WISH_TWISTER, SIZES[0]);
+    this.path = new WishPath(game, f, WISHES.length);
+    this.path.onFall = () => {
+      this.say = t.jump;
+      if (!game.guide.talking) void this.tell('twister.jump');
+    };
+  }
+  /** As long as he is big, nobody walks into him. */
+  private wall(there: boolean): void {
+    this.frame.fill(-4, 0, -26, 3, 5, -21, there ? 'barrier' : null);
   }
 
-  /** Waiting for an answer, also for the browser tests. */
-  get thrown(): ((b: Block) => void) | null {
-    return this.duel?.thrown ?? null;
-  }
   override holds(x: number, z: number): boolean {
     const [a, b] = this.frame.inside(x, z);
     return Math.abs(a) <= 14 && b <= 3 && b >= -32;
   }
 
+  /** Always right above his hat, however big that is. */
   private show(words: string | null, right = false): void {
     if (this.sign) discard(this.sign);
     this.sign = null;
     if (words === null) return;
-    this.sign = floatingSign(words, 3, { back: right ? '#2f6f69' : '#3a2b45', color: '#fbf4e6', max: 0.34, weight: 600 }, 64, 17);
-    this.sign.position.copy(this.home).add(new Vector3(-1, 15.1, 0));
+    const row = Math.min(this.path.row, WISHES.length - 1);
+    const near = (AWAY - row * 3) / AWAY;
+    this.sign = floatingSign(words, 2.5, { back: right ? '#2f6f69' : '#3a2b45', color: '#fbf4e6', max: 0.36, weight: 600 }, 64, 15);
+    this.sign.scale.multiplyScalar(near);
+    this.sign.position.copy(this.home).setY(this.home.y + 13.6 * SIZES[row]! + 1.6 * near);
     this.sign.material.depthTest = false;
+    // After the clouds, which would shine through.
+    this.sign.renderOrder = 2;
     this.game.stage.scene.add(this.sign);
   }
-  /** Left or right of the machine, and the sun above it. */
+  /** Left or right of him. */
   private async twist(id: WishId): Promise<void> {
     const p = { ...prank(id), time: 0 };
-    const side = WISHES.indexOf(id) % 2 ? 1 : -1;
-    p.object.position.copy(this.frame.point(side * 10, 0, id === 'light' ? -21 : -17));
+    const row = Math.min(this.path.row, JOKES.length - 1);
+    const [side, ahead, size] = JOKES[row]!;
+    // What stands in the water reaches down to its ground.
+    p.object.position.copy(this.frame.point((row % 2 ? 1 : -1) * side, ahead > this.path.end ? -1 : 0, ahead));
     this.game.stage.scene.add(p.object);
     this.joke = p;
     this.game.sound.rumble(0.5);
-    await this.game.tween(0.6, (k) => p.object.scale.setScalar(Math.max(0.01, k)));
+    await this.game.tween(0.6, (k) => p.object.scale.setScalar(Math.max(0.01, k * size)));
   }
   private async clean(): Promise<void> {
     const p = this.joke;
     this.joke = null;
     if (!p) return;
-    await this.game.tween(0.4, (k) => p.object.scale.setScalar(Math.max(0.01, 1 - k)));
+    const size = p.object.scale.x;
+    await this.game.tween(0.4, (k) => p.object.scale.setScalar(Math.max(0.01, (1 - k) * size)));
     discard(p.object);
   }
 
-  /** One wish. True if the thrown piece closes the gap. */
-  private async wish(id: WishId, broken: number): Promise<boolean> {
-    const { game, machine, duel } = this;
+  /** One row: the same wish, until its gap is closed. True if that was the first try. */
+  private async wish(id: WishId): Promise<boolean> {
+    const { game, machine, path } = this;
     const { wish, answers } = t.wishes[id];
+    const left = WISHES.length - path.row;
     this.now = id;
     this.say = t.listen;
     this.show(t.wish(wish));
     void this.twist(id);
     await this.tellNow(`twister.twister.${id}` as VoiceId);
-    const hit = duel!.offer(answers);
-    this.say = broken ? `${t.left(WISHES.length - broken)} ${t.task}` : t.task;
-    void duel!.readOut(() => this.tell('twister.task'), (n) => this.tell(`twister.${id}.${n + 1}` as VoiceId));
-    const b = await hit;
-    this.now = null;
-    const right = b.answer === 0;
-    this.say = right ? t.good : t.back;
-    void this.clean();
-    if (!right) {
-      void machine!.laugh();
-      void game.wait(1.6).then(() => machine!.openWall());
-      return false;
+    let stone = path.offer(answers);
+    for (let tries = 0; ; tries++) {
+      this.say = path.row ? `${t.left(left)} ${t.task}` : t.task;
+      void path.readOut(() => this.tell('twister.task'), (n) => this.tell(`twister.${id}.${n + 1}` as VoiceId));
+      const s = await stone;
+      if (s.answer === 0) {
+        this.now = null;
+        this.say = t.good;
+        void this.clean();
+        this.show(`${t.wish(wish)} + ${answers[0]}`, true);
+        game.sound.cheer();
+        const smaller = machine.shrink(SIZES[path.row + 1]!);
+        await path.bridge(s);
+        await smaller;
+        return tries === 0;
+      }
+      this.say = t.back;
+      void machine.laugh();
+      const sunk = path.sink(s);
+      await this.tellNow(`twister.twister.ha${1 + (tries % 2)}` as VoiceId, `twister.${id}.no` as VoiceId);
+      await sunk;
+      stone = path.choose();
     }
-    this.show(`${t.wish(wish)} + ${answers[0]}`, true);
-    game.sound.cheer();
-    await machine!.hurt();
-    return true;
   }
 
   protected override async lesson(): Promise<void> {
     if (this.done) return;
-    const { game } = this;
-    const machine = this.machine!;
+    const { game, machine, path } = this;
     const hello = this.tellNow('twister.twister.hello');
     await machine.wake();
     await hello;
+    const flood = this.here().then(() => path.flood());
+    await this.tell('twister.twister.path');
+    await flood;
     await this.tell('twister.intro');
-    this.duel = new Duel(game, machine, { name: 'wish-twister', home: this.home, stands: this.stands, lift: t.lift, toss: t.toss, onLift: () => (this.say = t.throwIt) });
-    const queue = shuffle(WISHES, Math.random);
-    const missed = new Set<WishId>();
-    let broken = 0;
-    while (queue.length) {
+    for (const id of shuffle(WISHES, Math.random)) {
       await this.here();
-      const id = queue.shift()!;
-      if (await this.wish(id, broken)) {
-        broken++;
-        if (broken < WISHES.length) {
-          this.next(broken + 1, t.left(WISHES.length - broken));
-          await this.tellNow(`twister.twister.ouch${1 + ((broken - 1) % 3)}` as VoiceId, `twister.${id}.yes` as VoiceId);
-        } else await this.tellNow(`twister.${id}.yes` as VoiceId);
-      } else {
-        // It comes back a little later.
-        missed.add(id);
-        queue.splice(Math.min(queue.length, 2), 0, id);
-        await this.tellNow(`twister.twister.ha${1 + (missed.size % 2)}` as VoiceId, `twister.${id}.no` as VoiceId);
-      }
+      if (await this.wish(id)) this.score++;
+      if (path.row < WISHES.length) {
+        this.next(path.row + 1, t.left(WISHES.length - path.row));
+        await this.tellNow(`twister.twister.ouch${1 + ((path.row - 1) % 3)}` as VoiceId, `twister.${id}.yes` as VoiceId);
+      } else await this.tellNow(`twister.${id}.yes` as VoiceId);
     }
-    this.score = WISHES.length - missed.size;
-    this.duel.end();
     this.show(null);
+    this.wall(false);
     this.next(WISHES.length + 1, t.done);
-    void this.tellNow('twister.twister.end');
-    await machine.fallApart(this.frame.point(0, 0, -6));
+    await this.tellNow('twister.twister.end');
+    await path.dry();
     game.ui.toast(t.score(this.score, WISHES.length), 6);
     await this.life.finale(this);
   }
+  /** Solved on an earlier visit: he is small, and behaves himself. */
   override openWay(instantly: boolean): void {
     if (instantly) {
-      this.machine?.remove();
-      this.machine = null;
+      this.wall(false);
+      this.machine.shrinkNow(SIZES[WISHES.length]!);
     }
     super.openWay(instantly);
   }
   override update(dt: number): void {
     super.update(dt);
-    this.machine?.update(dt, this.game.guide.speaker === 'twister');
-    this.duel?.update(dt);
+    this.time += dt;
+    this.machine.update(dt, this.game.guide.speaker === 'twister');
+    this.path.update(this.time);
     if (this.joke) {
       this.joke.time += dt;
       if (!this.game.lessMovement) this.joke.move?.(this.joke.time);

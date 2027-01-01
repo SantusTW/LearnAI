@@ -211,6 +211,8 @@ export class Sound {
   /** Bounces off without doing anything. */
   clang(): void { [310, 467, 733].forEach((f) => this.note(f, 0, 0.5, 0.22, 'triangle', f * 0.99)); this.rustle(2600, 0, 0.05, 0.9, 1.2); }
   /** Something heavy lands. */
+  /** Something falls into water. */
+  splash(big: number): void { this.rustle(900, 0, 0.3, 1.1 * big, 0.5); this.rustle(2600, 0.05, 0.45, 0.6 * big, 0.5); this.note(240, 0, 0.16, 0.5 * big, 'sine', 90); }
   thump(): void { this.note(100, 0, 0.28, 0.9, 'sine', 42); this.rustle(420, 0, 0.18, 0.9, 0.6); }
   /** All the little robots in the arena are happy. */
   cheer(): void {
@@ -313,7 +315,7 @@ export class Sound {
     const src = ctx.createBufferSource();
     const g = ctx.createGain();
     src.buffer = buffer;
-    src.connect(g).connect({ guide: this.guide!, boss: this.arena!, ai: this.robot!, pip: this.guide!, ada: this.radio!, theo: this.radio!, rosa: this.guide!, twister: this.arena!, guest: this.guide! }[who]);
+    src.connect(g).connect({ guide: this.guide!, boss: this.arena!, ai: this.robot!, pip: this.guide!, ada: this.radio!, theo: this.radio!, rosa: this.guide!, twister: this.arena!, guest: this.guide!, bot: this.guide! }[who]);
     src.start();
     return () => {
       g.gain.setTargetAtTime(0, ctx.currentTime, 0.04);

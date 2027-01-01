@@ -3,7 +3,7 @@ import type { Scenery, World } from '../worlds/world.ts';
 import { Box3, BoxGeometry, EdgesGeometry, Group, LineBasicMaterial, LineSegments, type Object3D, Sprite, Vector3 } from 'three';
 import { BrainClient } from '../ai/client.ts';
 import { loadSave, store } from '../save.ts';
-import { type Lang, text, voice, type VoiceId } from '../text/lang.ts';
+import { addressIn, type Lang, text, voice, type VoiceId } from '../text/lang.ts';
 import { reasonsKnown, wordsKnown } from '../data/expert-words.ts';
 import { addressOf, CHAPTERS, type Chapter } from '../chapters.ts';
 import { Guide } from '../ui/guide.ts';
@@ -187,7 +187,7 @@ export class Game {
     if (this.mode === 'play') {
       this.walk(dt);
       this.guide.update(dt);
-      this.sound.live(dt, this.room.around, this.guide.talking);
+      this.sound.live(dt, this.room.around, this.guide.busy);
     }
     const room = this.room;
     if (this.mode === 'play' && room !== this.inRoom) {
@@ -405,10 +405,7 @@ export class Game {
   private speak(l: Lang): void {
     this.save.lang = l;
     store(this.save);
-    const here = new URL(location.href);
-    here.searchParams.delete('lang');
-    if (here.href === location.href) location.reload();
-    else location.replace(here);
+    location.replace(addressIn(l, location.search));
   }
   /** The train has arrived: the next world is another page. */
   travel(chapter: number): void {

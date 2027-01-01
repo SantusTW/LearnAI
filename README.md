@@ -6,7 +6,12 @@ room is one part of an AI. A voice guides you while you play, with subtitles, an
 every room you answer a question yourself. So you hear it, read it and do it.
 
 **In English and German, in text and speech.** The game starts in the language of your browser. You can
-change it on the start screen and in the menu.
+change it at the top right of the start screen, and in the menu. Every language has its own address:
+[/LearnAI/de/](https://santustw.github.io/LearnAI/de/) is always German,
+[/LearnAI/en/](https://santustw.github.io/LearnAI/en/) always English.
+
+Little robots live in every room. If you stop next to one that has a speech bubble, it tells you something
+about the topic that is not part of the lesson.
 
 ## Chapter 1: How AI works
 
@@ -16,7 +21,7 @@ change it on the start screen and in the menu.
 | Feed it | feed books to an empty machine | it learns from what it reads |
 | Foggy hill | find the deepest of three holes in the fog | it learns step by step towards fewer mistakes, and can get stuck on the way |
 | The chopper | cut words, then read them the way an AI does | it reads pieces, not letters |
-| Word city | bring lost words home | it turns words into places |
+| Word city | bring lost words home, with street names and a map | it turns words into places |
 | Spotlights | shine light on the words that matter | the words around a word decide what it means |
 | The short shelf | chat until the AI forgets your name | it only sees what is on its shelf |
 | Trust or check? | look up three answers, sort six jobs | the more it matters, the more you check |
@@ -36,7 +41,7 @@ A village, where you prepare a birthday party with the help of an AI.
 | Step by step | check a tower of guesses block by block | small steps, and say exactly what to change |
 | Magic words | weigh famous tricks against one true sentence | there are no magic words, information counts |
 | Your own request | write one for your real life and take it with you | how to use all of this |
-| The Wish-Twister | throw the missing piece at a genie that gets every wish wrong | what you remember from the places |
+| The Wish-Twister | jump over the water to a genie that gets every wish wrong: only the stone with the missing piece carries you | what you remember from the places |
 
 ## One thread through the whole game
 
@@ -79,6 +84,7 @@ The game captures the mouse so you can look around. **Esc gives it back.**
 - `src/world` blocks, light, movement
 - `src/worlds` one file per chapter: its surroundings and its rooms, `src/chapters.ts` lists them
 - `src/rooms` one file per room, `src/rooms/two` those of chapter 2, `src/places` what they look like
+- `src/world/workers.ts` the little robots; what they know is in `voice-bots.ts` of each language
 - `src/text/en`, `src/text/de` everything that depends on the language, in one folder each
 
 ### Two languages, always
@@ -91,7 +97,8 @@ A language is more than translated sentences. It also has its own books for the 
 (`books.ts`), its own word city (`wordcity.json`, made by `scripts/wordcity.ts`), its own recorded answers
 (`answers.json`), and examples that work in it: "strawberry" has three R, "Erdbeere" has four E.
 To add one, copy `src/text/en`, translate it, add it to `src/text/pack.ts` and `src/text/lang.ts`, and the
-types and tests say what is missing.
+types and tests say what is missing. The list at the top right and the address (`/LearnAI/fr/`) come by
+themselves.
 
 Browser tests must keep `tests/e2e/fake-mouse-capture.js`. Without it they take over the real mouse.
 

@@ -3,11 +3,12 @@
  * After changing a line, record it again, see README.
  */
 import type { Pack } from '../pack.ts';
+import { botVoice } from './voice-bots.ts';
 import { radioVoice, rideVoice } from './voice-rides.ts';
 import { two, wishVoice } from './voice-two.ts';
 
 export const voice: Pack['voice'] = {
-  ...two, ...wishVoice, ...radioVoice, ...rideVoice,
+  ...two, ...wishVoice, ...radioVoice, ...rideVoice, ...botVoice,
 
   'welcome.hello': ['Hallo! Ich begleite dich auf dieser Reise.', 'Bevor wir anfangen, hör kurz ins Radio. Da reden zwei Fachleute über KI.'],
   'welcome.promise': ['Hast du das verstanden? Kaum jemand versteht das.', 'Aber am Ende unserer Reise sitzt du bei ihnen am Tisch und verstehst jedes Wort.'],
@@ -49,6 +50,7 @@ export const voice: Pack['voice'] = {
   'feed.end': ['Merk dir das.', 'Eine KI lernt, indem sie das nächste Wort rät, und sie baut nur auf dem auf, was sie gelesen hat.', 'Du kannst sie leeren und ihr ein anderes Buch geben, oder über die Brücke weitergehen.'],
 
   'city.intro': ['Jedes Stück hat jetzt eine Nummer, aber eine Nummer allein bedeutet nichts.', 'Darum gibt die Maschine jedem Wort einen Platz, wie einem Haus in einer Stadt.', 'Wörter, die Menschen ähnlich benutzen, wohnen nah beieinander.', 'Drei Wörter haben ihr Zuhause verloren. Heb eines auf.'],
+  'city.streets': ['Damit du dich nicht verläufst, hat jede Straße einen Namen, und neben dir steht ein Stadtplan.', 'Die Straßennamen sind von uns. Eine echte KI hat nur die Plätze.'],
   'city.find': ['Schau dir jetzt die Häuser an.', 'Die Zahl sagt dir, wie nah sich zwei Wörter sind.', 'Folge den höheren Zahlen, wie beim Topfschlagen: wärmer, wärmer, heiß!'],
   'city.puppy': ['Niemand hat der KI gesagt, dass ein Welpe ein junger Hund ist.', 'Aber Menschen schreiben über beide dasselbe.', 'Der Hund hat Hunger. Der Welpe hat Hunger.', 'So wurden sie Nachbarn.'],
   'city.violin': ['Die KI hat noch nie Musik gehört.', 'Aber Geige, Klavier und Gitarre kommen in den gleichen Sätzen vor.', 'Das reicht, um sie zusammenzubringen.'],

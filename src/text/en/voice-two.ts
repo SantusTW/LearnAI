@@ -116,7 +116,9 @@ export const two = {
 
   // 8. The stage
   'twister.twister.hello': ['Stop! Nobody has a party without me!', 'I am the Wish-Twister! I fulfil every wish. Word for word! Ha ha ha!'],
-  'twister.intro': ['This is the test for chapter two.', 'The Wish-Twister does exactly what you say, in the silliest way there is.', 'Find what is missing in the wish, and throw it at the machine.'],
+  'twister.twister.path': ['You want to come to me? Then wish your way across! Ha ha ha!'],
+  'twister.intro': ['This is the test for chapter two.', 'The way to the Wish-Twister is made of wishes, and every wish has a gap.', 'Jump onto the stone that closes the gap. The others go under!'],
+  'twister.jump': ['Jump from stone to stone with the space bar.'],
   'twister.twister.cake': ['You wish for a bigger cake? There you have a bigger cake!'],
   'twister.cake.yes': ['Right. Now it knows how big.'],
   'twister.cake.no': ['That does not say how big the cake should be.'],
@@ -140,7 +142,7 @@ export const two = {
   'twister.twister.ouch1': ['Ouch! That was clear!'],
   'twister.twister.ouch2': ['No! No more gaps!'],
   'twister.twister.ouch3': ['Argh! I understand you!'],
-  'twister.twister.end': ['Nothing left to twist! I am falling apart!'],
+  'twister.twister.end': ['No gap left! I am getting smaller and smaller!', 'All right, all right. From now on, I will ask what you mean.'],
   'twister.task': ['What is missing?'],
   'twister.win': ['You did it! And just in time.', 'Quick, to the lime tree! Somebody is coming.'],
   'twister.rosa.hello': ['Oh my! Is all this for me?', 'The table, the flowers, the lights. And all of you!', 'For thirty years I called it every morning. And today I call it once more.', 'All aboard!'],

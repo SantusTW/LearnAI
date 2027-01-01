@@ -29,12 +29,18 @@ export async function use(which: Lang): Promise<void> {
 export const LANGUAGES: Record<Lang, string> = { en: 'English', de: 'Deutsch' };
 
 const isLang = (s: unknown): s is Lang => LANGS.includes(s as Lang);
-/** What the address asks for, or else what was chosen before, or else what the browser speaks. */
-export function wanted(search: string, saved: unknown, browser: readonly string[]): Lang {
-  const asked = new URLSearchParams(search).get('lang');
-  if (isLang(asked)) return asked;
+/** What the address asks for (/de/ or ?lang=de), or else what was chosen before, or else what the browser speaks. */
+export function wanted({ pathname, search }: { pathname: string; search: string }, saved: unknown, browser: readonly string[]): Lang {
+  const asked = [/\/([a-z]+)\/?(?:index\.html)?$/.exec(pathname)?.[1], new URLSearchParams(search).get('lang')].find(isLang);
+  if (asked) return asked;
   if (isLang(saved)) return saved;
   return browser.map((b) => b.slice(0, 2).toLowerCase()).find(isLang) ?? 'en';
+}
+/** Every language has its own address. Everything else in the address stays. */
+export function addressIn(l: Lang, search = ''): string {
+  const rest = new URLSearchParams(search);
+  rest.delete('lang');
+  return `${import.meta.env.BASE_URL}${l}/${rest.size ? `?${rest}` : ''}`;
 }
 /** A number the way people write it in this language. */
 export const num = (n: number, digits = 0): string => n.toLocaleString(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits });

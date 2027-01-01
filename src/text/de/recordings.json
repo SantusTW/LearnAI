@@ -1058,18 +1058,36 @@
   ],
   "length": 10.52
  },
+ "twister.twister.path": {
+  "text": [
+   "Du willst zu mir? Dann wünsch dich doch herüber! Ha ha ha!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.48
+ },
  "twister.intro": {
   "text": [
    "Das ist die Prüfung für Kapitel zwei.",
-   "Der Wunschverdreher tut genau das, was du sagst, und zwar so albern wie möglich.",
-   "Finde heraus, was im Wunsch fehlt, und wirf es auf die Maschine."
+   "Der Weg zum Wunschverdreher besteht aus Wünschen, und jeder Wunsch hat eine Lücke.",
+   "Spring auf den Stein, der die Lücke schließt. Die anderen gehen unter!"
   ],
   "at": [
    0,
    2.41,
-   7.23
+   6.58
   ],
-  "length": 10.33
+  "length": 10.45
+ },
+ "twister.jump": {
+  "text": [
+   "Spring mit der Leertaste von Stein zu Stein."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.63
  },
  "twister.twister.cake": {
   "text": [
@@ -1282,12 +1300,14 @@
  },
  "twister.twister.end": {
   "text": [
-   "Nichts mehr zu verdrehen! Ich falle auseinander!"
+   "Keine Lücke mehr! Ich werde immer kleiner!",
+   "Schon gut, schon gut. Ab jetzt frage ich nach, was du meinst."
   ],
   "at": [
-   0
+   0,
+   3.16
   ],
-  "length": 3.6
+  "length": 6.87
  },
  "twister.task": {
   "text": [
@@ -2310,6 +2330,424 @@
   ],
   "length": 15.55
  },
+ "welcome.bot.1": {
+  "text": [
+   "Pst! Bleib kurz stehen, wenn einer von uns winkt.",
+   "Wir Roboter wissen ein paar Dinge, die in keiner Lektion vorkommen."
+  ],
+  "at": [
+   0,
+   3.39
+  ],
+  "length": 7.07
+ },
+ "welcome.bot.2": {
+  "text": [
+   "Das Wort Roboter ist über hundert Jahre alt.",
+   "Es kommt aus einem tschechischen Theaterstück und bedeutet harte Arbeit. Das kann ich bestätigen!"
+  ],
+  "at": [
+   0,
+   2.93
+  ],
+  "length": 8.41
+ },
+ "welcome.bot.3": {
+  "text": [
+   "Eine Chat-KI kennt dich nicht, und sie sieht dich nicht.",
+   "Sie sieht nur, was im Chat steht."
+  ],
+  "at": [
+   0,
+   2.84
+  ],
+  "length": 4.69
+ },
+ "nextWord.bot.1": {
+  "text": [
+   "Dein Handy macht etwas Ähnliches, wenn es dir das nächste Wort vorschlägt.",
+   "Eine Chat-KI kann das nur viel, viel besser."
+  ],
+  "at": [
+   0,
+   3.55
+  ],
+  "length": 6.08
+ },
+ "nextWord.bot.2": {
+  "text": [
+   "Frag eine KI zweimal dasselbe, und du bekommst vielleicht zwei verschiedene Antworten.",
+   "Sie zieht das nächste Wort wie ein Los. Von wahrscheinlichen Wörtern sind einfach mehr Lose im Topf."
+  ],
+  "at": [
+   0,
+   4.52
+  ],
+  "length": 9.59
+ },
+ "nextWord.bot.3": {
+  "text": [
+   "Wenn eine Antwort Stück für Stück auf deinem Bildschirm erscheint, ist das kein Trick.",
+   "Sie wird wirklich gerade erst geschrieben."
+  ],
+  "at": [
+   0,
+   4.24
+  ],
+  "length": 6.41
+ },
+ "feed.bot.1": {
+  "text": [
+   "Rate mal, wie lange du lesen müsstest, um so viel zu lesen wie eine große KI.",
+   "Über hunderttausend Jahre. Und das bei acht Stunden jeden Tag."
+  ],
+  "at": [
+   0,
+   4.36
+  ],
+  "length": 8.28
+ },
+ "feed.bot.2": {
+  "text": [
+   "Jede KI hört an irgendeinem Tag auf zu lesen.",
+   "Was danach passiert ist, weiß sie nicht. Außer sie schaut im Internet nach."
+  ],
+  "at": [
+   0,
+   2.87
+  ],
+  "length": 7.04
+ },
+ "feed.bot.3": {
+  "text": [
+   "Steht derselbe Fehler in vielen Büchern, dann lernt die KI auch den Fehler.",
+   "Sie prüft nicht, wer recht hat."
+  ],
+  "at": [
+   0,
+   4.19
+  ],
+  "length": 5.85
+ },
+ "hill.bot.1": {
+  "text": [
+   "Eine große KI hat Hunderte Milliarden Regler.",
+   "Würdest du jede Sekunde einen davon drehen, bräuchtest du Tausende von Jahren."
+  ],
+  "at": [
+   0,
+   2.93
+  ],
+  "length": 7.07
+ },
+ "hill.bot.2": {
+  "text": [
+   "Niemand dreht diese Regler von Hand.",
+   "Mathematik sagt jedem Regler, wo es bergab geht. Allen zur gleichen Zeit."
+  ],
+  "at": [
+   0,
+   1.94
+  ],
+  "length": 6.23
+ },
+ "hill.bot.3": {
+  "text": [
+   "Eine der großen KIs hat wochenlang gelernt, auf sechzehntausend Computerchips gleichzeitig.",
+   "Und das alles nur, um bergab zu laufen, so wie der Roboter hier."
+  ],
+  "at": [
+   0,
+   5.44
+  ],
+  "length": 9.09
+ },
+ "chopper.bot.1": {
+  "text": [
+   "Wie viele E stecken in Erdbeere? Bei solchen Fragen verzählen sich KIs leicht.",
+   "Kein Wunder: Sie sehen Stücke und keine Buchstaben."
+  ],
+  "at": [
+   0,
+   4.92
+  ],
+  "length": 8.36
+ },
+ "chopper.bot.2": {
+  "text": [
+   "Wer ein Programm mit einer KI baut, bezahlt oft nach Stücken.",
+   "Ein langer Text kostet also mehr als ein kurzer."
+  ],
+  "at": [
+   0,
+   3.66
+  ],
+  "length": 6.38
+ },
+ "chopper.bot.3": {
+  "text": [
+   "Manche Sprachen brauchen für denselben Satz viel mehr Stücke.",
+   "Für sie ist eine KI langsamer, und sie kostet mehr."
+  ],
+  "at": [
+   0,
+   3.17
+  ],
+  "length": 6.14
+ },
+ "city.bot.1": {
+  "text": [
+   "Mit diesen Plätzen kann man sogar rechnen.",
+   "Nimm König, minus Mann, plus Frau, und du landest ganz in der Nähe von Königin."
+  ],
+  "at": [
+   0,
+   2.24
+  ],
+  "length": 7.49
+ },
+ "city.bot.2": {
+  "text": [
+   "Gute Suchmaschinen benutzen so eine Karte.",
+   "Darum findest du ein Auto, auch wenn du Wagen getippt hast."
+  ],
+  "at": [
+   0,
+   2.58
+  ],
+  "length": 5.87
+ },
+ "city.bot.3": {
+  "text": [
+   "Auf dieser Karte hat jedes Wort zwei Zahlen: wie weit nach vorn und wie weit zur Seite.",
+   "In einer echten KI sind es Hunderte oder Tausende. Das kann niemand mehr zeichnen."
+  ],
+  "at": [
+   0,
+   5.2
+  ],
+  "length": 9.89
+ },
+ "spots.bot.1": {
+  "text": [
+   "Im Jahr 2017 haben Forscher eine Maschine gebaut, die ganz auf diese Scheinwerfer setzt.",
+   "Daher kommt das T in ChatGPT. Es steht für Transformer."
+  ],
+  "at": [
+   0,
+   5.44
+  ],
+  "length": 9.33
+ },
+ "spots.bot.2": {
+  "text": [
+   "Das Schloss hat hundert Zimmer. Das Schloss klemmt.",
+   "Du merkst sofort, welches Schloss gemeint ist. Auch du schaust auf die anderen Wörter."
+  ],
+  "at": [
+   0,
+   2.95
+  ],
+  "length": 7.58
+ },
+ "spots.bot.3": {
+  "text": [
+   "Eine große KI hat viele solche Scheinwerfer nebeneinander.",
+   "Der eine achtet vielleicht auf Namen, der nächste auf Kommas. Gesagt hat ihnen das niemand."
+  ],
+  "at": [
+   0,
+   3.51
+  ],
+  "length": 8.59
+ },
+ "shelf.bot.1": {
+  "text": [
+   "Ein neues Thema? Dann fang einen neuen Chat an.",
+   "So ist das Regal wieder leer, und nichts Altes kommt dazwischen."
+  ],
+  "at": [
+   0,
+   3.05
+  ],
+  "length": 6.99
+ },
+ "shelf.bot.2": {
+  "text": [
+   "Die Regale der großen KIs sind riesig geworden. Ein ganzes dickes Buch passt hinein.",
+   "Aber je voller das Regal, desto leichter wird etwas übersehen."
+  ],
+  "at": [
+   0,
+   4.92
+  ],
+  "length": 8.25
+ },
+ "shelf.bot.3": {
+  "text": [
+   "Manche Chat-Apps schreiben sich Notizen über dich und stellen sie beim nächsten Mal ins Regal.",
+   "Meistens kannst du sie in den Einstellungen lesen und löschen."
+  ],
+  "at": [
+   0,
+   4.31
+  ],
+  "length": 7.6
+ },
+ "trust.bot.1": {
+  "text": [
+   "Im Jahr 2023 haben zwei Anwälte in New York einem Richter Urteile vorgelegt, die eine KI erfunden hatte.",
+   "Das hat sie fünftausend Dollar gekostet."
+  ],
+  "at": [
+   0,
+   6.51
+  ],
+  "length": 8.78
+ },
+ "trust.bot.2": {
+  "text": [
+   "Eine KI klingt genauso sicher, wenn sie falsch liegt.",
+   "Hör also nicht auf den Ton. Such die Quelle."
+  ],
+  "at": [
+   0,
+   2.73
+  ],
+  "length": 5.63
+ },
+ "trust.bot.3": {
+  "text": [
+   "Sie hat dir einen Link gegeben? Klick ihn an!",
+   "Auch Links können erfunden sein."
+  ],
+  "at": [
+   0,
+   2.49
+  ],
+  "length": 4.45
+ },
+ "build.bot.1": {
+  "text": [
+   "Deine KI schreibt Unsinn? Gib ihr mehr zu lesen.",
+   "Oft liegt es nicht an der Maschine, sondern an dem, was sie gelesen hat."
+  ],
+  "at": [
+   0,
+   3.39
+  ],
+  "length": 7.43
+ },
+ "build.bot.2": {
+  "text": [
+   "Nach dem vielen Lesen zeigen Menschen einer großen KI gute Antworten und bewerten, was sie schreibt.",
+   "Erst dadurch wird sie zu einem hilfreichen Gesprächspartner."
+  ],
+  "at": [
+   0,
+   5.16
+  ],
+  "length": 8.08
+ },
+ "build.bot.3": {
+  "text": [
+   "Es gibt KIs, die auf deinem eigenen Computer laufen, ganz ohne Internet.",
+   "Dann verlässt nichts, was du schreibst, dein Haus."
+  ],
+  "at": [
+   0,
+   4.28
+  ],
+  "length": 6.57
+ },
+ "way.bot.1": {
+  "text": [
+   "Nicht zufrieden mit der Antwort? Sag, was daran nicht stimmt.",
+   "Du musst nicht von vorn anfangen."
+  ],
+  "at": [
+   0,
+   3.8
+  ],
+  "length": 5.68
+ },
+ "way.bot.2": {
+  "text": [
+   "Hier ist ein Trick, der wirklich hilft. Schreib: Frag mich zuerst, was du wissen musst.",
+   "Dann findet die KI viele Lücken von selbst."
+  ],
+  "at": [
+   0,
+   4.85
+  ],
+  "length": 7.29
+ },
+ "way.bot.3": {
+  "text": [
+   "Schreib nie Passwörter in einen Chat.",
+   "Und auch keine Geheimnisse von anderen."
+  ],
+  "at": [
+   0,
+   2.22
+  ],
+  "length": 4.32
+ },
+ "way.bot.4": {
+  "text": [
+   "Keine Zeit für eine lange Antwort? Dann sag es: in zwei Sätzen, bitte.",
+   "Eine KI nimmt das nicht übel."
+  ],
+  "at": [
+   0,
+   4.72
+  ],
+  "length": 6.63
+ },
+ "way.bot.5": {
+  "text": [
+   "Viele KIs verstehen auch Fotos.",
+   "Ein Bild von Mias Brief würde also reichen, statt alles abzutippen."
+  ],
+  "at": [
+   0,
+   2.02
+  ],
+  "length": 5.86
+ },
+ "way.bot.6": {
+  "text": [
+   "Bei einem langen Text: zuerst der Text, dann deine Frage.",
+   "Das klappt oft besser als umgekehrt."
+  ],
+  "at": [
+   0,
+   3.89
+  ],
+  "length": 6.09
+ },
+ "way.bot.7": {
+  "text": [
+   "Diese Anfrage hat gut funktioniert? Heb sie auf!",
+   "Beim nächsten Mal änderst du nur den Namen."
+  ],
+  "at": [
+   0,
+   2.94
+  ],
+  "length": 5.33
+ },
+ "way.bot.8": {
+  "text": [
+   "Du musst nicht schreiben wie eine Maschine.",
+   "Schreib wie an eine nette Nachbarin, die noch nichts von deinem Fest weiß."
+  ],
+  "at": [
+   0,
+   1.96
+  ],
+  "length": 5.74
+ },
  "welcome.hello": {
   "text": [
    "Hallo! Ich begleite dich auf dieser Reise.",
@@ -2781,6 +3219,17 @@
    12.79
   ],
   "length": 16.77
+ },
+ "city.streets": {
+  "text": [
+   "Damit du dich nicht verläufst, hat jede Straße einen Namen, und neben dir steht ein Stadtplan.",
+   "Die Straßennamen sind von uns. Eine echte KI hat nur die Plätze."
+  ],
+  "at": [
+   0,
+   5.14
+  ],
+  "length": 9.17
  },
  "city.find": {
   "text": [

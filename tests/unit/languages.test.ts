@@ -82,12 +82,17 @@ describe('the code', () => {
 
 describe('choosing a language', () => {
   it('asks the address first, then what was chosen before, then the browser', () => {
-    expect(wanted('?lang=de', 'en', ['en-US'])).toBe('de');
-    expect(wanted('?chapter=2', 'en', ['de-DE'])).toBe('en');
-    expect(wanted('', undefined, ['de-AT', 'en'])).toBe('de');
-    expect(wanted('', undefined, ['fr-FR', 'de', 'en'])).toBe('de');
-    expect(wanted('', undefined, ['fr-FR'])).toBe('en');
-    expect(wanted('?lang=xx', 'yy', [])).toBe('en');
+    const at = (address: string) => new URL('https://x.test/LearnAI/' + address);
+    expect(wanted(at('de/'), 'en', ['en-US'])).toBe('de');
+    expect(wanted(at('en/?chapter=2'), 'de', ['de-DE'])).toBe('en');
+    expect(wanted(at('de'), 'en', [])).toBe('de');
+    expect(wanted(at('de/index.html'), 'en', [])).toBe('de');
+    expect(wanted(at('?lang=de'), 'en', ['en-US'])).toBe('de');
+    expect(wanted(at('?chapter=2'), 'en', ['de-DE'])).toBe('en');
+    expect(wanted(at(''), undefined, ['de-AT', 'en'])).toBe('de');
+    expect(wanted(at(''), undefined, ['fr-FR', 'de', 'en'])).toBe('de');
+    expect(wanted(at(''), undefined, ['fr-FR'])).toBe('en');
+    expect(wanted(at('fr/?lang=xx'), 'yy', [])).toBe('en');
   });
   it('is kept with the progress, and nonsense is thrown away', () => {
     expect(readSave('{"version":2,"lang":"de","done":["feed"]}')).toMatchObject({ lang: 'de', done: ['feed'] });

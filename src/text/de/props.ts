@@ -23,4 +23,11 @@ export const props: Props = {
   spots: { first: 'Katze', second: 'Ente', word: 'Bank', pull: { sitzt: -0.5, Park: -0.55, Schalter: 0.5, holt: 0.5, Geld: 0.6 } },
   lost: { Welpe: 'city.puppy', Geige: 'city.violin', Königin: 'city.queen' },
   riddle: 'Jaguar',
+  streets: {
+    animals: 'Tierstraße', sea: 'Meerweg', food: 'Speisegasse', fruit: 'Obstgasse', weather: 'Wetterstraße',
+    music: 'Musikstraße', sport: 'Sportallee', travel: 'Autostraße', family: 'Familienstraße', feelings: 'Gefühlsgasse',
+    body: 'Körperstraße', home: 'Wohnstraße', school: 'Schulstraße', places: 'Länderallee', health: 'Arztstraße',
+    numbers: 'Zahlengasse', colours: 'Farbenstraße', clothes: 'Kleiderstraße', space: 'Weltraumweg', money: 'Geldstraße',
+    computers: 'Computerstraße', royal: 'Königsallee',
+  },
 };

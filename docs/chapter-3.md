@@ -37,8 +37,12 @@ Pip knows your secret, Pip reads what strangers write, and Pip can send somethin
 of the three away, no matter which, and the trick does not work any more.
 
 **The test.** The ship "Nonstop" has a goal and no limits: it fetches more and more coal, until it takes the
-benches from the harbour. You throw the missing thing at it: an end, a limit, a stamp, a key that it does not
-need. Like in the chapters before, it never attacks the player.
+benches from the harbour. The test of chapter 1 is throwing, the one of chapter 2 is jumping, and this one is
+**commanding**: you stand on the tower in front of its order, which has empty places for an end, a limit, a
+stamp and the keys it may have. You press Start and watch what it does to the harbour. Then you turn back
+time, change one thing, and start again, until the ship stops by itself and the harbour is still there.
+Every new run brings a new problem, and there is a limit to how often you can turn back. Like in the
+chapters before, it never attacks the player.
 
 **At the end** Rosa goes on board, and Pip steers, with your stamp for every turn near the rocks. Pip says:
 "I can do things now. But I cannot see what I am doing." That leads to chapter 4, where Pip gets eyes.

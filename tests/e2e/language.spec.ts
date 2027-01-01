@@ -15,13 +15,15 @@ test('it starts in the language of the browser, and everything can be switched t
   await expect(page.locator('html')).toHaveAttribute('lang', lang);
   await expect(page).toHaveTitle(mine.title.page);
   await expect(page.locator('.intro .line')).toHaveText(mine.title.lines[0]!);
-  await expect(page.locator('.langs button')).toHaveText(['English', 'Deutsch']);
-  await expect(page.locator('.langs .on')).toHaveText(NAMES[lang]);
+  await expect(page.locator('.title .langs option')).toHaveText(Object.values(NAMES));
+  await expect(page.locator('.title .langs select')).toHaveValue(lang);
+  expect(new URL(page.url()).pathname).toBe(`/LearnAI/${lang}/`);
 
   // On the start screen. Progress and chapter stay.
   await page.evaluate(() => localStorage.setItem('learnai', JSON.stringify({ version: 2, done: ['welcome', 'nextWord'] })));
   await open(page);
-  await page.getByRole('button', { name: NAMES[other] }).click();
+  await page.getByLabel(mine.ui.language).selectOption({ label: NAMES[other] });
+  await page.waitForURL(`**/LearnAI/${other}/`);
   await expect(page.locator('html')).toHaveAttribute('lang', other);
   await page.waitForFunction(() => window.learnai?.ready);
   await expect(page).toHaveTitle(next.title.page);
@@ -42,23 +44,34 @@ test('it starts in the language of the browser, and everything can be switched t
 
   // Back again in the menu, out of the middle of the game.
   await page.keyboard.press('KeyM');
-  await page.locator('.menu .langs').getByRole('button', { name: NAMES[lang] }).click();
+  await page.locator('.menu .langs select').selectOption(lang);
+  await page.waitForURL(`**/LearnAI/${lang}/`);
   await expect(page.locator('html')).toHaveAttribute('lang', lang);
   await page.waitForFunction(() => window.learnai?.ready);
   await expect(page.locator('button.main')).toHaveText(mine.title.resume);
 });
 
-test('a link can ask for a language, and the buttons still work there', async ({ page }) => {
-  for (const l of ['de', 'en'] as const) {
-    await page.goto(`./?lang=${l}&chapter=2`);
+test('every language has its own address, and older links still work', async ({ page, request }) => {
+  for (const l of ['de', 'en'] as const) for (const link of [`./${l}/?chapter=2`, `./?lang=${l}&chapter=2`]) {
+    await page.goto(link);
     await page.waitForFunction(() => window.learnai?.ready);
     await expect(page.locator('.intro .line')).toHaveText(PACKS[l].text.title.lines[1]!);
+    expect(new URL(page.url()).pathname + new URL(page.url()).search).toBe(`/LearnAI/${l}/?chapter=2`);
+    // The next chapter and the map stay in this language.
+    expect(await page.locator('.stops a').first().getAttribute('href')).toBe(`/LearnAI/${l}/?chapter=1`);
     const other = l === 'de' ? 'en' : 'de';
-    await page.getByRole('button', { name: NAMES[other] }).click();
-    await expect(page.locator('html')).toHaveAttribute('lang', other);
+    await page.locator('.title .langs select').selectOption(other);
+    await page.waitForURL(`**/LearnAI/${other}/?chapter=2`);
     await page.waitForFunction(() => window.learnai?.ready);
     await expect(page.locator('.intro .line')).toHaveText(PACKS[other].text.title.lines[1]!);
-    expect(new URL(page.url()).search).toBe('?chapter=2');
+  }
+  // What search engines and previews of links read, before anything has been loaded.
+  for (const l of ['de', 'en'] as const) {
+    const html = await (await request.get(`./${l}/`)).text();
+    expect(html).toContain(`<html lang="${l}">`);
+    expect(html).toContain(`<title>${PACKS[l].text.title.page}</title>`);
+    expect(html).toContain(PACKS[l].text.title.about);
+    for (const o of ['de', 'en']) expect(html).toContain(`hreflang="${o}" href="https://santustw.github.io/LearnAI/${o}/"`);
   }
 });
 
@@ -70,6 +83,8 @@ test('long words stay inside their buttons and signs', async ({ page }) => {
     expect(wide, `${width}`).toEqual([]);
     const [langs, name] = [(await page.locator('.langs').boundingBox())!, (await page.locator('h1').boundingBox())!];
     expect(langs.y + langs.height <= name.y || langs.x >= name.x + name.width, `${width}`).toBe(true);
+    expect(langs.x + langs.width, `${width}`).toBeGreaterThan(width - 40);
+    await page.screenshot({ path: `test-results/title-${width}x${height}.png` });
   }
   await page.setViewportSize({ width: 1280, height: 720 });
   await enter(page, 'nextWord');

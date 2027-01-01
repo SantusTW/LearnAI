@@ -319,16 +319,15 @@ export class Ui {
   }
 }
 
-/** One button for each language, in its own words. */
+/** All languages, each in its own words. There is room for many. */
 function languages(choose: (l: Lang) => void): HTMLElement {
-  const row = el('div', 'langs', ...LANGS.map((l) => {
-    const b = button(LANGUAGES[l], l === lang ? 'on' : '', () => l !== lang && choose(l));
-    b.lang = l;
-    b.setAttribute('aria-pressed', String(l === lang));
-    return b;
-  }));
-  row.setAttribute('role', 'group');
-  row.setAttribute('aria-label', text.ui.language);
+  const list = el('select', '', ...LANGS.map((l) => Object.assign(el('option', '', LANGUAGES[l]), { value: l, lang: l })));
+  list.value = lang;
+  list.setAttribute('aria-label', text.ui.language);
+  list.addEventListener('change', () => choose(list.value as Lang));
+  const row = el('div', 'langs');
+  row.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3.4 8.5h17.2M3.4 15.5h17.2"/></svg>';
+  row.append(list);
   return row;
 }
 

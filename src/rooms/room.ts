@@ -56,7 +56,7 @@ export abstract class Room implements RoomLike {
   enter(): void {
     if (this.started) return;
     this.started = true;
-    for (const p of this.lines) this.game.guide.prepare(p);
+    for (const p of [...this.lines, `${this.id}.bot.`]) this.game.guide.prepare(p);
     void this.lesson();
   }
   /** The room from beginning to end. Starts when the player walks in for the first time. */

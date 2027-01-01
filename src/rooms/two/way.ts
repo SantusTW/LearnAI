@@ -33,6 +33,8 @@ export class Way extends Room {
     super(game);
     this.life = life;
     this.crew = buildVillage(game, this);
+    // The end of the story belongs to Rosa.
+    this.crew.hushed = () => life.special !== null;
     // It stands at the platform with its door to the village.
     this.train.rotation.y = -Math.PI / 2;
     this.train.position.set(TRACK, LOW, 48.5);

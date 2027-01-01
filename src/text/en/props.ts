@@ -23,4 +23,11 @@ export const props: Props = {
   spots: { first: 'cat', second: 'dog', word: 'bat', pull: { hits: -0.5, ball: -0.55, dark: 0.5, cave: 0.6, sleeps: 0.5 } },
   lost: { puppy: 'city.puppy', violin: 'city.violin', queen: 'city.queen' },
   riddle: 'apple',
+  streets: {
+    animals: 'Animal Street', sea: 'Ocean Road', food: 'Food Street', fruit: 'Fruit Lane', weather: 'Weather Street',
+    music: 'Music Street', sport: 'Sports Avenue', travel: 'Traffic Street', family: 'Family Street', feelings: 'Feelings Lane',
+    body: 'Body Street', home: 'Home Street', school: 'School Street', places: 'Country Avenue', health: 'Doctor Street',
+    numbers: 'Number Lane', colours: 'Colour Street', clothes: 'Clothes Street', space: 'Space Street', money: 'Money Street',
+    computers: 'Computer Street', royal: 'Royal Avenue',
+  },
 };

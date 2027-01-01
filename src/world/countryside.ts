@@ -1,7 +1,8 @@
 /** The country around the village of chapter 2: meadows, hills, woods and the railway. Nothing here can be touched. */
-import { BoxGeometry, Color, ConeGeometry, CylinderGeometry, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, type Object3D } from 'three';
+import { BoxGeometry, Color, ConeGeometry, CylinderGeometry, Mesh, MeshBasicMaterial, MeshLambertMaterial, type Object3D, Path, Shape, ShapeGeometry, Vector2 } from 'three';
 import { makeRng } from '../ai/rng.ts';
 import type { Lamp, Scenery } from '../worlds/world.ts';
+import { LAND } from '../places/village.ts';
 import { Boxes, Swarm } from './boxes.ts';
 
 /** Height of the meadow: a little below the blocks, so that they never flicker. */
@@ -22,8 +23,13 @@ export class Countryside implements Scenery {
   constructor(scene: Object3D, still: boolean) {
     this.scene = scene;
     this.still = still;
-    const ground = new Mesh(new PlaneGeometry(900, 900).rotateX(-Math.PI / 2), new MeshLambertMaterial({ color: '#9dbb78' }));
-    ground.position.set(80, MEADOW, 48);
+    // Under the village it is missing: where the floor opens, there is water and no lawn.
+    const { x0, x1, z0, z1 } = LAND;
+    const corners = (a: number, b: number, c: number, d: number): [number, number][] => [[a, -c], [b, -c], [b, -d], [a, -d]];
+    const plain = new Shape().setFromPoints(corners(-370, 530, -402, 498).map(([x, y]) => new Vector2(x, y)));
+    plain.holes.push(new Path().setFromPoints(corners(x0 + 1, x1 - 1, z0 + 1, z1 - 1).map(([x, y]) => new Vector2(x, y))));
+    const ground = new Mesh(new ShapeGeometry(plain).rotateX(-Math.PI / 2), new MeshLambertMaterial({ color: '#9dbb78' }));
+    ground.position.y = MEADOW;
     ground.receiveShadow = false;
     scene.add(ground);
     this.fields();

@@ -253,39 +253,91 @@ test('the Wish-Twister, and the party after it', async ({ page }) => {
   await page.getByRole('button', { name: text.title.resume }).click();
   await page.mouse.move(640, 360);
   const wish = async () => {
-    await page.waitForFunction(() => window.room('twister').thrown !== null, null, { timeout: 30_000 });
+    await page.waitForFunction(() => window.room('twister').path.landed !== null, null, { timeout: 30_000 });
     return page.evaluate(() => window.room('twister').now as string);
   };
-  const toss = async (n: number) => {
-    await clickThing(page, `answer ${n}`, 5);
-    await page.waitForFunction(() => {
-      const g = window.learnai;
-      const e = g.stage.camera.position;
-      const t = [...g.things].find((x) => x.name === 'wish-twister');
-      const c = t.box.getCenter(e.clone());
-      g.player.yaw = Math.atan2(c.x - e.x, c.z - e.z) + Math.PI;
-      g.player.pitch = Math.atan2(c.y - e.y, Math.hypot(c.x - e.x, c.z - e.z));
-      return g.target === t;
-    });
-    await page.mouse.down();
-    await page.mouse.up();
+  /** Stands in front of a stone, looks ahead, and really walks and jumps. */
+  const hop = async (answer: number | null, jump = true) => {
+    await page.evaluate((answer) => {
+      const r = window.room('twister');
+      const stone = r.path.stones.find((s: { answer: number }) => s.answer === answer);
+      const [x] = stone ? r.frame.inside(stone.top.x, stone.top.z) : [-1.5];
+      const [a, b] = r.frame.at(x, r.path.row ? -3.9 - (r.path.row - 1) * 3 : -1.2);
+      window.learnai.player.put(a, 15, b, r.spawn.yaw, -0.05);
+    }, answer);
+    await page.waitForFunction(() => window.learnai.player.onGround);
+    await page.keyboard.down('KeyW');
+    if (jump) await page.keyboard.press('Space', { delay: 120 });
+    await page.waitForFunction((jump) => {
+      const { player } = window.learnai;
+      return jump ? window.room('twister').path.landed === null : player.at.y < 14.5;
+    }, jump);
+    await page.keyboard.up('KeyW');
   };
+  /** How far ahead the player is, and how high. */
+  const where = () => page.evaluate(() => {
+    const { at } = window.learnai.player;
+    return { ahead: -window.room('twister').frame.inside(at.x, at.z)[1], up: at.y };
+  });
   const first = await wish();
-  await toss(2);
+  await shot(page, 'twister', 'twister-start');
+  // Water is the first thing to be seen between the stones, and not the meadow around the village.
+  expect(await page.evaluate(() => {
+    const g = window.learnai;
+    const { frame } = window.room('twister');
+    const ray = new g.tools.Raycaster();
+    ray.camera = g.stage.camera;
+    return [[-1.5, -4], [1.5, -8], [6, -12], [-8, -19]].map(([x, z]) => {
+      ray.set(frame.point(x, 0.3, z), g.player.at.clone().set(0, -1, 0));
+      const hit = ray.intersectObjects(g.stage.scene.children, true).find((h: { object: { visible: boolean } }) => h.object.visible);
+      return [hit.point.y.toFixed(2), hit.object.material.color.b > hit.object.material.color.r * 2];
+    });
+  })).toEqual(Array(4).fill(['14.16', true]));
+  // Walking off the edge without a jump: wet, and back on dry land with a hint. Nothing is lost.
+  await hop(null, false);
+  await expect(goal(page)).toContainText(text.two.twister.jump);
+  await expect.poll(where).toEqual({ ahead: expect.closeTo(0.6, 1), up: 15 });
+  expect(await wish()).toBe(first);
+  // A wrong stone goes down with whoever stands on it. The wish stays, with two stones left.
+  await hop(1);
   await spoken(page, `twister.${first}.no`);
+  await expect.poll(where).toEqual({ ahead: expect.closeTo(0.6, 1), up: 15 });
+  expect(await wish()).toBe(first);
+  expect(await page.evaluate(() => window.room('twister').path.stones.filter((s: { sunk: boolean }) => s.sunk).length)).toBe(1);
   const seen: string[] = [];
   for (let i = 0; i < 6; i++) {
     const id = await wish();
     seen.push(id);
-    await shot(page, 'twister', `twister-${id}`);
-    await toss(1);
-    await page.waitForFunction((n) => window.room('twister').machine.shields.length === n, 5 - i);
+    await page.waitForTimeout(500);
+    await page.evaluate(() => {
+      const r = window.room('twister');
+      const [a, b] = r.frame.at(-0.5, r.path.row ? -3.9 - (r.path.row - 1) * 3 : -1.2);
+      window.learnai.player.put(a, 15, b, r.spawn.yaw, 0.14);
+    });
+    await page.waitForTimeout(120);
+    await page.screenshot({ path: `test-results/two-twister-${i + 1}.png` });
+    await hop(0);
+    await page.waitForFunction((n) => window.room('twister').path.row === n, i + 1);
+    // He gets smaller with every gap that is closed.
+    expect((await where()).up).toBe(15);
   }
-  // The first one came back later, and not at once.
-  expect(seen.indexOf(first)).toBe(2);
   expect(new Set(seen).size).toBe(6);
   await isDone(page, 'twister');
   expect(await page.evaluate(() => window.room('twister').score)).toBe(5);
+  // The floor is a floor again, and he is smaller than the player.
+  const after = await page.evaluate(() => {
+    const r = window.room('twister');
+    const g = window.learnai;
+    let holes = 0;
+    for (let x = -12; x <= 11; x++) for (let z = -21; z <= -3; z++) {
+      const [a, b] = r.frame.at(x + 0.5, z + 0.5).map(Math.floor);
+      if (!g.grid.solid(a, 14, b) || g.grid.solid(a, 15, b)) holes++;
+    }
+    return { holes, size: r.machine.group.scale.y * 9.5 };
+  });
+  expect(after.holes).toBe(0);
+  expect(after.size).toBeLessThan(1.6);
+  await page.screenshot({ path: 'test-results/two-twister-small.png' });
   await expect(goal(page)).toContainText(text.two.way.party);
   const train = () => page.evaluate(() => [...window.learnai.things].find((t) => t.name === 'train').hint());
   expect(await train()).toBeNull();

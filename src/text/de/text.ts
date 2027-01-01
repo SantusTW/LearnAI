@@ -15,6 +15,7 @@ export const de: Text = {
     lines: ['Geh in eine KI hinein und finde heraus, wie sie funktioniert.', 'Plane mit einer KI ein Fest und lerne, wie du von ihr bekommst, was du brauchst.'],
     chapter: (n: number, name: string) => `Kapitel ${n}: ${name}`,
     page: 'LearnAI: Geh in eine KI hinein',
+    about: 'Eine 3D-Welt aus Blöcken, in der du lernst, wie KI funktioniert, indem du durch sie hindurchgehst.',
     /** Read aloud to people who cannot see the picture. */
     world: 'Die 3D-Welt',
     map: 'Die Reise',
@@ -37,7 +38,7 @@ export const de: Text = {
     broken: 'Beim Laden ist etwas schiefgegangen: ',
   },
   chapters: ['Wie KI funktioniert', 'Wie man fragt', 'Agenten', 'Bilder, Stimmen und Fälschungen', 'KI und wir', 'Dein eigenes Projekt'],
-  speakers: { guide: '', boss: 'Besserwisser', ai: 'Die KI', pip: 'Pip', ada: 'Ada, KI-Expertin', theo: 'Theo, KI-Experte', rosa: 'Oma Rosa', twister: 'Wunschverdreher', guest: 'Fahrgast' },
+  speakers: { guide: '', boss: 'Besserwisser', ai: 'Die KI', pip: 'Pip', ada: 'Ada, KI-Expertin', theo: 'Theo, KI-Experte', rosa: 'Oma Rosa', twister: 'Wunschverdreher', guest: 'Fahrgast', bot: 'Roboter' },
   coffee: {
     link: 'https://buymeacoffee.com/santustw',
     address: 'buymeacoffee.com/santustw',
@@ -386,6 +387,8 @@ export const de: Text = {
   city: {
     name: 'Die Wörterstadt',
     sign: 'In dieser Stadt wohnen die Wörter. Wörter, die man ähnlich benutzt, wohnen nah beieinander.',
+    map: 'Stadtplan',
+    here: 'Du bist hier',
     take: 'Drei Wörter haben ihr Zuhause verloren. Heb eines auf.',
     find: (word: string) => `Such einen Nachbarn für „${word}“. Schau Häuser an: Eine höhere Zahl heißt näher.`,
     left: (n: number) => (n === 1 ? 'Ein verlorenes Wort ist noch übrig. Heb es am Eingang auf.' : `Noch ${n} verlorene Wörter. Heb das nächste am Eingang auf.`),

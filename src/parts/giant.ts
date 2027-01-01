@@ -120,9 +120,12 @@ export class Giant {
   /** 0: the shields circle around it. 1: they stand side by side in front of it. */
   private wall = 0;
   private shine = 0;
+  /** 1 is as big as a house. */
+  private size = 1;
 
-  constructor(game: Game, at: Vector3, shields: number, look: GiantLook) {
+  constructor(game: Game, at: Vector3, shields: number, look: GiantLook, size = 1) {
     this.game = game;
+    this.size = size;
     this.base = at.clone();
     const { head, jaw, cap, ring } = this;
     this.look = look;
@@ -172,12 +175,13 @@ export class Giant {
     ring.position.y = 3.7;
     this.group.add(head, ring);
     this.group.position.copy(at);
+    this.group.scale.setScalar(size);
     game.stage.scene.add(this.group);
   }
 
   /** Middle of the face, in the world. */
   center(out = new Vector3()): Vector3 {
-    return out.copy(this.group.position).setY(this.group.position.y + 4);
+    return out.copy(this.group.position).setY(this.group.position.y + 4 * this.size);
   }
   /** Where words come out. */
   mouth(): Vector3 {
@@ -250,6 +254,24 @@ export class Giant {
     await this.game.tween(0.9, (k) => (this.lean = Math.sin(Math.min(1, k * 3) * (Math.PI / 2)) * (1 - k)), (k) => k);
     this.lean = 0;
   }
+  /** Loses air, and some of its blocks. */
+  async shrink(to: number): Promise<void> {
+    const from = this.size;
+    this.game.sound.shatter();
+    void burst(this.game, this.center(), this.look.skull, 16, 0.9 * from, this.base.y);
+    await this.game.tween(0.9, (k) => {
+      this.size = from + (to - from) * smooth(k);
+      this.group.scale.setScalar(this.size);
+      this.lean = Math.sin(Math.min(1, k * 3) * (Math.PI / 2)) * (1 - k);
+    }, (k) => k);
+    this.lean = 0;
+  }
+  /** As it is when somebody comes back later: small, and awake. */
+  shrinkNow(to: number): void {
+    this.size = to;
+    this.group.scale.setScalar(to);
+    this.awake = 1;
+  }
   async laugh(): Promise<void> {
     await this.game.tween(1.2, (k) => (this.hop = Math.abs(Math.sin(k * Math.PI * 4)) * (1 - k * 0.5)), (k) => k);
     this.hop = 0;
@@ -294,7 +316,7 @@ export class Giant {
     const want = Math.atan2(at.z - group.position.z, -(at.x - group.position.x));
     const turn = Math.atan2(Math.sin(want - group.rotation.y), Math.cos(want - group.rotation.y));
     group.rotation.y += turn * Math.min(1, dt * 1.6) * awake;
-    group.position.y = this.base.y + awake * (FLOAT + Math.sin(time * 1.3) * 0.22) + this.hop * 0.7;
+    group.position.y = this.base.y + (awake * (FLOAT + Math.sin(time * 1.3) * 0.22) + this.hop * 0.7) * this.size;
     this.head.rotation.z = -this.lean * 0.42 + Math.sin(time * 0.9) * 0.02 * awake;
     this.head.position.x = this.lean * 1.6;
     this.placeShields();

@@ -38,7 +38,8 @@ test('from where a player starts, nothing hides a board, a card or a button', as
           aims.push([`${sheet} ${x},${y}`, mesh.localToWorld(new V(min.x + (max.x - min.x) * x, min.y + (max.y - min.y) * y, 0))]);
       }
       if (id === 'twister') {
-        for (const at of room.stands) aims.push(['stand', at.clone().setY(at.y + 1.6)]);
+        // The signs of all stones, which come up one row after the other.
+        for (let row = 0; row < 6; row++) for (const x of [-3, 0, 3]) aims.push([`sign ${x} in row ${row + 1}`, room.frame.point(x, 0.8, -5.1 - row * 3)]);
         for (const [x, up] of [[0, 8], [-4, 5], [4, 5]] as const) aims.push(['the Wish-Twister', room.frame.point(x, up, -16)]);
       }
       looked[id] = aims.length;

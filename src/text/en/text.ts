@@ -15,6 +15,8 @@ export const en = {
     lines: ['Walk inside an AI and find out how it works.', 'Prepare a party with an AI, and learn to get what you need from it.'],
     chapter: (n: number, name: string) => `Chapter ${n}: ${name}`,
     page: 'LearnAI: walk inside an AI',
+    /** For search engines and previews of a link. */
+    about: 'A 3D block world where you learn how AI works by walking through it.',
     /** Read aloud to people who cannot see the picture. */
     world: 'The 3D world',
     map: 'The journey',
@@ -38,7 +40,7 @@ export const en = {
   },
   /** In the order of the journey. */
   chapters: ['How AI works', 'How to ask', 'Agents', 'Pictures, voices and fakes', 'AI and us', 'Your own project'],
-  speakers: { guide: '', boss: 'Know-It-All', ai: 'The AI', pip: 'Pip', ada: 'Ada, AI expert', theo: 'Theo, AI expert', rosa: 'Grandma Rosa', twister: 'Wish-Twister', guest: 'Passenger' },
+  speakers: { guide: '', boss: 'Know-It-All', ai: 'The AI', pip: 'Pip', ada: 'Ada, AI expert', theo: 'Theo, AI expert', rosa: 'Grandma Rosa', twister: 'Wish-Twister', guest: 'Passenger', bot: 'Robot' },
   coffee: {
     link: 'https://buymeacoffee.com/santustw',
     address: 'buymeacoffee.com/santustw',
@@ -390,6 +392,8 @@ export const en = {
   city: {
     name: 'Word city',
     sign: 'Every word lives in this city. Words that are used alike live close together.',
+    map: 'City map',
+    here: 'You are here',
     take: 'Three words have lost their home. Pick one up.',
     find: (word: string) => `Find a neighbour for “${word}”. Look at houses: a higher number means closer.`,
     left: (n: number) => (n === 1 ? 'One lost word is left. Pick it up at the entrance.' : `${n} lost words are left. Pick up the next one at the entrance.`),

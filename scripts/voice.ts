@@ -48,6 +48,8 @@ function deeper(x: Float32Array, by: number): Float32Array {
     return x[a]! + (x[a + 1]! - x[a]!) * (p - a);
   });
 }
+/** Here somebody gets smaller while he speaks: how much higher each sentence is. */
+const SHRINKS: Record<string, readonly number[]> = { 'twister.twister.end': [1.14, 1.36] };
 /** Same loudness for every recording, without clipping. */
 function level(x: Float32Array, target: number): Float32Array {
   let sum = 0;
@@ -80,7 +82,7 @@ if (lang === 'en') {
   /** Voice, speed, and how much deeper. Pip is small, so its voice is higher; the two bosses are huge. */
   const VOICES: Record<Sentence['who'], [string, number, number?]> = {
     guide: ['af_heart', 0.95], ai: ['am_michael', 1.05], boss: ['bm_george', 1.12, 0.86], pip: ['am_puck', 0.9, 1.17],
-    ada: ['bf_emma', 1], theo: ['bm_lewis', 1], rosa: ['bf_isabella', 0.88], twister: ['bm_fable', 1.12, 0.88], guest: ['am_fenrir', 1],
+    ada: ['bf_emma', 1], theo: ['bm_lewis', 1], rosa: ['bf_isabella', 0.88], twister: ['bm_fable', 1.12, 0.88], guest: ['am_fenrir', 1], bot: ['af_bella', 0.98, 1.1],
     word: ['am_michael', 1.15],
   };
   speak = async ({ who, text }) => {
@@ -171,7 +173,11 @@ for (const [id, text] of Object.entries(voice)) {
     continue;
   }
   const sounds: Float32Array[] = [];
-  for (const s of sentences(id, text)) sounds.push(await speak(s));
+  for (const [i, s] of sentences(id, text).entries()) {
+    const x = await speak(s);
+    const by = SHRINKS[id]?.[i];
+    sounds.push(by ? deeper(x, by) : x);
+  }
   const { whole, at } = inARow(sounds, 0.32);
   bytes += await save(id, level(whole, 0.09), 48);
   list[id] = { text: [...text], at: at.map((t) => round(t, 100)), length: round(whole.length / RATE, 100) };

@@ -471,6 +471,17 @@
   ],
   "length": 14.48
  },
+ "city.streets": {
+  "text": [
+   "So that you do not get lost, every street has a name, and there is a map next to you.",
+   "The names of the streets are from us. A real AI only has the places."
+  ],
+  "at": [
+   0,
+   5.05
+  ],
+  "length": 9.74
+ },
  "city.find": {
   "text": [
    "Now look at the houses.",
@@ -4245,18 +4256,36 @@
   ],
   "length": 8.62
  },
+ "twister.twister.path": {
+  "text": [
+   "You want to come to me? Then wish your way across! Ha ha ha!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.21
+ },
  "twister.intro": {
   "text": [
    "This is the test for chapter two.",
-   "The Wish-Twister does exactly what you say, in the silliest way there is.",
-   "Find what is missing in the wish, and throw it at the machine."
+   "The way to the Wish-Twister is made of wishes, and every wish has a gap.",
+   "Jump onto the stone that closes the gap. The others go under!"
   ],
   "at": [
    0,
    2.21,
-   6.76
+   6.62
   ],
-  "length": 10.18
+  "length": 10.54
+ },
+ "twister.jump": {
+  "text": [
+   "Jump from stone to stone with the space bar."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.82
  },
  "twister.twister.cake": {
   "text": [
@@ -4469,12 +4498,14 @@
  },
  "twister.twister.end": {
   "text": [
-   "Nothing left to twist! I am falling apart!"
+   "No gap left! I am getting smaller and smaller!",
+   "All right, all right. From now on, I will ask what you mean."
   ],
   "at": [
-   0
+   0,
+   3.39
   ],
-  "length": 3.64
+  "length": 6.49
  },
  "twister.task": {
   "text": [
@@ -5496,5 +5527,423 @@
    10.49
   ],
   "length": 14.59
+ },
+ "welcome.bot.1": {
+  "text": [
+   "Hello there! Stop for a moment when one of us waves.",
+   "We robots know a few things that are not in the lessons."
+  ],
+  "at": [
+   0,
+   3.17
+  ],
+  "length": 6.21
+ },
+ "welcome.bot.2": {
+  "text": [
+   "The word robot is more than a hundred years old.",
+   "It comes from a Czech play, and it means hard work. I can confirm that!"
+  ],
+  "at": [
+   0,
+   2.98
+  ],
+  "length": 7.06
+ },
+ "welcome.bot.3": {
+  "text": [
+   "A chat AI does not know you, and it does not see you.",
+   "It only sees what is in the chat."
+  ],
+  "at": [
+   0,
+   3.13
+  ],
+  "length": 5.06
+ },
+ "nextWord.bot.1": {
+  "text": [
+   "Your phone does something similar when it suggests the next word.",
+   "A chat AI just does it much, much better."
+  ],
+  "at": [
+   0,
+   3.53
+  ],
+  "length": 6.21
+ },
+ "nextWord.bot.2": {
+  "text": [
+   "Ask an AI the same thing twice, and you may get two different answers.",
+   "It draws the next word like a ticket in a lottery. Likely words simply have more tickets."
+  ],
+  "at": [
+   0,
+   4.13
+  ],
+  "length": 9.31
+ },
+ "nextWord.bot.3": {
+  "text": [
+   "When an answer appears bit by bit on your screen, that is no trick.",
+   "It really is being written at that moment."
+  ],
+  "at": [
+   0,
+   3.73
+  ],
+  "length": 5.86
+ },
+ "feed.bot.1": {
+  "text": [
+   "Guess how long you would have to read, to read as much as a big AI.",
+   "More than a hundred thousand years. And that is with eight hours every day."
+  ],
+  "at": [
+   0,
+   3.86
+  ],
+  "length": 7.98
+ },
+ "feed.bot.2": {
+  "text": [
+   "Every AI stops reading on some day.",
+   "What happened after that, it does not know. Unless it looks it up on the internet."
+  ],
+  "at": [
+   0,
+   2.31
+  ],
+  "length": 6.67
+ },
+ "feed.bot.3": {
+  "text": [
+   "If many books contain the same mistake, the AI learns the mistake, too.",
+   "It does not check who is right."
+  ],
+  "at": [
+   0,
+   4.41
+  ],
+  "length": 6.02
+ },
+ "hill.bot.1": {
+  "text": [
+   "A big AI has hundreds of billions of knobs.",
+   "If you turned one of them every second, you would need thousands of years."
+  ],
+  "at": [
+   0,
+   2.94
+  ],
+  "length": 6.93
+ },
+ "hill.bot.2": {
+  "text": [
+   "Nobody turns these knobs by hand.",
+   "Maths tells every knob which way is downhill. All of them at the same time."
+  ],
+  "at": [
+   0,
+   2.21
+  ],
+  "length": 6.59
+ },
+ "hill.bot.3": {
+  "text": [
+   "One of the big AIs learned for weeks, on sixteen thousand computer chips at once.",
+   "And all that only to walk downhill, like the robot here."
+  ],
+  "at": [
+   0,
+   4.86
+  ],
+  "length": 8.11
+ },
+ "chopper.bot.1": {
+  "text": [
+   "How often is the letter R in the word strawberry? AIs easily miscount there.",
+   "No wonder: they see pieces, and no letters."
+  ],
+  "at": [
+   0,
+   4.67
+  ],
+  "length": 7.43
+ },
+ "chopper.bot.2": {
+  "text": [
+   "If you build a program with an AI, you often pay by the piece.",
+   "So a long text costs more than a short one."
+  ],
+  "at": [
+   0,
+   3.77
+  ],
+  "length": 6.28
+ },
+ "chopper.bot.3": {
+  "text": [
+   "Some languages need many more pieces for the same sentence.",
+   "For them, an AI is slower, and it costs more."
+  ],
+  "at": [
+   0,
+   3.76
+  ],
+  "length": 6.64
+ },
+ "city.bot.1": {
+  "text": [
+   "You can even calculate with these places.",
+   "Take king, minus man, plus woman, and you land close to queen."
+  ],
+  "at": [
+   0,
+   2.26
+  ],
+  "length": 6.13
+ },
+ "city.bot.2": {
+  "text": [
+   "Good search engines use a map like this one.",
+   "That is why you find a car, even if you have typed automobile."
+  ],
+  "at": [
+   0,
+   2.77
+  ],
+  "length": 6.44
+ },
+ "city.bot.3": {
+  "text": [
+   "On this map, every word has two numbers: how far ahead, and how far to the side.",
+   "In a real AI there are hundreds or thousands. Nobody can draw that."
+  ],
+  "at": [
+   0,
+   4.92
+  ],
+  "length": 9.21
+ },
+ "spots.bot.1": {
+  "text": [
+   "In the year 2017, researchers built a machine that relies on these spotlights alone.",
+   "That is where the T in ChatGPT comes from. It stands for transformer."
+  ],
+  "at": [
+   0,
+   5.4
+  ],
+  "length": 9.91
+ },
+ "spots.bot.2": {
+  "text": [
+   "The bank was closed. The bank was muddy.",
+   "You know at once which bank is meant. You look at the other words, too."
+  ],
+  "at": [
+   0,
+   2.49
+  ],
+  "length": 6.1
+ },
+ "spots.bot.3": {
+  "text": [
+   "A big AI has many of these lights side by side.",
+   "One may look out for names, the next one for commas. Nobody has told them to."
+  ],
+  "at": [
+   0,
+   2.99
+  ],
+  "length": 7.77
+ },
+ "shelf.bot.1": {
+  "text": [
+   "A new topic? Then start a new chat.",
+   "The shelf is empty again, and nothing old gets in the way."
+  ],
+  "at": [
+   0,
+   2.27
+  ],
+  "length": 5.63
+ },
+ "shelf.bot.2": {
+  "text": [
+   "The shelves of the big AIs have become huge. A whole thick book fits in.",
+   "But the fuller the shelf, the easier it is to miss something."
+  ],
+  "at": [
+   0,
+   4.37
+  ],
+  "length": 7.56
+ },
+ "shelf.bot.3": {
+  "text": [
+   "Some chat apps write notes about you, and put them on the shelf the next time.",
+   "You can usually read and delete them in the settings."
+  ],
+  "at": [
+   0,
+   4.28
+  ],
+  "length": 7.38
+ },
+ "trust.bot.1": {
+  "text": [
+   "In the year 2023, two lawyers in New York gave a judge court cases that an AI had made up.",
+   "That cost them five thousand dollars."
+  ],
+  "at": [
+   0,
+   6.1
+  ],
+  "length": 8.22
+ },
+ "trust.bot.2": {
+  "text": [
+   "An AI sounds just as sure when it is wrong.",
+   "So do not listen to the tone. Look for the source."
+  ],
+  "at": [
+   0,
+   2.56
+  ],
+  "length": 5.37
+ },
+ "trust.bot.3": {
+  "text": [
+   "It gave you a link? Click on it!",
+   "Links can be made up, too."
+  ],
+  "at": [
+   0,
+   1.95
+  ],
+  "length": 3.5
+ },
+ "build.bot.1": {
+  "text": [
+   "Your AI writes nonsense? Give it more to read.",
+   "Often it is not the machine, but what it has read."
+  ],
+  "at": [
+   0,
+   2.88
+  ],
+  "length": 5.64
+ },
+ "build.bot.2": {
+  "text": [
+   "After all the reading, people show a big AI good answers, and rate what it writes.",
+   "Only then does it become a helpful partner to talk to."
+  ],
+  "at": [
+   0,
+   4.86
+  ],
+  "length": 8.22
+ },
+ "build.bot.3": {
+  "text": [
+   "There are AIs that run on your own computer, without any internet.",
+   "Then nothing that you write leaves your house."
+  ],
+  "at": [
+   0,
+   3.77
+  ],
+  "length": 5.99
+ },
+ "way.bot.1": {
+  "text": [
+   "Not happy with an answer? Say what is wrong with it.",
+   "You do not have to start from the beginning."
+  ],
+  "at": [
+   0,
+   2.9
+  ],
+  "length": 4.97
+ },
+ "way.bot.2": {
+  "text": [
+   "Here is a trick that really helps. Add this sentence: ask me first what you need to know.",
+   "Then the AI finds many gaps by itself."
+  ],
+  "at": [
+   0,
+   4.98
+  ],
+  "length": 7.52
+ },
+ "way.bot.3": {
+  "text": [
+   "Never write passwords into a chat.",
+   "And no secrets of other people, either."
+  ],
+  "at": [
+   0,
+   1.99
+  ],
+  "length": 4.17
+ },
+ "way.bot.4": {
+  "text": [
+   "No time for a long answer? Then say so: in two sentences, please.",
+   "An AI does not mind."
+  ],
+  "at": [
+   0,
+   4.52
+  ],
+  "length": 6.12
+ },
+ "way.bot.5": {
+  "text": [
+   "Many AIs understand photos, too.",
+   "So a picture of Mia's letter would be enough, instead of typing it all."
+  ],
+  "at": [
+   0,
+   2.3
+  ],
+  "length": 5.98
+ },
+ "way.bot.6": {
+  "text": [
+   "With a long text: first the text, then your question.",
+   "That often works better than the other way round."
+  ],
+  "at": [
+   0,
+   3.14
+  ],
+  "length": 5.58
+ },
+ "way.bot.7": {
+  "text": [
+   "That request worked well? Keep it!",
+   "The next time, you only change the name."
+  ],
+  "at": [
+   0,
+   2.19
+  ],
+  "length": 4.63
+ },
+ "way.bot.8": {
+  "text": [
+   "You do not have to write like a machine.",
+   "Write as if to a kind neighbour who knows nothing about your party yet."
+  ],
+  "at": [
+   0,
+   1.97
+  ],
+  "length": 5.79
  }
 }

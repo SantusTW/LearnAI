@@ -59,6 +59,9 @@ test('the guide can be skipped, repeated, read, and subtitles switched off', asy
   await enter(page, 'city');
   const caption = page.locator('.caption');
   await expect(caption).toContainText(voice['city.intro']![0]!);
+  // One line after the other, until it is quiet.
+  await page.keyboard.press('KeyX');
+  await expect(caption).toContainText(voice['city.streets']![0]!);
   await page.keyboard.press('KeyX');
   await expect(caption).not.toHaveClass(/show/);
   await page.keyboard.press('KeyT');

@@ -1,3 +1,4 @@
+import { botVoice } from './voice-bots.ts';
 import { radioVoice, rideVoice } from './voice-rides.ts';
 import { two, wishVoice } from './voice-two.ts';
 
@@ -46,6 +47,7 @@ const one = {
   'feed.end': ['Remember this.', 'An AI learns by guessing the next word, and it builds only on what it has read.', 'You can empty it and feed it another book, or walk on over the bridge.'],
 
   'city.intro': ['Every piece has a number now, but a number alone means nothing.', 'So the machine gives every word a place, like a house in a city.', 'Words that people use in a similar way live close together.', 'Three words have lost their home. Pick one up.'],
+  'city.streets': ['So that you do not get lost, every street has a name, and there is a map next to you.', 'The names of the streets are from us. A real AI only has the places.'],
   'city.find': ['Now look at the houses.', 'The number tells you how close two words are.', 'Follow the higher numbers, like in a game of hot and cold.'],
   'city.puppy': ['Nobody told the AI that a puppy is a young dog.', 'But people write the same things about both.', 'Feed the dog. Feed the puppy.', 'So they became neighbours.'],
   'city.violin': ['The AI has never heard music.', 'But violin, piano and guitar appear in the same kind of sentences.', 'That is enough to put them together.'],
@@ -331,6 +333,6 @@ const one = {
   'boss.medicine.no': ['Think of the red gate.', 'When a mistake is dangerous, ask a person who knows.'],
 } satisfies Record<string, string[]>;
 
-export type VoiceId = keyof typeof one | keyof typeof two | keyof typeof wishVoice | keyof typeof rideVoice | keyof typeof radioVoice;
+export type VoiceId = keyof typeof one | keyof typeof two | keyof typeof wishVoice | keyof typeof rideVoice | keyof typeof radioVoice | keyof typeof botVoice;
 /** Everything that is spoken in the whole game. */
-export const voice: Readonly<Record<VoiceId, string[]>> = { ...one, ...two, ...wishVoice, ...radioVoice, ...rideVoice };
+export const voice: Readonly<Record<VoiceId, string[]>> = { ...one, ...two, ...wishVoice, ...radioVoice, ...rideVoice, ...botVoice };

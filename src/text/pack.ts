@@ -88,6 +88,8 @@ export interface Props {
   /** Words without a home in word city, each with what the guide says about it, and the riddle. */
   lost: Record<string, VoiceId>;
   riddle: string;
+  /** The name of the street for every group of words. */
+  streets: Record<string, string>;
 }
 
 export interface Pack {
