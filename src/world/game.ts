@@ -1,12 +1,15 @@
 /** Ties world, player, interface and rooms together. */
-import { Box3, BoxGeometry, EdgesGeometry, LineBasicMaterial, LineSegments, type Object3D, Sprite, Vector3 } from 'three';
+import type { Scenery, World } from '../worlds/world.ts';
+import { Box3, BoxGeometry, EdgesGeometry, Group, LineBasicMaterial, LineSegments, type Object3D, Sprite, Vector3 } from 'three';
 import { BrainClient } from '../ai/client.ts';
 import { loadSave, store } from '../save.ts';
 import { text } from '../text/en.ts';
+import { reasonsKnown, wordsKnown } from '../data/expert-words.ts';
 import type { VoiceId } from '../text/voice-en.ts';
 import { voiceEn } from '../text/voice-en.ts';
+import { addressOf, CHAPTERS, type Chapter } from '../chapters.ts';
 import { Guide } from '../ui/guide.ts';
-import { type Ground, Sound } from '../ui/sound.ts';
+import { type Ground, type Place, Sound } from '../ui/sound.ts';
 import { type Card, Ui } from '../ui/ui.ts';
 import { blockId } from './blocks.ts';
 import { Grid } from './grid.ts';
@@ -47,12 +50,23 @@ export interface RoomLike {
   /** x range that belongs to this room. */
   readonly from: number;
   readonly to: number;
+  /** For rooms that lie in all directions: whether this place belongs to it. */
+  holds?(x: number, z: number): boolean;
+  /** Only the way between the rooms: nothing to finish, and not in the menu. */
+  readonly passage?: boolean;
   readonly spawn: { x: number; y: number; z: number; yaw: number; pitch?: number };
   readonly goal: { text: string; step: number; steps: number };
+  /** Decides what can be heard in the background. */
+  readonly around: Place;
+  /** The bridge to the next room, and the height of its floor. */
+  readonly bridge: readonly [number, number] | null;
+  readonly bridgeFloor: number;
   done: boolean;
   update(dt: number): void;
   /** The player walked in. */
   enter(): void;
+  /** The player is somewhere else now. */
+  leave?(): void;
   /** Build the way to the next room. */
   openWay(instantly: boolean): void;
 }
@@ -71,11 +85,14 @@ const REACH = 7;
 /** Meters per footstep. */
 const STRIDE = 2.05;
 const GRASSY = new Set([blockId('grass'), blockId('soil'), blockId('hedge')]);
-const WOODEN = blockId('plank');
+const WOODEN = new Set([blockId('plank'), blockId('parquet'), blockId('walnut'), blockId('carpet'), blockId('velvet'), blockId('boards')]);
 const SANDY = blockId('path');
+const SOFT = new Set((['carpet', 'velvet'] as const).map(blockId));
 
 export class Game {
-  readonly grid = new Grid(552, 50, 96);
+  readonly grid: Grid;
+  readonly chapter: Chapter;
+  private readonly world: World;
   readonly stage: Stage;
   readonly ui: Ui;
   readonly sound = new Sound();
@@ -91,8 +108,15 @@ export class Game {
   target: Thing | null = null;
   time = 0;
   mode: Mode = 'title';
+  /** What surrounds all rooms, and how to hide it. */
+  readonly scenery: Scenery;
+  readonly land = new Group();
+  /** A setting of the computer, for people who get dizzy or distracted. */
+  readonly lessMovement = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /** Tests let animations and pauses run faster. */
   hurry = 1;
+  /** Questions that are open. Name tags would stand in their way. */
+  asking = 0;
 
   private readonly blocks: BlockMeshes;
   private readonly tweens = new Set<Tween>();
@@ -107,11 +131,16 @@ export class Game {
   private readonly eye = new Vector3();
   private readonly dir = new Vector3();
 
-  constructor(canvas: HTMLCanvasElement, ui: HTMLElement) {
+  constructor(canvas: HTMLCanvasElement, ui: HTMLElement, chapter: Chapter, world: World) {
     this.canvas = canvas;
-    this.stage = new Stage(canvas);
+    this.chapter = chapter;
+    this.world = world;
+    this.grid = new Grid(...world.size);
+    this.stage = new Stage(canvas, world.look);
+    this.scenery = world.scenery(this.land, this.lessMovement);
+    this.stage.scene.add(this.land);
     this.ui = new Ui(ui);
-    this.guide = new Guide(this.sound, (s, who) => this.ui.caption(s, who === 'boss' ? text.boss.speaker : who === 'ai' ? text.ui.theAi : ''));
+    this.guide = new Guide(this.sound, (s, who) => this.ui.caption(s, who ? text.speakers[who] : ''));
     this.blocks = new BlockMeshes(this.grid);
     this.player = new Player(this.grid, () => this.solidBoxes());
     this.frame = new LineSegments(new EdgesGeometry(new BoxGeometry(1, 1, 1)), new LineBasicMaterial({ color: '#ffffff' }));
@@ -160,30 +189,35 @@ export class Game {
     if (this.mode === 'play') {
       this.walk(dt);
       this.guide.update(dt);
-      this.sound.live(dt);
+      this.sound.live(dt, this.room.around, this.guide.talking);
     }
     const room = this.room;
     if (this.mode === 'play' && room !== this.inRoom) {
+      this.inRoom?.leave?.();
       this.inRoom = room;
-      this.guide.hush();
+      // On the way between two places, everybody may finish their sentence.
+      if (!room.passage) this.guide.hush();
       room.enter();
     }
     this.stage.mood(0, 0);
     this.ui.meterWanted = false;
     room.update(dt);
     if (!this.ui.meterWanted) this.ui.meter(null);
-    this.ui.goal({ room: room.name, ...room.goal, done: room.done });
+    const { goal } = room;
+    this.ui.goal({ room: room.name, ...goal, done: room.done || goal.step > goal.steps });
 
     const cam = this.stage.camera;
     if (this.mode === 'title') {
       const a = this.time * 0.03;
-      cam.position.set(18 - Math.sin(a) * 3, 40, 77);
-      cam.lookAt(56, 24, 44);
+      const { at, to } = this.world.view;
+      cam.position.set(at[0] - Math.sin(a) * 3, at[1], at[2]);
+      cam.lookAt(...to);
     } else {
       this.player.eye(cam.position);
       cam.rotation.set(this.player.pitch, this.player.yaw, 0, 'YXZ');
     }
     for (const f of this.everyFrame) f(dt);
+    this.scenery.update(dt, this.stage.dim);
     cam.updateMatrixWorld();
     this.aim();
     if (this.blocks.update()) this.stage.shadowsChanged();
@@ -218,17 +252,20 @@ export class Game {
     const run = this.keys.has('ShiftLeft') || this.keys.has('ShiftRight');
     if (this.walked > STRIDE * (run ? 1.35 : 1)) {
       this.walked %= STRIDE;
-      this.sound.step(this.ground(), run ? 1.25 : 1);
+      this.sound.step(this.ground(), (run ? 1.25 : 1) * (this.soft ? 0.45 : 1), 0, this.soft ? 0.85 : 1);
     }
   }
   /** What the player walks on. At an edge, half a foot in the air, it stays what it was. */
   ground(): Ground {
     const { x, y, z } = this.player.at;
     const id = this.grid.get(Math.floor(x), Math.floor(y - 0.5), Math.floor(z));
-    if (id) this.under = id === WOODEN ? 'wood' : id === SANDY ? 'path' : GRASSY.has(id) ? 'grass' : 'stone';
+    if (id) this.soft = SOFT.has(id);
+    if (id) this.under = WOODEN.has(id) ? 'wood' : id === SANDY ? 'path' : GRASSY.has(id) ? 'grass' : 'stone';
     return this.under;
   }
   private under: Ground = 'grass';
+  /** On a carpet, steps are quieter and deeper. */
+  private soft = false;
 
   // --- looking and clicking ------------------------------------------------
 
@@ -313,8 +350,9 @@ export class Game {
   // --- rooms ---------------------------------------------------------------
 
   get room(): RoomLike {
-    const x = this.mode === 'title' ? 0 : this.player.at.x;
-    return this.rooms.find((r) => x < r.to) ?? this.rooms[this.rooms.length - 1]!;
+    if (this.mode === 'title') return this.rooms[0]!;
+    const { x, z } = this.player.at;
+    return this.rooms.find((r) => (r.holds ? r.holds(x, z) : x < r.to)) ?? this.rooms[this.rooms.length - 1]!;
   }
 
   goTo(room: RoomLike): void {
@@ -347,11 +385,29 @@ export class Game {
   // --- screens -------------------------------------------------------------
 
   title(): void {
-    const next = this.rooms.find((r) => !r.done) ?? this.rooms[this.rooms.length - 1]!;
-    this.ui.title(this.save.done.length > 0, () => {
-      this.goTo(next);
-      this.play();
+    const mine = this.rooms.filter((r) => !r.passage);
+    // Everything done: the train at the end is the best place to be.
+    const next = mine.find((r) => !r.done) ?? mine[mine.length - 1]!;
+    const begun = mine.some((r) => r.done);
+    this.save.chapter = this.chapter.id;
+    store(this.save);
+    this.ui.title({
+      begun,
+      chapter: this.chapter.id,
+      stops: CHAPTERS.map((c) => ({ id: c.id, address: c.load ? addressOf(c.id) : null, done: this.save.done.includes(`ride${c.id}`) })),
+      words: wordsKnown(this.save.done),
+      onStart: () => {
+        this.goTo(begun ? next : this.rooms[0]!);
+        this.play();
+      },
     });
+  }
+  /** The train has arrived: the next world is another page. */
+  travel(chapter: number): void {
+    this.save.chapter = chapter;
+    store(this.save);
+    this.ui.message(text.ui.arriving(text.chapters[chapter - 1]!));
+    location.assign(addressOf(chapter));
   }
 
   /** Pause and show something on top of the world. */
@@ -385,8 +441,11 @@ export class Game {
 
   menu(): void {
     this.layer(() => this.ui.menu({
-      rooms: this.rooms.filter((r) => r.name !== '').map((r) => ({ name: r.name, done: r.done, go: () => { this.goTo(r); this.play(); } })),
+      rooms: this.rooms.filter((r) => !r.passage).map((r) => ({ name: r.name, done: r.done, go: () => { this.goTo(r); this.play(); } })),
       cards: this.rooms.filter((r) => r.done && r.card).map((r) => r.card!),
+      words: wordsKnown(this.save.done),
+      why: reasonsKnown(this.save.done),
+      onMap: () => location.assign(addressOf(this.chapter.id)),
       save: this.save,
       onSettings: (s) => {
         this.save.settings = s;

@@ -1,5 +1,7 @@
 /** Everything flat on the screen: goal, hints, cards, menu. Plain HTML. */
+import type { Known } from '../data/expert-words.ts';
 import type { SaveData, Settings } from '../save.ts';
+import { COFFEE_CODE } from '../parts/coffee.ts';
 import { text } from '../text/en.ts';
 
 type Child = Node | string;
@@ -29,7 +31,18 @@ export interface Card {
   deeper: string;
   real: string;
 }
+export interface TitleInfo {
+  begun: boolean;
+  chapter: number;
+  /** Chapters without an address have not been built yet. */
+  stops: { id: number; address: string | null; done: boolean }[];
+  words: Known;
+  onStart: () => void;
+}
 export interface MenuInfo {
+  words: Known;
+  why: { says: string; why: string; try: string }[];
+  onMap: () => void;
   rooms: { name: string; done: boolean; go: () => void }[];
   cards: Card[];
   save: SaveData;
@@ -206,16 +219,41 @@ export class Ui {
     focus?.focus({ preventScroll: true });
   }
 
-  title(canContinue: boolean, onStart: () => void): void {
+  title(info: TitleInfo): void {
     const t = text.title;
     const keys = el('dl', 'keys');
     for (const [k, what] of t.keys) keys.append(el('div', '', el('dt', '', ...k.split(' ').map((c) => el('kbd', '', c))), el('dd', '', what)));
-    const start = button(canContinue ? t.resume : t.start, 'main', onStart);
-    this.show(el('div', 'layer title', el('div', 'intro', el('h1', '', t.name), el('p', 'line', t.line), start, el('p', 'chapter', t.chapter), keys)));
+    const start = button(info.begun ? t.resume : t.start, 'main', info.onStart);
+    const stops = el('ol', 'stops');
+    for (const s of info.stops) {
+      const name = text.chapters[s.id - 1]!;
+      const here = s.id === info.chapter;
+      const dot = el('i', '', s.done ? '✓' : String(s.id));
+      const stop = s.address && !here ? Object.assign(el('a', '', dot, el('span', '', name)), { href: s.address }) : el('b', '', dot, el('span', '', name));
+      if (!s.address) stop.append(el('small', '', t.later));
+      if (here) stop.setAttribute('aria-current', 'step');
+      stop.setAttribute('aria-label', t.stop(s.id, name) + (s.address ? '' : `, ${t.later}`));
+      stops.append(el('li', `${s.done ? 'done' : ''} ${here ? 'here' : ''} ${s.address ? '' : 'later'}`, stop));
+    }
+    const map = el('nav', 'map', stops, el('p', '', t.words(info.words.known.length, info.words.of)));
+    map.setAttribute('aria-label', t.map);
+    this.show(el('div', 'layer title', el('div', 'intro', el('h1', '', t.name), el('p', 'line', t.lines[info.chapter - 1] ?? t.lines[0]!), el('p', 'chapter', t.chapter(info.chapter, text.chapters[info.chapter - 1]!)), start, keys), el('div', 'foot', map, coffee())));
   }
 
   message(what: string): void {
     this.show(el('div', 'layer title', el('div', 'intro', el('h1', '', text.title.name), el('p', 'line', what))));
+  }
+
+  /** A page to write on. Nothing of it is kept here. */
+  write(w: { name: string; hint: string; value: string; ok: string; note: string; onDone: (value: string) => void }): void {
+    const area = el('textarea');
+    area.value = w.value;
+    area.placeholder = w.hint;
+    area.rows = 6;
+    area.maxLength = 1200;
+    area.setAttribute('aria-label', w.name);
+    const ok = button(w.ok, 'main', () => w.onDone(area.value));
+    this.show(el('div', 'layer', el('article', 'card note', el('h2', '', w.name), el('p', 'quiet', w.hint), area, el('p', 'quiet', w.note), ok)), area);
   }
 
   note(name: string, lines: string[], onClose: () => void): void {
@@ -230,6 +268,12 @@ export class Ui {
     const found = el('div', 'found');
     if (info.cards.length === 0) found.append(el('p', 'quiet', u.nothingYet));
     for (const c of info.cards) found.append(el('details', '', el('summary', '', c.name), el('p', '', c.body), more(c)));
+
+    const words = el('dl', 'words');
+    for (const w of info.words.known) words.append(el('div', '', el('dt', '', w.word), el('dd', '', w.plain)));
+    const why = el('div', 'found');
+    for (const r of info.why) why.append(el('details', '', el('summary', '', `“${r.says}”`), el('p', '', r.why, ' ', el('b', '', u.tip), ` ${r.try}`)));
+    const toMap = button(u.map, 'plain', info.onMap);
 
     const s = { ...info.save.settings };
     const slider = (label: string, key: 'mouse' | 'angle' | 'volume' | 'voice', min: number, max: number, step: number) => {
@@ -264,11 +308,23 @@ export class Ui {
         el('h2', '', u.menu), resume,
         el('h3', '', u.rooms), rooms,
         el('h3', '', u.found), found,
+        el('h3', '', `${u.words} (${info.words.known.length}/${info.words.of})`), info.words.known.length ? words : el('p', 'quiet', u.noWords),
+        el('h3', '', u.why), info.why.length ? why : el('p', 'quiet', u.noWhy),
         el('h3', '', u.settings), el('div', 'settings', slider(u.mouse, 'mouse', 0.2, 3, 0.1), slider(u.angle, 'angle', 55, 100, 1), slider(u.volume, 'volume', 0, 1, 0.05), slider(u.voice, 'voice', 0, 1, 0.05), el('label', '', el('span', '', u.captions), captions)),
-        el('div', 'ends', reset, credits))),
+        el('div', 'ends', toMap, reset, credits))),
       resume,
     );
   }
+}
+
+/** For people who want to say thank you: a link, and the same as a code for the phone. */
+function coffee(): HTMLElement {
+  const c = text.coffee;
+  const code = el('img');
+  Object.assign(code, { src: COFFEE_CODE, alt: c.code, width: 124, height: 124 });
+  const link = el('a', '', c.button);
+  Object.assign(link, { href: c.link, target: '_blank', rel: 'noopener' });
+  return el('aside', 'coffee', code, el('div', '', el('p', '', c.line), link));
 }
 
 function more(c: Card): HTMLElement {

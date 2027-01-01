@@ -6,7 +6,9 @@ import { askQuestion } from '../parts/quiz.ts';
 import { Buttons, discard, Tile } from '../parts/tools.ts';
 import { text } from '../text/en.ts';
 import type { Game } from '../world/game.ts';
-import { FLOOR, makeIsland, MID, tree } from '../world/land.ts';
+import { factory } from '../places/factory.ts';
+import { Decor } from '../world/decor.ts';
+import { FLOOR, makeIsland, MID } from '../world/land.ts';
 import { floatingSign, Sign } from '../world/signs.ts';
 import { AHEAD, Room } from './room.ts';
 
@@ -25,10 +27,11 @@ export class ChopperRoom extends Room {
   readonly id = 'chopper';
   readonly name = t.name;
   readonly card = text.cards.chopper;
+  override readonly around = 'factory';
   readonly from = W - 3;
   readonly to = W + 41;
   readonly spawn = { x: W + 5, y: FLOOR, z: Z, yaw: AHEAD, pitch: 0.05 };
-  protected readonly bridge = [W + 36, W + 45] as const;
+  readonly bridge = [W + 36, W + 45] as const;
   protected readonly lines = ['chop.', 'quiz.chop.'];
   protected readonly after = t.done;
   private readonly buttons: Buttons<'spell' | 'type'>;
@@ -44,7 +47,7 @@ export class ChopperRoom extends Room {
     this.steps = 5;
     this.say = t.first;
     const { grid } = game;
-    makeIsland(grid, { x0: W, x1: W + 37, z0: 30, z1: 66, floor: FLOOR, ground: 'grass', corner: 3, depth: 12, seed: 91 });
+    makeIsland(grid, { x0: W, x1: W + 37, z0: 26, z1: 70, floor: FLOOR, ground: 'concrete', corner: 6, depth: 12, seed: 91, rim: 'slate', under: ['copper', 'slate'] });
     grid.fill(W + 1, FLOOR - 1, MID - 1, W + 36, FLOOR - 1, MID + 1, 'path');
     grid.fill(W + 9, FLOOR - 1, 36, W + 25, FLOOR - 1, 60, 'cream');
     // The table, open at both ends so that the player can walk around it.
@@ -53,9 +56,7 @@ export class ChopperRoom extends Room {
     // The frame that carries the blade, and the sign above.
     for (const z of [35, 60]) grid.fill(TABLE, FLOOR, z, TABLE + 1, FLOOR + 8, z + 1, 'teal');
     grid.fill(TABLE, FLOOR + 8, 37, TABLE + 1, FLOOR + 10, 59, 'teal');
-    tree(grid, W + 6, FLOOR, 38, 'bloom', 3);
-    tree(grid, W + 31, FLOOR, 38, 'hedge', 4);
-    tree(grid, W + 30, FLOOR, 59, 'bloom', 4);
+    this.crew = factory(new Decor(game, this, FLOOR));
     this.title = new Sign(20, 1.9, t.name, { color: '#fbf4e6', max: 0.55 }, 80);
     this.title.rotation.y = -Math.PI / 2;
     this.title.position.set(TABLE - 0.05, FLOOR + 9.5, Z);

@@ -5,7 +5,7 @@ export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 120_000,
   // Each worker draws a 3D world and trains a model. More would only slow each other down.
-  workers: process.env.CI ? 2 : 4,
+  workers: process.env.CI ? 2 : 7,
   fullyParallel: true,
   reporter: [['list']],
   use: {

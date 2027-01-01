@@ -10,6 +10,8 @@ const kind = (top: string, side = top, visible = true): BlockKind => ({ top, sid
 
 const KINDS = {
   barrier: kind('#000', '#000', false),
+  /** A wooden floor that is drawn by something else. */
+  boards: kind('#000', '#000', false),
   grass: kind('#9dbb78', '#a58a60'),
   soil: kind('#a58a60'),
   rock: kind('#b3a898', '#a89c8b'),
@@ -24,6 +26,12 @@ const KINDS = {
   hedge: kind('#7ba067', '#6d9159'),
   bloom: kind('#eab7ae', '#dfa198'),
   gold: kind('#edc35a', '#dfb248'),
+  carpet: kind('#a94d3c', '#97402f'),
+  walnut: kind('#8d6247', '#7c543b'),
+  parquet: kind('#dcb888', '#c79f6c'),
+  concrete: kind('#c3c5c0', '#aeb1ad'),
+  mint: kind('#cfe2d8', '#b9d0c5'),
+  velvet: kind('#9a3038', '#86262f'),
   // Houses of the word city.
   h0: kind('#d97b5a', '#d97b5a'),
   h1: kind('#4e9fb0', '#4e9fb0'),

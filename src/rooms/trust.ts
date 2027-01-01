@@ -2,13 +2,15 @@
 import { DoubleSide, Group, Mesh, MeshBasicMaterial, PlaneGeometry, Vector3 } from 'three';
 import { shuffle } from '../data/claims.ts';
 import { box, boxAt, makeBook } from '../parts/parts.ts';
-import { burst } from '../parts/know-it-all.ts';
+import { burst } from '../parts/giant.ts';
 import { askQuestion } from '../parts/quiz.ts';
 import { discard, throwFromHand, Tile } from '../parts/tools.ts';
 import { text } from '../text/en.ts';
 import type { VoiceId } from '../text/voice-en.ts';
 import type { Game } from '../world/game.ts';
-import { LOW, makeIsland, MID, tree } from '../world/land.ts';
+import { LOW, makeIsland, MID } from '../world/land.ts';
+import { laboratory } from '../places/lab.ts';
+import { Decor } from '../world/decor.ts';
 import { floatingSign, Sign } from '../world/signs.ts';
 import { AHEAD, Room } from './room.ts';
 
@@ -32,11 +34,12 @@ export class Trust extends Room {
   readonly id = 'trust';
   readonly name = t.name;
   readonly card = text.cards.trust;
+  override readonly around = 'lab';
   readonly from = W - 3;
   readonly to = W + 43;
   readonly spawn = { x: W + 5, y: FLOOR, z: Z, yaw: AHEAD, pitch: 0.06 };
-  protected readonly bridge = [W + 38, W + 47] as const;
-  protected override readonly bridgeFloor = FLOOR;
+  readonly bridge = [W + 38, W + 47] as const;
+  override readonly bridgeFloor = FLOOR;
   protected readonly lines = ['trust.', 'quiz.trust.'];
   protected readonly after = t.done;
   private readonly screens = new Group();
@@ -54,16 +57,13 @@ export class Trust extends Room {
     this.steps = 4;
     this.say = t.guess;
     const { grid } = game;
-    makeIsland(grid, { x0: W, x1: W + 39, z0: 28, z1: 69, floor: FLOOR, ground: 'grass', corner: 3, depth: 12, seed: 88 });
+    makeIsland(grid, { x0: W, x1: W + 39, z0: 24, z1: 73, floor: FLOOR, ground: 'mint', corner: 6, depth: 12, seed: 88, rim: 'cream', under: ['copper', 'slate'] });
     grid.fill(W + 1, FLOOR - 1, MID - 1, W + 38, FLOOR - 1, MID + 1, 'path');
     grid.fill(W + 8, FLOOR - 1, 36, W + 26, FLOOR - 1, 60, 'cream');
     this.buildGates();
     this.buildScreens();
     this.buildBook();
-    tree(grid, W + 6, FLOOR, 36, 'bloom', 4);
-    tree(grid, W + 5, FLOOR, 61, 'hedge', 4);
-    tree(grid, W + 34, FLOOR, 38, 'bloom', 3);
-    tree(grid, W + 34, FLOOR, 59, 'bloom', 4);
+    this.crew = laboratory(new Decor(game, this, FLOOR));
   }
 
   private buildGates(): void {

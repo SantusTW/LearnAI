@@ -17,17 +17,33 @@ test('progress is kept, shown in the menu and can be deleted', async ({ page }) 
   const credits = page.getByRole('link', { name: 'Credits and licences' });
   // At the very end of the menu, below the settings.
   const bottom = (await page.locator('.menu .settings').boundingBox())!;
-  for (const end of [credits, page.locator('.menu .plain')]) expect((await end.boundingBox())!.y).toBeGreaterThan(bottom.y + bottom.height);
+  for (const end of [credits, ...(await page.locator('.menu .plain').all())]) expect((await end.boundingBox())!.y).toBeGreaterThan(bottom.y + bottom.height);
   await credits.scrollIntoViewIfNeeded();
   await page.screenshot({ path: 'test-results/menu-end.png' });
   const file = await page.request.get(new URL((await credits.getAttribute('href'))!, page.url()).href);
   expect(file.headers()['content-type']).toContain('text/plain');
   expect(await file.text()).toContain('SIL OPEN FONT LICENSE');
-  const reset = page.locator('.menu .plain');
+  for (const icon of await page.locator('head link[rel*="icon"]').all()) expect((await page.request.get(new URL((await icon.getAttribute('href'))!, page.url()).href)).headers()['content-type']).toContain('image/');
+  const reset = page.getByRole('button', { name: /Delete my progress|again to delete/i });
   await reset.click();
   await reset.click();
   await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
   expect(await page.evaluate(() => window.learnai.save.done)).toEqual([]);
+});
+
+test('the start screen has a coffee link that never covers anything else', async ({ page }) => {
+  await open(page);
+  const card = page.locator('.coffee');
+  await expect(card.getByRole('link')).toHaveAttribute('href', 'https://buymeacoffee.com/santustw');
+  expect(await card.locator('img').evaluate(async (i: HTMLImageElement) => { await i.decode(); return i.naturalWidth; })).toBeGreaterThan(300);
+  for (const [width, height] of [[1920, 1080], [1280, 720], [1000, 640], [800, 600]] as const) {
+    await page.setViewportSize({ width, height });
+    const c = (await card.boundingBox())!;
+    const i = (await page.locator('.intro').boundingBox())!;
+    expect(c.x > i.x + i.width || c.y > i.y + i.height, `${width}`).toBe(true);
+  }
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(card).toHaveCount(0);
 });
 
 test('broken saved data does not stop the game', async ({ page }) => {
@@ -69,8 +85,9 @@ test('the guide really plays its recordings, in step with the subtitles', async 
     const c = window.learnai.guide.current;
     return { second: c.line.at[1], text: c.line.text[1], from: c.from };
   });
-  await expect(page.locator('.caption')).toHaveText(line.text, { timeout: 10_000 });
-  const heard = await page.evaluate((from) => window.learnai.sound.now - from, line.from);
+  // Measured in the page, in the frame in which the subtitle appears: asking from outside can come a second late.
+  const heard = await (await page.waitForFunction(({ text, from }) =>
+    document.querySelector('.caption')?.textContent === text && window.learnai.sound.now - from, line, { timeout: 10_000 })).jsonValue();
   expect(heard).toBeGreaterThan(line.second - 0.05);
   expect(heard).toBeLessThan(line.second + 0.6);
   // The menu pauses the voice, and it goes on afterwards.
@@ -149,8 +166,8 @@ test('every room can be reached on foot, once the bridges are open', async ({ pa
   expect(await reached()).toEqual(['welcome', 'nextWord', 'feed', 'hill', 'chopper', 'city', 'spots', 'shelf', 'trust', 'build', 'boss']);
 });
 
-test('phones get a clear message', async ({ browser }) => {
-  const c = await browser.newContext({ baseURL: 'http://localhost:4173/LearnAI/', hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
+test('phones get a clear message', async ({ browser, baseURL }) => {
+  const c = await browser.newContext({ baseURL, hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
   const p = await c.newPage();
   await p.goto('./');
   await expect(p.getByText('needs a keyboard and a mouse')).toBeVisible();

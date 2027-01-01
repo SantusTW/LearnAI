@@ -6,7 +6,9 @@ import { Buttons, discard, throwFromHand, Tile } from '../parts/tools.ts';
 import { text } from '../text/en.ts';
 import type { VoiceId } from '../text/voice-en.ts';
 import type { Game, Thing } from '../world/game.ts';
-import { LOW, makeIsland, MID, tree } from '../world/land.ts';
+import { LOW, makeIsland, MID } from '../world/land.ts';
+import { warehouse } from '../places/warehouse.ts';
+import { Decor } from '../world/decor.ts';
 import { Sign } from '../world/signs.ts';
 import { AHEAD, Room } from './room.ts';
 
@@ -36,11 +38,12 @@ export class ShelfRoom extends Room {
   readonly id = 'shelf';
   readonly name = t.name;
   readonly card = text.cards.shelf;
+  override readonly around = 'store';
   readonly from = W - 3;
   readonly to = W + 41;
   readonly spawn = { x: W + 6, y: FLOOR, z: Z, yaw: AHEAD, pitch: 0.05 };
-  protected readonly bridge = [W + 36, W + 45] as const;
-  protected override readonly bridgeFloor = FLOOR;
+  readonly bridge = [W + 36, W + 45] as const;
+  override readonly bridgeFloor = FLOOR;
   protected readonly lines = ['shelf.', 'quiz.shelf.'];
   protected readonly after = t.done;
   private readonly shelf: Message[] = [];
@@ -57,7 +60,7 @@ export class ShelfRoom extends Room {
     this.steps = 4;
     this.say = t.send;
     const { grid } = game;
-    makeIsland(grid, { x0: W, x1: W + 37, z0: 27, z1: 70, floor: FLOOR, ground: 'grass', corner: 3, depth: 12, seed: 66 });
+    makeIsland(grid, { x0: W, x1: W + 37, z0: 21, z1: 76, floor: FLOOR, ground: 'concrete', corner: 6, depth: 12, seed: 66, rim: 'slate', under: ['copper', 'slate'] });
     grid.fill(W + 1, FLOOR - 1, MID - 1, W + 36, FLOOR - 1, MID + 1, 'path');
     grid.fill(W + 9, FLOOR - 1, 34, W + 23, FLOOR - 1, 62, 'cream');
     // The shelf: wood on stone feet.
@@ -68,9 +71,7 @@ export class ShelfRoom extends Room {
     grid.fill(x0, FLOOR, 43, x1, FLOOR + 8, 53, 'teal');
     grid.fill(x0, FLOOR + 9, 44, x1, FLOOR + 9, 52, 'copper');
     for (const z of [42, 54]) grid.fill(x0 + 1, FLOOR + 3, z, x0 + 2, FLOOR + 5, z, 'copper');
-    tree(grid, W + 6, FLOOR, 36, 'hedge', 4);
-    tree(grid, W + 31, FLOOR, 37, 'bloom', 4);
-    tree(grid, W + 30, FLOOR, 60, 'hedge', 3);
+    this.crew = warehouse(new Decor(game, this, FLOOR));
     for (const z of [45.8, 51.2]) {
       const eye = box(0.2, 1.4, 1.4, '#fbf4e6', 0.7);
       eye.position.set(x0 - 0.1, FLOOR + 7.4, z);

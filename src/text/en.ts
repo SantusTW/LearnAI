@@ -4,12 +4,21 @@
  */
 import type { ClaimId } from '../data/claims.ts';
 import type { Question } from '../parts/quiz.ts';
+import { two } from './en-2.ts';
+import { rides } from './en-rides.ts';
 
 export const en = {
+  rides,
+  two,
   title: {
     name: 'LearnAI',
-    line: 'Walk inside an AI and find out how it works.',
-    chapter: 'Chapter 1: How AI works',
+    /** One per chapter. */
+    lines: ['Walk inside an AI and find out how it works.', 'Prepare a party with an AI, and learn to get what you need from it.'],
+    chapter: (n: number, name: string) => `Chapter ${n}: ${name}`,
+    map: 'The journey',
+    stop: (n: number, name: string) => `Chapter ${n}: ${name}`,
+    later: 'later',
+    words: (n: number, of: number) => (n === 0 ? 'Two experts are talking on the radio. You do not understand a word. Yet.' : `You understand ${n} of ${of} expert words.`),
     start: 'Start',
     resume: 'Continue',
     loading: 'Building the world…',
@@ -24,6 +33,17 @@ export const en = {
     phone: 'This world needs a keyboard and a mouse. Please open it on a computer.',
     noWebgl: 'Your browser could not start 3D graphics. Try a current version of Chrome, Edge or Firefox, and check that hardware acceleration is on.',
     broken: 'Something went wrong while loading: ',
+  },
+  /** In the order of the journey. */
+  chapters: ['How AI works', 'How to ask', 'Agents', 'Pictures, voices and fakes', 'AI and us', 'Your own project'],
+  speakers: { guide: '', boss: 'Know-It-All', ai: 'The AI', pip: 'Pip', ada: 'Ada, AI expert', theo: 'Theo, AI expert', rosa: 'Grandma Rosa', twister: 'Wish-Twister', guest: 'Passenger' },
+  coffee: {
+    link: 'https://buymeacoffee.com/santustw',
+    address: 'buymeacoffee.com/santustw',
+    line: 'LearnAI is free. If you like it, you can buy me a coffee.',
+    button: 'Buy me a coffee',
+    hint: 'open buymeacoffee.com in a new tab',
+    code: 'The same link as a QR code for your phone',
   },
   ui: {
     step: (n: number, of: number) => `Step ${n} of ${of}`,
@@ -55,12 +75,20 @@ export const en = {
     readKey: 'read',
     noted: 'Saved in your notebook. Press Esc to read it.',
     theAi: 'The AI',
+    map: 'Back to the start screen',
+    arriving: (name: string) => `Next stop: ${name} …`,
+    words: 'Expert words',
+    noWords: 'Every room teaches you words that experts use. They will be collected here.',
+    why: 'Why did that go wrong?',
+    noWhy: 'When something goes wrong with an AI, there is a reason. The ones you have found will stand here.',
+    tip: 'Try this:',
     knob: (n: number) => `Knob ${n}`,
     nothingSaid: 'Nothing has been said here yet.',
   },
   welcome: {
     name: 'The entrance',
     sign: 'You are now very small. Ahead of you is an AI, the kind people chat with. Walk in.',
+    honest: 'Gears and robots are only decoration. Inside a real AI, there is nothing but numbers.',
     goal: 'Move the mouse to look around. Walk to the glowing plate with W A S D.',
     done: 'The bridge is open. Walk across.',
   },
@@ -128,7 +156,7 @@ export const en = {
     holeLabel: (mistakes: number) => `Mistakes: ${mistakes}`,
     mistakes: 'Mistakes',
     robotMistakes: 'Mistakes of the robot',
-    robot: 'The machine',
+    robot: 'Pip',
     found: 'You are in the best hole. Look around!',
     choose: 'How far should it turn its knobs each time? Climb the wooden tower and press a button.',
     chooseNew: 'It is stuck in a small hole. Press the new button: “First far, then less”.',
@@ -390,7 +418,7 @@ export const en = {
     later: (room: string) => `↻ ${room}`,
     review: (card: string) => `To look at again: “${card}” in your notebook (Esc).`,
     perfect: 'Everything right at the first try!',
-    done: 'Chapter 1 finished! Fight again to get other questions.',
+    done: 'Chapter 1 finished! Get on the little train, or fight again.',
     /** The first answer is the true one. The game mixes them. */
     claims: {
       twice: { claim: 'Ask an AI the same question twice, and you always get the same answer!', answers: ['It picks each word by chance', 'All answers are stored inside', 'It depends on its mood'] },

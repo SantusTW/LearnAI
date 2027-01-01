@@ -4,8 +4,11 @@ import { BOOK_IDS, linesOf, storiesOf, type BookId } from '../data/books.ts';
 import { box, boxAt, makeBook, PushButton } from '../parts/parts.ts';
 import { askQuestion } from '../parts/quiz.ts';
 import { text } from '../text/en.ts';
+import { library } from '../places/library.ts';
+import type { Place } from '../ui/sound.ts';
+import { Decor } from '../world/decor.ts';
 import type { Game, Item } from '../world/game.ts';
-import { FLOOR, makeIsland, MID, tree } from '../world/land.ts';
+import { FLOOR, makeIsland, MID } from '../world/land.ts';
 import { floatingSign, Sign } from '../world/signs.ts';
 import { AHEAD, Room } from './room.ts';
 
@@ -31,8 +34,9 @@ export class Feed extends Room {
   readonly from = 62;
   readonly to = 104;
   readonly spawn = { x: 72, y: FLOOR, z: MID + 0.5, yaw: AHEAD, pitch: 0.1 };
-  protected readonly bridge = [100, 109] as const;
+  readonly bridge = [100, 109] as const;
   protected readonly after = t.done;
+  override readonly around: Place = 'library';
   private readonly screen: Sign;
   private readonly status: Sign;
   private readonly count: Sign;
@@ -52,12 +56,11 @@ export class Feed extends Room {
     this.steps = 6;
     this.say = t.talk;
     const { grid } = game;
-    makeIsland(grid, { x0: 66, x1: 101, z0: 32, z1: 64, floor: FLOOR, ground: 'grass', corner: 2.8, depth: 12, seed: 21 });
-    grid.fill(68, FLOOR - 1, MID - 1, 88, FLOOR - 1, MID + 1, 'path');
-    grid.fill(80, FLOOR - 1, 38, 98, FLOOR - 1, 58, 'cream');
+    makeIsland(grid, { x0: 66, x1: 101, z0: 28, z1: 68, floor: FLOOR, ground: 'parquet', corner: 6, depth: 12, seed: 21, rim: 'walnut', under: ['copper', 'slate'] });
+    grid.fill(67, FLOOR - 1, MID - 1, 88, FLOOR - 1, MID + 1, 'carpet');
+    grid.fill(83, FLOOR - 1, 39, 97, FLOOR - 1, 57, 'cream');
     this.buildMachine();
-    tree(grid, 72, FLOOR, 37, 'hedge', 4);
-    tree(grid, 74, FLOOR, 60, 'bloom', 3);
+    this.crew = library(new Decor(game, this, FLOOR));
 
     const flat = (s: Sign, y: number, z: number) => {
       s.rotation.y = -Math.PI / 2;
@@ -371,7 +374,7 @@ export class Feed extends Room {
     BOOK_IDS.forEach((id, i) => {
       const x = 77;
       const z = [41.5, 44.5, 52.5, 55.5][i]!;
-      game.grid.set(x, FLOOR, Math.floor(z), 'plank');
+      game.grid.set(x, FLOOR, Math.floor(z), 'cream');
       const book = makeBook(COVERS[id], t.books[id]);
       const home = () => {
         book.position.set(x + 0.5, FLOOR + 1.5, z);

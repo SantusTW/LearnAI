@@ -2,17 +2,41 @@
  "welcome.hello": {
   "text": [
    "Hello! I am your guide.",
-   "In front of you is an AI, the kind that people chat with.",
-   "We will walk through it together, and I will show you how it works.",
+   "Before we start, listen to the radio. Two AI experts are talking."
+  ],
+  "at": [
+   0,
+   1.72
+  ],
+  "length": 6.35
+ },
+ "welcome.promise": {
+  "text": [
+   "Did you understand that? Hardly anybody does.",
+   "But at the end of our journey, you will sit at their table, and understand every word."
+  ],
+  "at": [
+   0,
+   3.03
+  ],
+  "length": 7.83
+ },
+ "welcome.start": {
+  "text": [
+   "So let us begin. In front of you is an AI, the kind that people chat with.",
+   "We will walk through it, and I will show you how it works.",
+   "The gears and the little robots are only decoration.",
+   "Inside a real AI, there is nothing but numbers.",
    "Move the mouse to look around, and walk to the yellow plate."
   ],
   "at": [
    0,
-   1.72,
-   5.31,
-   8.83
+   4.95,
+   7.99,
+   11.26,
+   14.69
   ],
-  "length": 12.29
+  "length": 18.16
  },
  "welcome.bridge": {
   "text": [
@@ -691,7 +715,9 @@
  },
  "hill.walker": {
   "text": [
-   "Now the machine does it by itself. Climb up to the wooden tower, and take the stairs.",
+   "Now the machine does it by itself.",
+   "Do you see the little robot down there? That is Pip.",
+   "Climb up to the wooden tower, and take the stairs.",
    "It feels which way is down, and then it turns its knobs once. That is one step.",
    "You decide how far it turns them each time.",
    "Think of the tap in the shower, when the water is too cold.",
@@ -699,12 +725,14 @@
   ],
   "at": [
    0,
-   5.28,
-   10.37,
-   13,
-   16.37
+   2.25,
+   5.25,
+   8.22,
+   13.31,
+   15.94,
+   19.3
   ],
-  "length": 19.64
+  "length": 22.57
  },
  "hill.tiny": {
   "text": [
@@ -1977,14 +2005,16 @@
  },
  "boss.next": {
   "text": [
-   "That was chapter one. Chapter two will be about prompting: how to ask an AI so that you get what you need.",
-   "It is not built yet. Well done!"
+   "That was chapter one. Well done!",
+   "And look over there. The little train has come for us.",
+   "Get on, and it takes you to the next world."
   ],
   "at": [
    0,
-   6.5
+   2.28,
+   5.39
   ],
-  "length": 8.71
+  "length": 7.86
  },
  "boss.twice.claim": {
   "text": [
@@ -3155,5 +3185,2316 @@
    1.55
   ],
   "length": 4.93
+ },
+ "village.hello": {
+  "text": [
+   "Welcome to the village!",
+   "Here, we learn how to ask an AI, so that we get what we need."
+  ],
+  "at": [
+   0,
+   1.58
+  ],
+  "length": 5.41
+ },
+ "village.pip.hello": {
+  "text": [
+   "I am so excited!",
+   "On Saturday, Rosa will be eighty. For thirty years she drove our little train.",
+   "We need a table, invitations, a cake, and a speech.",
+   "First the table. Come with me to the carpenter!"
+  ],
+  "at": [
+   0,
+   1.31,
+   5.56,
+   8.42
+  ],
+  "length": 10.74
+ },
+ "village.pip.post": {
+  "text": [
+   "We have a table! Now the guests have to know about it.",
+   "Follow me to the post office."
+  ],
+  "at": [
+   0,
+   2.56
+  ],
+  "length": 4.19
+ },
+ "village.pip.painter": {
+  "text": [
+   "Next, the painter. Everybody needs a card with a name on it.",
+   "This way!"
+  ],
+  "at": [
+   0,
+   3.21
+  ],
+  "length": 4.13
+ },
+ "village.pip.kitchen": {
+  "text": [
+   "Now the cake! The kitchen is over there.",
+   "I am hungry already. And I cannot even eat."
+  ],
+  "at": [
+   0,
+   2.01
+  ],
+  "length": 4.52
+ },
+ "village.pip.square": {
+  "text": [
+   "We have so many things now. Somebody has to make a plan.",
+   "Come with me to the town hall!"
+  ],
+  "at": [
+   0,
+   2.89
+  ],
+  "length": 4.45
+ },
+ "village.pip.market": {
+  "text": [
+   "There is a merchant at the market, who sells magic words!",
+   "I want to see that."
+  ],
+  "at": [
+   0,
+   2.98
+  ],
+  "length": 4.23
+ },
+ "village.pip.desk": {
+  "text": [
+   "You have helped me so much. Now it is your turn.",
+   "There is a desk for you in the blue house."
+  ],
+  "at": [
+   0,
+   2.5
+  ],
+  "length": 4.41
+ },
+ "village.pip.stage": {
+  "text": [
+   "It is almost evening. Only the stage is missing.",
+   "But what is that noise?"
+  ],
+  "at": [
+   0,
+   2.74
+  ],
+  "length": 4.05
+ },
+ "gaps.intro": {
+  "text": [
+   "This is the carpenter's yard. Pip wants to build the table.",
+   "The request stands on the board: build a table.",
+   "Press Build, and see what Pip makes of it."
+  ],
+  "at": [
+   0,
+   3.66,
+   6.57
+  ],
+  "length": 9.06
+ },
+ "gaps.pip.done": {
+  "text": [
+   "Finished! A table, just as you said."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.87
+ },
+ "gaps.look": {
+  "text": [
+   "Well. It is a table.",
+   "But you did not say for how many people, how high, or where.",
+   "So Pip had to guess. And it did not even tell you."
+  ],
+  "at": [
+   0,
+   1.61,
+   5.38
+  ],
+  "length": 8.54
+ },
+ "gaps.task": {
+  "text": [
+   "Close the gaps. Click the cards in front of you, and press Build again."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.09
+ },
+ "gaps.again": {
+  "text": [
+   "Look, this time it has guessed something else.",
+   "Where you leave a gap, you get a surprise. Every time."
+  ],
+  "at": [
+   0,
+   2.51
+  ],
+  "length": 5.79
+ },
+ "gaps.almost": {
+  "text": [
+   "Much better. Something is still missing."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.5
+ },
+ "gaps.good": {
+  "text": [
+   "That is our table! Everybody has a seat.",
+   "You did not ask nicer, and not longer than you had to. You closed the gaps."
+  ],
+  "at": [
+   0,
+   2.75
+  ],
+  "length": 7.39
+ },
+ "quiz.gaps.ask": {
+  "text": [
+   "A question for you.",
+   "The first table stood on the roof. Why?",
+   "Did Pip want to annoy you, did it guess because nobody had said where, or is Pip broken?"
+  ],
+  "at": [
+   0,
+   1.48,
+   4.15
+  ],
+  "length": 9.48
+ },
+ "quiz.gaps.right": {
+  "text": [
+   "Right.",
+   "An AI cannot read your mind. What you leave out, it fills with something likely, or with nonsense.",
+   "Experts call your request a prompt."
+  ],
+  "at": [
+   0,
+   0.91,
+   7.28
+  ],
+  "length": 9.48
+ },
+ "quiz.gaps.annoy": {
+  "text": [
+   "Pip only did what stood on the board.",
+   "What did not stand there? Try again."
+  ],
+  "at": [
+   0,
+   2.31
+  ],
+  "length": 4.71
+ },
+ "quiz.gaps.broken": {
+  "text": [
+   "Pip works very well. It built a table, as you said.",
+   "What did you not say? Try again."
+  ],
+  "at": [
+   0,
+   3.38
+  ],
+  "length": 5.6
+ },
+ "background.intro": {
+  "text": [
+   "We are in the post office, and now it gets serious.",
+   "Pip has only played the builder. Here, a real AI answers.",
+   "We asked it beforehand, and wrote down every word.",
+   "Press Send."
+  ],
+  "at": [
+   0,
+   2.99,
+   7.27,
+   10.46
+  ],
+  "length": 11.59
+ },
+ "background.holes": {
+  "text": [
+   "Look at the red places. It had to leave holes, because it does not know when and where.",
+   "And it thinks that you are the one who has a birthday!",
+   "How should it know about Rosa?"
+  ],
+  "at": [
+   0,
+   5.01,
+   7.85
+  ],
+  "length": 9.71
+ },
+ "background.task": {
+  "text": [
+   "You know things that it cannot know.",
+   "Click them, and send the request again.",
+   "Try different ones, and watch what changes in the letter."
+  ],
+  "at": [
+   0,
+   2,
+   4.27
+  ],
+  "length": 7.69
+ },
+ "background.some": {
+  "text": [
+   "The yellow words come from you. Everything else could be in any invitation."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.37
+ },
+ "background.good": {
+  "text": [
+   "Now this is an invitation to Rosa's party, and to no other.",
+   "Did you see the end? All aboard! It thought of that itself, because you told it about the train."
+  ],
+  "at": [
+   0,
+   3.98
+  ],
+  "length": 9.54
+ },
+ "quiz.background.ask": {
+  "text": [
+   "A question for you.",
+   "Why was the first invitation so empty?",
+   "Because the AI writes badly, because it knew nothing about the party, or because the request was not polite?"
+  ],
+  "at": [
+   0,
+   1.48,
+   4.09
+  ],
+  "length": 11.04
+ },
+ "quiz.background.right": {
+  "text": [
+   "Right. It writes very well, but it starts with nothing.",
+   "Imagine a friendly stranger who has just walked in. What would you have to tell them?",
+   "That is what experts call context."
+  ],
+  "at": [
+   0,
+   3.19,
+   7.86
+  ],
+  "length": 10.28
+ },
+ "quiz.background.bad": {
+  "text": [
+   "It is the same AI that wrote the good letter afterwards.",
+   "What was different the second time? Try again."
+  ],
+  "at": [
+   0,
+   3.72
+  ],
+  "length": 6.55
+ },
+ "quiz.background.polite": {
+  "text": [
+   "Being polite is nice, but it was not about that.",
+   "What did you add, before the letter got better? Try again."
+  ],
+  "at": [
+   0,
+   2.94
+  ],
+  "length": 6.25
+ },
+ "show.intro": {
+  "text": [
+   "At the painter's, you are the AI.",
+   "Here is your order: make nice place cards, in our usual style.",
+   "Which card is the right one for Ben, the baker?"
+  ],
+  "at": [
+   0,
+   2.22,
+   6.22
+  ],
+  "length": 9.04
+ },
+ "show.no": {
+  "text": [
+   "No, that is not our usual style.",
+   "You could not know that? Of course not. Nobody has shown you."
+  ],
+  "at": [
+   0,
+   2.34
+  ],
+  "length": 5.96
+ },
+ "show.example": {
+  "text": [
+   "So look at this one. Lina is a sailor, and that is her card.",
+   "And now Ben, the baker. Which card fits?"
+  ],
+  "at": [
+   0,
+   3.85
+  ],
+  "length": 6.74
+ },
+ "show.easy.right": {
+  "text": [
+   "Exactly! One example, and you know the whole style.",
+   "You could not even describe it in words. But you can copy it."
+  ],
+  "at": [
+   0,
+   3.31
+  ],
+  "length": 6.98
+ },
+ "show.easy.plain": {
+  "text": [
+   "That is a good card, but does it sound like the one for Lina?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   3.6
+  ],
+  "length": 4.74
+ },
+ "show.easy.polite": {
+  "text": [
+   "That is friendly, but look at the card for Lina once more.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   3.51
+  ],
+  "length": 4.65
+ },
+ "show.real": {
+  "text": [
+   "Now a real AI gets the same order.",
+   "Send it once without the example, and once with it."
+  ],
+  "at": [
+   0,
+   2.55
+  ],
+  "length": 5.6
+ },
+ "show.without": {
+  "text": [
+   "Pretty, like three small poems. But that is not our style."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.65
+ },
+ "show.with": {
+  "text": [
+   "And there it is. A title, the name, and a sentence that fits the job.",
+   "One example was enough."
+  ],
+  "at": [
+   0,
+   4.53
+  ],
+  "length": 6.35
+ },
+ "show.shape": {
+  "text": [
+   "You can also say what the result should look like.",
+   "This is our shopping list, in one long sentence. Pour it into different shapes.",
+   "Try all three."
+  ],
+  "at": [
+   0,
+   2.8,
+   7.64
+  ],
+  "length": 8.96
+ },
+ "show.shapeDone": {
+  "text": [
+   "The same facts every time, and every shape is good for something else.",
+   "Did you see the table? Where you had said nothing about the number, it wrote: not specified. That is honest."
+  ],
+  "at": [
+   0,
+   4.35
+  ],
+  "length": 10.86
+ },
+ "quiz.show.ask": {
+  "text": [
+   "A question for you.",
+   "An AI should write emails that sound like you. What helps most?",
+   "To describe your style, to show it two of your old emails, or to tell it to be creative?"
+  ],
+  "at": [
+   0,
+   1.48,
+   5.52
+  ],
+  "length": 10.95
+ },
+ "quiz.show.right": {
+  "text": [
+   "Right. Show it, do not only describe it.",
+   "Experts call that a few-shot prompt. A shot is an example."
+  ],
+  "at": [
+   0,
+   2.67
+  ],
+  "length": 6.63
+ },
+ "quiz.show.describe": {
+  "text": [
+   "That helps a little. But could you have described the place cards?",
+   "There is a shorter way. Try again."
+  ],
+  "at": [
+   0,
+   3.6
+  ],
+  "length": 5.97
+ },
+ "quiz.show.creative": {
+  "text": [
+   "Then it makes something up, and it will not sound like you.",
+   "Think of the card for Lina. Try again."
+  ],
+  "at": [
+   0,
+   3.17
+  ],
+  "length": 5.82
+ },
+ "letter.intro": {
+  "text": [
+   "The cook is ready. But one of the guests must not eat everything. Who was it again?",
+   "Ask the AI what Ben must not eat."
+  ],
+  "at": [
+   0,
+   5.03
+  ],
+  "length": 7.45
+ },
+ "letter.unknown": {
+  "text": [
+   "It says that it does not know. That is the best thing it could say.",
+   "Now ask it for a cake for Ben."
+  ],
+  "at": [
+   0,
+   3.78
+  ],
+  "length": 5.92
+ },
+ "letter.risky": {
+  "text": [
+   "This time it did not say that it does not know Ben. It just answered, and it sounds good.",
+   "But is that cake safe for him? Nobody has told the AI. And it did not warn you."
+  ],
+  "at": [
+   0,
+   5.33
+  ],
+  "length": 10.51
+ },
+ "letter.take": {
+  "text": [
+   "There is a letter from aunt Mia on the table. Everything is in there.",
+   "Take it, and put it on the board next to the request."
+  ],
+  "at": [
+   0,
+   3.88
+  ],
+  "length": 6.88
+ },
+ "letter.there": {
+  "text": [
+   "Now the letter stands on the shelf of the AI, together with your question.",
+   "Ask both questions again."
+  ],
+  "at": [
+   0,
+   4.32
+  ],
+  "length": 6.21
+ },
+ "letter.nuts": {
+  "text": [
+   "No nuts! It did not guess that. It has read it in the letter."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.5
+ },
+ "letter.safe": {
+  "text": [
+   "The same question as before, and now the cake is safe for Ben."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.09
+ },
+ "letter.colour": {
+  "text": [
+   "One more thing. Ask for something that is not in the letter: his favourite colour."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.69
+ },
+ "letter.honest": {
+  "text": [
+   "Perfect. It looked, and it says that it is not in there.",
+   "With a text in front of it, an AI makes up much less. Not nothing, but much less."
+  ],
+  "at": [
+   0,
+   3.39
+  ],
+  "length": 8.93
+ },
+ "quiz.letter.ask": {
+  "text": [
+   "A question for you.",
+   "You want to know if your insurance pays for a broken window. What do you do?",
+   "Ask the AI, because it knows a lot about insurance? Put your contract into the chat, and ask then? Or ask three times?"
+  ],
+  "at": [
+   0,
+   1.48,
+   6.05
+  ],
+  "length": 13.71
+ },
+ "quiz.letter.right": {
+  "text": [
+   "Right. It should answer from your text, not from memory. Experts call that grounding.",
+   "But first take out names, addresses and numbers that are nobody's business."
+  ],
+  "at": [
+   0,
+   5.2
+  ],
+  "length": 9.95
+ },
+ "quiz.letter.knows": {
+  "text": [
+   "It knows a lot about insurance, but it has never seen yours.",
+   "Think of the cake for Ben. Try again."
+  ],
+  "at": [
+   0,
+   3.76
+  ],
+  "length": 6.34
+ },
+ "quiz.letter.three": {
+  "text": [
+   "Then you get three good guesses.",
+   "What was different when it was right about Ben? Try again."
+  ],
+  "at": [
+   0,
+   1.96
+  ],
+  "length": 5.2
+ },
+ "steps.intro": {
+  "text": [
+   "Now we need a plan for the whole day.",
+   "Let us make it easy, and ask for everything at once. Press Send."
+  ],
+  "at": [
+   0,
+   2.21
+  ],
+  "length": 6.43
+ },
+ "steps.guess": {
+  "text": [
+   "That looks great! But read the red places.",
+   "Twenty guests? We are twelve. At home? We meet under the lime tree.",
+   "It had to guess. And everything that comes after stands on these guesses."
+  ],
+  "at": [
+   0,
+   2.69,
+   6.96
+  ],
+  "length": 11.4
+ },
+ "steps.tower": {
+  "text": [
+   "Pip builds the plan as a tower. Every block stands on the one below.",
+   "Press Check."
+  ],
+  "at": [
+   0,
+   4.44
+  ],
+  "length": 5.56
+ },
+ "steps.fall": {
+  "text": [
+   "The lowest block was wrong, and everything fell."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.83
+ },
+ "steps.slow": {
+  "text": [
+   "So let us do it step by step. Pip puts down one block at a time.",
+   "Compare it with the board next to you. Is it right, or wrong?"
+  ],
+  "at": [
+   0,
+   4.28
+  ],
+  "length": 7.86
+ },
+ "steps.wrongOk": {
+  "text": [
+   "Careful! Look at the board once more.",
+   "If that block stays, everything above it will be wrong."
+  ],
+  "at": [
+   0,
+   2.26
+  ],
+  "length": 5.46
+ },
+ "steps.rightNo": {
+  "text": [
+   "But that one is right. Look at the board once more."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.01
+ },
+ "steps.caught": {
+  "text": [
+   "Well spotted! Now it is easy to change. Later it would have cost the whole tower."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.08
+ },
+ "steps.stands": {
+  "text": [
+   "It stands! Small steps, and you have checked every one of them."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.69
+ },
+ "steps.speech": {
+  "text": [
+   "Only the speech is missing. This is what the AI wrote.",
+   "But Rosa wants it half as long, without a joke, and with her old call at the end: all aboard!",
+   "What do you write back?"
+  ],
+  "at": [
+   0,
+   3.6,
+   9.46
+  ],
+  "length": 10.85
+ },
+ "steps.better": {
+  "text": [
+   "It is different. But is it what Rosa wants?",
+   "It is still long, and there is still a joke in it. Better can mean anything.",
+   "Try the other one."
+  ],
+  "at": [
+   0,
+   2.85,
+   7.06
+  ],
+  "length": 8.46
+ },
+ "steps.exact": {
+  "text": [
+   "Short, no joke, and all aboard!",
+   "You said exactly what to change, and it did exactly that."
+  ],
+  "at": [
+   0,
+   2.27
+  ],
+  "length": 5.99
+ },
+ "steps.exactFirst": {
+  "text": [
+   "Short, no joke, and all aboard! You said exactly what to change.",
+   "Now look what happens when you only write: make it better."
+  ],
+  "at": [
+   0,
+   4.35
+  ],
+  "length": 7.75
+ },
+ "steps.betterLast": {
+  "text": [
+   "Still long, still a joke. It did not know what better means for you."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.18
+ },
+ "quiz.steps.ask": {
+  "text": [
+   "A question for you.",
+   "An AI has to write a long report for you. What is the best way?",
+   "Ask for everything at once, and ask again if it is bad? Go part by part, and check each one? Or tell it to make no mistakes?"
+  ],
+  "at": [
+   0,
+   1.48,
+   5.79
+  ],
+  "length": 13.63
+ },
+ "quiz.steps.right": {
+  "text": [
+   "Right. Part by part, and a mistake cannot grow.",
+   "And then look, say what to change, and look again. Experts call that iterating."
+  ],
+  "at": [
+   0,
+   3.21
+  ],
+  "length": 8.16
+ },
+ "quiz.steps.again": {
+  "text": [
+   "Then you get another tower, and you do not know which block is wrong.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   3.85
+  ],
+  "length": 4.98
+ },
+ "quiz.steps.careful": {
+  "text": [
+   "It does not make mistakes on purpose, so telling it does not help much.",
+   "Think of the tower. Try again."
+  ],
+  "at": [
+   0,
+   4.29
+  ],
+  "length": 6.41
+ },
+ "magic.intro": {
+  "text": [
+   "On the internet, people swear by magic words. This merchant sells them.",
+   "We want a toast for Rosa. Without any magic, the AI writes this."
+  ],
+  "at": [
+   0,
+   4.64
+  ],
+  "length": 9.12
+ },
+ "magic.twister.sell": {
+  "text": [
+   "Magic words! Fresh magic words!",
+   "Call it an expert! Promise it money! Threaten it a little! It will write like an angel!"
+  ],
+  "at": [
+   0,
+   3.21
+  ],
+  "length": 8.98
+ },
+ "magic.task": {
+  "text": [
+   "Put the three bottles on the scale, one after the other.",
+   "And compare the toasts."
+  ],
+  "at": [
+   0,
+   3.29
+  ],
+  "length": 4.85
+ },
+ "magic.same": {
+  "text": [
+   "Read the yellow words. They are almost the same as before."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.58
+ },
+ "magic.three": {
+  "text": [
+   "Three bottles, and three times love and wisdom. The scale has hardly moved.",
+   "Researchers have tested this with thousands of questions. Sometimes it helps a little, sometimes it hurts a little. You cannot rely on it."
+  ],
+  "at": [
+   0,
+   4.84
+  ],
+  "length": 13.29
+ },
+ "magic.role": {
+  "text": [
+   "There is one more bottle: a role. Try it."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.86
+ },
+ "magic.pirate": {
+  "text": [
+   "Now that is different! But look closely: it sounds like a pirate, and it knows nothing new about Rosa.",
+   "A role changes how it talks. It does not make it smarter.",
+   "Companies use this. They put a hidden request in front of every chat, so that the AI talks the way they like. That is called the system prompt."
+  ],
+  "at": [
+   0,
+   6.54,
+   10.34
+  ],
+  "length": 19.39
+ },
+ "magic.fact": {
+  "text": [
+   "And now the little bag next to the bottles. There is only one true sentence about Rosa in it."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.41
+ },
+ "magic.heavy": {
+  "text": [
+   "Look at the scale!",
+   "One single fact weighs more than all the magic words together."
+  ],
+  "at": [
+   0,
+   1.3
+  ],
+  "length": 5.17
+ },
+ "quiz.magic.ask": {
+  "text": [
+   "A question for you.",
+   "You need help with a letter to your landlord. What do you add?",
+   "You are the best lawyer in the world? This is very important for me? Or: the heating has been broken since the third of May?"
+  ],
+  "at": [
+   0,
+   1.48,
+   4.85
+  ],
+  "length": 12.25
+ },
+ "quiz.magic.right": {
+  "text": [
+   "Right. That is something it can work with.",
+   "If you only have a minute, add a fact."
+  ],
+  "at": [
+   0,
+   2.32
+  ],
+  "length": 4.65
+ },
+ "quiz.magic.lawyer": {
+  "text": [
+   "Then it sounds like a lawyer. But it still does not know what has happened.",
+   "Think of the scale. Try again."
+  ],
+  "at": [
+   0,
+   4.06
+  ],
+  "length": 6.16
+ },
+ "quiz.magic.important": {
+  "text": [
+   "We believe you. But it does not know what the letter is about.",
+   "Think of the scale. Try again."
+  ],
+  "at": [
+   0,
+   3.54
+  ],
+  "length": 5.64
+ },
+ "desk.intro": {
+  "text": [
+   "This desk belongs to you.",
+   "Think of something from your real life. An email that you have been putting off, a trip, a present, a question about work.",
+   "Open the first drawer, and write down what you want."
+  ],
+  "at": [
+   0,
+   1.72,
+   9.03
+  ],
+  "length": 12.17
+ },
+ "desk.more": {
+  "text": [
+   "Good. Now the other drawers. Take what you need, and leave out the rest.",
+   "For whom is it? What does it have to know? And what should it look like?"
+  ],
+  "at": [
+   0,
+   4.02
+  ],
+  "length": 7.75
+ },
+ "desk.ready": {
+  "text": [
+   "That is a good request. You can copy it now, and paste it into the chat that you use.",
+   "Nothing of this leaves your computer, until you send it yourself."
+  ],
+  "at": [
+   0,
+   5.41
+  ],
+  "length": 9.22
+ },
+ "desk.example": {
+  "text": [
+   "This is an example. Look how the four parts belong together.",
+   "Change it as you like, or copy it."
+  ],
+  "at": [
+   0,
+   3.78
+  ],
+  "length": 5.98
+ },
+ "desk.private": {
+  "text": [
+   "Stop for a moment. That looks like something private.",
+   "Do not put passwords or numbers of cards and accounts into a chat. And be careful with other people's names and addresses."
+  ],
+  "at": [
+   0,
+   3.18
+  ],
+  "length": 10.84
+ },
+ "desk.copied": {
+  "text": [
+   "It is copied. Try it out, tonight or right now. We will wait here.",
+   "And if the answer is not what you want: say exactly what to change."
+  ],
+  "at": [
+   0,
+   4.04
+  ],
+  "length": 8.33
+ },
+ "twister.twister.hello": {
+  "text": [
+   "Stop! Nobody has a party without me!",
+   "I am the Wish-Twister! I fulfil every wish. Word for word! Ha ha ha!"
+  ],
+  "at": [
+   0,
+   3.3
+  ],
+  "length": 8.62
+ },
+ "twister.intro": {
+  "text": [
+   "This is the test for chapter two.",
+   "The Wish-Twister does exactly what you say, in the silliest way there is.",
+   "Find what is missing in the wish, and throw it at the machine."
+  ],
+  "at": [
+   0,
+   2.21,
+   6.76
+  ],
+  "length": 10.18
+ },
+ "twister.twister.cake": {
+  "text": [
+   "You wish for a bigger cake? There you have a bigger cake!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.55
+ },
+ "twister.cake.yes": {
+  "text": [
+   "Right. Now it knows how big."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.91
+ },
+ "twister.cake.no": {
+  "text": [
+   "That does not say how big the cake should be."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.54
+ },
+ "twister.twister.flowers": {
+  "text": [
+   "Flowers like last year? I have brought you a flower!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.84
+ },
+ "twister.flowers.yes": {
+  "text": [
+   "Right. Show it one, and it knows what you mean."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.86
+ },
+ "twister.flowers.no": {
+  "text": [
+   "It still does not know what they looked like last year.",
+   "How do you explain something that is hard to describe?"
+  ],
+  "at": [
+   0,
+   2.9
+  ],
+  "length": 5.92
+ },
+ "twister.twister.ben": {
+  "text": [
+   "Something good for Ben? Nuts! Everybody loves nuts!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.1
+ },
+ "twister.ben.yes": {
+  "text": [
+   "Right. Now it can read what Ben must not eat."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.82
+ },
+ "twister.ben.no": {
+  "text": [
+   "It does not know anything about Ben. Where does it say that?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.36
+ },
+ "twister.twister.speech": {
+  "text": [
+   "You want the speech better? I have made it better. Now it is three hours long!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.96
+ },
+ "twister.speech.yes": {
+  "text": [
+   "Right. That is exactly what should change."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.57
+ },
+ "twister.speech.no": {
+  "text": [
+   "Better can mean anything. What exactly should be different?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.43
+ },
+ "twister.twister.card": {
+  "text": [
+   "A birthday card? Dear Sir or Madam, we congratulate!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.28
+ },
+ "twister.card.yes": {
+  "text": [
+   "Right. Now it knows who the card is for, and why."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.96
+ },
+ "twister.card.no": {
+  "text": [
+   "It still does not know who gets the card."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.4
+ },
+ "twister.twister.light": {
+  "text": [
+   "You want beautiful light? I have brought you the sun!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.59
+ },
+ "twister.light.yes": {
+  "text": [
+   "Right. A plain fact, and no magic."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.42
+ },
+ "twister.light.no": {
+  "text": [
+   "That is a magic word. It does not say what kind of light you want."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.26
+ },
+ "twister.twister.ha1": {
+  "text": [
+   "Ha ha! Still your wish!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.55
+ },
+ "twister.twister.ha2": {
+  "text": [
+   "Word for word! Ha ha ha!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.8
+ },
+ "twister.twister.ouch1": {
+  "text": [
+   "Ouch! That was clear!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.26
+ },
+ "twister.twister.ouch2": {
+  "text": [
+   "No! No more gaps!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.19
+ },
+ "twister.twister.ouch3": {
+  "text": [
+   "Argh! I understand you!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.42
+ },
+ "twister.twister.end": {
+  "text": [
+   "Nothing left to twist! I am falling apart!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.64
+ },
+ "twister.task": {
+  "text": [
+   "What is missing?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.26
+ },
+ "twister.win": {
+  "text": [
+   "You did it! And just in time.",
+   "Quick, to the lime tree! Somebody is coming."
+  ],
+  "at": [
+   0,
+   2.11
+  ],
+  "length": 4.94
+ },
+ "twister.rosa.hello": {
+  "text": [
+   "Oh my! Is all this for me?",
+   "The table, the flowers, the lights. And all of you!",
+   "For thirty years I called it every morning. And today I call it once more.",
+   "All aboard!"
+  ],
+  "at": [
+   0,
+   2.11,
+   5.39,
+   10.29
+  ],
+  "length": 11.77
+ },
+ "twister.end": {
+  "text": [
+   "Here is chapter two in three sentences.",
+   "An AI cannot read your mind, so close the gaps.",
+   "Tell it what only you know, show it an example, and give it the text.",
+   "And there are no magic words, there is only what you say."
+  ],
+  "at": [
+   0,
+   2.73,
+   6.05,
+   9.81
+  ],
+  "length": 13.14
+ },
+ "twister.next": {
+  "text": [
+   "Enjoy the party. When you are ready, the little train is waiting at the station."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.95
+ },
+ "twister.cake.1": {
+  "text": [
+   "For 12 people."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.44
+ },
+ "twister.cake.2": {
+  "text": [
+   "Please, please."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.33
+ },
+ "twister.cake.3": {
+  "text": [
+   "A really good one."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.44
+ },
+ "twister.flowers.1": {
+  "text": [
+   "Here is a photo of them."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.8
+ },
+ "twister.flowers.2": {
+  "text": [
+   "You know what I mean."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.43
+ },
+ "twister.flowers.3": {
+  "text": [
+   "The most beautiful ones."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.59
+ },
+ "twister.ben.1": {
+  "text": [
+   "Here is Mia's letter."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.52
+ },
+ "twister.ben.2": {
+  "text": [
+   "Something that he likes."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.63
+ },
+ "twister.ben.3": {
+  "text": [
+   "You are a star cook."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.49
+ },
+ "twister.speech.1": {
+  "text": [
+   "One minute, no joke."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.65
+ },
+ "twister.speech.2": {
+  "text": [
+   "Make it even better."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.57
+ },
+ "twister.speech.3": {
+  "text": [
+   "As good as you can."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.42
+ },
+ "twister.card.1": {
+  "text": [
+   "For Rosa, she drove our train."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.3
+ },
+ "twister.card.2": {
+  "text": [
+   "It is very important."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.72
+ },
+ "twister.card.3": {
+  "text": [
+   "Write it with feeling."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.45
+ },
+ "twister.light.1": {
+  "text": [
+   "20 small lanterns in the tree."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.16
+ },
+ "twister.light.2": {
+  "text": [
+   "You are a light artist."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.64
+ },
+ "twister.light.3": {
+  "text": [
+   "I will pay you 200 dollars."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.16
+ },
+ "radio.1": {
+  "text": [
+   "Our new model has seventy billion parameters.",
+   "The training took three months, until the loss stopped falling."
+  ],
+  "at": [
+   0,
+   2.86
+  ],
+  "length": 6.04
+ },
+ "radio.2": {
+  "text": [
+   "Is anything new inside?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.15
+ },
+ "radio.3": {
+  "text": [
+   "Only the attention.",
+   "The embeddings are still the old ones."
+  ],
+  "at": [
+   0,
+   1.63
+  ],
+  "length": 3.91
+ },
+ "radio.4": {
+  "text": [
+   "And how long is the context window?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.58
+ },
+ "radio.5": {
+  "text": [
+   "Two hundred thousand tokens.",
+   "But it still hallucinates when the grounding is missing."
+  ],
+  "at": [
+   0,
+   2.1
+  ],
+  "length": 4.93
+ },
+ "radio.6": {
+  "text": [
+   "Was there enough context?",
+   "Did you try a few-shot prompt?"
+  ],
+  "at": [
+   0,
+   1.9
+  ],
+  "length": 4.12
+ },
+ "radio.7": {
+  "text": [
+   "Yes, with a clear system prompt, and we iterated for a week."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.49
+ },
+ "radio.8": {
+  "text": [
+   "Now it has tools over MCP, and the agent works in a loop."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.06
+ },
+ "radio.9": {
+  "text": [
+   "What if a web page hides a prompt injection?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.99
+ },
+ "radio.10": {
+  "text": [
+   "That is why there is a human in the loop for every payment."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.14
+ },
+ "radio.11": {
+  "text": [
+   "Is it multimodal?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.67
+ },
+ "radio.12": {
+  "text": [
+   "Yes.",
+   "Its pictures come from a diffusion model, and each one has a watermark against deepfakes."
+  ],
+  "at": [
+   0,
+   1.18
+  ],
+  "length": 6.29
+ },
+ "radio.13": {
+  "text": [
+   "And the bias?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.28
+ },
+ "radio.14": {
+  "text": [
+   "Better, since the last round of alignment.",
+   "It has open weights, so others can check it, and inference is cheap."
+  ],
+  "at": [
+   0,
+   2.46
+  ],
+  "length": 6.33
+ },
+ "radio.15": {
+  "text": [
+   "How do you know that it is good enough?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.33
+ },
+ "radio.16": {
+  "text": [
+   "Evals.",
+   "Fifty real cases, every night.",
+   "First we fix the prompt, then we add RAG, and only then comes fine-tuning."
+  ],
+  "at": [
+   0,
+   1.41,
+   3.9
+  ],
+  "length": 8.48
+ },
+ "ride1.in": {
+  "text": [
+   "Welcome on the little train.",
+   "It brings us to the next world.",
+   "And listen, our two experts are on the radio again."
+  ],
+  "at": [
+   0,
+   1.89,
+   3.79
+  ],
+  "length": 7.22
+ },
+ "ride1.heard": {
+  "text": [
+   "When we started, that was only noise.",
+   "The golden words are the ones that you know now.",
+   "Let us see if you can put them into plain words."
+  ],
+  "at": [
+   0,
+   2.38,
+   5.26
+  ],
+  "length": 7.89
+ },
+ "ride1.ada.parameters": {
+  "text": [
+   "The model has seventy billion parameters."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.58
+ },
+ "ride1.parameters.right": {
+  "text": [
+   "Right.",
+   "Parameters are the knobs that were turned a little after every guess.",
+   "Experts also call them weights."
+  ],
+  "at": [
+   0,
+   0.91,
+   4.69
+  ],
+  "length": 6.79
+ },
+ "ride1.parameters.facts": {
+  "text": [
+   "Think of the library.",
+   "The pages were gone afterwards. What stayed inside the machine?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   1.54,
+   5.51
+  ],
+  "length": 6.65
+ },
+ "ride1.parameters.people": {
+  "text": [
+   "No, she talks about what is inside the machine.",
+   "What was turned after every guess?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.84,
+   4.94
+  ],
+  "length": 6.08
+ },
+ "ride1.theo.window": {
+  "text": [
+   "My text did not fit into the context window."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.02
+ },
+ "ride1.window.right": {
+  "text": [
+   "Right.",
+   "The context window is the shelf. It is counted in tokens, those are the pieces from the chopper."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 7.17
+ },
+ "ride1.window.screen": {
+  "text": [
+   "It has nothing to do with the screen.",
+   "Where do all your messages stand, so that the AI can see them?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.12,
+   5.91
+  ],
+  "length": 7.05
+ },
+ "ride1.window.like": {
+  "text": [
+   "An AI does not like or dislike a text.",
+   "Think of the messages that fell down.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.87,
+   5.16
+  ],
+  "length": 6.29
+ },
+ "ride1.ada.source": {
+  "text": [
+   "It hallucinated a source."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.92
+ },
+ "ride1.source.right": {
+  "text": [
+   "Exactly.",
+   "To hallucinate means to make something up that sounds right.",
+   "The machine does not notice it. That is why you check."
+  ],
+  "at": [
+   0,
+   1.14,
+   4.65
+  ],
+  "length": 7.98
+ },
+ "ride1.source.found": {
+  "text": [
+   "If it had found one, she would not complain.",
+   "Think of the octopus and the links that led nowhere.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.67,
+   5.76
+  ],
+  "length": 6.89
+ },
+ "ride1.source.forgot": {
+  "text": [
+   "It has not forgotten anything. There never was a source.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   3.39
+  ],
+  "length": 4.53
+ },
+ "ride1.guests": {
+  "text": [
+   "Very good. You speak their language already.",
+   "Now look at the two passengers over there.",
+   "Something went wrong with their AI, and they do not know why.",
+   "But you do."
+  ],
+  "at": [
+   0,
+   2.83,
+   5.24,
+   8.83
+  ],
+  "length": 9.91
+ },
+ "ride1.guest.berry": {
+  "text": [
+   "I asked my AI how often the letter R is in strawberry.",
+   "It gave me a wrong number!",
+   "Is it stupid?"
+  ],
+  "at": [
+   0,
+   3.6,
+   5.2
+  ],
+  "length": 6.42
+ },
+ "ride1.berry.right": {
+  "text": [
+   "Right.",
+   "The chopper had cut the word before the AI could see it.",
+   "If it spells the word first, every letter is a piece, and then it can count."
+  ],
+  "at": [
+   0,
+   0.91,
+   4.39
+  ],
+  "length": 8.94
+ },
+ "ride1.berry.never": {
+  "text": [
+   "It has read that word very often.",
+   "But in which form does a word arrive?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.13,
+   4.3
+  ],
+  "length": 5.44
+ },
+ "ride1.berry.hurry": {
+  "text": [
+   "It is never in a hurry.",
+   "Think of the blade.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   1.73,
+   3.08
+  ],
+  "length": 4.21
+ },
+ "ride1.guest.name": {
+  "text": [
+   "We have been chatting for days, and it was so friendly.",
+   "Then I asked it for my name, and it did not know it any more!"
+  ],
+  "at": [
+   0,
+   2.96
+  ],
+  "length": 6.54
+ },
+ "ride1.name.right": {
+  "text": [
+   "Right.",
+   "The chat was too long, and the beginning is gone.",
+   "Tell it again, and it stands on the shelf again."
+  ],
+  "at": [
+   0,
+   0.91,
+   3.87
+  ],
+  "length": 6.65
+ },
+ "ride1.name.offended": {
+  "text": [
+   "It has no feelings that could be hurt.",
+   "Think of the shelf that was full.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.2,
+   4.05
+  ],
+  "length": 5.19
+ },
+ "ride1.name.secret": {
+  "text": [
+   "Nobody has forbidden it.",
+   "Where was your name, and where did it go?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   1.77,
+   3.92
+  ],
+  "length": 5.05
+ },
+ "ride1.pip.hello": {
+  "text": [
+   "Hello! Do you remember me?",
+   "I am the robot from the foggy hill. My name is Pip!",
+   "There is an AI inside me now. It works like the one that you have built, only much bigger.",
+   "So I can talk!"
+  ],
+  "at": [
+   0,
+   1.48,
+   4.41,
+   9.53
+  ],
+  "length": 10.72
+ },
+ "ride1.pip.wish": {
+  "text": [
+   "My old friend Rosa is going to be eighty, and I want to make a party for her.",
+   "But when people ask me for something, I never do what they mean.",
+   "Can you help me?"
+  ],
+  "at": [
+   0,
+   4.15,
+   7.47
+  ],
+  "length": 8.61
+ },
+ "ride1.end": {
+  "text": [
+   "That is exactly what the next world is about: how to ask.",
+   "Look, we are there.",
+   "Go to the door, and get off."
+  ],
+  "at": [
+   0,
+   3.76,
+   5.07
+  ],
+  "length": 7
+ },
+ "ride2.in": {
+  "text": [
+   "Everybody sits down. The train is leaving.",
+   "Shall we listen to the radio?"
+  ],
+  "at": [
+   0,
+   2.93
+  ],
+  "length": 4.73
+ },
+ "ride2.heard": {
+  "text": [
+   "So much gold already.",
+   "You understand more than half of what they say here.",
+   "Let us put three new ones into plain words."
+  ],
+  "at": [
+   0,
+   1.65,
+   4.41
+  ],
+  "length": 6.93
+ },
+ "ride2.ada.grounding": {
+  "text": [
+   "It hallucinates, because the grounding is missing."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.73
+ },
+ "ride2.grounding.right": {
+  "text": [
+   "Right.",
+   "You did that with the letter in the kitchen.",
+   "Give it the real text, and it answers from there."
+  ],
+  "at": [
+   0,
+   0.91,
+   3.27
+  ],
+  "length": 6.18
+ },
+ "ride2.grounding.floor": {
+  "text": [
+   "It does sound like that, but she does not mean the floor.",
+   "What was missing when you asked about the cake for Ben?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   3.07,
+   6.07
+  ],
+  "length": 7.21
+ },
+ "ride2.grounding.pause": {
+  "text": [
+   "An AI does not get tired.",
+   "What was missing when you asked about the cake for Ben?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.06,
+   5.06
+  ],
+  "length": 6.2
+ },
+ "ride2.theo.fewshot": {
+  "text": [
+   "Did you try a few-shot prompt?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.23
+ },
+ "ride2.fewshot.right": {
+  "text": [
+   "Right.",
+   "A shot is an example. One or two of them often say more than a long description."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 6.01
+ },
+ "ride2.fewshot.short": {
+  "text": [
+   "It is not about the length.",
+   "Think of the place cards. What helped you to guess the next one?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   1.64,
+   5.16
+  ],
+  "length": 6.3
+ },
+ "ride2.fewshot.times": {
+  "text": [
+   "You can ask several times, but that has another name.",
+   "Think of the place cards.",
+   "Try again."
+  ],
+  "at": [
+   0,
+   3.26,
+   4.91
+  ],
+  "length": 6.04
+ },
+ "ride2.ada.system": {
+  "text": [
+   "We wrote a clear system prompt."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.98
+ },
+ "ride2.system.right": {
+  "text": [
+   "Right.",
+   "It stands in front of every chat, and often you cannot see it.",
+   "That is why the same AI can sound different in two apps."
+  ],
+  "at": [
+   0,
+   0.91,
+   4.63
+  ],
+  "length": 8.32
+ },
+ "ride2.system.computer": {
+  "text": [
+   "No, the computer is not meant.",
+   "Remember the pirate. Who tells an AI how to behave before you have typed a word?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.12,
+   7.11
+  ],
+  "length": 8.25
+ },
+ "ride2.system.error": {
+  "text": [
+   "It is not an error.",
+   "Remember the pirate. Who tells an AI how to behave before you have typed a word?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   1.55,
+   6.53
+  ],
+  "length": 7.67
+ },
+ "ride2.guests": {
+  "text": [
+   "And there they are again, two passengers with a problem."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.27
+ },
+ "ride2.guest.letter": {
+  "text": [
+   "I have asked my AI what I have to pay for my flat.",
+   "It said that rents are often between eight hundred and twelve hundred.",
+   "But I have a contract! It is written in there!"
+  ],
+  "at": [
+   0,
+   3.26,
+   7.31
+  ],
+  "length": 9.87
+ },
+ "ride2.letter.right": {
+  "text": [
+   "Right.",
+   "It has never seen the contract, so it told them something general.",
+   "They could put the text into the chat. Without names and account numbers, please."
+  ],
+  "at": [
+   0,
+   0.91,
+   4.63
+  ],
+  "length": 9.38
+ },
+ "ride2.letter.numbers": {
+  "text": [
+   "Numbers are not the problem here.",
+   "What did the AI not have?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.18,
+   4
+  ],
+  "length": 5.13
+ },
+ "ride2.letter.lazy": {
+  "text": [
+   "It is not lazy.",
+   "What did the AI not have?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   1.43,
+   3.25
+  ],
+  "length": 4.38
+ },
+ "ride2.guest.better": {
+  "text": [
+   "My application letter was not good.",
+   "I wrote: make it better. Ten times! Now it is different ten times, but never the way I want it."
+  ],
+  "at": [
+   0,
+   2.21
+  ],
+  "length": 7.97
+ },
+ "ride2.better.right": {
+  "text": [
+   "Right.",
+   "Better can mean anything.",
+   "Shorter, warmer, without the second sentence: that is what it can work with."
+  ],
+  "at": [
+   0,
+   0.91,
+   2.55
+  ],
+  "length": 7.09
+ },
+ "ride2.better.more": {
+  "text": [
+   "Eleven times would not help either.",
+   "What does the AI not know?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.39,
+   4.17
+  ],
+  "length": 5.3
+ },
+ "ride2.better.polite": {
+  "text": [
+   "Please is friendly, but it does not fill a gap.",
+   "What does the AI not know?",
+   "Try again."
+  ],
+  "at": [
+   0,
+   2.87,
+   4.65
+  ],
+  "length": 5.78
+ },
+ "ride2.pip.ears": {
+  "text": [
+   "That was the best party in the whole village!",
+   "And look, I have got ears! I understand now what people mean. At least when they tell me."
+  ],
+  "at": [
+   0,
+   2.05
+  ],
+  "length": 6.47
+ },
+ "ride2.pip.wish": {
+  "text": [
+   "But there is one thing that makes me sad.",
+   "I can only talk. I can write a shopping list, but I cannot go shopping.",
+   "I would love to have hands."
+  ],
+  "at": [
+   0,
+   1.99,
+   5.71
+  ],
+  "length": 7.18
+ },
+ "ride2.end": {
+  "text": [
+   "Then the next stop is the right one for you, Pip.",
+   "In the harbour, robots do not only talk. They do things. Experts call them agents.",
+   "But the harbour is still being built.",
+   "You have come as far as the rails go. Thank you for travelling with us!"
+  ],
+  "at": [
+   0,
+   2.89,
+   8.4,
+   10.49
+  ],
+  "length": 14.59
  }
 }

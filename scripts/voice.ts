@@ -12,7 +12,7 @@ import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { BOOK_IDS, textOf } from '../src/data/books.ts';
-import { speakerOf, voiceEn } from '../src/text/voice-en.ts';
+import { type Speaker, speakerOf, voiceEn } from '../src/text/voice-en.ts';
 
 const tool = resolve(process.argv[2] ?? '.');
 const all = process.argv[3] === 'all';
@@ -64,6 +64,19 @@ async function save(name: string, x: Float32Array, kbps: number): Promise<number
   return data.length;
 }
 
+/** Who sounds how. Pip is small, so its voice is higher; the two bosses are huge. */
+const VOICES: Record<Speaker, (s: string) => Promise<Float32Array>> = {
+  guide: (s) => speak(s, 'af_heart', 0.95),
+  ai: (s) => speak(s, 'am_michael', 1.05),
+  boss: async (s) => deeper(await speak(s, 'bm_george', 1.12), 0.86),
+  pip: async (s) => deeper(await speak(s, 'am_puck', 0.9), 1.17),
+  ada: (s) => speak(s, 'bf_emma', 1),
+  theo: (s) => speak(s, 'bm_lewis', 1),
+  rosa: (s) => speak(s, 'bf_isabella', 0.88),
+  twister: async (s) => deeper(await speak(s, 'bm_fable', 1.12), 0.88),
+  guest: (s) => speak(s, 'am_fenrir', 1),
+};
+
 // --- the guide --------------------------------------------------------------
 interface Line { text: string[]; at: number[]; length: number }
 const listFile = new URL('../src/data/voice.json', import.meta.url);
@@ -81,7 +94,7 @@ for (const [id, text] of Object.entries(voiceEn)) {
   let samples = 0;
   for (const s of text) {
     const who = speakerOf(id);
-    const a = who === 'boss' ? deeper(await speak(s, 'bm_george', 1.12), 0.86) : who === 'ai' ? await speak(s, 'am_michael', 1.05) : await speak(s, 'af_heart', 0.95);
+    const a = await VOICES[who](s);
     at.push(Math.round((samples / RATE) * 100) / 100);
     const gap = new Float32Array(Math.round(RATE * 0.32));
     parts.push(a, gap);

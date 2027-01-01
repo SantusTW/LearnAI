@@ -7,6 +7,8 @@ import type { Speaker } from '../text/voice-en.ts';
 import wordTimes from '../data/voice-words.json';
 
 export type Ground = 'grass' | 'path' | 'stone' | 'wood';
+/** Where the player is, for what can be heard in the background. */
+export type Place = 'hall' | 'print' | 'library' | 'hill' | 'factory' | 'city' | 'theatre' | 'store' | 'lab' | 'workshop' | 'arena' | 'train' | 'village';
 /** Start and length of every recorded step, left and right foot in turn. */
 const STEPS = stepTimes as unknown as Record<Ground, [number, number][]>;
 const WORDS = wordTimes as unknown as Record<string, [number, number]>;
@@ -18,13 +20,14 @@ export class Sound {
   private robot: AudioNode | undefined;
   private guide: GainNode | undefined;
   private arena: AudioNode | undefined;
+  private radio: AudioNode | undefined;
   private noise: AudioBuffer | undefined;
   private words: Promise<AudioBuffer | null> | undefined;
   private levels = { sounds: 0.7, voice: 1 };
   private steps: AudioBuffer | null = null;
   private foot = 0;
   private lastStep = [-1, -1];
-  private bird = 5;
+  private nextSmall = 5;
 
   /** A given context is only for tests. The game starts its own after the first click. */
   constructor(given?: BaseAudioContext) {
@@ -80,6 +83,16 @@ export class Sound {
     echo.connect(fading);
     echo.connect(gain(0.22, this.guide));
     this.arena = bass;
+    // Voices from a radio have no low and no high notes.
+    const low = ctx.createBiquadFilter();
+    low.type = 'highpass';
+    low.frequency.value = 420;
+    const high = ctx.createBiquadFilter();
+    high.type = 'lowpass';
+    high.frequency.value = 3200;
+    low.connect(high);
+    high.connect(gain(1.35, this.guide));
+    this.radio = low;
 
     this.noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
     const d = this.noise.getChannelData(0);
@@ -165,6 +178,15 @@ export class Sound {
 
   tap(): void { this.rustle(2200, 0, 0.04, 0.9, 1.2); this.note(340, 0, 0.1, 0.6, 'triangle', 230); }
   button(): void { this.note(160, 0, 0.1, 0.7, 'square', 85); this.rustle(1500, 0, 0.05, 1.1, 1.2); this.note(520, 0.08, 0.14, 0.45, 'triangle', 570); }
+  /** An AI writes another word. */
+  type(): void { this.rustle(3200, 0, 0.018, 0.22, 1.3); }
+  /** The wheels of the train cross a gap between two rails. */
+  rail(quiet: boolean): void { const l = quiet ? 0.05 : 0.11; [0, 0.13].forEach((at) => { this.note(92, at, 0.07, l, 'sine', 70); this.rustle(1100, at, 0.03, l * 0.9, 1); }); }
+  whistle(): void { [[740, 0, 0.35], [880, 0, 0.35], [740, 0.45, 0.8], [880, 0.45, 0.8]].forEach(([f, at, long]) => this.note(f!, at!, long!, 0.12, 'triangle', f! * 0.985)); this.rustle(2600, 0, 1.2, 0.05, 0.6); }
+  steam(): void { this.rustle(3600, 0, 1.3, 0.28, 0.4); this.rustle(2000, 0.1, 0.9, 0.15, 0.5); }
+  door(): void { this.rustle(600, 0, 0.25, 0.4, 0.6); this.note(120, 0.25, 0.12, 0.5, 'sine', 70); [784, 988].forEach((f, i) => this.note(f, 0.32 + i * 0.14, 0.3, 0.14, 'sine')); }
+  /** One of the giant keys at the entrance goes down. */
+  key(): void { this.rustle(1700, 0, 0.03, 0.55, 1.1); this.note(210, 0.005, 0.07, 0.28, 'triangle', 150); this.rustle(900, 0.05, 0.04, 0.25, 0.9); }
   lift(): void { this.rustle(2600, 0, 0.1, 0.9, 0.7); [392, 587].forEach((f, i) => this.note(f, 0.03 + i * 0.07, 0.2, 0.5, 'triangle', f * 1.04)); }
   putBack(): void { [494, 330].forEach((f, i) => this.note(f, i * 0.07, 0.13, 0.28)); this.note(110, 0.1, 0.1, 0.4, 'sine', 65); }
   swallow(): void { this.note(330, 0, 0.35, 0.4, 'sawtooth', 70); this.rustle(500, 0.12, 0.3, 0.45, 0.8); this.note(75, 0.36, 0.2, 0.55, 'sine', 45); }
@@ -191,6 +213,11 @@ export class Sound {
   clang(): void { [310, 467, 733].forEach((f) => this.note(f, 0, 0.5, 0.22, 'triangle', f * 0.99)); this.rustle(2600, 0, 0.05, 0.9, 1.2); }
   /** Something heavy lands. */
   thump(): void { this.note(100, 0, 0.28, 0.9, 'sine', 42); this.rustle(420, 0, 0.18, 0.9, 0.6); }
+  /** All the little robots in the arena are happy. */
+  cheer(): void {
+    for (let i = 0; i < 16; i++) { const f = 480 + Math.random() * 620; this.note(f, Math.random() * 0.9, 0.16, 0.07, 'triangle', f * 1.35); }
+    for (let i = 0; i < 22; i++) this.rustle(1500 + Math.random() * 900, 0.1 + i * 0.07 + Math.random() * 0.05, 0.04, 0.32, 0.9);
+  }
   /** A deep roll while something huge wakes up or falls. */
   rumble(length = 1.6): void { this.rustle(85, 0, length, 3, 0.5, 'lowpass'); this.note(55, 0, length, 0.5, 'sine', 38); }
 
@@ -222,14 +249,46 @@ export class Sound {
     src.start();
     slow.start();
   }
-  /** Now and then a bird. */
-  live(dt: number): void {
-    this.bird -= dt;
-    if (this.bird > 0) return;
-    this.bird = 7 + Math.random() * 12;
-    const f = 2100 + Math.random() * 900;
-    for (let i = 0, n = 2 + Math.floor(Math.random() * 3); i < n; i++) this.note(f, i * 0.16, 0.1, 0.12, 'sine', f * (i % 2 ? 0.82 : 1.25));
+  /** Now and then something quiet that belongs to this place. Nothing while the guide speaks. */
+  live(dt: number, place: Place, hush: boolean): void {
+    this.nextSmall -= dt;
+    if (this.nextSmall > 0 || hush) return;
+    this.nextSmall = 4 + Math.random() * 7;
+    const list = this.small[place];
+    list[Math.floor(Math.random() * list.length)]!();
   }
+  readonly small: Record<Place, (() => void)[]> = {
+    hall: [() => this.gear(), () => this.chime()],
+    // The press comes down, and paper is pulled out.
+    print: [() => { this.note(84, 0, 0.16, 0.16, 'sine', 60); this.rustle(700, 0, 0.07, 0.12, 0.8); this.page(0.2); }, () => this.page()],
+    library: [() => this.page(), () => this.page(), () => this.shelved()],
+    hill: [() => this.birdsong(), () => this.gear()],
+    // Something rolls over the belt, and a pipe lets off steam.
+    factory: [() => { for (let i = 0; i < 5; i++) this.rustle(1300, i * 0.085, 0.03, 0.2, 1.3); }, () => this.rustle(4200, 0, 0.55, 0.1, 0.5), () => this.gear()],
+    city: [() => this.birdsong(), () => [1180, 1180].forEach((f, i) => this.note(f, i * 0.16, 0.3, 0.05, 'sine'))],
+    // The audience moves in its seats.
+    theatre: [() => this.murmur(5, 0.035), () => this.rustle(480, 0, 0.3, 0.32, 0.6)],
+    store: [() => this.shelved(), () => [700, 700].forEach((f, i) => this.note(f, i * 0.2, 0.1, 0.05, 'triangle'))],
+    // Bubbles, and two glasses that touch.
+    lab: [() => { for (let i = 0; i < 5; i++) { const f = 320 + Math.random() * 260; this.note(f, i * 0.11, 0.07, 0.11, 'sine', f * 1.7); } }, () => [2350, 3120].forEach((f, i) => this.note(f, i * 0.03, 0.35, 0.05, 'sine'))],
+    workshop: [() => [0, 0.34].forEach((at) => { this.note(880, at, 0.09, 0.07, 'triangle', 760); this.rustle(1900, at, 0.03, 0.22, 1.2); }), () => [0, 0.22, 0.44].forEach((at) => this.rustle(2600, at, 0.16, 0.09, 0.7))],
+    arena: [() => this.murmur(8, 0.045)],
+    train: [() => this.note(1480, 0, 0.5, 0.03, 'sine')],
+    village: [() => this.birdsong(), () => this.birdsong(), () => this.rustle(900, 0, 1.4, 0.05, 0.4)],
+  };
+  /** Many small voices far away. */
+  private murmur(n: number, loud: number): void { for (let i = 0; i < n; i++) { const f = 300 + Math.random() * 320; this.note(f, Math.random() * 0.8, 0.13, loud, 'triangle', f * (0.85 + Math.random() * 0.4)); } }
+  private birdsong(): void { const f = 2100 + Math.random() * 900; for (let i = 0, n = 2 + Math.floor(Math.random() * 3); i < n; i++) this.note(f, i * 0.16, 0.1, 0.07, 'sine', f * (i % 2 ? 0.82 : 1.25)); }
+  /** Somebody turns a page. */
+  private page(at = 0): void { this.rustle(3400, at, 0.16, 0.16, 0.6); this.rustle(2300, at + 0.11, 0.22, 0.2, 0.6); }
+  /** A book is put back on a shelf. */
+  private shelved(): void { this.rustle(900, 0, 0.12, 0.14, 0.7); this.note(120, 0.1, 0.12, 0.13, 'sine', 80); }
+  /** A big gear far away: two heavy clicks. */
+  private gear(): void { for (const at of [0, 0.42]) { this.note(92, at, 0.3, 0.13, 'sine', 70); this.rustle(520, at, 0.09, 0.12, 0.8); } }
+  /** Light runs along the board far below. */
+  private chime(): void { const f = 660 + Math.random() * 300; [1, 1.5, 2].forEach((k, i) => this.note(f * k, i * 0.13, 0.5, 0.035, 'sine')); }
+  /** A little robot says hello. */
+  greet(): void { [620, 830, 740].forEach((f, i) => this.note(f, i * 0.09, 0.09, 0.12, 'triangle', f * 1.08)); }
 
   // --- voices ----------------------------------------------------------------
 
@@ -255,7 +314,7 @@ export class Sound {
     const src = ctx.createBufferSource();
     const g = ctx.createGain();
     src.buffer = buffer;
-    src.connect(g).connect({ guide: this.guide!, boss: this.arena!, ai: this.robot! }[who]);
+    src.connect(g).connect({ guide: this.guide!, boss: this.arena!, ai: this.robot!, pip: this.guide!, ada: this.radio!, theo: this.radio!, rosa: this.guide!, twister: this.arena!, guest: this.guide! }[who]);
     src.start();
     return () => {
       g.gain.setTargetAtTime(0, ctx.currentTime, 0.04);

@@ -1,9 +1,15 @@
+import { two, wishVoice } from './voice-en-2.ts';
+import { TALK } from '../data/expert-words.ts';
+import { radioVoice, rideVoice } from './voice-en-rides.ts';
+
 /**
  * What the guide says, sentence by sentence. Shown as subtitles at the same time.
  * After changing a line, run scripts/voice.ts so that the recording matches.
  */
-export const voiceEn = {
-  'welcome.hello': ['Hello! I am your guide.', 'In front of you is an AI, the kind that people chat with.', 'We will walk through it together, and I will show you how it works.', 'Move the mouse to look around, and walk to the yellow plate.'],
+const one = {
+  'welcome.hello': ['Hello! I am your guide.', 'Before we start, listen to the radio. Two AI experts are talking.'],
+  'welcome.promise': ['Did you understand that? Hardly anybody does.', 'But at the end of our journey, you will sit at their table, and understand every word.'],
+  'welcome.start': ['So let us begin. In front of you is an AI, the kind that people chat with.', 'We will walk through it, and I will show you how it works.', 'The gears and the little robots are only decoration.', 'Inside a real AI, there is nothing but numbers.', 'Move the mouse to look around, and walk to the yellow plate.'],
   'welcome.bridge': ['Good.', 'The bridge is open. Come with me.'],
 
   'word.intro': ['When you ask a chat AI something, the answer appears word by word.', 'That is because it really writes one word at a time.', 'Let us find out how that feels.', 'Today, you are the AI.'],
@@ -60,7 +66,7 @@ export const voiceEn = {
   'hill.where': ['Here is a little help.', 'The deepest hole is far away from the bridge where you came in. Straight ahead, and then a little to the right.'],
   'hill.hint': ['Look at the number at the top.', 'If it gets smaller, you are on the right way.'],
   'hill.found': ['You found the lowest place, without ever seeing it!', 'Now the fog lifts. Look around! There are three holes, and only this one is the best.', 'You felt which way was down, and turned the knobs a little that way. Again and again.', 'That is exactly how a machine learns.'],
-  'hill.walker': ['Now the machine does it by itself. Climb up to the wooden tower, and take the stairs.', 'It feels which way is down, and then it turns its knobs once. That is one step.', 'You decide how far it turns them each time.', 'Think of the tap in the shower, when the water is too cold.', 'Do you turn it a tiny bit, a good bit, or very far?'],
+  'hill.walker': ['Now the machine does it by itself.', 'Do you see the little robot down there? That is Pip.', 'Climb up to the wooden tower, and take the stairs.', 'It feels which way is down, and then it turns its knobs once. That is one step.', 'You decide how far it turns them each time.', 'Think of the tap in the shower, when the water is too cold.', 'Do you turn it a tiny bit, a good bit, or very far?'],
   'hill.tiny': ['It turns its knobs only a tiny bit each time.', 'In the shower, you would stand in cold water for a very long time.', 'The way is right, but it takes far too long. Try another button.'],
   'hill.giant': ['It turns its knobs much too far, and jumps right over the deep hole. Then too far back, again and again.', 'In the shower, that is too hot, too cold, too hot.', 'Try another button.'],
   'hill.good': ['It walked down nicely. But look where it stopped. In a small hole!', 'Every way from there leads up, so it seems to have arrived. It cannot see that there is a deeper hole.', 'I have a new button for you. Try that one.'],
@@ -183,7 +189,7 @@ export const voiceEn = {
   'boss.says.end': ['But I sounded so sure!'],
   'boss.win': ['You did it!', 'Here is chapter one in three sentences.', 'An AI writes one piece at a time, and picks each one by chance.', 'It has learned from texts, in many small steps.', 'And it understands you through the words that are on its shelf right now.'],
   'boss.lesson': ['The Know-It-All has shown you one more thing.', 'Sounding sure does not mean being right.'],
-  'boss.next': ['That was chapter one. Chapter two will be about prompting: how to ask an AI so that you get what you need.', 'It is not built yet. Well done!'],
+  'boss.next': ['That was chapter one. Well done!', 'And look over there. The little train has come for us.', 'Get on, and it takes you to the next world.'],
 
   'boss.twice.claim': ['Ask an AI the same question twice, and you always get exactly the same answer!'],
   'boss.twice.1': ['It picks each word by chance.'],
@@ -326,7 +332,15 @@ export const voiceEn = {
   'boss.medicine.no': ['Think of the red gate.', 'When a mistake is dangerous, ask a person who knows.'],
 } satisfies Record<string, string[]>;
 
-export type VoiceId = keyof typeof voiceEn;
-export type Speaker = 'guide' | 'boss' | 'ai';
+export type VoiceId = keyof typeof one | keyof typeof two | keyof typeof wishVoice | keyof typeof rideVoice | keyof typeof radioVoice;
+/** Everything that is spoken in the whole game. */
+export const voiceEn: Readonly<Record<VoiceId, string[]>> = { ...one, ...two, ...wishVoice, ...radioVoice, ...rideVoice };
+export type Speaker = 'guide' | 'boss' | 'ai' | 'pip' | 'ada' | 'theo' | 'rosa' | 'twister' | 'guest';
 /** Who says this line. */
-export const speakerOf = (id: string): Speaker => (/^boss\.(says\.|\w+\.claim$)/.test(id) ? 'boss' : /\.ai\./.test(id) ? 'ai' : 'guide');
+export function speakerOf(id: string): Speaker {
+  if (/^boss\.(says\.|\w+\.claim$)/.test(id)) return 'boss';
+  const radio = /^radio\.(\d+)$/.exec(id);
+  if (radio) return TALK[Number(radio[1]) - 1]!.who;
+  // Everybody else stands in the middle of the name of the line.
+  return (/\.(ai|pip|ada|theo|rosa|twister|guest)\./.exec(id)?.[1] as Speaker | undefined) ?? 'guide';
+}

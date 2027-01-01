@@ -21,7 +21,10 @@ const WIDE = 3.5;
 const HIGH = 1.25;
 const SIZE = new Vector3(1, 1, 1);
 
-/** Asks until the right answer is found. Resolves with the first answer the player gave. `lift` keeps the view below free. */
+/**
+ * Asks until the right answer is found. Resolves with the first answer the player gave. The question
+ * stays in its room: who walks away finds it again later. `lift` keeps the view below free.
+ */
 export async function askQuestion(game: Game, room: string, q: Question, lift = 0): Promise<number> {
   const { camera, scene } = game.stage;
   const right = new Vector3();
@@ -31,11 +34,13 @@ export async function askQuestion(game: Game, room: string, q: Question, lift = 
   let yaw = game.player.yaw;
   let away = 0;
   let first = -1;
+  let here = false;
 
   const front = (s: Sprite) => {
     s.material.depthTest = false;
     s.material.fog = false;
     s.renderOrder = 10;
+    s.visible = false;
     scene.add(s);
     return s;
   };
@@ -46,6 +51,14 @@ export async function askQuestion(game: Game, room: string, q: Question, lift = 
 
   /** Answers walk along with the player. Turning far away brings them back into view. */
   const place = (dt: number) => {
+    if (here !== (game.room.id === room)) {
+      here = !here;
+      game.asking += here ? 1 : -1;
+      for (const s of [title, ...signs]) s.visible = here;
+      yaw = game.player.yaw;
+      away = 0;
+    }
+    if (!here) return;
     const turn = Math.atan2(Math.sin(game.player.yaw - yaw), Math.cos(game.player.yaw - yaw));
     away = Math.abs(turn) > 1.25 ? away + dt : 0;
     if (away > 0.7) {
@@ -64,6 +77,7 @@ export async function askQuestion(game: Game, room: string, q: Question, lift = 
 
   return new Promise((done) => {
     const finish = () => {
+      if (here) game.asking--;
       game.everyFrame.delete(place);
       for (const s of [title, ...signs]) {
         scene.remove(s);
@@ -78,9 +92,10 @@ export async function askQuestion(game: Game, room: string, q: Question, lift = 
       box: boxes[i]!,
       reach: FAR * 1.5,
       floating: true,
-      hint: () => (gone.has(i) ? null : q.answers[i]!.text),
+      hint: () => (gone.has(i) || !here ? null : q.answers[i]!.text),
       // Signs always face the camera, so the crosshair can be compared directly.
       hit: () => {
+        if (!here) return Infinity;
         right.setFromMatrixColumn(camera.matrixWorld, 0);
         up.setFromMatrixColumn(camera.matrixWorld, 1);
         ahead.setFromMatrixColumn(camera.matrixWorld, 2).negate();

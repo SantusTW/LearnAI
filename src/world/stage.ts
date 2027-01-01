@@ -4,15 +4,15 @@ import {
   MeshBasicMaterial, PCFShadowMap, PerspectiveCamera, Scene, ShaderMaterial, SphereGeometry, Vector3, WebGLRenderer,
 } from 'three';
 import { makeRng } from '../ai/rng.ts';
+import type { Look } from './looks.ts';
 
-const HORIZON = '#f9e2c4';
-/** Between horizon and top, so that orange and blue do not mix to grey. */
-const HAZE = '#e3efe4';
-const ZENITH = '#62aecb';
 const MIST = '#e6e2d8';
 const HAZY = new Color(MIST);
 const NIGHT = new Color('#2a2233');
 const SUN = new Vector3(-0.45, 0.8, 0.42).normalize();
+/** In the evening the sun is low, and everything throws long shadows. */
+const LOW_SUN = new Vector3(-0.8, 0.36, 0.3).normalize();
+const mix = (from: string, to: string, k: number) => new Color(from).lerp(new Color(to), k);
 const SHADOW_REACH = 34;
 
 /** How far the camera sees, normally and in thick fog. */
@@ -25,19 +25,29 @@ export class Stage {
   readonly renderer: WebGLRenderer;
   private readonly sun = new DirectionalLight('#fff0d6', 2.3);
   private readonly sky: Mesh;
-  private readonly clouds: InstancedMesh;
+  private readonly clouds: InstancedMesh | null;
+  private readonly look: Look;
   private readonly soft = new HemisphereLight('#dcefff', '#c9a983', 1.5);
   private readonly even = new AmbientLight('#fff', 0.25);
-  private readonly fog = new Fog(HORIZON, 60, 190);
-  /** How the current room wants it: thick fog and dusk, both from 0 to 1. */
-  private wanted = { mist: 0, dusk: 0 };
+  private readonly fog: Fog;
+  /** The sky at the horizon right now. */
+  private readonly low: Color;
+  /** How the current room wants it: thick fog, darkness, and the time of day, all from 0 to 1. */
+  private wanted = { mist: 0, dusk: 0, evening: 0 };
   private mist = 0;
   private dusk = 0;
+  private evening = 0;
+  /** The evening the colours and shadows were last made for. */
+  private painted = 0;
+  private readonly toSun = SUN.clone();
   private quality = Math.min(window.devicePixelRatio, 2);
   private slow = 0;
   private fast = 0;
 
-  constructor(canvas: HTMLCanvasElement) {
+  constructor(canvas: HTMLCanvasElement, look: Look) {
+    this.look = look;
+    this.fog = new Fog(look.horizon, ...look.fog);
+    this.low = new Color(look.horizon);
     this.renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = PCFShadowMap;
@@ -60,13 +70,14 @@ export class Stage {
       new ShaderMaterial({
         side: BackSide,
         depthWrite: false,
-        uniforms: { low: { value: new Color(HORIZON) }, middle: { value: new Color(HAZE) }, high: { value: new Color(ZENITH) }, haze: { value: new Color(MIST) }, mist: { value: 0 }, dusk: { value: 0 } },
-        vertexShader: 'varying float h; void main() { h = normalize(position).y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-        fragmentShader: 'uniform vec3 low; uniform vec3 middle; uniform vec3 high; uniform vec3 haze; uniform float mist; uniform float dusk; varying float h; void main() { vec3 day = mix(mix(low, middle, smoothstep(-0.02, 0.24, h)), high, smoothstep(0.12, 0.8, h)); vec3 night = mix(vec3(0.16, 0.12, 0.19), vec3(0.035, 0.05, 0.11), smoothstep(-0.02, 0.4, h)); gl_FragColor = vec4(mix(mix(day, night, dusk), haze, mist), 1.0); \n#include <colorspace_fragment>\n }',
+        uniforms: { low: { value: this.low }, middle: { value: new Color(look.haze) }, high: { value: new Color(look.zenith) }, haze: { value: new Color(MIST) }, mist: { value: 0 }, dusk: { value: 0 }, evening: { value: 0 }, sun: { value: this.toSun } },
+        vertexShader: 'varying vec3 at; void main() { at = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: 'uniform vec3 low; uniform vec3 middle; uniform vec3 high; uniform vec3 haze; uniform float mist; uniform float dusk; uniform float evening; uniform vec3 sun; varying vec3 at; void main() { vec3 way = normalize(at); float h = way.y; vec3 day = mix(mix(low, middle, smoothstep(-0.02, 0.24, h)), high, smoothstep(0.12, 0.8, h)); day += evening * vec3(0.42, 0.2, 0.04) * pow(max(dot(way, sun), 0.0), 7.0); vec3 night = mix(vec3(0.16, 0.12, 0.19), vec3(0.035, 0.05, 0.11), smoothstep(-0.02, 0.4, h)); gl_FragColor = vec4(mix(mix(day, night, dusk), haze, mist), 1.0); \n#include <colorspace_fragment>\n }',
       }),
     );
-    this.clouds = makeClouds();
-    this.scene.add(this.sky, this.clouds);
+    this.clouds = look.clouds ? makeClouds() : null;
+    this.scene.add(this.sky);
+    if (this.clouds) this.scene.add(this.clouds);
     this.resize();
     window.addEventListener('resize', () => this.resize());
   }
@@ -86,22 +97,29 @@ export class Stage {
   }
 
   /** Set anew with every frame, so it fades away in every other room. */
-  mood(mist: number, dusk: number): void {
-    this.wanted = { mist, dusk };
+  mood(mist: number, dusk: number, evening = 0): void {
+    this.wanted = { mist, dusk, evening };
   }
   /** How thick the mist is right now, 0 to 1. */
   get misty(): number {
     return this.mist;
   }
+  /** How dark the lights around are turned right now, 0 to 1. */
+  get dim(): number {
+    return Math.min(1, this.dusk + this.evening * 0.45);
+  }
   private fade(dt: number): void {
     const near = Math.min(1, dt * 1.6);
     this.mist += (this.wanted.mist - this.mist) * near;
     this.dusk += (this.wanted.dusk - this.dusk) * near;
+    this.evening += (this.wanted.evening - this.evening) * near;
+    if (Math.abs(this.evening - this.painted) > 0.01) this.paint(this.evening);
     const m = this.mist < 0.004 ? 0 : this.mist;
     const d = this.dusk < 0.004 ? 0 : this.dusk;
-    this.fog.near = 60 + (0.5 - 60) * m;
-    this.fog.far = 190 * (10 / 190) ** m;
-    this.fog.color.set(HORIZON).lerp(NIGHT, d).lerp(HAZY, m);
+    const [from, to] = this.look.fog;
+    this.fog.near = from + (0.5 - from) * m;
+    this.fog.far = to * (10 / to) ** m;
+    this.fog.color.copy(this.low).lerp(NIGHT, d).lerp(HAZY, m);
     // Behind thick fog there is nothing to see, so nothing is drawn there.
     const see = m > 0.97 ? BLIND : CLEAR;
     this.renderer.setClearColor(this.fog.color);
@@ -109,13 +127,33 @@ export class Stage {
       this.camera.far = see;
       this.camera.updateProjectionMatrix();
     }
-    this.sun.intensity = 2.3 * (1 - 0.93 * d) * (1 - 0.6 * m);
-    this.soft.intensity = 1.5 * (1 - 0.62 * d);
+    const e = this.evening;
+    this.sun.intensity = 2.3 * (1 - 0.93 * d) * (1 - 0.6 * m) * (1 - 0.3 * e);
+    this.soft.intensity = 1.5 * (1 - 0.62 * d) * (1 - 0.35 * e);
     this.even.intensity = 0.25 + 0.3 * m;
     const { uniforms } = this.sky.material as ShaderMaterial;
     uniforms.mist!.value = m;
     uniforms.dusk!.value = d;
-    (this.clouds.material as MeshBasicMaterial).opacity = 0.8 * (1 - m) * (1 - 0.85 * d);
+    if (this.clouds) (this.clouds.material as MeshBasicMaterial).opacity = 0.8 * (1 - m) * (1 - 0.85 * d);
+  }
+
+  /** Sky, sun and clouds for this time of day. */
+  private paint(e: number): void {
+    const { look } = this;
+    const { evening = look } = look;
+    this.painted = e;
+    const { uniforms } = this.sky.material as ShaderMaterial;
+    uniforms.evening!.value = look.evening ? e : 0;
+    this.low.copy(mix(look.horizon, evening.horizon, e));
+    (uniforms.middle!.value as Color).copy(mix(look.haze, evening.haze, e));
+    (uniforms.high!.value as Color).copy(mix(look.zenith, evening.zenith, e));
+    this.sun.color.copy(mix('#fff0d6', '#ffa467', e));
+    this.soft.color.copy(mix('#dcefff', '#c3b2e0', e));
+    this.soft.groundColor.copy(mix('#c9a983', '#b9846c', e));
+    if (this.clouds) (this.clouds.material as MeshBasicMaterial).color.copy(mix('#fffaf0', '#ffc8ac', e));
+    this.toSun.copy(SUN).lerp(LOW_SUN, e).normalize();
+    this.sun.position.copy(this.sun.target.position).addScaledVector(this.toSun, 70);
+    this.shadowsChanged();
   }
 
   /** Something moved that throws a shadow. */
@@ -127,14 +165,14 @@ export class Stage {
     this.fade(dt);
     const eye = this.camera.position;
     this.sky.position.copy(eye);
-    this.clouds.position.x = ((this.clouds.position.x + dt * 0.5 + 60) % 120) - 60;
+    if (this.clouds) this.clouds.position.x = ((this.clouds.position.x + dt * 0.5 + 60) % 120) - 60;
     // The shadow area follows the player in steps, so edges do not flicker.
     const grid = 8;
     const tx = Math.round(eye.x / grid) * grid;
     const tz = Math.round(eye.z / grid) * grid;
     if (this.sun.target.position.x !== tx || this.sun.target.position.z !== tz) {
       this.sun.target.position.set(tx, 22, tz);
-      this.sun.position.copy(this.sun.target.position).addScaledVector(SUN, 70);
+      this.sun.position.copy(this.sun.target.position).addScaledVector(this.toSun, 70);
       this.shadowsChanged();
     }
     this.renderer.render(this.scene, this.camera);

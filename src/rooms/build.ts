@@ -7,7 +7,9 @@ import { Buttons, throwFromHand } from '../parts/tools.ts';
 import { text } from '../text/en.ts';
 import type { VoiceId } from '../text/voice-en.ts';
 import type { Game } from '../world/game.ts';
-import { LOW, makeIsland, MID, tree } from '../world/land.ts';
+import { LOW, makeIsland, MID } from '../world/land.ts';
+import { workshop } from '../places/workshop.ts';
+import { Decor } from '../world/decor.ts';
 import { floatingSign, Sign } from '../world/signs.ts';
 import { AHEAD, Room } from './room.ts';
 
@@ -39,11 +41,12 @@ export class Build extends Room {
   readonly id = 'build';
   readonly name = t.name;
   readonly card = text.cards.build;
+  override readonly around = 'workshop';
   readonly from = W - 3;
   readonly to = W + 51;
   readonly spawn = { x: W + 5, y: FLOOR, z: Z, yaw: AHEAD, pitch: 0.08 };
-  protected readonly bridge = [W + 46, W + 57] as const;
-  protected override readonly bridgeFloor = FLOOR;
+  readonly bridge = [W + 46, W + 57] as const;
+  override readonly bridgeFloor = FLOOR;
   protected readonly lines = ['build.'];
   protected readonly after = t.done;
   private readonly screen: Sign;
@@ -66,16 +69,14 @@ export class Build extends Room {
     this.steps = 4;
     this.say = t.place(0);
     const { grid } = game;
-    makeIsland(grid, { x0: W, x1: W + 47, z0: 26, z1: 71, floor: FLOOR, ground: 'grass', corner: 3, depth: 14, seed: 19 });
+    makeIsland(grid, { x0: W, x1: W + 47, z0: 21, z1: 76, floor: FLOOR, ground: 'plank', corner: 6, depth: 14, seed: 19, rim: 'walnut', under: ['copper', 'slate'] });
     grid.fill(W + 1, FLOOR - 1, MID - 1, W + 22, FLOOR - 1, MID + 1, 'path');
     grid.fill(W + 8, FLOOR - 1, 35, W + 23, FLOOR - 1, 62, 'cream');
     // Around the machine to the last bridge.
     for (const z of [31, 64]) grid.fill(W + 18, FLOOR - 1, z, W + 38, FLOOR - 1, z + 2, 'path');
     for (const x of [W + 18, W + 36]) grid.fill(x, FLOOR - 1, 31, x + 2, FLOOR - 1, 66, 'path');
     grid.fill(W + 36, FLOOR - 1, MID - 1, W + 46, FLOOR - 1, MID + 1, 'path');
-    tree(grid, W + 6, FLOOR, 34, 'bloom', 4);
-    tree(grid, W + 41, FLOOR, 38, 'hedge', 4);
-    tree(grid, W + 41, FLOOR, 60, 'bloom', 4);
+    this.crew = workshop(new Decor(game, this, FLOOR));
 
     // The machine, with five dark places.
     const [z0, z1] = [MID - 12, MID + 12];

@@ -31,6 +31,8 @@ const score = (page: Page) => page.evaluate((i) => {
   return [s.right, s.weakest];
 }, BOSS);
 
+const coffee = (page: Page) => page.evaluate(() => [...window.learnai.things].some((t) => t.name === 'coffee'));
+
 test('the whole test: one wrong answer comes back, eight true ones win', async ({ page }) => {
   test.setTimeout(60_000);
   await open(page);
@@ -56,11 +58,13 @@ test('the whole test: one wrong answer comes back, eight true ones win', async (
   expect(await page.evaluate((i) => window.room(i).machine.shields.length, BOSS)).toBe(8);
 
   const asked: string[] = [];
+  const stands: boolean[] = [];
   for (let i = 0; i < 8; i++) {
     asked.push(await claim(page));
     expect(asked[i]).not.toBe(i < 7 ? first : '');
     expect(await page.evaluate((b) => window.room(b).machine.shields.length, BOSS)).toBe(8 - i);
     expect(await doneRooms(page)).toEqual([]);
+    stands.push(await coffee(page));
     await throwAnswer(page, 1);
     await page.waitForFunction(([b, n]) => window.room(b as string).machine.shields.length === n, [BOSS, 7 - i] as const);
   }
@@ -68,6 +72,15 @@ test('the whole test: one wrong answer comes back, eight true ones win', async (
   await isDone(page, BOSS);
   expect(await page.evaluate(() => window.learnai.player.at.x)).toBeGreaterThan(504);
   expect(await doneRooms(page)).toEqual(['boss']);
+  // The coffee stand comes only now. Nothing is really opened outside.
+  expect(stands).toEqual(Array(8).fill(false));
+  await expect.poll(() => coffee(page)).toBe(true);
+  await page.context().route('https://buymeacoffee.com/**', (r) => r.fulfill({ contentType: 'text/html', body: 'coffee' }));
+  const tab = page.context().waitForEvent('page');
+  await clickThing(page, 'coffee', 4);
+  await expect(await tab).toHaveURL('https://buymeacoffee.com/santustw');
+  await (await tab).close();
+  await page.bringToFront();
   const [right, weakest] = await score(page);
   expect(right).toBe(7);
   expect(weakest).not.toBeNull();
@@ -78,6 +91,7 @@ test('the whole test: one wrong answer comes back, eight true ones win', async (
   // Once more, with other claims.
   await clickThing(page, 'Fight again', 3);
   await claim(page);
+  expect(await coffee(page)).toBe(false);
   expect(await page.evaluate((b) => window.room(b).machine.shields.length, BOSS)).toBe(8);
 });
 
