@@ -50,5 +50,35 @@ export const botVoice = {
   'quay.bot.5': ['Let an agent work on a copy.', 'Then nothing is lost when it goes wrong.'],
   'quay.bot.6': ['My cousin welds cars in a factory, the same spot, all day long.', 'Very strong! But not an agent: my cousin never chooses what to do next.'],
   'quay.bot.7': ['Agents are often good at writing programs. Do you know why?', 'They can try out at once whether the program works.'],
+  'lot.bot.1': ['Your phone improves every photo before you see it.', 'So even a real photo is made by a machine, a little.'],
+  'lot.bot.2': ['A film needs twenty-four pictures for every second, and they all have to fit together.', 'That is why a film costs an AI so much more power than one picture.'],
+  'lot.bot.3': ['You want to turn a photo of your friends into a cartoon? Ask them first.', 'It is their face, not yours.'],
+  // The Cottingley fairies. In 1983, the two said that they had been made of cardboard.
+  'lot.bot.4': ['In the year 1917, two girls in England took photos of fairies. They were made of paper!', 'Many clever people believed it for years. Fakes are much older than AI.'],
+  'lot.bot.5': ['You want the same person in ten pictures? Show the AI the first picture every time.', 'With words alone, you get ten different people.'],
+  'lot.bot.6': ['Some people lose their voice because of an illness.', 'With old recordings, an AI can give it back to them. They type, and it sounds like them.'],
+  'lot.bot.7': ['Some AIs make songs out of noise, just like the pictures.', 'First it only hisses, and in the end it sings.'],
+  'lot.bot.8': ['You can search with a picture instead of words.', 'Then you see where it has been before. Old photos often come back with a new story.'],
   'quay.bot.8': ['Some people let two AIs work together. One writes, and the other one checks.', 'That costs more, but it often finds mistakes.'],
+  'town.bot.1': ['In some towns, an AI helps with the traffic lights.', 'Then the cars have to stop less often, and they need less fuel.'],
+  // The MASAI trial in Sweden, 2023 to 2026.
+  'town.bot.2': ['In Sweden, doctors have tried out an AI that looks at X-rays with them.', 'Together, they found more illnesses than the doctors did alone.'],
+  // Article 15 of the GDPR, and article 12 for the month.
+  'town.bot.3': ['You can ask any company what it has saved about you.', 'In the European Union, it normally has to answer within a month.'],
+  // Article 50 of the AI Act, in force since 2 August 2026.
+  'town.bot.4': ['In the European Union, a chatbot has to tell you that it is a machine.', 'That has been the law since the summer of 2026.'],
+  'town.bot.5': ['Some languages have hardly any texts on the internet.', 'So the AIs learn them badly. That is unfair too, and nobody did it on purpose.'],
+  'town.bot.6': ['Computers get hot when they work.', 'In some towns, they keep the houses warm with it.'],
+  'town.bot.7': ['Most chatbots have an age limit. Some are for people from thirteen, and some only from eighteen.'],
+  'town.bot.8': ['There is one good question about every new machine in town.', 'Who can switch it off?'],
+  // ELIZA, by Joseph Weizenbaum.
+  'field.bot.1': ['The first chatbot was called Eliza, in the year 1966. It only turned your sentences into questions.', 'And still, people told it their secrets!'],
+  // The Dartmouth workshop. The proposal speaks of two months and ten people.
+  'field.bot.2': ['The name artificial intelligence was invented for a meeting in the summer of 1956.', 'They hoped to get a long way in two months. Well, it took a little longer.'],
+  'field.bot.3': ['You do not have to be able to program any more. Say what you want, and an AI writes the program.', 'But you still have to test it yourself!'],
+  'field.bot.4': ['Never throw your old instruction away.', 'If the new one is worse, you simply go back.'],
+  'field.bot.5': ['Ask your AI what is missing in your instruction.', 'It often finds the gap faster than you do.'],
+  'field.bot.6': ['Sometimes a company changes its AI, and then your helper changes, too.', 'So keep your test questions, and ask them again.'],
+  'field.bot.7': ['Some projects fail although the AI is good.', 'Nobody had asked the people who were supposed to use it.'],
+  'field.bot.8': ['My first helper could only say good morning. In the evening, too!', 'Everybody begins small.'],
 } satisfies Record<string, string[]>;

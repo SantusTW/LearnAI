@@ -62,12 +62,11 @@ export async function open(page: Page, chapter?: number, done?: readonly string[
 
 /** Goes to a room the way a player does: through the menu. */
 export async function enter(page: Page, room: string): Promise<void> {
-  const names = text as unknown as Record<string, { name: string }>;
-  const [two, three] = [text.two, text.three] as unknown as Record<string, { name: string }>[];
+  const names = [text, text.two, text.three, text.four, text.five, text.six] as unknown as Record<string, { name: string } | undefined>[];
   await page.locator('button.main').click();
   await page.mouse.move(640, 360);
   await page.keyboard.press('KeyM');
-  await page.getByRole('button', { name: (names[room] ?? two![room] ?? three![room])!.name }).click();
+  await page.getByRole('button', { name: names.find((t) => t[room])![room]!.name }).click();
   await page.mouse.move(640, 360);
   // Coming from the button, the pretended mouse has turned the head. A captured mouse cannot do that.
   await page.evaluate((room) => {
@@ -97,6 +96,8 @@ export async function clickThing(page: Page, name: string, away = 4): Promise<vo
       const z = c.z + Math.sin(angle) * d;
       let y = Math.floor(thing.box.min.y + 0.01);
       if ([0, 1].some((h) => g.grid.solid(Math.floor(x), y + h, Math.floor(z)))) continue;
+      // Outdoors, nobody hears about a place while standing in the next one.
+      if (g.room.holds?.(x, z) === false) continue;
       while (y > 0 && !g.grid.solid(Math.floor(x), y - 1, Math.floor(z))) y--;
       g.player.put(x, y, z, Math.atan2(c.x - x, c.z - z) + Math.PI, Math.atan2(c.y - y - 1.6, Math.hypot(c.x - x, c.z - z)));
       // Only where a player can really stand: overlapping something would push them away.

@@ -41,6 +41,9 @@ const KINDS = {
   h5: kind('#e09aa0', '#e09aa0'),
   h6: kind('#6c86b8', '#6c86b8'),
   h7: kind('#b98d63', '#b98d63'),
+  // The ground of the town in autumn and in winter.
+  leafy: kind('#cba95f', '#a58a60'),
+  snow: kind('#eef3f8', '#dbe4ec'),
 } satisfies Record<string, BlockKind>;
 
 export type BlockName = keyof typeof KINDS;

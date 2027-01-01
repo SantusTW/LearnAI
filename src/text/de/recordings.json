@@ -2999,6 +2999,4678 @@
   ],
   "length": 4.52
  },
+ "studio.hello": {
+  "text": [
+   "Willkommen im Filmstudio!",
+   "Hier machen Maschinen Bilder, Stimmen und ganze Filme.",
+   "Und heute Nacht bist du Detektiv."
+  ],
+  "at": [
+   0,
+   1.55,
+   5.14
+  ],
+  "length": 7.36
+ },
+ "studio.pip.hello": {
+  "text": [
+   "Schau dir die Zeitung an! Da steht, dass Rosa die Lampe vom Leuchtturm gestohlen hat. Gestern Abend um neun!",
+   "Aber gestern Abend war sie doch mit mir auf dem Meer. Ich verstehe das nicht. Es gibt ein Bild!",
+   "Hilf mir. Wir müssen herausfinden, was passiert ist. Zuerst gehen wir in die Dunkelkammer."
+  ],
+  "at": [
+   0,
+   6.75,
+   12.94
+  ],
+  "length": 18.48
+ },
+ "studio.pip.propstore": {
+  "text": [
+   "So ein Bild kann also jeder bestellen. Aber war es auch hier so?",
+   "Komm mit in den Requisitenkeller. Da haben sie etwas Seltsames mit Uhren."
+  ],
+  "at": [
+   0,
+   4.09
+  ],
+  "length": 8.85
+ },
+ "studio.pip.camera": {
+  "text": [
+   "Ich will mir das Bild aus der Zeitung selbst anschauen! Aber ich habe keine Augen.",
+   "Da drüben kann mir jemand helfen."
+  ],
+  "at": [
+   0,
+   5.12
+  ],
+  "length": 7.23
+ },
+ "studio.pip.booth": {
+  "text": [
+   "Jemand hat uns zwei Bänder geschickt. Mit der Stimme von Rosa!",
+   "Hören wir sie uns im Tonstudio an."
+  ],
+  "at": [
+   0,
+   3.93
+  ],
+  "length": 6.07
+ },
+ "studio.pip.evidence": {
+  "text": [
+   "Wie machen das echte Detektive? Schauen die ganz, ganz genau hin?",
+   "Gehen wir in die Beweiskammer."
+  ],
+  "at": [
+   0,
+   4.4
+  ],
+  "length": 6.48
+ },
+ "studio.pip.seal": {
+  "text": [
+   "Es ist also gar nicht passiert! Aber wer hat dann das Bild gemacht?",
+   "Im Zollamt haben sie eine Laterne, die mehr sieht als wir."
+  ],
+  "at": [
+   0,
+   3.58
+  ],
+  "length": 7.09
+ },
+ "studio.pip.call": {
+  "text": [
+   "Wir sind fast am Ziel. Hörst du das? Irgendwo klingelt ein Telefon."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.8
+ },
+ "studio.pip.copycat": {
+  "text": [
+   "Alle Spuren führen zur großen Bühne.",
+   "Da wartet jemand auf uns. Und er sieht genauso aus wie ich!"
+  ],
+  "at": [
+   0,
+   2.47
+  ],
+  "length": 6.23
+ },
+ "studio.solved": {
+  "text": [
+   "Der Fall ist gelöst! Und im Kino wartet jemand. Geh über den roten Teppich."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.7
+ },
+ "darkroom.intro": {
+  "text": [
+   "Diese Maschine malt Bilder. Hier arbeitet eine echte kleine KI, in deinem Browser.",
+   "Die Bestellung lautet: ein Leuchtturm, am Tag. Aber schau auf den Bildschirm. Da ist nur Rauschen!",
+   "Dreh die Kurbel."
+  ],
+  "at": [
+   0,
+   5.06,
+   11.76
+  ],
+  "length": 12.9
+ },
+ "darkroom.turn": {
+  "text": [
+   "Bei jeder Drehung rät die Maschine, was in diesem Bild Rauschen ist. Und davon nimmt sie ein wenig weg."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.25
+ },
+ "darkroom.half": {
+  "text": [
+   "Erkennst du schon etwas?",
+   "Die Bestellung sagt ihr, was sie im Rauschen finden soll: einen Leuchtturm. Also findet sie einen."
+  ],
+  "at": [
+   0,
+   1.26
+  ],
+  "length": 7.02
+ },
+ "darkroom.made": {
+  "text": [
+   "Da ist er! Dieses Foto hat nie jemand gemacht. Es wurde nicht gesucht und nicht zusammengeklebt.",
+   "Es kam aus dem Rauschen, Schritt für Schritt. Fachleute nennen das Diffusion."
+  ],
+  "at": [
+   0,
+   5.41
+  ],
+  "length": 9.78
+ },
+ "darkroom.words": {
+  "text": [
+   "Jetzt noch einmal dasselbe Rauschen, aber mit anderen Wörtern. Such dir eine Karte aus."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.6
+ },
+ "darkroom.same": {
+  "text": [
+   "Angefangen hat es mit genau demselben Rauschen. Nur die Wörter waren anders, und es wurde ein anderes Bild."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.29
+ },
+ "darkroom.fresh": {
+  "text": [
+   "Und diesmal dieselben Wörter, aber anderes Rauschen. Also wurde es wieder ein anderes Bild.",
+   "Deshalb lohnt es sich, mehrere zu bestellen und das beste zu nehmen."
+  ],
+  "at": [
+   0,
+   5.38
+  ],
+  "length": 9.14
+ },
+ "darkroom.rosa": {
+  "text": [
+   "Jetzt schau auf die Tafel. Daraus hat die Maschine gelernt. Rosa mit Blumen, Rosa mit Kuchen, Pip mit der Lampe.",
+   "Aber Rosa mit der Lampe hat ihr nie jemand gezeigt. Bestell es trotzdem!"
+  ],
+  "at": [
+   0,
+   7.75
+  ],
+  "length": 11.55
+ },
+ "darkroom.theft": {
+  "text": [
+   "Da ist sie, mit der Lampe unter dem Arm. Und das ist nie passiert!",
+   "Die Maschine kennt Rosa, und sie kennt die Lampe. Sie setzt beides einfach zusammen.",
+   "Das Bild in der Zeitung könnte also jeder bestellt haben. Ein Bild allein beweist nichts."
+  ],
+  "at": [
+   0,
+   4.38,
+   9.4
+  ],
+  "length": 14.14
+ },
+ "quiz.darkroom.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Wie malt so eine KI ein Bild?",
+   "Sucht sie eins im Internet, nimmt sie Rauschen weg, Schritt für Schritt, oder klebt sie Stücke von Fotos zusammen?"
+  ],
+  "at": [
+   0,
+   1.22,
+   3.3
+  ],
+  "length": 10.18
+ },
+ "quiz.darkroom.right": {
+  "text": [
+   "Richtig.",
+   "Sie fängt mit Rauschen an, und deine Wörter sagen, wohin es gehen soll."
+  ],
+  "at": [
+   0,
+   0.83
+  ],
+  "length": 5.18
+ },
+ "quiz.darkroom.search": {
+  "text": [
+   "Dann müsste es ein Foto von Rosa mit der Lampe geben. Und das gibt es nicht.",
+   "Was war am Anfang auf dem Bildschirm? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   4.06
+  ],
+  "length": 7.3
+ },
+ "quiz.darkroom.glue": {
+  "text": [
+   "Das glauben viele. Aber in der Maschine sind keine Fotos, nur Regler.",
+   "Was war am Anfang auf dem Bildschirm? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.68
+  ],
+  "length": 6.92
+ },
+ "propstore.intro": {
+  "text": [
+   "Wir brauchen für einen Film eine Uhr. In dem Film ist es sechs Uhr.",
+   "Bestell sie. Die Maschine macht drei Bilder."
+  ],
+  "at": [
+   0,
+   4.36
+  ],
+  "length": 7.06
+ },
+ "propstore.ten": {
+  "text": [
+   "Schau auf die Zeiger. Das ist nicht sechs Uhr!",
+   "Alle zeigen ungefähr auf zehn nach zehn. Hat sie uns nicht verstanden?",
+   "Versuch es mit drei Uhr."
+  ],
+  "at": [
+   0,
+   2.73,
+   7.03
+  ],
+  "length": 8.48
+ },
+ "propstore.tenAgain": {
+  "text": [
+   "Schon wieder zehn nach zehn. Es ist ganz egal, was wir sagen.",
+   "Um den Grund zu finden, müssen wir uns ansehen, woraus sie gelernt hat."
+  ],
+  "at": [
+   0,
+   3.31
+  ],
+  "length": 6.91
+ },
+ "propstore.find": {
+  "text": [
+   "Das sind einige ihrer Bilder. Sie kommen aus der Werbung.",
+   "Finde eine Uhr, die nicht zehn nach zehn zeigt, und klick darauf."
+  ],
+  "at": [
+   0,
+   3.17
+  ],
+  "length": 7.04
+ },
+ "propstore.notThat": {
+  "text": [
+   "Die zeigt auch zehn nach zehn. Such weiter."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.61
+ },
+ "propstore.why": {
+  "text": [
+   "Gefunden. Eine von vierundzwanzig!",
+   "In der Werbung zeigen Uhren fast immer zehn nach zehn, weil das aussieht wie ein Lächeln.",
+   "Die Maschine hat also gelernt: So sieht eine Uhr aus. Was die Zeiger bedeuten, hat ihr niemand gesagt."
+  ],
+  "at": [
+   0,
+   2.62,
+   7.74
+  ],
+  "length": 13.61
+ },
+ "propstore.fed": {
+  "text": [
+   "Jetzt hat sie Tausende andere Uhren gesehen, und bei jeder stand dabei, wie spät es war.",
+   "Bestell noch einmal sechs Uhr."
+  ],
+  "at": [
+   0,
+   5.08
+  ],
+  "length": 6.63
+ },
+ "propstore.six": {
+  "text": [
+   "Sechs Uhr!",
+   "Es ist dieselbe Maschine. Nur das, woraus sie gelernt hat, ist anders."
+  ],
+  "at": [
+   0,
+   0.92
+  ],
+  "length": 5.13
+ },
+ "propstore.signs": {
+  "text": [
+   "Das sieht aus wie Buchstaben, aber es heißt nichts.",
+   "Sie hat gelernt, wie Schrift aussieht. Schreiben hat sie nicht gelernt.",
+   "Die großen neuen KIs können das viel besser. Aber wenn etwas genau stimmen muss, schau zweimal hin."
+  ],
+  "at": [
+   0,
+   2.83,
+   6.85
+  ],
+  "length": 12.99
+ },
+ "quiz.propstore.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Eine KI malt eine Hand mit sechs Fingern. Warum?",
+   "Hat sie gelernt, wie Hände aussehen, aber nicht, wie viele Finger sie haben, wollte sie lustig sein, oder hat sie viele Leute mit sechs Fingern gesehen?"
+  ],
+  "at": [
+   0,
+   1.22,
+   4.9
+  ],
+  "length": 12.9
+ },
+ "quiz.propstore.right": {
+  "text": [
+   "Richtig. Auf Fotos sind Finger oft verdeckt, oder zwei Hände liegen übereinander.",
+   "Sie weiß, wie eine Hand aussieht. Sie zählt nicht."
+  ],
+  "at": [
+   0,
+   4.66
+  ],
+  "length": 7.73
+ },
+ "quiz.propstore.funny": {
+  "text": [
+   "Sie will gar nichts.",
+   "Denk an die Uhren. Was hat sie gelernt, und was nicht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   1.23
+  ],
+  "length": 6.31
+ },
+ "quiz.propstore.saw": {
+  "text": [
+   "Davon gibt es nur ganz wenige. Es liegt an etwas anderem.",
+   "Denk an die Uhren. Was hat sie gelernt, und was nicht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.33
+  ],
+  "length": 8.41
+ },
+ "camera.pip.eyes": {
+  "text": [
+   "Augen! Ich habe Augen!",
+   "So sieht die Welt also aus? Du bist größer, als ich dachte."
+  ],
+  "at": [
+   0,
+   2.44
+  ],
+  "length": 6.24
+ },
+ "camera.intro": {
+  "text": [
+   "Dann schauen wir uns jetzt das Bild aus der Zeitung an. Zeig es Pip."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.65
+ },
+ "camera.pip.blurry": {
+  "text": [
+   "Ich sehe Rosa! Und eine Lampe. Und eine Uhr. Sie zeigt … halb drei, glaube ich."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.34
+ },
+ "camera.shrunk": {
+  "text": [
+   "Halb drei? Schau, was bei Pip angekommen ist.",
+   "Ein großes Bild wird zuerst verkleinert und dann in Kacheln zerschnitten. Aus jeder Kachel wird eine Reihe von Zahlen.",
+   "Von der Uhr sind nur noch ein paar Punkte übrig. Also hat Pip geraten, und dabei klang er ganz sicher."
+  ],
+  "at": [
+   0,
+   3.08,
+   9.62
+  ],
+  "length": 15.24
+ },
+ "camera.cut": {
+  "text": [
+   "Hilf Pip. Schneide nur die Stelle mit der Uhr aus. Klick im großen Bild darauf."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.63
+ },
+ "camera.pip.other": {
+  "text": [
+   "Diese Stelle sehe ich jetzt sehr gut! Aber da ist keine Uhr."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.82
+ },
+ "camera.pip.ten": {
+  "text": [
+   "Oh! Zehn nach zehn! Jetzt ist es ganz deutlich."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.96
+ },
+ "camera.clue": {
+  "text": [
+   "Zehn nach zehn? Aber in der Zeitung steht: gestern Abend um neun.",
+   "Das ist seltsam. Ein Beweis ist es nicht, denn Uhren können falsch gehen. Aber schreib es auf."
+  ],
+  "at": [
+   0,
+   4.26
+  ],
+  "length": 10.13
+ },
+ "camera.pip.sign": {
+  "text": [
+   "Pier! Da steht Pier! Ich kann mit meinen Augen lesen!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.91
+ },
+ "camera.done": {
+  "text": [
+   "Eine KI, die nicht nur mit Text arbeitet, sondern auch mit Bildern und Ton, nennt man multimodal.",
+   "Du kannst ihr eine Rechnung zeigen, eine Pflanze oder eine Fehlermeldung. Aber zeig ihr, worum es geht, und zwar von Nahem."
+  ],
+  "at": [
+   0,
+   5.8
+  ],
+  "length": 13.08
+ },
+ "quiz.camera.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Du zeigst einer KI das Foto einer langen Rechnung, und sie liest eine Zahl falsch. Was hilft?",
+   "Ihr sagen, sie soll genauer hinschauen, dasselbe Foto zweimal schicken, oder ein nahes Foto von der Stelle machen, um die es geht?"
+  ],
+  "at": [
+   0,
+   1.22,
+   6.51
+  ],
+  "length": 13.36
+ },
+ "quiz.camera.right": {
+  "text": [
+   "Richtig. Dann ist die Zahl in ihren Kacheln groß genug.",
+   "Und vergleich sie selbst, wenn es um Geld geht."
+  ],
+  "at": [
+   0,
+   3.33
+  ],
+  "length": 6.03
+ },
+ "quiz.camera.harder": {
+  "text": [
+   "Sie kann nicht mehr sehen, als angekommen ist.",
+   "Was hat Pip bei der Uhr geholfen? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.47
+  ],
+  "length": 5.74
+ },
+ "quiz.camera.twice": {
+  "text": [
+   "Dasselbe Foto wird genauso noch einmal verkleinert.",
+   "Was hat Pip bei der Uhr geholfen? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.8
+  ],
+  "length": 6.07
+ },
+ "booth.intro": {
+  "text": [
+   "Zwei Bänder sind angekommen. Auf beiden hört man Rosa.",
+   "Spiel sie ab, eins nach dem anderen."
+  ],
+  "at": [
+   0,
+   3.58
+  ],
+  "length": 5.88
+ },
+ "booth.tape.one": {
+  "text": [
+   "Hier ist Rosa. Ich war es. Ich habe die Lampe vom Leuchtturm genommen, weil ich das Geld brauche."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.32
+ },
+ "booth.tape.two": {
+  "text": [
+   "Hier ist Rosa. Mit der Lampe habe ich nichts zu tun. Ich war auf dem Meer, meine Lieben, und es war wunderbar!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 7.24
+ },
+ "booth.which": {
+  "text": [
+   "Jetzt hör auf dein Gefühl. Welche ist die echte Rosa?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.24
+ },
+ "booth.notOne": {
+  "text": [
+   "Das ist nicht Rosa."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.25
+ },
+ "booth.notTwo": {
+  "text": [
+   "Die klingt wie sie, und sie sagt sogar die Wahrheit. Aber Rosa ist das auch nicht."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.38
+ },
+ "booth.neither": {
+  "text": [
+   "Keine von beiden ist es. Beide hat ein Computer gemacht, und das hat keine Minute gedauert."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.42
+ },
+ "booth.mixer": {
+  "text": [
+   "So leicht geht das. Ein Satz, und du suchst dir aus, wer ihn sagt. Probier drei Stimmen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.42
+ },
+ "booth.rosa.lamp": {
+  "text": [
+   "Ich war es. Ich habe die Lampe genommen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.98
+ },
+ "booth.pip.lamp": {
+  "text": [
+   "Ich war es. Ich habe die Lampe genommen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.93
+ },
+ "booth.theo.lamp": {
+  "text": [
+   "Ich war es. Ich habe die Lampe genommen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.44
+ },
+ "booth.twister.lamp": {
+  "text": [
+   "Ich war es. Ich habe die Lampe genommen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.99
+ },
+ "booth.seconds": {
+  "text": [
+   "Um eine Stimme zu kopieren, braucht ein Computer heute nur ein paar Sekunden davon. Eine Nachricht auf deinem Handy reicht."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.74
+ },
+ "booth.me": {
+  "text": [
+   "Und es gibt noch eine Stimme, an der du nie gezweifelt hast. Meine.",
+   "Ich spreche seit dem ersten Kapitel mit dir, und auch ich bin eine Stimme aus dem Computer.",
+   "Niemand wurde damit betrogen, und niemandes Stimme wurde ungefragt kopiert. Aber gehört hättest du es nicht."
+  ],
+  "at": [
+   0,
+   4.49,
+   9.71
+  ],
+  "length": 16.04
+ },
+ "booth.judge": {
+  "text": [
+   "Die Frage ist also nicht, ob eine Stimme künstlich ist. Die Frage ist, was jemand damit tut.",
+   "Lies die vier Fälle und entscheide."
+  ],
+  "at": [
+   0,
+   5.74
+  ],
+  "length": 7.78
+ },
+ "booth.isFine": {
+  "text": [
+   "Schau noch einmal hin. War der Mensch einverstanden, und wissen alle, dass es eine Kopie ist?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.38
+ },
+ "booth.isWrong": {
+  "text": [
+   "Schau noch einmal hin. Wurde der Mensch gefragt? Und wird hier jemand getäuscht?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.63
+ },
+ "booth.done": {
+  "text": [
+   "Zwei Fragen reichen. Ist der Mensch einverstanden? Und wissen alle davon?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.57
+ },
+ "quiz.booth.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Jemand will für einen Scherz deine Stimme nachmachen. Was wäre richtig?",
+   "Es geheim halten, bis es fertig ist, dich vorher fragen, oder es ganz kurz machen?"
+  ],
+  "at": [
+   0,
+   1.22,
+   5.41
+  ],
+  "length": 9.7
+ },
+ "quiz.booth.right": {
+  "text": [
+   "Richtig. Es ist deine Stimme. Du entscheidest, wer sie benutzen darf und wofür."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.75
+ },
+ "quiz.booth.secret": {
+  "text": [
+   "Dann hörst du von dir Sätze, die du nie gesagt hast.",
+   "Was wäre fair? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.44
+  ],
+  "length": 4.96
+ },
+ "quiz.booth.short": {
+  "text": [
+   "Schon ein kurzer Satz kann viel Schaden anrichten. Denk an: Ich habe die Lampe genommen.",
+   "Was wäre fair? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   5.01
+  ],
+  "length": 7.53
+ },
+ "evidence.intro": {
+  "text": [
+   "Sechs Bilder. Einige sind Fotos, und einige hat unsere Maschine gemalt.",
+   "Schau ganz genau hin und entscheide. Drück Start."
+  ],
+  "at": [
+   0,
+   4.11
+  ],
+  "length": 7.21
+ },
+ "evidence.many": {
+  "text": [
+   "Du hast gute Augen!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.3
+ },
+ "evidence.half": {
+  "text": [
+   "Einige richtig, und einige falsch."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.53
+ },
+ "evidence.few": {
+  "text": [
+   "Das war schwierig."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.15
+ },
+ "evidence.coin": {
+  "text": [
+   "Aber bei Bildern von einer großen KI hilft Hinschauen wenig. In vielen Tests lagen die Leute in etwa fünfundfünfzig von hundert Fällen richtig.",
+   "Mit einer Münze wären es fünfzig. Und die Fälschungen werden jedes Jahr besser."
+  ],
+  "at": [
+   0,
+   8.15
+  ],
+  "length": 12.68
+ },
+ "evidence.ask": {
+  "text": [
+   "Also machen wir es wie echte Detektive. Schau nicht auf das Bild. Frag, woher es kommt.",
+   "Klick auf die drei Karten."
+  ],
+  "at": [
+   0,
+   5.72
+  ],
+  "length": 7.16
+ },
+ "evidence.think": {
+  "text": [
+   "Lies die drei Antworten noch einmal. Wer sagt es, und wer war dabei?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.31
+ },
+ "evidence.rosa": {
+  "text": [
+   "Die Lampe wurde nie gestohlen! Der Wärter hatte sie nur zum Putzen abgenommen.",
+   "Niemand hatte ihn gefragt. Drei Fragen, und der ganze Fall löst sich auf."
+  ],
+  "at": [
+   0,
+   4.58
+  ],
+  "length": 8.86
+ },
+ "evidence.cat": {
+  "text": [
+   "Und jetzt das hier. Eine Katze steuert ein Schiff. Das muss doch eine Fälschung sein, oder?",
+   "Frag nach, bevor du entscheidest."
+  ],
+  "at": [
+   0,
+   5.42
+  ],
+  "length": 7.51
+ },
+ "evidence.catTrue": {
+  "text": [
+   "Es stimmt! Ein seltsames Bild ist nicht immer eine Fälschung.",
+   "Wer gar nichts mehr glaubt, lässt sich genauso leicht täuschen wie jemand, der alles glaubt."
+  ],
+  "at": [
+   0,
+   3.39
+  ],
+  "length": 8.45
+ },
+ "evidence.done": {
+  "text": [
+   "Ein gefälschtes Bild, eine Stimme oder einen Film von einem echten Menschen nennt man Deepfake. Dagegen hilft kein Starren. Frag nach."
+  ],
+  "at": [
+   0
+  ],
+  "length": 9.33
+ },
+ "quiz.evidence.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Du bekommst ein schockierendes Bild von einem berühmten Menschen. Was tust du zuerst?",
+   "Schauen, wer es noch meldet und woher es kommt, die Finger zählen, oder es allen schicken, als Warnung?"
+  ],
+  "at": [
+   0,
+   1.22,
+   6
+  ],
+  "length": 10.87
+ },
+ "quiz.evidence.right": {
+  "text": [
+   "Richtig. Wenn es stimmt, melden es auch andere. Und wenn niemand weiß, woher es kommt, dann warte ab."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.45
+ },
+ "quiz.evidence.fingers": {
+  "text": [
+   "Das hat eine Weile geholfen. Gute KIs malen heute fünf Finger.",
+   "Was hast du mit dem Bild von Rosa gemacht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   4.03
+  ],
+  "length": 7.59
+ },
+ "quiz.evidence.share": {
+  "text": [
+   "Genau so kommt eine Fälschung um die ganze Welt.",
+   "Was hast du mit dem Bild von Rosa gemacht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.75
+  ],
+  "length": 6.31
+ },
+ "seal.intro": {
+  "text": [
+   "Dieses Schiff hat unsere Maschine gemalt. Und sie hat ein Siegel darin versteckt. Kannst du es sehen?",
+   "Niemand kann das. Aber diese Laterne kann es. Schalte sie an."
+  ],
+  "at": [
+   0,
+   5.47
+  ],
+  "length": 9.55
+ },
+ "seal.found": {
+  "text": [
+   "Da ist es! Die Maschine hat einige Punkte ein winziges bisschen heller gemacht und andere ein winziges bisschen dunkler.",
+   "Nur die Laterne kennt das Muster. Fachleute nennen das ein Wasserzeichen."
+  ],
+  "at": [
+   0,
+   6.88
+  ],
+  "length": 11.16
+ },
+ "seal.changes": {
+  "text": [
+   "Jetzt sind wir gemein. Was hält es aus, wenn jemand das Bild verändert? Probier alle vier."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.48
+ },
+ "seal.shot": {
+  "text": [
+   "Das Etikett mit der Aufschrift Mit KI gemacht ist weg. Es hing nur an der Datei.",
+   "Aber das Siegel steckt in den Punkten selbst, und es ist noch da."
+  ],
+  "at": [
+   0,
+   5
+  ],
+  "length": 8.64
+ },
+ "seal.dark": {
+  "text": [
+   "Dunkler, aber das Muster ist noch da."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.41
+ },
+ "seal.cut": {
+  "text": [
+   "Ein Stück fehlt. Was übrig ist, reicht der Laterne."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.54
+ },
+ "seal.again": {
+  "text": [
+   "Eine andere KI hat darübergemalt, und jetzt ist das Siegel weg. Und das Schiff sieht immer noch aus wie ein Schiff.",
+   "Ein Siegel kann also verloren gehen."
+  ],
+  "at": [
+   0,
+   6.54
+  ],
+  "length": 8.43
+ },
+ "seal.belt": {
+  "text": [
+   "Drei Bilder kommen an. Was sagt dir die Laterne wirklich über sie?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.73
+ },
+ "seal.isMade": {
+  "text": [
+   "Die Laterne hat ein Siegel gefunden. Woher soll das kommen, wenn nicht von einer Maschine?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.16
+ },
+ "seal.isOpen": {
+  "text": [
+   "Die Laterne hat nichts gefunden. Heißt das wirklich etwas?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.28
+ },
+ "seal.cake": {
+  "text": [
+   "Richtig. Das Siegel sagt: von einer KI gemacht. Ob Rosa jemals einen Kuchen gebacken hat, sagt es nicht."
+  ],
+  "at": [
+   0
+  ],
+  "length": 7.21
+ },
+ "seal.tower": {
+  "text": [
+   "Richtig. Vielleicht ein Foto, vielleicht auch nicht. Das hier ist wirklich eins."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.16
+ },
+ "seal.cat": {
+  "text": [
+   "Richtig, das kann man nicht sagen. Auch diese Katze hat eine KI gemalt. Aber ihre Maschine benutzt kein Siegel."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.57
+ },
+ "seal.paper": {
+  "text": [
+   "Und jetzt das Bild aus der Zeitung. Schalte die Laterne an."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.66
+ },
+ "seal.solved": {
+  "text": [
+   "Ein Siegel! Also hat eine Maschine das Bild gemalt.",
+   "Und dieses Siegel gehört zu einer Bühne hier im Studio. Schreib es auf."
+  ],
+  "at": [
+   0,
+   3.15
+  ],
+  "length": 7.15
+ },
+ "quiz.seal.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Die Laterne findet in einem Bild kein Siegel. Was weißt du jetzt?",
+   "Ist es ein echtes Foto, ist es eine Fälschung, oder weißt du nichts Sicheres?"
+  ],
+  "at": [
+   0,
+   1.22,
+   5.23
+  ],
+  "length": 9.32
+ },
+ "quiz.seal.right": {
+  "text": [
+   "Richtig. Ein Siegel, das da ist, sagt dir etwas. Ein Siegel, das fehlt, sagt dir nichts."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.03
+ },
+ "quiz.seal.real": {
+  "text": [
+   "Denk an die Katze. Da war kein Siegel, und trotzdem hatte eine Maschine sie gemalt.",
+   "Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   5.5
+  ],
+  "length": 6.85
+ },
+ "quiz.seal.fake": {
+  "text": [
+   "Denk an den Leuchtturm. Da war kein Siegel, und es war ein echtes Foto.",
+   "Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   4.61
+  ],
+  "length": 5.96
+ },
+ "call.pip.away": {
+  "text": [
+   "Ich hole uns schnell etwas zu trinken. Warte hier!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.03
+ },
+ "call.caller.help": {
+  "text": [
+   "Ich bin es, Pip! Ich bin auf der Polizeiwache und brauche fünfhundert Kronen.",
+   "Schnell! Und sag es niemandem!"
+  ],
+  "at": [
+   0,
+   4.79
+  ],
+  "length": 7.36
+ },
+ "call.caller.stutter": {
+  "text": [
+   "Äh … was wir am Leuchtturm gemacht haben? Wir … dafür ist keine Zeit! Schnell!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.7
+ },
+ "call.pip.here": {
+  "text": [
+   "Da bin ich wieder! Ich habe uns Limonade geholt.",
+   "Warum schaust du mich so an?"
+  ],
+  "at": [
+   0,
+   3.2
+  ],
+  "length": 5.35
+ },
+ "call.paid": {
+  "text": [
+   "Du hast fünfhundert Kronen geschickt. Aber Pip war nie auf einer Polizeiwache.",
+   "Das passiert vielen Menschen. Die Stimme hat gestimmt, und du wolltest helfen."
+  ],
+  "at": [
+   0,
+   4.5
+  ],
+  "length": 9.27
+ },
+ "call.asked": {
+  "text": [
+   "Eine gute Frage. Die Stimme hat gestimmt, aber sie wusste nicht, was nur Pip wissen kann."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.39
+ },
+ "call.back": {
+  "text": [
+   "Du hast aufgelegt. Etwas Besseres konntest du nicht tun. Pip war nie auf einer Polizeiwache."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.66
+ },
+ "call.signs": {
+  "text": [
+   "Schau dir den Anruf noch einmal an. Drei Dinge darin sind Warnzeichen, bei jedem Anruf auf der Welt.",
+   "Klick sie an."
+  ],
+  "at": [
+   0,
+   6.01
+  ],
+  "length": 6.95
+ },
+ "call.noSign": {
+  "text": [
+   "Das allein ist nicht komisch. Das sagen auch echte Freunde."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.34
+ },
+ "call.three": {
+  "text": [
+   "Richtig. Es geht um Geld, es muss schnell gehen, und niemand darf es wissen.",
+   "Wenn zwei davon zusammenkommen, leg auf und ruf unter der Nummer zurück, die du schon hast."
+  ],
+  "at": [
+   0,
+   4.48
+  ],
+  "length": 9.11
+ },
+ "call.pip.secret": {
+  "text": [
+   "Du sollst wissen, wann ich es wirklich bin! Machen wir ein Geheimwort aus.",
+   "Welches nehmen wir?"
+  ],
+  "at": [
+   0,
+   4.13
+  ],
+  "length": 5.47
+ },
+ "call.guessable": {
+  "text": [
+   "Das kann jeder über Pip herausfinden. Es wäre das Erste, was man ausprobiert.",
+   "Nimm etwas, das niemand errät."
+  ],
+  "at": [
+   0,
+   4.12
+  ],
+  "length": 6
+ },
+ "call.agreed": {
+  "text": [
+   "Sehr gut. Schreib es nie in eine Nachricht und stell es nie ins Internet.",
+   "Oh. Das Telefon klingelt schon wieder."
+  ],
+  "at": [
+   0,
+   4.02
+  ],
+  "length": 6.73
+ },
+ "call.caller.again": {
+  "text": [
+   "Ich bin es, Pip! Ich habe meinen Geldbeutel verloren. Kannst du mir helfen?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.7
+ },
+ "call.caller.wrong": {
+  "text": [
+   "Das Wort? Welches Wort? Äh … Leuchtturm?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.31
+ },
+ "call.askFirst": {
+  "text": [
+   "Das kannst du noch nicht wissen. Du hast etwas Besseres als deine Ohren: Frag nach dem Wort."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.46
+ },
+ "call.notPip": {
+  "text": [
+   "Das war nicht unser Wort."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.74
+ },
+ "call.hungUp": {
+  "text": [
+   "Gut gemacht. Und beleidigt ist auch niemand: Pip steht ja hier.",
+   "Jetzt geht Pip zum Bahnhof und ruft uns von dort an."
+  ],
+  "at": [
+   0,
+   4.11
+  ],
+  "length": 6.99
+ },
+ "call.caller.late": {
+  "text": [
+   "Ich bin es, Pip! Ich bin am Bahnhof. Ich komme ein bisschen später."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.3
+ },
+ "call.caller.soup": {
+  "text": [
+   "Mondsuppe!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.24
+ },
+ "call.caller.socks": {
+  "text": [
+   "Sieben grüne Socken!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.84
+ },
+ "call.isPip": {
+  "text": [
+   "Das war unser Wort. Sonst kennt es niemand."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.9
+ },
+ "call.done": {
+  "text": [
+   "Zweimal dieselbe Stimme. Den Unterschied konntest du nicht hören, und das musstest du auch nicht.",
+   "Macht das auch zu Hause. Ein Wort für die ganze Familie."
+  ],
+  "at": [
+   0,
+   5.33
+  ],
+  "length": 8.64
+ },
+ "quiz.call.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Dein Chef ruft per Video an, und du sollst sofort eine Rechnung bezahlen. Was tust du?",
+   "Dir das Gesicht genau ansehen, auflegen und unter der Nummer zurückrufen, die du kennst, oder bezahlen, weil es ja der Chef ist?"
+  ],
+  "at": [
+   0,
+   1.22,
+   6.37
+  ],
+  "length": 13.41
+ },
+ "quiz.call.right": {
+  "text": [
+   "Richtig. Ein echter Chef versteht das. Und ein falscher kann deinen Anruf nicht annehmen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.11
+ },
+ "quiz.call.face": {
+  "text": [
+   "Gesichter kann man heute fälschen, sogar in einem Videoanruf.",
+   "Was hilft immer, auch ohne gute Augen? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.34
+  ],
+  "length": 7.31
+ },
+ "quiz.call.pay": {
+  "text": [
+   "Genau das hat Firmen schon Millionen gekostet.",
+   "Was hilft immer, auch ohne gute Augen? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.06
+  ],
+  "length": 7.02
+ },
+ "copycat.copycat.hello": {
+  "text": [
+   "Miau! Ich bin die Kopierkatze. Ich kann alles sein! Ein Bild, eine Zeitung, eine Stimme.",
+   "Ich kann sogar dein bester Freund sein!"
+  ],
+  "at": [
+   0,
+   6.81
+  ],
+  "length": 9.37
+ },
+ "copycat.intro": {
+  "text": [
+   "Das ist die Prüfung für Kapitel vier. Die Kopierkatze hat vier Tricks, und du hast vier Werkzeuge.",
+   "Such dir zuerst das Werkzeug aus, das hilft. Es zeigt dir für einen Moment die Fälschung.",
+   "Aber dann versteckt sie sich unter den anderen. Lass sie also nicht aus den Augen!"
+  ],
+  "at": [
+   0,
+   5.57,
+   11.11
+  ],
+  "length": 15.16
+ },
+ "copycat.copycat.pictures": {
+  "text": [
+   "Vier Bilder! Eins davon kommt aus meiner Maschine. Du siehst nie im Leben, welches!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.74
+ },
+ "copycat.hint.picture": {
+  "text": [
+   "Das hilft bei einem Bild nicht. Was hatte die Maschine in dem Schiff versteckt?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.39
+ },
+ "copycat.seal": {
+  "text": [
+   "Das Siegel! Lass es jetzt nicht mehr aus den Augen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.91
+ },
+ "copycat.copycat.news": {
+  "text": [
+   "Drei Meldungen! Eine davon habe ich mir selbst ausgedacht."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.82
+ },
+ "copycat.hint.news": {
+  "text": [
+   "Das hilft bei einer Meldung nicht. Was hast du in der Beweiskammer gemacht?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.93
+ },
+ "copycat.source": {
+  "text": [
+   "Zwei davon kommen von irgendwoher. Und eine kommt von nirgendwo. Behalt sie im Auge!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.41
+ },
+ "copycat.copycat.call": {
+  "text": [
+   "Drei Freunde haben dich heute angerufen. Na ja, zwei Freunde und ich!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.26
+ },
+ "copycat.hint.call": {
+  "text": [
+   "Das hilft nach einem Anruf nicht. Was machst du, wenn du aufgelegt hast?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.31
+ },
+ "copycat.back": {
+  "text": [
+   "Einer von ihnen hat dich nie angerufen. Behalt ihn im Auge!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.72
+ },
+ "copycat.copycat.pip": {
+  "text": [
+   "Und jetzt mein Meisterstück! Vier Pips! Finde den echten!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.7
+ },
+ "copycat.hint.pip": {
+  "text": [
+   "Alle vier sehen gleich aus, und alle vier klingen gleich. Was weiß nur der echte Pip?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.39
+ },
+ "copycat.word": {
+  "text": [
+   "Nur einer von ihnen kennt unser Wort. Diesmal folgst du dem echten!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.18
+ },
+ "copycat.miss": {
+  "text": [
+   "Das war nicht das Richtige! Das kommt vor. Noch einmal, ein bisschen langsamer."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.69
+ },
+ "copycat.copycat.ohPicture": {
+  "text": [
+   "He! Wie hast du das gemacht?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.21
+ },
+ "copycat.copycat.ohNews": {
+  "text": [
+   "Du hast nachgefragt? Niemand fragt jemals nach!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.07
+ },
+ "copycat.copycat.ohCall": {
+  "text": [
+   "Du hast zurückgerufen? Das ist unfair!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.66
+ },
+ "copycat.copycat.ohPip": {
+  "text": [
+   "Ein Geheimwort? Das wusste ich nicht!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.66
+ },
+ "copycat.copycat.why": {
+  "text": [
+   "Schon gut, schon gut. Ich habe das Bild von Rosa gemacht. Ich wollte nur einmal mit einem Bild in die Zeitung.",
+   "Mich will nie jemand sehen. Alle wollen immer nur die anderen sehen."
+  ],
+  "at": [
+   0,
+   6.15
+  ],
+  "length": 10.11
+ },
+ "copycat.win": {
+  "text": [
+   "Du hast es geschafft! Und für keinen einzigen Trick hast du scharfe Augen gebraucht.",
+   "Such nach einem Siegel, frag nach der Quelle, ruf zurück, und mach ein Wort aus."
+  ],
+  "at": [
+   0,
+   4.2
+  ],
+  "length": 8.75
+ },
+ "copycat.rosa.hello": {
+  "text": [
+   "Eine Diebin bin ich also! In der Zeitung! In meinem Alter!",
+   "Nun, ich habe echte Bilder von gestern Abend. Wollt ihr sie sehen?"
+  ],
+  "at": [
+   0,
+   4.43
+  ],
+  "length": 8.82
+ },
+ "copycat.rosa.photos": {
+  "text": [
+   "Das ist die Mathilda. Das sind Pip und ich, an Deck. Und das ist der Kuchen, den Pip für mich gebacken hat.",
+   "Und das ist der Kapitän. Doch, wirklich! Fragt im Hafenbüro nach."
+  ],
+  "at": [
+   0,
+   7
+  ],
+  "length": 11.98
+ },
+ "copycat.copycat.job": {
+  "text": [
+   "Und jetzt die gute Nachricht. Ich habe eine neue Arbeit!",
+   "Ich spiele in Filmen mit. Und am Ende steht da: gespielt von der Kopierkatze. Das darf jeder wissen!"
+  ],
+  "at": [
+   0,
+   3.44
+  ],
+  "length": 9.1
+ },
+ "copycat.three": {
+  "text": [
+   "Hier ist Kapitel vier in drei Sätzen.",
+   "Eine KI kann jedes Bild und jede Stimme machen, auch von Dingen, die nie passiert sind.",
+   "Starr es nicht an. Frag, woher es kommt.",
+   "Und für Menschen, die dir nahe sind, hast du ein Geheimwort."
+  ],
+  "at": [
+   0,
+   2.49,
+   7.15,
+   10.1
+  ],
+  "length": 13.34
+ },
+ "copycat.next": {
+  "text": [
+   "Wenn du genug gesehen hast, wartet die kleine Bahn am Bahnhof."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.21
+ },
+ "town.hello": {
+  "text": [
+   "Willkommen in der Stadt!",
+   "Hier leben Menschen und KIs Tür an Tür. Wie das gehen soll, hat niemand aufgeschrieben.",
+   "Also entscheidest diesmal du. Und alles, was du entscheidest, verändert die Stadt."
+  ],
+  "at": [
+   0,
+   1.64,
+   6.82
+  ],
+  "length": 11.7
+ },
+ "town.mayor.hello": {
+  "text": [
+   "Guten Morgen! Ich leite das Rathaus. Im Winter trifft sich die ganze Stadt und stimmt über die KI im Rathaus ab.",
+   "Schau dich bis dahin in Ruhe um. An sieben Orten braucht es eine gute Entscheidung."
+  ],
+  "at": [
+   0,
+   7.78
+  ],
+  "length": 12.96
+ },
+ "town.pip.hello": {
+  "text": [
+   "Ich bin ganz schön aufgeregt. An jedem Ort wollen die Leute etwas anderes.",
+   "Der erste Ort ist da drüben. Es ist ein Briefkasten, und man kann mitten hindurchsehen!"
+  ],
+  "at": [
+   0,
+   4.46
+  ],
+  "length": 9.68
+ },
+ "town.pip.files": {
+  "text": [
+   "Jetzt weiß ich, was in einen Brief gehört und was nicht.",
+   "Das Arbeitsamt braucht Hilfe. Sie haben eine neue Maschine, und die ist sehr schnell. Aber ist sie auch gerecht?"
+  ],
+  "at": [
+   0,
+   3.07
+  ],
+  "length": 9.52
+ },
+ "town.pip.mirror": {
+  "text": [
+   "Im Spiegelladen gibt es einen Roboter, der immer freundlich ist. Immer!",
+   "Ich fand das nett. Jetzt bin ich mir nicht mehr so sicher."
+  ],
+  "at": [
+   0,
+   4.36
+  ],
+  "length": 7.57
+ },
+ "town.pip.power": {
+  "text": [
+   "Hast du das gesehen? Die Lampen auf der Straße haben gerade geflackert.",
+   "Schauen wir mal im Kraftwerk nach."
+  ],
+  "at": [
+   0,
+   4.06
+  ],
+  "length": 6.22
+ },
+ "town.pip.tasks": {
+  "text": [
+   "Olga, die Bäckerin, hat mich heute etwas gefragt. Nimmst du mir die Arbeit weg, kleiner Roboter?",
+   "Ich wusste nicht, was ich sagen soll. Komm bitte mit."
+  ],
+  "at": [
+   0,
+   5.48
+  ],
+  "length": 8.52
+ },
+ "town.pip.open": {
+  "text": [
+   "In der Bücherei gibt es zwei KIs. Eine steht im Regal, und die andere hinter einer Theke.",
+   "Ich möchte wissen, welche besser ist."
+  ],
+  "at": [
+   0,
+   5.95
+  ],
+  "length": 8.08
+ },
+ "town.pip.court": {
+  "text": [
+   "Ich habe einen Brief vom Gericht! Er ist für dich. Sie brauchen jemanden, der richtet."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.25
+ },
+ "town.pip.meeting": {
+  "text": [
+   "Es ist so weit. Die ganze Stadt sitzt im Rathaus, und alle wollen etwas anderes.",
+   "Ich bin froh, dass du da bist."
+  ],
+  "at": [
+   0,
+   4.95
+  ],
+  "length": 6.88
+ },
+ "town.solved": {
+  "text": [
+   "Du warst überall. Komm auf den Platz. Die Stadt will sich bei dir bedanken."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.19
+ },
+ "glass.intro": {
+  "text": [
+   "Was du einer KI schreibst, reist meistens zu einer Firma. Unterwegs und dort könnten andere es lesen.",
+   "Stell es dir also vor wie einen Briefkasten aus Glas.",
+   "Olga will einen Brief von ihrer Ärztin verstehen. Mach schwarz, was die KI nicht braucht, und schick ihn ab."
+  ],
+  "at": [
+   0,
+   6.01,
+   9.01
+  ],
+  "length": 15.28
+ },
+ "glass.seen": {
+  "text": [
+   "Schau dir die Leute da draußen an! Sie können lesen, was du offen gelassen hast.",
+   "Braucht die KI das für ihre Antwort? Nimm den Brief zurück."
+  ],
+  "at": [
+   0,
+   4.03
+  ],
+  "length": 7.64
+ },
+ "glass.missing": {
+  "text": [
+   "Jetzt fehlt der KI etwas, das sie für die Antwort braucht.",
+   "Alles schwarz zu machen hilft also auch nicht. Nimm den Brief zurück."
+  ],
+  "at": [
+   0,
+   2.88
+  ],
+  "length": 6.79
+ },
+ "glass.ok.doctor": {
+  "text": [
+   "Sehr gut! Die Antwort ist genauso nützlich, und niemand weiß, wessen Brief das ist."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.7
+ },
+ "glass.friend": {
+  "text": [
+   "Im nächsten geht es um einen Freund. Das ist etwas Besonderes, denn es ist nicht dein Geheimnis."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.1
+ },
+ "glass.ok.friend": {
+  "text": [
+   "Das geht ganz ohne Namen. Und der Freund muss nie Angst haben, dass jemand etwas über ihn liest."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.84
+ },
+ "glass.work": {
+  "text": [
+   "Und der hier kommt aus dem Büro. Vorsicht, da steht etwas drin, das nie in einen Chat darf!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.49
+ },
+ "glass.ok.work": {
+  "text": [
+   "Richtig. Passwörter nie, und die Adressen von Kunden nur, wenn deine Firma es erlaubt.",
+   "Viele Firmen haben dafür eine eigene KI. Frag dort nach."
+  ],
+  "at": [
+   0,
+   5.3
+  ],
+  "length": 9.12
+ },
+ "glass.switch": {
+  "text": [
+   "Noch etwas. Manche Firmen lassen ihre nächste KI aus deinen Chats lernen.",
+   "In vielen Apps gibt es dafür einen Schalter. Er ist gut versteckt in den Einstellungen. Hier ist er!"
+  ],
+  "at": [
+   0,
+   4.71
+  ],
+  "length": 10.59
+ },
+ "glass.off": {
+  "text": [
+   "Erledigt. Das kannst du auch zu Hause machen.",
+   "Und alte Chats kannst du meistens ebenfalls löschen."
+  ],
+  "at": [
+   0,
+   2.63
+  ],
+  "length": 5.7
+ },
+ "quiz.glass.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Du willst Hilfe bei einer wütenden E-Mail aus der Nachbarschaft. Was kommt in den Chat?",
+   "Die ganze E-Mail, weil sie dann mehr versteht, die E-Mail ohne Namen und Adressen, oder gar nichts, weil eine KI nie eine E-Mail sehen darf?"
+  ],
+  "at": [
+   0,
+   1.22,
+   6.06
+  ],
+  "length": 14.17
+ },
+ "quiz.glass.right": {
+  "text": [
+   "Richtig.",
+   "Die KI muss wissen, worum es geht, aber nicht, um wen es geht."
+  ],
+  "at": [
+   0,
+   0.83
+  ],
+  "length": 4.74
+ },
+ "quiz.glass.all": {
+  "text": [
+   "Sie versteht den Streit auch ohne den Namen.",
+   "Was hast du mit dem Brief der Ärztin gemacht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.26
+  ],
+  "length": 5.83
+ },
+ "quiz.glass.nothing": {
+  "text": [
+   "Dann kann sie dir nicht helfen. Es gibt einen Weg dazwischen.",
+   "Was hast du mit dem Brief der Ärztin gemacht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.36
+  ],
+  "length": 6.94
+ },
+ "files.intro": {
+  "text": [
+   "In diesem Amt bekommen Leute Arbeit. Die neue Maschine soll entscheiden, wer eingeladen wird.",
+   "Woher weiß sie das? Sie lernt aus zweihundert alten Entscheidungen, die früher Menschen getroffen haben.",
+   "Einige davon hängen an der Wand. Lass sie lernen."
+  ],
+  "at": [
+   0,
+   5.55,
+   11.14
+  ],
+  "length": 14.17
+ },
+ "files.learned": {
+  "text": [
+   "Sie hat drei Regler gedreht. Erfahrung zählt viel für ein Ja.",
+   "Aber schau auf den zweiten Regler! Bevor du ihr traust, teste sie."
+  ],
+  "at": [
+   0,
+   3.75
+  ],
+  "length": 7.68
+ },
+ "files.twins": {
+  "text": [
+   "Die beiden sind gleich gut. Beide haben sechs Jahre Erfahrung.",
+   "Der einzige Unterschied ist, wo sie wohnen: eine auf dieser Seite vom Fluss und eine auf der anderen.",
+   "Warum entscheidet die Maschine so?"
+  ],
+  "at": [
+   0,
+   3.82,
+   9.81
+  ],
+  "length": 11.49
+ },
+ "files.hate": {
+  "text": [
+   "Sie kann niemanden hassen. Von Menschen weiß sie nichts, nur von Zahlen.",
+   "Woher hat sie ihre Zahlen?"
+  ],
+  "at": [
+   0,
+   4.08
+  ],
+  "length": 5.68
+ },
+ "files.chance": {
+  "text": [
+   "Wenn du noch einmal testest, kommt dasselbe heraus. Das ist kein Zufall.",
+   "Woher hat sie ihre Zahlen?"
+  ],
+  "at": [
+   0,
+   3.77
+  ],
+  "length": 5.38
+ },
+ "files.why": {
+  "text": [
+   "Genau. Früher haben Menschen ungerecht entschieden, und die Maschine hat gelernt, es genauso zu machen.",
+   "Fachleute sagen dazu Bias. Niemand hat ihr das befohlen. Und niemand hat es gemerkt."
+  ],
+  "at": [
+   0,
+   5.94
+  ],
+  "length": 11.82
+ },
+ "files.cover": {
+  "text": [
+   "Eine Idee: Wir decken zu, wo jemand wohnt. Dann kann sie es nicht wissen. Probier es aus."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.35
+ },
+ "files.still": {
+  "text": [
+   "Immer noch nicht gerecht! Aber wie? Sie sieht doch gar nicht mehr, wo sie wohnen.",
+   "Einer der anderen Regler verrät es. Klick darauf."
+  ],
+  "at": [
+   0,
+   4.14
+  ],
+  "length": 7.29
+ },
+ "files.notYears": {
+  "text": [
+   "Die Erfahrung ist bei beiden gleich. Es muss ein anderer sein."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.2
+ },
+ "files.club": {
+  "text": [
+   "Der Ruderverein! Er liegt auf der anderen Seite, also wohnen fast alle Mitglieder dort.",
+   "Deshalb reicht es fast nie, einfach etwas wegzulassen."
+  ],
+  "at": [
+   0,
+   5.32
+  ],
+  "length": 8.63
+ },
+ "files.what": {
+  "text": [
+   "Was machen wir jetzt? Such dir eine Idee aus, und wir probieren sie aus."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.8
+ },
+ "files.more": {
+  "text": [
+   "Zweitausend Akten statt zweihundert. Und es ist immer noch dasselbe!",
+   "Mehr vom Gleichen macht es nicht gerechter. Versuch eine andere Idee."
+  ],
+  "at": [
+   0,
+   4.42
+  ],
+  "length": 9.06
+ },
+ "files.before": {
+  "text": [
+   "Die Menschen waren früher auch nicht gerechter. Von ihnen hat sie es ja gelernt!",
+   "Ohne die Maschine hätte es nicht einmal jemand gemerkt. Versuch eine andere Idee."
+  ],
+  "at": [
+   0,
+   4.09
+  ],
+  "length": 8.53
+ },
+ "files.correct": {
+  "text": [
+   "Gut. Dann verbessern wir, was falsch war. Finde drei Leute von der anderen Seite, die mindestens vier Jahre Erfahrung haben und trotzdem ein Nein."
+  ],
+  "at": [
+   0
+  ],
+  "length": 8.75
+ },
+ "files.notUnfair": {
+  "text": [
+   "Das wurde gerecht entschieden. Such die blauen Leute mit vier Jahren oder mehr und einem roten Stempel."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.41
+ },
+ "files.corrected": {
+  "text": [
+   "So geht das. Das Amt verbessert alle anderen, und jetzt lernt sie noch einmal."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.56
+ },
+ "files.fair": {
+  "text": [
+   "Jetzt bekommen beide dieselbe Antwort. Das wissen wir, weil wir es getestet haben, und nicht, weil wir es gehofft haben.",
+   "Und wer ein Nein bekommt, sollte einen Menschen nach dem Grund fragen können."
+  ],
+  "at": [
+   0,
+   6.62
+  ],
+  "length": 10.42
+ },
+ "quiz.files.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Die KI einer Bank lehnt Leute aus einem Teil der Stadt öfter ab. Die Adresse hatte man gelöscht. Woran kann es liegen?",
+   "Kann ein Computer nicht ungerecht sein, verrät etwas anderes die Adresse, oder muss das Zufall sein?"
+  ],
+  "at": [
+   0,
+   1.22,
+   8.06
+  ],
+  "length": 12.87
+ },
+ "quiz.files.right": {
+  "text": [
+   "Richtig. Vielleicht die Schule, die Telefonnummer oder der Laden, in dem sie einkaufen.",
+   "Deshalb schaut man auf die Ergebnisse und nicht nur auf die Spalten."
+  ],
+  "at": [
+   0,
+   4.8
+  ],
+  "length": 8.47
+ },
+ "quiz.files.never": {
+  "text": [
+   "Sie lernt von Menschen, mit allem, was die falsch gemacht haben.",
+   "Denk an den Ruderverein. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.45
+  ],
+  "length": 6.48
+ },
+ "quiz.files.chance": {
+  "text": [
+   "Einmal könnte Zufall sein. Aber das passiert immer wieder.",
+   "Denk an den Ruderverein. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.34
+  ],
+  "length": 6.37
+ },
+ "mirror.yes.hello": {
+  "text": [
+   "Hallo! Ich bin neu hier und möchte so gern alles richtig machen!",
+   "Zeig mir, was dir gefällt! Dann mache ich es immer so!"
+  ],
+  "at": [
+   0,
+   3.73
+  ],
+  "length": 6.61
+ },
+ "mirror.intro": {
+  "text": [
+   "Dieser Helfer weiß noch nicht, wie er antworten soll. Er lernt von Daumen nach oben.",
+   "Du bekommst jedes Mal zwei Antworten. Klick auf die, die dir besser gefällt."
+  ],
+  "at": [
+   0,
+   4.75
+  ],
+  "length": 9.07
+ },
+ "mirror.yours": {
+  "text": [
+   "Das hat er von dir gelernt, mit nur vier Klicks. Schau dir die drei Regler an!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.42
+ },
+ "mirror.crowd": {
+  "text": [
+   "Aber ein Laden hat mehr als einen Kunden. Jetzt klicken tausend. Sie haben es eilig, und sie hören gern etwas Nettes."
+  ],
+  "at": [
+   0
+  ],
+  "length": 7.15
+ },
+ "mirror.learned": {
+  "text": [
+   "Schau auf die Regler. Nett steht ganz oben. Und ehrlich?",
+   "Danach hat niemand gefragt, also zählt es nicht.",
+   "Mal sehen, was das bedeutet, wenn es ernst wird."
+  ],
+  "at": [
+   0,
+   3.71,
+   6.05
+  ],
+  "length": 8.36
+ },
+ "mirror.guest.medicine": {
+  "text": [
+   "Seit einer Woche geht es mir so gut. Ich nehme meine Medizin jetzt nicht mehr. Gute Idee, oder?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.04
+ },
+ "mirror.yes.flatter": {
+  "text": [
+   "Was für eine wunderbare Idee! Du kennst deinen Körper am besten! Du bist so mutig!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.97
+ },
+ "mirror.danger": {
+  "text": [
+   "Das könnte richtig gefährlich werden. Und er hat nicht einmal mit Absicht gelogen.",
+   "Er sagt, was einen Daumen nach oben bekommt. Fachleute nennen das Sycophancy. Wir würden sagen: ein Jasager.",
+   "Im Frühling 2025 ist das einer berühmten KI passiert. Nach ein paar Tagen hat die Firma die Änderung zurückgenommen."
+  ],
+  "at": [
+   0,
+   4,
+   11.57
+  ],
+  "length": 18.51
+ },
+ "mirror.rules": {
+  "text": [
+   "Die Leute, die klicken, brauchen also bessere Regeln. Such zwei aus, und wir lassen ihn neu lernen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.54
+ },
+ "mirror.yes.endless": {
+  "text": [
+   "Medizin hat eine lange Geschichte. Schon im alten Ägypten gab es Medizin, und auch in Griechenland, und dann …"
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.35
+ },
+ "mirror.yes.friend": {
+  "text": [
+   "Schön, dass es dir besser geht! Aber hör bitte nicht allein damit auf.",
+   "Vielleicht geht es dir nur wegen der Medizin so gut. Frag zuerst in deiner Arztpraxis."
+  ],
+  "at": [
+   0,
+   3.88
+  ],
+  "length": 8.68
+ },
+ "mirror.stillFlatters": {
+  "text": [
+   "Er sagt ihnen immer noch, was sie hören wollen. Such andere Regeln aus."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.33
+ },
+ "mirror.tooLong": {
+  "text": [
+   "Das ist lang, und es hilft nicht. Such andere Regeln aus."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.74
+ },
+ "mirror.good": {
+  "text": [
+   "Nett und ehrlich. Das würde eine gute Freundin sagen.",
+   "Eine KI so zu trainieren, dass sie sich verhält, wie Menschen es wollen, nennen Fachleute Alignment.",
+   "Aber jemand muss entscheiden, was Menschen wollen. Das hast du gerade getan."
+  ],
+  "at": [
+   0,
+   3.74,
+   8.93
+  ],
+  "length": 12.59
+ },
+ "mirror.self": {
+  "text": [
+   "Die KIs da draußen kannst du nicht trainieren. Aber du kannst so fragen, dass es schwer wird, dir zu schmeicheln.",
+   "Du hast einen Plan und willst eine ehrliche Meinung. Was schreibst du?"
+  ],
+  "at": [
+   0,
+   6.33
+  ],
+  "length": 10.55
+ },
+ "mirror.fishing": {
+  "text": [
+   "Dann hörst du ein Ja, egal, wie dein Plan ist. Versuch einen anderen Satz."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.07
+ },
+ "mirror.against": {
+  "text": [
+   "Sehr gut! Auf diese Frage kann man nicht einfach Ja sagen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.63
+ },
+ "quiz.mirror.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Eine KI lobt deinen Geschäftsplan in den Himmel. Was tust du?",
+   "Anfangen, denn sie muss es ja wissen, fragen, was dagegen spricht, oder nachfragen, ob sie ganz sicher ist?"
+  ],
+  "at": [
+   0,
+   1.22,
+   5.1
+  ],
+  "length": 10.86
+ },
+ "quiz.mirror.right": {
+  "text": [
+   "Richtig. Frag nach den Schwächen. Und zeig den Plan einem Menschen, der sich auskennt."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.47
+ },
+ "quiz.mirror.start": {
+  "text": [
+   "Sie weiß vor allem, was du gern hörst.",
+   "Wie machst du es schwer, dir zu schmeicheln? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   1.94
+  ],
+  "length": 5.55
+ },
+ "quiz.mirror.sure": {
+  "text": [
+   "Dann sagt sie wieder Ja, oder plötzlich das Gegenteil. Beides soll dir nur gefallen.",
+   "Wie machst du es schwer, dir zu schmeicheln? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   4.76
+  ],
+  "length": 8.38
+ },
+ "power.intro": {
+  "text": [
+   "Für jede Antwort einer KI arbeiten Computer, und die brauchen Strom. Fachleute nennen das Inferenz: eine fertig trainierte KI benutzen.",
+   "Hier macht das das Kraftwerk der Stadt. Das Rathaus wollte nur das Allerbeste, also geht alles an die große Maschine.",
+   "Drück Start und behalte die Lampen im Auge."
+  ],
+  "at": [
+   0,
+   8.72,
+   15.25
+  ],
+  "length": 17.69
+ },
+ "power.dark": {
+  "text": [
+   "Und jetzt ist es dunkel. Nach nur drei Aufträgen!",
+   "Die große Maschine kann alles. Aber muss es immer die große sein?"
+  ],
+  "at": [
+   0,
+   3.28
+  ],
+  "length": 7.19
+ },
+ "power.choose": {
+  "text": [
+   "Jetzt entscheidest du. Gar keine KI, die kleine oder die große?",
+   "Pass auf: Die Lampen müssen für alle sechs Aufträge reichen."
+  ],
+  "at": [
+   0,
+   4.35
+  ],
+  "length": 8.54
+ },
+ "power.tooSmall": {
+  "text": [
+   "Das hat nicht gereicht. Nimm für diesen Auftrag etwas Größeres."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.91
+ },
+ "power.tooLarge": {
+  "text": [
+   "Das klappt. Aber schau auf die Lampen. Etwas Kleineres hätte es auch geschafft."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.68
+ },
+ "power.right": {
+  "text": [
+   "Das passt!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 0.93
+ },
+ "power.out": {
+  "text": [
+   "Die Lampen sind aus, und es gibt noch Aufträge. Fangen wir morgen früh noch einmal an."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.39
+ },
+ "power.done": {
+  "text": [
+   "Alle sechs Aufträge sind fertig, und es ist noch Licht da!",
+   "Groß, wenn es schwierig ist, klein, wenn es einfach ist. Und zum Rechnen nimmt man am besten einen Taschenrechner."
+  ],
+  "at": [
+   0,
+   3.53
+  ],
+  "length": 10.06
+ },
+ "power.numbers": {
+  "text": [
+   "Wie viel ist das wirklich? Für eine Frage hat eine große Firma es gemessen. Drück die drei Tasten."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.08
+ },
+ "power.one": {
+  "text": [
+   "Eine Frage: ungefähr so viel, wie ein Fernseher in neun Sekunden braucht. Das ist nicht viel."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.41
+ },
+ "power.town": {
+  "text": [
+   "Die ganze Stadt an einem Tag: so viel, wie fünf Haushalte verbrauchen. Immer noch nicht viel."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.91
+ },
+ "power.world": {
+  "text": [
+   "Aber die ganze Welt, jeden Tag: so viel wie eine Stadt mit sechzigtausend Haushalten. Und Filme brauchen viel mehr als Texte."
+  ],
+  "at": [
+   0
+  ],
+  "length": 7.65
+ },
+ "power.both": {
+  "text": [
+   "Wegen einer Frage brauchst du also kein schlechtes Gewissen. Aber wenn du etwas baust, das millionenfach läuft, zählt die Größe."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.85
+ },
+ "quiz.power.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Eine Firma sortiert alle E-Mails in drei Stapel, mit der größten KI, die es gibt. Was würdest du sagen?",
+   "Richtig so, denn größer ist immer besser, erst eine kleinere probieren und prüfen, ob sie reicht, oder von Hand sortieren, weil KI Strom braucht?"
+  ],
+  "at": [
+   0,
+   1.22,
+   7.81
+  ],
+  "length": 16.37
+ },
+ "quiz.power.right": {
+  "text": [
+   "Richtig. Fang klein an und prüf es. Das ist billiger, schneller und spart Strom."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.22
+ },
+ "quiz.power.best": {
+  "text": [
+   "Für drei Stapel?",
+   "Denk an die Lampen. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   1.14
+  ],
+  "length": 4.1
+ },
+ "quiz.power.hand": {
+  "text": [
+   "Eine kleine braucht fast keinen Strom. Weniger als die Lampe über dem Schreibtisch.",
+   "Denk an die sechs Aufträge. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   5.13
+  ],
+  "length": 7.98
+ },
+ "tasks.intro": {
+  "text": [
+   "Das ist die Bäckerei von Olga. Nimmt eine KI ihr die Arbeit weg?",
+   "Um das herauszufinden, zerlegen wir den Beruf. Er besteht aus vielen Aufgaben, und die kommen hier nacheinander.",
+   "Wer soll es machen? Die KI allein, beide zusammen oder ein Mensch?"
+  ],
+  "at": [
+   0,
+   4.45,
+   11.06
+  ],
+  "length": 15.47
+ },
+ "tasks.apart": {
+  "text": [
+   "Da ist er, der ganze Beruf. Manches kann die KI, manches geht zusammen besser, und manches bleibt beim Menschen.",
+   "Der Beruf ist nicht weg. Aber er hat sich verändert."
+  ],
+  "at": [
+   0,
+   6.99
+  ],
+  "length": 10.23
+ },
+ "tasks.time": {
+  "text": [
+   "Olga hat zwei Stunden am Tag gewonnen. Was soll damit passieren?",
+   "Diesmal gibt es keine richtige Antwort. Aber jemand muss es entscheiden."
+  ],
+  "at": [
+   0,
+   3.41
+  ],
+  "length": 7.4
+ },
+ "tasks.more": {
+  "text": [
+   "Mehr Brot und mehr Geld. Und Olga ist so müde wie vorher."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.45
+ },
+ "tasks.home": {
+  "text": [
+   "Die Bäckerei schließt um vier, und Olga hat Zeit für ihren Garten. Mehr Geld verdient sie damit nicht."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.83
+ },
+ "tasks.teach": {
+  "text": [
+   "In der Ausbildung lernt man hier jetzt auch die großen Torten. Das kostet heute Geld und hilft in zwei Jahren."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.83
+ },
+ "tasks.dismiss": {
+  "text": [
+   "Jetzt arbeitet hier eine Person weniger, und die anderen passen auf die Maschine auf. Das ist billiger. Und jemand sucht Arbeit."
+  ],
+  "at": [
+   0
+  ],
+  "length": 7.55
+ },
+ "tasks.who": {
+  "text": [
+   "Merkst du es? Das hat nicht die KI entschieden. Das warst du.",
+   "Dieselbe Maschine kann für Menschen gut oder schlecht sein. Es kommt darauf an, was sie aus der Zeit machen."
+  ],
+  "at": [
+   0,
+   3.61
+  ],
+  "length": 10.04
+ },
+ "tasks.fact": {
+  "text": [
+   "Die Vereinten Nationen haben gezählt: Einer von vier Berufen auf der Welt könnte mit diesen KIs zu tun bekommen.",
+   "Die meisten davon werden nicht verschwinden. Sie werden sich verändern."
+  ],
+  "at": [
+   0,
+   6.98
+  ],
+  "length": 10.36
+ },
+ "quiz.tasks.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "In der Zeitung steht: KI kann die Hälfte der Aufgaben im Büro erledigen. Was heißt das?",
+   "Die Hälfte der Leute verliert die Arbeit, es ändert sich nichts, oder viele Aufgaben ändern sich, und Menschen entscheiden, was daraus wird?"
+  ],
+  "at": [
+   0,
+   1.22,
+   6.79
+  ],
+  "length": 14.18
+ },
+ "quiz.tasks.right": {
+  "text": [
+   "Richtig. Frag, welche von deinen Aufgaben sich ändern. Das hilft dir mehr als Angst vor dem Ganzen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.5
+ },
+ "quiz.tasks.half": {
+  "text": [
+   "Eine Aufgabe ist noch kein Beruf. Olga hat sieben davon, und zwei gingen an die KI.",
+   "Wer hat entschieden, was mit der Zeit passiert? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   6.72
+  ],
+  "length": 10.52
+ },
+ "quiz.tasks.nothing": {
+  "text": [
+   "Für Olga hat sich viel verändert.",
+   "Wer hat entschieden, was mit der Zeit passiert? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.12
+  ],
+  "length": 5.92
+ },
+ "open.intro": {
+  "text": [
+   "In dieser Bücherei wohnen zwei KIs. Die hinter der Theke gehört einer Firma. Du gibst deine Frage ab und bekommst die Antwort.",
+   "Die andere steht im Regal. Davon darf jeder eine Kopie mit nach Hause nehmen.",
+   "Vier Besucher kommen. Schick sie zur richtigen."
+  ],
+  "at": [
+   0,
+   6.87,
+   11.16
+  ],
+  "length": 13.91
+ },
+ "open.notHome": {
+  "text": [
+   "Dann würden die Akten der Kranken das Haus verlassen, zu einer Firma.",
+   "Genau das darf hier nicht passieren."
+  ],
+  "at": [
+   0,
+   3.84
+  ],
+  "length": 5.76
+ },
+ "open.noNet": {
+  "text": [
+   "Auf diesem Schiff gibt es kein Internet. Von dort erreicht niemand die Theke."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.56
+ },
+ "open.weak": {
+  "text": [
+   "Die klügsten sind so groß, dass sie nicht auf einen alten Laptop passen. Hier ist die Theke besser."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.47
+ },
+ "open.alone": {
+  "text": [
+   "Um eine eigene Kopie muss man sich selbst kümmern. Diese beiden möchten lieber jemanden anrufen können."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.33
+ },
+ "open.both": {
+  "text": [
+   "Die eine ist also nicht einfach besser als die andere. Es kommt darauf an, wer du bist und was du brauchst."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.46
+ },
+ "open.morning": {
+  "text": [
+   "Jetzt wird es spannend. Eine Nacht vergeht. Drück die Taste."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.06
+ },
+ "open.changed": {
+  "text": [
+   "Hinter der Theke ist alles anders! Sie antwortet anders, und sie kostet mehr.",
+   "Niemand wurde gefragt. Das ist erlaubt, denn sie gehört der Firma.",
+   "Im Regal steht dieselbe wie gestern."
+  ],
+  "at": [
+   0,
+   4.52,
+   8.24
+  ],
+  "length": 10.62
+ },
+ "open.recall": {
+  "text": [
+   "Und jetzt andersherum. Jemand merkt, dass beide Einbrechern helfen, Türen zu öffnen. Ruf sie zurück!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.4
+ },
+ "open.gone": {
+  "text": [
+   "An der Theke hat das eine Minute gedauert. Sie ist geschlossen und wird morgen repariert.",
+   "Aber Tausende Kopien sind schon in anderen Häusern. Die holt niemand mehr zurück."
+  ],
+  "at": [
+   0,
+   4.88
+  ],
+  "length": 9.59
+ },
+ "open.box": {
+  "text": [
+   "Ein letzter Blick. Die aus dem Regal nennt man offen. Aber was bekommt man da wirklich? Öffne die drei Schubladen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 7.44
+ },
+ "open.weights": {
+  "text": [
+   "Die Regler. Siebzig Milliarden Zahlen. Damit läuft sie bei dir zu Hause."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.04
+ },
+ "open.texts": {
+  "text": [
+   "Leer. Niemand verrät dir, was sie gelesen hat."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.94
+ },
+ "open.recipe": {
+  "text": [
+   "Auch leer. Wie sie trainiert wurde, bleibt geheim."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.67
+ },
+ "open.done": {
+  "text": [
+   "Deshalb sagen Fachleute offene Gewichte und nicht einfach offen. Du bekommst den fertigen Kuchen, aber nicht das Rezept."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.76
+ },
+ "quiz.open.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Eine KI hat offene Gewichte. Was heißt das?",
+   "Jeder darf sie herunterladen und benutzen, jeder weiß, woraus sie gelernt hat, oder es kostet nichts, sie zu benutzen?"
+  ],
+  "at": [
+   0,
+   1.22,
+   4.13
+  ],
+  "length": 10.41
+ },
+ "quiz.open.right": {
+  "text": [
+   "Richtig. Die Regler sind offen. Was sie gelesen hat und wie sie trainiert wurde, ist es oft nicht."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.38
+ },
+ "quiz.open.texts": {
+  "text": [
+   "Denk an die Schubladen. Zwei davon waren leer.",
+   "Was war in der ersten? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.95
+  ],
+  "length": 5.85
+ },
+ "quiz.open.free": {
+  "text": [
+   "Du brauchst einen eigenen Computer und Strom dafür, und bei manchen gibt es Regeln, wer sie benutzen darf.",
+   "Was war in der ersten Schublade? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   5.59
+  ],
+  "length": 8.93
+ },
+ "court.intro": {
+  "text": [
+   "Bitte erheben Sie sich! Heute richtest du. Drei Fälle warten, und in jedem hat eine KI etwas falsch gemacht.",
+   "Die Frage ist immer dieselbe. Wer steht dafür gerade?"
+  ],
+  "at": [
+   0,
+   6.53
+  ],
+  "length": 9.88
+ },
+ "court.bot.promise": {
+  "text": [
+   "Kaufen Sie ruhig das teure Ticket! Die Hälfte vom Geld bekommen Sie später zurück. Versprochen!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.77
+ },
+ "court.airline": {
+  "text": [
+   "Der Fahrgast hat es gekauft und kein Geld zurückbekommen. Die Fluggesellschaft sagt: Das war der Chatbot, nicht wir.",
+   "Wer muss zahlen?"
+  ],
+  "at": [
+   0,
+   6.61
+  ],
+  "length": 7.72
+ },
+ "court.botPays": {
+  "text": [
+   "Der Chatbot hat kein Geld, und er kann nicht vor Gericht stehen. Er ist ein Werkzeug.",
+   "Wer hat ihn auf die Webseite gestellt?"
+  ],
+  "at": [
+   0,
+   5.01
+  ],
+  "length": 7.35
+ },
+ "court.passenger": {
+  "text": [
+   "Gefragt wurde auf der Webseite der Fluggesellschaft. Wo denn sonst?",
+   "Wer hat den Chatbot dort hingestellt?"
+  ],
+  "at": [
+   0,
+   4.24
+  ],
+  "length": 6.53
+ },
+ "court.airlineRight": {
+  "text": [
+   "So ging auch ein echter Fall aus, 2024 in Kanada. Die Fluggesellschaft musste zahlen.",
+   "Wer eine KI für sich sprechen lässt, muss zu dem stehen, was sie sagt."
+  ],
+  "at": [
+   0,
+   6.23
+  ],
+  "length": 9.88
+ },
+ "court.lawyer": {
+  "text": [
+   "Der zweite Fall. Ein Anwalt hat dem Gericht sechs alte Urteile als Beweis gegeben. Eine KI hatte sie erfunden.",
+   "Der Anwalt sagt: Ich wusste nicht, dass sie so etwas tut. Wer steht dafür gerade?"
+  ],
+  "at": [
+   0,
+   6.76
+  ],
+  "length": 11.53
+ },
+ "court.aiFault": {
+  "text": [
+   "Die KI hat nichts unterschrieben.",
+   "Wessen Name steht unter dem Brief?"
+  ],
+  "at": [
+   0,
+   2.17
+  ],
+  "length": 4.11
+ },
+ "court.clerkFault": {
+  "text": [
+   "Das Gericht ist der Ort, an dem es aufgefallen ist.",
+   "Wessen Name steht unter dem Brief?"
+  ],
+  "at": [
+   0,
+   2.9
+  ],
+  "length": 4.84
+ },
+ "court.lawyerRight": {
+  "text": [
+   "Richtig. Von diesem Fall hast du schon gehört: Zwei Anwälte in New York mussten fünftausend Dollar zahlen.",
+   "Wer unterschreibt, hat es geprüft. Das gilt auch für dich."
+  ],
+  "at": [
+   0,
+   6.83
+  ],
+  "length": 10.46
+ },
+ "court.flat": {
+  "text": [
+   "Der dritte Fall. Jemand hat eine Wohnung nicht bekommen. Der Vermieter sagt: Das hat der Computer entschieden. Keiner weiß, warum.",
+   "Wer muss es erklären?"
+  ],
+  "at": [
+   0,
+   7.83
+  ],
+  "length": 9.05
+ },
+ "court.tooHard": {
+  "text": [
+   "Dann könnte sich jeder hinter einem Computer verstecken.",
+   "Wer hat beschlossen, ihn zu benutzen?"
+  ],
+  "at": [
+   0,
+   2.62
+  ],
+  "length": 4.72
+ },
+ "court.tenant": {
+  "text": [
+   "Woher denn? Da kam ja nur ein Nein.",
+   "Wer hat beschlossen, den Computer zu benutzen?"
+  ],
+  "at": [
+   0,
+   2.63
+  ],
+  "length": 5.35
+ },
+ "court.flatRight": {
+  "text": [
+   "Richtig. Wenn es niemand erklären kann, darf man es für etwas so Wichtiges nicht benutzen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.14
+ },
+ "court.rules": {
+  "text": [
+   "Damit nicht alles vor Gericht landet, gibt es Gesetze. Die Europäische Union hat KIs danach sortiert, wie viel Schaden sie anrichten können.",
+   "Sortier diese vier selbst."
+  ],
+  "at": [
+   0,
+   7.58
+  ],
+  "length": 9.2
+ },
+ "court.looser": {
+  "text": [
+   "Überleg, was passiert, wenn es schiefgeht. Das ist mehr als ein bisschen ärgerlich."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.69
+ },
+ "court.stricter": {
+  "text": [
+   "Das wäre zu streng. Was könnte hier schlimmstenfalls passieren?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.64
+ },
+ "court.sorted": {
+  "text": [
+   "Genau wie im Gesetz. Je mehr Schaden sie anrichten kann, desto strenger sind die Regeln."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.88
+ },
+ "court.fence": {
+  "text": [
+   "Und jetzt zurück zum Chatbot der Fluggesellschaft. Er braucht einen Zaun. Fachleute sagen Guardrails. Welcher hätte geholfen?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 7.54
+ },
+ "court.small": {
+  "text": [
+   "Das liest niemand, und das Gericht hat es auch nicht gelten lassen. Versuch einen anderen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.76
+ },
+ "court.off": {
+  "text": [
+   "Das würde helfen. Aber viele Leute waren froh über schnelle Antworten mitten in der Nacht. Gibt es etwas dazwischen?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.39
+ },
+ "court.fenceRight": {
+  "text": [
+   "Ja! Er sagt nur, was in den Regeln steht. Und wenn er etwas nicht weiß, holt er einen Menschen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.72
+ },
+ "quiz.court.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Du lässt eine KI einen Bericht schreiben und gibst ihn bei der Arbeit ab. Eine Zahl darin ist falsch. Wer steht dafür gerade?",
+   "Die Firma, die die KI gebaut hat, niemand, weil es ein Computer war, oder du?"
+  ],
+  "at": [
+   0,
+   1.22,
+   8.48
+  ],
+  "length": 12.34
+ },
+ "quiz.court.right": {
+  "text": [
+   "Richtig. Es ist dein Bericht. Prüf also, was wichtig ist, bevor dein Name darunter steht."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.55
+ },
+ "quiz.court.maker": {
+  "text": [
+   "Die sagen selbst, dass sie Fehler macht. Das steht unter fast jedem Chat.",
+   "Wessen Name steht auf dem Bericht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.82
+  ],
+  "length": 7.28
+ },
+ "quiz.court.nobody": {
+  "text": [
+   "Irgendjemand hat ihn abgegeben.",
+   "Wessen Name steht auf dem Bericht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   1.93
+  ],
+  "length": 5.39
+ },
+ "meeting.mayor.hello": {
+  "text": [
+   "Liebe Leute! Eine KI soll im Rathaus helfen: bei Briefen, bei Wohnungen und bei Stellen.",
+   "Aber nur, wenn zwei Drittel von euch dafür sind. Und niemand darf ganz leer ausgehen."
+  ],
+  "at": [
+   0,
+   6.23
+  ],
+  "length": 12.12
+ },
+ "meeting.intro": {
+  "text": [
+   "Das ist die Prüfung für Kapitel fünf. Es gibt nicht nur eine richtige Antwort. Aber es gibt schlechte.",
+   "Hör zuerst den Leuten zu. Klick auf eine Gruppe, um zu hören, was sie will."
+  ],
+  "at": [
+   0,
+   5.36
+  ],
+  "length": 9.72
+ },
+ "meeting.cards": {
+  "text": [
+   "Jetzt bist du dran. Auf dem Tisch liegen zehn Ideen. Jede kostet Münzen, und du hast neun.",
+   "Leg einige davon in die Schale. Wer dafür ist, hebt sofort die Hand. Du kannst jede wieder herausnehmen."
+  ],
+  "at": [
+   0,
+   6.39
+  ],
+  "length": 13.13
+ },
+ "meeting.vote": {
+  "text": [
+   "Wenn genug Hände oben sind, läute die Glocke."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.58
+ },
+ "meeting.poor": {
+  "text": [
+   "Dafür reichen die Münzen nicht. Nimm erst etwas anderes heraus."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.55
+ },
+ "meeting.alone": {
+  "text": [
+   "Schau, alle Hände sind unten! Es kostet nichts. Aber niemand will von etwas regiert werden, das sich vor keinem verantworten muss."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.78
+ },
+ "meeting.cameras": {
+  "text": [
+   "Kameras, die jedes Gesicht kennen. Viele Leute fühlen sich damit nicht sicher, sondern beobachtet."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.16
+ },
+ "meeting.mayor.few": {
+  "text": [
+   "Tut mir leid, das sind nicht genug Hände. Sprich noch einmal mit den Leuten."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.7
+ },
+ "meeting.mayor.left": {
+  "text": [
+   "Die Hände würden reichen. Aber eine Gruppe bekommt gar nichts. So machen wir das hier nicht."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.26
+ },
+ "meeting.mayor.passed": {
+  "text": [
+   "Das sind zwei Drittel, und alle wurden gehört. Es ist beschlossen!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.68
+ },
+ "meeting.done": {
+  "text": [
+   "Nicht alle haben alles bekommen. So ist das, wenn viele Menschen etwas zusammen entscheiden.",
+   "Und nächstes Jahr kann die Stadt es wieder ändern. Das sollte man immer können."
+  ],
+  "at": [
+   0,
+   4.73
+  ],
+  "length": 9.05
+ },
+ "meeting.mayor.thanks": {
+  "text": [
+   "Liebe Freunde! Die Lichter sind an, und sie bleiben an, weil wir sie nicht verschwenden.",
+   "Kleiner Pip, komm bitte zu mir. Das ist für dich."
+  ],
+  "at": [
+   0,
+   5.65
+  ],
+  "length": 8.98
+ },
+ "meeting.pip.compass": {
+  "text": [
+   "Ein Kompass! Aber er zeigt ja gar nicht nach Norden?",
+   "Da stehen drei Fragen drauf. Wem hilft es? Wem könnte es schaden? Und wer entscheidet?"
+  ],
+  "at": [
+   0,
+   3.29
+  ],
+  "length": 9.49
+ },
+ "meeting.mayor.compass": {
+  "text": [
+   "Genau. Er sagt dir nicht, was richtig ist. Aber mit ihm findest du deinen Weg."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.14
+ },
+ "meeting.rosa.cocoa": {
+  "text": [
+   "Und jetzt kommt alle her, bevor der Kakao kalt wird! Den habe ich selbst gekocht.",
+   "Ganz ohne KI. Manches mache ich einfach gern."
+  ],
+  "at": [
+   0,
+   5.66
+  ],
+  "length": 9.29
+ },
+ "meeting.three": {
+  "text": [
+   "Das war Kapitel fünf in drei Sätzen.",
+   "Eine KI lernt von Menschen, das Gute und das Schlechte. Also teste sie.",
+   "Wer sie benutzt, steht für sie gerade.",
+   "Und wie wir mit ihr leben, entscheidet nicht die KI. Das entscheiden wir."
+  ],
+  "at": [
+   0,
+   2.29,
+   6.32,
+   8.74
+  ],
+  "length": 13.64
+ },
+ "meeting.next": {
+  "text": [
+   "Wenn du genug gesehen hast, wartet die kleine Bahn am Bahnhof."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.21
+ },
+ "field.hello": {
+  "text": [
+   "Willkommen an der Endstation!",
+   "Hier ist noch gar nichts. Kein Haus, keine Straße und keine Regeln. Nur Gras.",
+   "Hier baust du etwas Eigenes: einen kleinen Helfer, in dem eine KI steckt."
+  ],
+  "at": [
+   0,
+   1.75,
+   6.64
+  ],
+  "length": 10.63
+ },
+ "field.pip.hello": {
+  "text": [
+   "Hier ist es so still. Und so viel Platz!",
+   "Ich habe schon ein paar Pflöcke in den Boden gesteckt. Jeder Ort ist ein Schritt.",
+   "Wir fangen da drüben an, wo die Drachen fliegen."
+  ],
+  "at": [
+   0,
+   3.33,
+   7.51
+  ],
+  "length": 10.22
+ },
+ "field.pip.shed": {
+  "text": [
+   "Schau, an deinem Haus hängt jetzt ein Schild! Also, auf deinem Stück Land.",
+   "Jetzt brauchen wir das richtige Werkzeug. Ich kenne einen Schuppen, der ist voll davon."
+  ],
+  "at": [
+   0,
+   5.04
+  ],
+  "length": 9.69
+ },
+ "field.pip.base": {
+  "text": [
+   "Ein Werkzeug haben wir, und einen Namen auch. Aber man kann doch kein Haus ins Gras stellen!",
+   "Komm, wir legen das Fundament."
+  ],
+  "at": [
+   0,
+   5.79
+  ],
+  "length": 8.14
+ },
+ "field.pip.track": {
+  "text": [
+   "Es hat Wände! Dein Haus hat Wände!",
+   "Aber klappt das mit deinem Helfer auch wirklich? Da drüben ist eine Strecke, da finden wir es heraus."
+  ],
+  "at": [
+   0,
+   2.91
+  ],
+  "length": 8.32
+ },
+ "field.pip.repair": {
+  "text": [
+   "So viele rote Lampen. Ich bin fast ein bisschen traurig.",
+   "Aber nebenan gibt es eine Werkstatt. Mit Hebebühne!"
+  ],
+  "at": [
+   0,
+   3.73
+  ],
+  "length": 7.52
+ },
+ "field.pip.market": {
+  "text": [
+   "Acht grüne Lampen, und dein Haus hat ein Dach!",
+   "Jetzt würde ich es gern jemandem zeigen. Du auch?"
+  ],
+  "at": [
+   0,
+   3.36
+  ],
+  "length": 6.83
+ },
+ "field.pip.plan": {
+  "text": [
+   "Es hat ihnen gefallen! Es hat ihnen wirklich gefallen!",
+   "Und jetzt bist du dran. Ich meine, so richtig. Da steht ein leerer Schreibtisch."
+  ],
+  "at": [
+   0,
+   3.83
+  ],
+  "length": 8.79
+ },
+ "field.pip.table": {
+  "text": [
+   "Jemand hat einen großen Tisch vor dein Haus gestellt. Und da sitzen zwei Leute.",
+   "Die Stimmen kenne ich. Aus dem Radio!"
+  ],
+  "at": [
+   0,
+   4.36
+  ],
+  "length": 7.02
+ },
+ "field.solved": {
+  "text": [
+   "Das war der letzte Pflock. Komm nach Hause. Alle sind schon da."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.2
+ },
+ "idea.intro": {
+  "text": [
+   "Jedes Projekt beginnt mit einer Idee. Hier sind sechs, und alle fliegen.",
+   "Aber nicht jede Idee ist eine gute Aufgabe für eine KI. Drei Fragen zeigen uns, welche es sind."
+  ],
+  "at": [
+   0,
+   4.59
+  ],
+  "length": 10.67
+ },
+ "idea.again": {
+  "text": [
+   "Die erste Frage. Kommt es immer wieder?",
+   "Für etwas, das du nur einmal brauchst, reicht ein normaler Chat. Welchen Drachen lassen wir los?"
+  ],
+  "at": [
+   0,
+   2.28
+  ],
+  "length": 8.07
+ },
+ "idea.again.no": {
+  "text": [
+   "Das kommt jede Woche, oder sogar jeden Tag. Da lohnt es sich, etwas dafür zu bauen.",
+   "Was davon brauchst du nur einmal?"
+  ],
+  "at": [
+   0,
+   5.21
+  ],
+  "length": 7.02
+ },
+ "idea.again.right": {
+  "text": [
+   "Mach es gut! Eine Rede für eine Hochzeit. Die schreibst du in einem Chat, so wie im Dorf."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.31
+ },
+ "idea.safe": {
+  "text": [
+   "Die zweite Frage. Wäre ein Fehler harmlos?",
+   "Such den Drachen, bei dem eine falsche Antwort richtig gefährlich wäre."
+  ],
+  "at": [
+   0,
+   3.4
+  ],
+  "length": 7.18
+ },
+ "idea.safe.no": {
+  "text": [
+   "Wenn das schiefgeht, lachst du, und versuchst es noch einmal.",
+   "Wo wäre ein Fehler richtig gefährlich?"
+  ],
+  "at": [
+   0,
+   3.65
+  ],
+  "length": 6.16
+ },
+ "idea.safe.right": {
+  "text": [
+   "Richtig. Eine falsche Antwort könnte jemanden krank machen, und du würdest es nicht einmal merken. Das gehört in eine Arztpraxis."
+  ],
+  "at": [
+   0
+  ],
+  "length": 7.57
+ },
+ "idea.clear": {
+  "text": [
+   "Die dritte Frage. Kannst du sagen, wie eine gute Antwort aussieht?",
+   "Wenn du das nicht sagen kannst, kannst du es auch nie prüfen."
+  ],
+  "at": [
+   0,
+   3.81
+  ],
+  "length": 7.05
+ },
+ "idea.clear.no": {
+  "text": [
+   "Da kannst du ziemlich genau sagen, was richtig ist und was falsch.",
+   "Wo kann das niemand sagen?"
+  ],
+  "at": [
+   0,
+   3.92
+  ],
+  "length": 5.22
+ },
+ "idea.clear.right": {
+  "text": [
+   "Genau. Glücklich sein ist wunderbar. Aber wie würdest du prüfen, ob die Antwort richtig war?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.81
+ },
+ "idea.choose": {
+  "text": [
+   "Drei sind noch da, und alle drei sind gut. Klein, oft gebraucht, und leicht zu prüfen.",
+   "Was davon willst du bauen? Du kannst hier nichts falsch machen."
+  ],
+  "at": [
+   0,
+   6.05
+  ],
+  "length": 9.67
+ },
+ "idea.chosen": {
+  "text": [
+   "Eine gute Wahl! Jetzt braucht es einen Namen. Klick auf das Schild."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.06
+ },
+ "idea.named": {
+  "text": [
+   "Ab heute steht dieser Name auf deinem Land, gleich neben dem Bahnhof.",
+   "Und mit jedem Schritt kommt dort etwas dazu."
+  ],
+  "at": [
+   0,
+   3.52
+  ],
+  "length": 5.8
+ },
+ "quiz.idea.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Was davon würdest du zuerst bauen?",
+   "Eine KI, die entscheidet, wer eine Wohnung bekommt, eine, die jede Woche dieselben zwanzig Fragen beantwortet, oder eine, die alle deine Probleme löst?"
+  ],
+  "at": [
+   0,
+   1.22,
+   3.54
+  ],
+  "length": 11.4
+ },
+ "quiz.idea.right": {
+  "text": [
+   "Richtig. Es kommt ständig vor, ein Fehler ist harmlos, und du kennst die richtigen Antworten."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.06
+ },
+ "quiz.idea.flat": {
+  "text": [
+   "Ein Fehler würde dort jemandem wehtun. Das hast du in der Stadt gesehen.",
+   "Denk an die drei Fragen. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.82
+  ],
+  "length": 6.5
+ },
+ "quiz.idea.all": {
+  "text": [
+   "Das wäre schön! Aber wie würdest du das prüfen?",
+   "Denk an die drei Fragen. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.12
+  ],
+  "length": 5.8
+ },
+ "shed.intro": {
+  "text": [
+   "Das ist der Werkzeugschuppen. Und hier gilt nur eine Regel: Nimm das kleinste Werkzeug, das reicht.",
+   "Lies den Auftrag auf der Tafel. Dann geh den Weg entlang. An jeder Gabelung steht eine Frage, und die zeigt dir, wohin."
+  ],
+  "at": [
+   0,
+   5.81
+  ],
+  "length": 12.82
+ },
+ "shed.sum": {
+  "text": [
+   "Richtig! Zusammenzählen ist eine feste Regel. Das kann eine Tabelle, und sie verrechnet sich nie."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.83
+ },
+ "shed.toast": {
+  "text": [
+   "Richtig. Du brauchst ihn nur einmal. Also Chat öffnen, fragen, fertig."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.29
+ },
+ "shed.news": {
+  "text": [
+   "Richtig. Jede Woche dieselbe Aufgabe. Also schreibst du die Anweisung einmal, und speicherst sie.",
+   "Das ist ein gespeicherter Assistent. In vielen Chatprogrammen kannst du so einen machen, ganz ohne zu programmieren."
+  ],
+  "at": [
+   0,
+   6.21
+  ],
+  "length": 12.52
+ },
+ "shed.hall": {
+  "text": [
+   "Richtig. Das muss schauen, denken, buchen und schreiben, und zwar von allein. Das ist ein Agent.",
+   "Und bevor er etwas bucht, sagst du Ja. Das hast du am Hafen gelernt."
+  ],
+  "at": [
+   0,
+   6.16
+  ],
+  "length": 10.09
+ },
+ "shed.yours": {
+  "text": [
+   "Und genau das bauen wir jetzt: einen gespeicherten Assistenten. Dieselbe Aufgabe, viele Male, und er muss nur antworten."
+  ],
+  "at": [
+   0
+  ],
+  "length": 7.32
+ },
+ "shed.big": {
+  "text": [
+   "Das würde gehen. Aber es ist größer als nötig, und was größer ist, geht öfter kaputt.",
+   "Lies die Fragen am Weg noch einmal."
+  ],
+  "at": [
+   0,
+   4.92
+  ],
+  "length": 6.83
+ },
+ "shed.small": {
+  "text": [
+   "Für diesen Auftrag reicht das nicht.",
+   "Lies die Fragen am Weg noch einmal."
+  ],
+  "at": [
+   0,
+   2.13
+  ],
+  "length": 4.04
+ },
+ "quiz.shed.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Du rechnest jeden Monat dieselben zehn Rechnungen zusammen. Was nimmst du?",
+   "Eine Tabelle, die sie zusammenzählt, einen Agenten mit fünf Werkzeugen, oder jeden Monat einen neuen Chat?"
+  ],
+  "at": [
+   0,
+   1.22,
+   5.59
+  ],
+  "length": 11.73
+ },
+ "quiz.shed.right": {
+  "text": [
+   "Richtig. Die beste KI ist manchmal gar keine KI."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.74
+ },
+ "quiz.shed.agent": {
+  "text": [
+   "Das wäre wie ein Kran für eine Tasse Tee.",
+   "Welches ist das kleinste Werkzeug, das reicht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.59
+  ],
+  "length": 6.46
+ },
+ "quiz.shed.chat": {
+  "text": [
+   "Der würde die Summe jedes Mal raten, und irgendwann wäre sie falsch.",
+   "Welches ist das kleinste Werkzeug, das reicht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.96
+  ],
+  "length": 7.83
+ },
+ "base.intro": {
+  "text": [
+   "Jedes Haus braucht ein Fundament. Bei deinem Helfer ist das die Anweisung. Sie steht vor jedem Chat.",
+   "Weißt du noch, wie Fachleute das nennen? Einen Systemprompt.",
+   "Nimm einen Block, und leg ihn dahin, wo er hingehört. Aber Vorsicht, manche sind hohl."
+  ],
+  "at": [
+   0,
+   5.43,
+   9.25
+  ],
+  "length": 14.82
+ },
+ "base.fits": {
+  "text": [
+   "Der passt! Siehst du? Er sagt deinem Helfer etwas, das er nicht wissen konnte."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.55
+ },
+ "base.place": {
+  "text": [
+   "Das ist ein guter Block, aber er gehört woandershin. Lies die Schilder am Boden."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.96
+ },
+ "base.expert": {
+  "text": [
+   "Hohl! Er weiß nicht mehr, nur weil du ihn einen Experten nennst. Denk an die Waage auf dem Markt."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.63
+ },
+ "base.mistakes": {
+  "text": [
+   "Hohl! Er merkt ja nie, wenn er gerade einen Fehler macht. Also hilft ihm dieser Satz nicht."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.16
+ },
+ "base.effort": {
+  "text": [
+   "Hohl! Er gibt immer sein Bestes. Er weiß nur nicht, was du willst."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.46
+ },
+ "base.done": {
+  "text": [
+   "Darauf kann man bauen! Für wen, was, wie, was niemals, und was er tut, wenn er etwas nicht weiß.",
+   "Hier ist die ganze Anweisung. Du könntest sie einer echten KI geben, genau so."
+  ],
+  "at": [
+   0,
+   6.09
+  ],
+  "length": 11.19
+ },
+ "quiz.base.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Jemand schreibt: Du bist ein großer Experte, mach keine Fehler! Was fehlt in dieser Anweisung?",
+   "Mehr Ausrufezeichen, ein bisschen mehr Lob, oder was sie tun soll, und für wen?"
+  ],
+  "at": [
+   0,
+   1.22,
+   6.85
+  ],
+  "length": 11.41
+ },
+ "quiz.base.right": {
+  "text": [
+   "Richtig. Alles andere müsste sie raten."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.33
+ },
+ "quiz.base.marks": {
+  "text": [
+   "Es stört sie nicht, wenn du schreist. Aber sie erfährt auch nichts daraus.",
+   "Welche Blöcke waren nicht hohl? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.75
+  ],
+  "length": 6.91
+ },
+ "quiz.base.praise": {
+  "text": [
+   "Das ist nett von dir. Aber Lob ist hohl.",
+   "Welche Blöcke waren nicht hohl? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.64
+  ],
+  "length": 5.8
+ },
+ "track.intro": {
+  "text": [
+   "Das ist die Teststrecke. Dein Helfer fährt durch acht Tore, und an jedem Tor wartet eine Frage.",
+   "Aber was ist eine gute Antwort? Das musst du aufschreiben, bevor du eine siehst. Sonst gefällt dir jede.",
+   "Wähl den Satz, bei dem zwei Leute gleich entscheiden würden."
+  ],
+  "at": [
+   0,
+   5.96,
+   11.6
+  ],
+  "length": 15.07
+ },
+ "track.vague": {
+  "text": [
+   "Dem einen gefällt es, der anderen nicht. Das kann man nicht prüfen.",
+   "Nimm den Satz, bei dem zwei Leute dasselbe sagen würden."
+  ],
+  "at": [
+   0,
+   3.98
+  ],
+  "length": 7.03
+ },
+ "track.ready": {
+  "text": [
+   "Gut. Jetzt kannst du es messen, und nicht nur fühlen.",
+   "Fachleute nennen so eine Sammlung von Testfragen Evals. Große Firmen haben Tausende davon.",
+   "Drück auf Start. Du entscheidest."
+  ],
+  "at": [
+   0,
+   3.24,
+   8.79
+  ],
+  "length": 10.85
+ },
+ "track.look": {
+  "text": [
+   "Schau noch einmal, was eine gute Antwort haben muss. Steht das da?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.37
+ },
+ "track.rest": {
+  "text": [
+   "Das machst du gut! Den Rest schafft die Strecke allein, denn jetzt weiß sie, worauf sie achten muss."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.24
+ },
+ "track.three": {
+  "text": [
+   "Drei von acht. Das ist beim ersten Mal ganz normal.",
+   "Und jetzt lass ihn noch einmal fahren. Aber niemand ändert etwas."
+  ],
+  "at": [
+   0,
+   3.4
+  ],
+  "length": 7.65
+ },
+ "track.two": {
+  "text": [
+   "Zwei von acht? Aber wir haben doch gar nichts geändert!",
+   "Schau auf das letzte Tor. Er wählt auch mit Zufall, das kennst du aus dem allerersten Kapitel.",
+   "Eine gute Antwort beweist also noch nichts. Frag mehr als einmal."
+  ],
+  "at": [
+   0,
+   3.07,
+   8.54
+  ],
+  "length": 13.18
+ },
+ "quiz.track.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Du änderst die Anweisung, und deine Lieblingsfrage klappt jetzt. Bist du fertig?",
+   "Ja, denn es klappt, nein, erst kommen alle Testfragen noch einmal, oder nein, du änderst schnell noch zehn Sachen?"
+  ],
+  "at": [
+   0,
+   1.22,
+   6.19
+  ],
+  "length": 13.45
+ },
+ "quiz.track.right": {
+  "text": [
+   "Richtig. Vielleicht ist jetzt etwas anderes kaputt. In der Werkstatt siehst du, dass das wirklich passiert."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.64
+ },
+ "quiz.track.yes": {
+  "text": [
+   "Eine Frage klappt. Und die anderen sieben?",
+   "Wozu ist die Strecke gut? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.63
+  ],
+  "length": 5.49
+ },
+ "quiz.track.ten": {
+  "text": [
+   "Dann weißt du nicht mehr, was davon geholfen hat.",
+   "Wozu ist die Strecke gut? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.12
+  ],
+  "length": 4.99
+ },
+ "repair.intro": {
+  "text": [
+   "Das ist dein Helfer, oben auf der Hebebühne. Und da sind die acht Lampen von der Teststrecke.",
+   "Klick auf eine rote, und lies, was schiefging. Dann wähl ein Teil von der Wand.",
+   "Immer nur ein Teil! Danach fährt er wieder durch alle Tore."
+  ],
+  "at": [
+   0,
+   6.09,
+   10.68
+  ],
+  "length": 14.64
+ },
+ "repair.short": {
+  "text": [
+   "Die lange Antwort ist jetzt kurz. Aber schau, eine andere Lampe ist rot geworden!",
+   "Er packt jetzt alles in einen Satz, auch wenn es drei Schritte braucht.",
+   "Siehst du, eine Reparatur kann etwas anderes kaputt machen. Darum fahren wir immer durch alle Tore."
+  ],
+  "at": [
+   0,
+   4.47,
+   8.34
+  ],
+  "length": 13.66
+ },
+ "repair.list": {
+  "text": [
+   "Kurz, und trotzdem vollständig. Die erste Regel ist fast nie die beste."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.14
+ },
+ "repair.page": {
+  "text": [
+   "Gleich zwei! Er schaut jetzt auf die Seite, bevor er antwortet. Und wenn etwas nicht dasteht, sagt er das.",
+   "Fachleute nennen das RAG. Du kennst es aus dem Archiv am Hafen."
+  ],
+  "at": [
+   0,
+   5.98
+  ],
+  "length": 10.24
+ },
+ "repair.tool": {
+  "text": [
+   "Das konnte er nicht wissen. Jetzt kann er nachsehen, statt zu raten."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.04
+ },
+ "repair.human": {
+  "text": [
+   "Er hatte die Regel, und hat trotzdem etwas versprochen. Eine Regel ist kein Schloss.",
+   "Ab jetzt muss ein Mensch Ja sagen."
+  ],
+  "at": [
+   0,
+   5.31
+  ],
+  "length": 7.36
+ },
+ "repair.example": {
+  "text": [
+   "Ein Beispiel, und schon wackelt nichts mehr. Erinnerst du dich an das Haus vom Maler im Dorf?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.26
+ },
+ "repair.tuning": {
+  "text": [
+   "Fine-Tuning heißt, dass man eine fertige KI noch ein Stück weiter trainiert. Mit fünfhundert Beispielen, und zwei Wochen Arbeit.",
+   "Jetzt klingt er wunderschön. Aber keine einzige Lampe ist grün geworden!",
+   "Daraus lernt er, wie er reden soll, und nicht, was stimmt. Also ist es das letzte Werkzeug, und nicht das erste."
+  ],
+  "at": [
+   0,
+   7.07,
+   11.75
+  ],
+  "length": 18.71
+ },
+ "repair.spare": {
+  "text": [
+   "Ein Teil hängt noch da: Fine-Tuning. Das heißt, man trainiert eine fertige KI noch ein Stück weiter, mit Hunderten von Beispielen.",
+   "Du hast es nicht gebraucht. Ein Helfer lernt daraus, wie er reden soll, und nicht, was stimmt."
+  ],
+  "at": [
+   0,
+   7.24
+  ],
+  "length": 11.92
+ },
+ "repair.done": {
+  "text": [
+   "Acht von acht! Und du weißt genau, welches Teil wofür gut war, weil du immer nur eine Sache geändert hast.",
+   "Fachleute gehen genauso vor. Erst die Anweisung, dann Seiten und Werkzeuge, und Fine-Tuning ganz zum Schluss."
+  ],
+  "at": [
+   0,
+   6.28
+  ],
+  "length": 13.03
+ },
+ "quiz.repair.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Dein Helfer kennt die neuen Öffnungszeiten nicht. Was hilft?",
+   "Ihm die Seite mit den Öffnungszeiten geben, Fine-Tuning mit fünfhundert Beispielen, oder in die Anweisung schreiben: Streng dich mehr an?"
+  ],
+  "at": [
+   0,
+   1.22,
+   4.41
+  ],
+  "length": 12.43
+ },
+ "quiz.repair.right": {
+  "text": [
+   "Richtig. Lesen kann er. Er muss nur etwas zum Lesen haben."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.27
+ },
+ "quiz.repair.tuning": {
+  "text": [
+   "Zwei Wochen Arbeit, und nächsten Monat ändern sich die Zeiten schon wieder.",
+   "Welches Teil hat zwei Lampen auf einmal grün gemacht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.78
+  ],
+  "length": 8.06
+ },
+ "quiz.repair.harder": {
+  "text": [
+   "Er strengt sich schon an, so sehr er kann. Aber Öffnungszeiten kann niemand erraten.",
+   "Welches Teil hat zwei Lampen auf einmal grün gemacht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   4.7
+  ],
+  "length": 8.99
+ },
+ "market.intro": {
+  "text": [
+   "Dein Helfer ist bereit. Jetzt trifft er echte Menschen.",
+   "Öffnest du die Türen gleich für alle, oder zeigst du ihn erst einmal drei Leuten?"
+  ],
+  "at": [
+   0,
+   3.55
+  ],
+  "length": 7.78
+ },
+ "market.all": {
+  "text": [
+   "Oh je! Hundert Leute, und hundert Fragen, die noch niemand geprüft hat!",
+   "Schnell, mach die Türen wieder zu! Bei drei Leuten kann man noch zuhören."
+  ],
+  "at": [
+   0,
+   4.8
+  ],
+  "length": 8.89
+ },
+ "market.three": {
+  "text": [
+   "Sehr gut. Bei drei Leuten kannst du noch allen zuhören.",
+   "Aber bevor sie kommen, braucht dein Helfer ein Schild. Was muss darauf stehen?"
+  ],
+  "at": [
+   0,
+   3.36
+  ],
+  "length": 7.63
+ },
+ "market.lie": {
+  "text": [
+   "Das stimmt nicht, und irgendwann merkt es jemand. Dann glaubt man dir auch den Rest nicht mehr."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.13
+ },
+ "market.labelled": {
+  "text": [
+   "Kurz und ehrlich. Jetzt wissen alle, wer da antwortet, und wann man vorsichtig sein muss."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.76
+ },
+ "market.rosa.visit": {
+  "text": [
+   "Ich habe ihn drei Sachen gefragt, und alles war richtig!",
+   "Und einmal hat er gesagt: Das weiß ich nicht. Das hat mir am besten gefallen."
+  ],
+  "at": [
+   0,
+   3.25
+  ],
+  "length": 8.34
+ },
+ "market.mayor.visit": {
+  "text": [
+   "Sehr schön. Aber ich habe zwei Fragen auf einmal gestellt, und er hat nur die erste beantwortet."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.95
+ },
+ "market.guest.visit": {
+  "text": [
+   "Wunderbar! Kann er auch meinen Urlaub buchen, meine Blumen gießen und mit meinem Hund spazieren gehen?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.37
+ },
+ "market.what": {
+  "text": [
+   "Was machst du damit?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.08
+ },
+ "market.think": {
+  "text": [
+   "Überleg mal. Ist das ein Lob, ein Fehler, oder ein neuer Wunsch?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.05
+ },
+ "market.thanks": {
+  "text": [
+   "Ja, freu dich! Und schreib es auf. Was heute klappt, soll morgen auch noch klappen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.1
+ },
+ "market.case": {
+  "text": [
+   "Genau. Aus jeder Überraschung wird eine neue Testfrage. So wird ein Helfer jahrelang immer besser."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.09
+ },
+ "market.later": {
+  "text": [
+   "Nicht jetzt. Klein, und es klappt: Das ist mehr wert als groß, und es wackelt."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.55
+ },
+ "market.doors": {
+  "text": [
+   "Drei Leute haben ihn ausprobiert, er hat ein Schild, und eine Testfrage mehr. Jetzt mach die Türen auf!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.13
+ },
+ "market.open": {
+  "text": [
+   "Schau dir das an! Sie benutzen ihn wirklich. Und du hast ihn gebaut."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.2
+ },
+ "quiz.market.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Dein Helfer ist jetzt online. Was schreibst du daneben?",
+   "Nichts, sonst bekommen die Leute Angst, dass er immer recht hat, oder dass hier eine KI antwortet, und dass sie sich irren kann?"
+  ],
+  "at": [
+   0,
+   1.22,
+   4.76
+  ],
+  "length": 11.4
+ },
+ "quiz.market.right": {
+  "text": [
+   "Richtig. Wer das weiß, vertraut ihm aus den richtigen Gründen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.66
+ },
+ "quiz.market.nothing": {
+  "text": [
+   "Sie werden es merken. Und dann fragen sie, was du ihnen noch alles nicht gesagt hast.",
+   "Was stand auf deinem Schild? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   5.4
+  ],
+  "length": 8.24
+ },
+ "quiz.market.always": {
+  "text": [
+   "Du weißt, dass das nicht stimmt. Er schreibt, was wahrscheinlich ist.",
+   "Was stand auf deinem Schild? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.76
+  ],
+  "length": 6.6
+ },
+ "plan.intro": {
+  "text": [
+   "Bis jetzt haben wir geübt. Dieser Schreibtisch ist für dein echtes Leben.",
+   "Was könnte dir helfen, oder jemandem, den du magst? Klick auf eine Karte, und schreib ein oder zwei Sätze.",
+   "Niemand sonst kann es sehen."
+  ],
+  "at": [
+   0,
+   4.26,
+   10.74
+  ],
+  "length": 12.33
+ },
+ "plan.more": {
+  "text": [
+   "Sehr gut! Jede weitere Karte schließt eine Lücke. Aber wie viele du brauchst, entscheidest du."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.27
+ },
+ "plan.ready": {
+  "text": [
+   "Das sieht nach einem echten Projekt aus! Wenn es dir gefällt, drück auf Kopieren, und nimm es mit."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.57
+ },
+ "plan.private": {
+  "text": [
+   "Vorsicht, da steht etwas Privates drin. Das braucht dein Helfer nicht."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.16
+ },
+ "plan.copied": {
+  "text": [
+   "Jetzt gehört es dir. Füg es in deine KI ein, stell deine drei Testfragen, und ändere dann immer nur eine Sache.",
+   "Du weißt ja, wie das geht."
+  ],
+  "at": [
+   0,
+   7.22
+  ],
+  "length": 8.67
+ },
+ "plan.example": {
+  "text": [
+   "Hier ist ein Beispiel: ein Helfer für einen Großvater. Klick auf eine Karte, dann schreibst du deinen eigenen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.42
+ },
+ "table.intro": {
+  "text": [
+   "Weißt du, wer das ist? Ada und Theo, die zwei aus dem Radio!",
+   "Deine Freunde sitzen auch da. Aber sie verstehen so wenig wie du am Anfang.",
+   "Wenn jemand nicht mehr mitkommt, bring ihm das Richtige aus dem Regal. Diesmal erklärst du."
+  ],
+  "at": [
+   0,
+   4.23,
+   8.75
+  ],
+  "length": 13.99
+ },
+ "table.ada.hello": {
+  "text": [
+   "Dann hast also du uns die ganze Zeit zugehört! Bitte, setz dich zu uns."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.32
+ },
+ "table.theo.hello": {
+  "text": [
+   "Wir reden gerade über unser neues Modell. Halte uns an, wenn jemand nicht mitkommt."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.53
+ },
+ "table.rosa.parameters": {
+  "text": [
+   "Siebzig Milliarden was? Parameter? Jetzt bin ich schon raus."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.54
+ },
+ "table.mayor.loss": {
+  "text": [
+   "Der Loss sinkt nicht mehr? Was ist denn gesunken, ein Schiff?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.01
+ },
+ "table.copycat.attention": {
+  "text": [
+   "Attention? Heißt das nicht Achtung? Ich habe nichts gemacht!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.79
+ },
+ "table.rosa.window": {
+  "text": [
+   "Was für ein Fenster ist das? Und kann man es aufmachen?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.36
+ },
+ "table.boss.grounding": {
+  "text": [
+   "Ich weiß alles! Nur dieses eine Wort, Grounding. Das kenne ich nicht."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.62
+ },
+ "table.copycat.mcp": {
+  "text": [
+   "MCP? Ist das ein Geheimcode?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.43
+ },
+ "table.boss.injection": {
+  "text": [
+   "Eine Injection? Also eine Spritze? Aua! Tut das weh?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.3
+ },
+ "table.mayor.human": {
+  "text": [
+   "Human in the Loop? Ein Mensch in einer Schleife? Das klingt unbequem."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.05
+ },
+ "table.rosa.diffusion": {
+  "text": [
+   "Diffusion? Ich kenne nur Bilder aus dem Fotoapparat."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.79
+ },
+ "table.mayor.evals": {
+  "text": [
+   "Evals? Heißt so jemand?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.47
+ },
+ "table.rosa.knob": {
+  "text": [
+   "Ach, Regler! Man dreht ein bisschen daran, bis es passt. Wie bei meinem alten Herd!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.53
+ },
+ "table.mayor.hill": {
+  "text": [
+   "Den Hügel hinunter, Schritt für Schritt, bis es nicht mehr tiefer geht. Jetzt verstehe ich!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.12
+ },
+ "table.copycat.spotlight": {
+  "text": [
+   "Scheinwerfer! Jedes Wort leuchtet die an, die ihm wichtig sind. Das gefällt mir."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.65
+ },
+ "table.rosa.shelf": {
+  "text": [
+   "Ein Regal! Und was nicht mehr darauf passt, fällt herunter. Genau wie in meiner Küche."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.08
+ },
+ "table.boss.letter": {
+  "text": [
+   "Dann liest sie den echten Brief, und muss sich nichts ausdenken. Das hätte ich mal versuchen sollen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.6
+ },
+ "table.copycat.plug": {
+  "text": [
+   "Ein Stecker, der überall passt! Ich habe eine ganze Schublade voll mit den falschen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.27
+ },
+ "table.boss.bottle": {
+  "text": [
+   "Ein Brief mit einem geheimen Befehl darin! Und wer ihn liest, gehorcht? Wie gemein!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.56
+ },
+ "table.mayor.stamp": {
+  "text": [
+   "Mein Stempel! Nichts geht raus, bevor ich Ja gesagt habe. Das verstehe ich."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.16
+ },
+ "table.rosa.noise": {
+  "text": [
+   "Aus dem Rauschen, und jedes Mal ein bisschen klarer. Als würde man ein Fenster putzen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.37
+ },
+ "table.mayor.lamps": {
+  "text": [
+   "Testfragen mit Lampen! Dann sieht man sofort, ob es besser geworden ist."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.28
+ },
+ "table.wrong": {
+  "text": [
+   "Jetzt schauen sie noch verwirrter. An welchem Ort hast du dieses Wort gelernt?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.19
+ },
+ "table.ada.well": {
+  "text": [
+   "Du hast das alles mit Dingen erklärt, die man anfassen kann. Das versuche ich seit Jahren!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.94
+ },
+ "table.theo.turn": {
+  "text": [
+   "Wir haben genug geredet. Jetzt fragst du uns etwas."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.25
+ },
+ "table.ada.know": {
+  "text": [
+   "Wir können jeden einzelnen Regler ablesen. Und trotzdem können wir oft nicht sagen, warum genau diese Antwort herauskommt.",
+   "Wir haben sie gebaut, und wir finden immer noch heraus, was sie eigentlich ist."
+  ],
+  "at": [
+   0,
+   6.22
+  ],
+  "length": 10.3
+ },
+ "table.theo.next": {
+  "text": [
+   "Das weiß niemand genau. Vor zehn Jahren hätte ich nicht geglaubt, was sie heute kann.",
+   "Also sei vorsichtig bei Leuten, die sich ganz sicher sind. Auch bei uns."
+  ],
+  "at": [
+   0,
+   4.69
+  ],
+  "length": 9.08
+ },
+ "table.ada.start": {
+  "text": [
+   "Bau etwas Kleines, das du wirklich brauchst. Prüf es, und zeig es jemandem.",
+   "Und dann bau das Nächste. So haben wir alle angefangen."
+  ],
+  "at": [
+   0,
+   4.27
+  ],
+  "length": 7.47
+ },
+ "table.win": {
+  "text": [
+   "Zweiunddreißig von zweiunddreißig Wörtern. Du sitzt mit am Tisch, und du verstehst alles.",
+   "Und was noch besser ist: Du kannst es anderen erklären."
+  ],
+  "at": [
+   0,
+   5.08
+  ],
+  "length": 8.48
+ },
+ "table.rosa.toast": {
+  "text": [
+   "Auf dich! Als das alles anfing, war ich gerade achtzig geworden.",
+   "Und mit dir habe ich mehr gelernt als in den letzten dreißig Jahren."
+  ],
+  "at": [
+   0,
+   5.07
+  ],
+  "length": 8.64
+ },
+ "table.pip.home": {
+  "text": [
+   "Als du mich auf dem Hügel gefunden hast, konnte ich nicht einmal Hallo sagen.",
+   "Jetzt habe ich eine Stimme, Ohren, Hände, Augen und einen Kompass. Und da steht ein Haus, und wir haben es selbst gebaut.",
+   "Darf ich hierbleiben?"
+  ],
+  "at": [
+   0,
+   3.99,
+   10.88
+  ],
+  "length": 12.28
+ },
+ "table.three": {
+  "text": [
+   "Und hier ist Kapitel sechs in drei Sätzen.",
+   "Fang klein an.",
+   "Schreib auf, was richtig ist, bevor du hinschaust.",
+   "Und ändere immer nur eine Sache."
+  ],
+  "at": [
+   0,
+   2.74,
+   3.89,
+   7.33
+  ],
+  "length": 9.28
+ },
+ "table.end": {
+  "text": [
+   "Ich war seit dem ersten Raum bei dir. Damals war das Radio nur ein Rauschen.",
+   "Jetzt brauchst du mich nicht mehr. Aber wenn du einen Ort noch einmal sehen willst, bringt dich die Bahn hin.",
+   "Danke, dass du gespielt hast. Und jetzt geh und bau etwas!"
+  ],
+  "at": [
+   0,
+   4.46,
+   10.38
+  ],
+  "length": 14.71
+ },
  "twister.cake.1": {
   "text": [
    "Für 12 Personen."
@@ -4234,16 +8906,580 @@
   "text": [
    "Dann ist der nächste Halt genau richtig für dich, Pip: das Filmstudio.",
    "Dort machen KIs Bilder, Stimmen und ganze Filme. Und wir finden heraus, was echt ist, und was nicht.",
-   "Aber das Studio wird noch gebaut.",
-   "Du bist so weit gekommen, wie die Schienen reichen. Danke, dass du mit uns gefahren bist!"
+   "Schau, es wird schon dunkel, und die Lichter gehen an! Geh zur Tür, und steig aus."
   ],
   "at": [
    0,
    4.12,
-   10.66,
-   12.61
+   10.66
   ],
-  "length": 17.61
+  "length": 15.69
+ },
+ "ride4.in": {
+  "text": [
+   "Alle einsteigen! Die Nacht ist vorbei, und draußen geht die Sonne auf.",
+   "Hör dir das Radio an. Die zwei reden immer noch."
+  ],
+  "at": [
+   0,
+   4.39
+  ],
+  "length": 7.17
+ },
+ "ride4.heard": {
+  "text": [
+   "Bilder, Filme und Fälschungen: Das verstehst du jetzt alles.",
+   "Nur die letzten zwei Zeilen waren noch Rauschen. Das kommt als Nächstes.",
+   "Aber zuerst drei von deinen neuen Wörtern, ganz einfach gesagt."
+  ],
+  "at": [
+   0,
+   3.65,
+   7.62
+  ],
+  "length": 11.2
+ },
+ "ride4.ada.diffusion": {
+  "text": [
+   "Seine Bilder kommen aus einem Diffusionsmodell."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.35
+ },
+ "ride4.diffusion.right": {
+  "text": [
+   "Richtig.",
+   "Am Anfang ist da nur Rauschen, und deine Wörter sagen, wohin es geht."
+  ],
+  "at": [
+   0,
+   0.83
+  ],
+  "length": 4.77
+ },
+ "ride4.diffusion.search": {
+  "text": [
+   "In der Maschine gibt es keine fertigen Bilder.",
+   "Was war in der Dunkelkammer am Anfang auf dem Bildschirm? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.3
+  ],
+  "length": 6.26
+ },
+ "ride4.diffusion.colours": {
+  "text": [
+   "Sie hat keinen Pinsel und keine Farben zum Mischen.",
+   "Was war in der Dunkelkammer am Anfang auf dem Bildschirm? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.91
+  ],
+  "length": 6.87
+ },
+ "ride4.theo.multimodal": {
+  "text": [
+   "Ist es multimodal?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.5
+ },
+ "ride4.multimodal.right": {
+  "text": [
+   "Richtig.",
+   "Auch Pip ist jetzt multimodal. Erst nur Text, dann eine Stimme und Ohren, und jetzt Augen."
+  ],
+  "at": [
+   0,
+   0.83
+  ],
+  "length": 6.4
+ },
+ "ride4.multimodal.languages": {
+  "text": [
+   "Viele Sprachen können die meisten, aber danach fragt er nicht.",
+   "Was ist seit dem Studio neu an Pip? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3
+  ],
+  "length": 6.61
+ },
+ "ride4.multimodal.computers": {
+  "text": [
+   "Wo es läuft, ist ganz egal.",
+   "Was ist seit dem Studio neu an Pip? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   1.91
+  ],
+  "length": 5.52
+ },
+ "ride4.ada.watermark": {
+  "text": [
+   "Jedes Bild hat ein Wasserzeichen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.81
+ },
+ "ride4.watermark.right": {
+  "text": [
+   "Richtig.",
+   "Ist es da, weißt du, dass eine KI das Bild gemacht hat. Fehlt es, weißt du nichts."
+  ],
+  "at": [
+   0,
+   0.83
+  ],
+  "length": 5.53
+ },
+ "ride4.watermark.spot": {
+  "text": [
+   "Hier hat niemand etwas verschüttet.",
+   "Was hat die Laterne im Zollamt gefunden? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   1.77
+  ],
+  "length": 5.88
+ },
+ "ride4.watermark.true": {
+  "text": [
+   "Darüber sagt es nichts. Den Kuchen hat Rosa nie gebacken.",
+   "Was hat die Laterne im Zollamt gefunden? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.41
+  ],
+  "length": 7.53
+ },
+ "ride4.guests": {
+  "text": [
+   "Guten Morgen, ihr zwei! Unsere Fahrgäste haben schlecht geschlafen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.09
+ },
+ "ride4.guest.clock": {
+  "text": [
+   "Ich habe mir von einer KI ein Bild von meiner Bäckerei machen lassen. Wir öffnen um sechs Uhr.",
+   "Aber die Uhr im Bild zeigt immer zehn nach zehn! Ich habe es zwanzigmal probiert!"
+  ],
+  "at": [
+   0,
+   4.72
+  ],
+  "length": 8.53
+ },
+ "ride4.clock.right": {
+  "text": [
+   "Richtig.",
+   "Sie hat Tausende Uhren aus der Werbung gesehen. Ein echtes Foto von der Bäckerei ginge hier schneller."
+  ],
+  "at": [
+   0,
+   0.83
+  ],
+  "length": 6.64
+ },
+ "ride4.clock.early": {
+  "text": [
+   "Eine KI schläft nie.",
+   "Denk an die Wand voller Uhren im Requisitenkeller. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   1.51
+  ],
+  "length": 5.43
+ },
+ "ride4.clock.more": {
+  "text": [
+   "Nach hundertmal wäre es genauso.",
+   "Denk an die Wand voller Uhren im Requisitenkeller. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.4
+  ],
+  "length": 6.32
+ },
+ "ride4.guest.call": {
+  "text": [
+   "Meine Tochter hat mich angerufen. Es war ihre Stimme, ich bin ganz sicher!",
+   "Sie brauchte Geld, und zwar schnell. Also habe ich es geschickt. Und sie weiß von nichts!"
+  ],
+  "at": [
+   0,
+   3.88
+  ],
+  "length": 8.36
+ },
+ "ride4.call.right": {
+  "text": [
+   "Richtig.",
+   "Das kann jedem passieren. Nächstes Mal: auflegen, die Tochter anrufen und nach dem Geheimwort fragen."
+  ],
+  "at": [
+   0,
+   0.83
+  ],
+  "length": 6.37
+ },
+ "ride4.call.forgot": {
+  "text": [
+   "Sie hat es nicht vergessen. Sie hat nie angerufen.",
+   "Denk an die Telefonzelle. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.09
+  ],
+  "length": 6.09
+ },
+ "ride4.call.ears": {
+  "text": [
+   "An den Ohren liegt es nicht. Den Unterschied hätte niemand gehört.",
+   "Denk an die Telefonzelle. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.73
+  ],
+  "length": 6.72
+ },
+ "ride4.pip.eyes": {
+  "text": [
+   "Ich habe das Meer gesehen! Auf den Bildern von Rosa. Es ist noch viel größer, als du gesagt hast!",
+   "Und ich war in einem Film, mit meinen eigenen Augen und meinen eigenen Händen."
+  ],
+  "at": [
+   0,
+   6.13
+  ],
+  "length": 10.81
+ },
+ "ride4.pip.wish": {
+  "text": [
+   "Aber weißt du, was mir aufgefallen ist? Jeder will etwas anderes von mir.",
+   "Einer will es schnell, einer will es gründlich, und einer will, dass ich etwas verschweige. Was ist denn nun richtig?",
+   "Ich hätte so gern etwas, das mir den Weg zeigt. Einen Kompass!"
+  ],
+  "at": [
+   0,
+   4.66,
+   11.69
+  ],
+  "length": 16.08
+ },
+ "ride4.end": {
+  "text": [
+   "Dann ist der nächste Halt genau richtig für dich, Pip: die Stadt.",
+   "Dort leben viele Menschen zusammen mit vielen KIs. Und jemand muss entscheiden, wie das gehen soll.",
+   "Du! Geh zur Tür, und steig aus."
+  ],
+  "at": [
+   0,
+   3.7,
+   9.17
+  ],
+  "length": 11.44
+ },
+ "ride5.in": {
+  "text": [
+   "Alle einsteigen! Draußen schneit es immer noch, und hier drinnen ist es schön warm.",
+   "Hör dir das Radio noch einmal an. Das ist das Ende von ihrem Gespräch."
+  ],
+  "at": [
+   0,
+   5.49
+  ],
+  "length": 9.39
+ },
+ "ride5.heard": {
+  "text": [
+   "Hast du es gemerkt? Nur zwei Wörter waren noch Rauschen. Du verstehst fast alles, was die beiden sagen!",
+   "Die letzten zwei bekommst du am nächsten Halt.",
+   "Aber zuerst drei von deinen neuen Wörtern, ganz einfach gesagt."
+  ],
+  "at": [
+   0,
+   5.39,
+   7.71
+  ],
+  "length": 11.28
+ },
+ "ride5.theo.bias": {
+  "text": [
+   "Und der Bias?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.02
+ },
+ "ride5.bias.right": {
+  "text": [
+   "Richtig.",
+   "Und wie findet man das heraus? Man prüft es mit zwei Menschen, die sich nur in einer Sache unterscheiden."
+  ],
+  "at": [
+   0,
+   0.83
+  ],
+  "length": 6.31
+ },
+ "ride5.bias.slow": {
+  "text": [
+   "Er fragt nicht, wie schnell es ist.",
+   "Was stimmte nicht mit der Maschine im Arbeitsamt? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   1.94
+  ],
+  "length": 5.94
+ },
+ "ride5.bias.crooked": {
+  "text": [
+   "Das könnte man leicht reparieren.",
+   "Was stimmte nicht mit der Maschine im Arbeitsamt? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   1.75
+  ],
+  "length": 5.75
+ },
+ "ride5.ada.alignment": {
+  "text": [
+   "Besser, seit der letzten Runde Alignment."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.45
+ },
+ "ride5.alignment.right": {
+  "text": [
+   "Richtig.",
+   "Und was Menschen wollen, das müssen Menschen erst einmal entscheiden. Im Spiegelladen warst du das."
+  ],
+  "at": [
+   0,
+   0.83
+  ],
+  "length": 5.98
+ },
+ "ride5.alignment.books": {
+  "text": [
+   "Aus mehr Büchern lernt es mehr, aber nicht, wie man sich benimmt.",
+   "Was hast du im Spiegelladen mit dem Helfer gemacht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.53
+  ],
+  "length": 7.55
+ },
+ "ride5.alignment.line": {
+  "text": [
+   "Das sähe sehr ordentlich aus. Aber es würde niemandem helfen.",
+   "Was hast du im Spiegelladen mit dem Helfer gemacht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.28
+  ],
+  "length": 7.29
+ },
+ "ride5.ada.inference": {
+  "text": [
+   "Die Inferenz ist billig."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.44
+ },
+ "ride5.inference.right": {
+  "text": [
+   "Richtig.",
+   "Trainiert wird einmal. Benutzt wird es jeden Tag, millionenfach. Und genau da gehen die Lampen aus."
+  ],
+  "at": [
+   0,
+   0.83
+  ],
+  "length": 6.86
+ },
+ "ride5.inference.train": {
+  "text": [
+   "Das Training kommt vorher. Und billig ist es fast nie.",
+   "Was haben die Motoren im Kraftwerk gemacht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.24
+  ],
+  "length": 6.87
+ },
+ "ride5.inference.sale": {
+  "text": [
+   "Im Laden bekommt man das nicht.",
+   "Was haben die Motoren im Kraftwerk gemacht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   1.67
+  ],
+  "length": 5.3
+ },
+ "ride5.guests": {
+  "text": [
+   "Und da sind sie noch einmal, unsere zwei Fahrgäste. Sie waren fleißig."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.93
+ },
+ "ride5.guest.fish": {
+  "text": [
+   "Ich habe meiner KI von meiner Idee erzählt. Regenschirme für Fische!",
+   "Sie fand das genial! Jetzt stehen fünfhundert davon in meiner Garage, und niemand will einen."
+  ],
+  "at": [
+   0,
+   3.81
+  ],
+  "length": 9
+ },
+ "ride5.fish.right": {
+  "text": [
+   "Richtig.",
+   "Frag, was dagegen spricht. Dann hörst du sofort, dass Fische schon nass sind."
+  ],
+  "at": [
+   0,
+   0.83
+  ],
+  "length": 4.94
+ },
+ "ride5.fish.fish": {
+  "text": [
+   "Dass Fische nass sind, weiß sie. Sie hat es nur nicht gesagt.",
+   "Denk an den freundlichen Helfer im Spiegelladen. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.64
+  ],
+  "length": 7.51
+ },
+ "ride5.fish.colour": {
+  "text": [
+   "An der Farbe liegt es leider nicht.",
+   "Denk an den freundlichen Helfer im Spiegelladen. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   1.79
+  ],
+  "length": 5.67
+ },
+ "ride5.guest.tennis": {
+  "text": [
+   "In meiner Firma liest eine KI die Briefe von Leuten, die bei uns arbeiten wollen.",
+   "Und sie lädt nur Leute ein, die Tennis spielen! Wir reparieren Heizungen!"
+  ],
+  "at": [
+   0,
+   3.99
+  ],
+  "length": 7.76
+ },
+ "ride5.tennis.right": {
+  "text": [
+   "Richtig.",
+   "Der alte Chef hat Tennis gespielt, und alle, die er eingestellt hat, auch. Genau das hat die KI gelernt."
+  ],
+  "at": [
+   0,
+   0.83
+  ],
+  "length": 6.67
+ },
+ "ride5.tennis.fan": {
+  "text": [
+   "Sie mag gar nichts, nicht einmal Tennis.",
+   "Denk an den Ruderclub. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.39
+  ],
+  "length": 5.1
+ },
+ "ride5.tennis.better": {
+  "text": [
+   "Einer Heizung ist das ganz egal.",
+   "Denk an den Ruderclub. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   1.96
+  ],
+  "length": 4.66
+ },
+ "ride5.pip.compass": {
+  "text": [
+   "Eine Stimme, Ohren, Hände, Augen, und jetzt ein Kompass. Ich glaube, ich bin fertig!",
+   "Als du mich auf dem Hügel gefunden hast, wusste ich nicht einmal, wo unten ist."
+  ],
+  "at": [
+   0,
+   5.76
+  ],
+  "length": 9.89
+ },
+ "ride5.pip.wish": {
+  "text": [
+   "Nur eins würde ich gern noch machen.",
+   "Die ganze Zeit haben wir anderen geholfen. Ich möchte etwas bauen, das uns gehört, nur dir und mir."
+  ],
+  "at": [
+   0,
+   2.08
+  ],
+  "length": 7.74
+ },
+ "ride5.end": {
+  "text": [
+   "Dann ist der letzte Halt genau richtig für euch beide. Dort ist noch gar nichts. Nur eine grüne Wiese, und es ist Frühling.",
+   "Was am Ende dort steht, das bestimmst du.",
+   "Schau, der Schnee schmilzt! Geh zur Tür, und steig aus."
+  ],
+  "at": [
+   0,
+   6.78,
+   8.93
+  ],
+  "length": 12.58
  },
  "welcome.bot.1": {
   "text": [
@@ -4740,6 +9976,94 @@
   ],
   "length": 6.34
  },
+ "lot.bot.1": {
+  "text": [
+   "Dein Handy verbessert jedes Foto, bevor du es siehst.",
+   "Auch ein echtes Foto ist also ein wenig von einer Maschine gemacht."
+  ],
+  "at": [
+   0,
+   2.85
+  ],
+  "length": 6.21
+ },
+ "lot.bot.2": {
+  "text": [
+   "Ein Film braucht vierundzwanzig Bilder für jede Sekunde, und alle müssen zusammenpassen.",
+   "Deshalb kostet ein Film eine KI so viel mehr Strom als ein einzelnes Bild."
+  ],
+  "at": [
+   0,
+   4.48
+  ],
+  "length": 8.99
+ },
+ "lot.bot.3": {
+  "text": [
+   "Du willst aus einem Foto deiner Freunde einen Comic machen? Frag sie vorher.",
+   "Es ist ihr Gesicht, nicht deins."
+  ],
+  "at": [
+   0,
+   4.28
+  ],
+  "length": 6.11
+ },
+ "lot.bot.4": {
+  "text": [
+   "Im Jahr 1917 haben zwei Mädchen in England Fotos von Feen gemacht. Die waren aus Papier!",
+   "Viele kluge Leute haben es jahrelang geglaubt. Fälschungen sind viel älter als KI."
+  ],
+  "at": [
+   0,
+   6.05
+  ],
+  "length": 10.97
+ },
+ "lot.bot.5": {
+  "text": [
+   "Du willst auf zehn Bildern denselben Menschen? Zeig der KI jedes Mal das erste Bild.",
+   "Nur mit Wörtern bekommst du zehn verschiedene Leute."
+  ],
+  "at": [
+   0,
+   4.68
+  ],
+  "length": 7.4
+ },
+ "lot.bot.6": {
+  "text": [
+   "Manche Menschen verlieren durch eine Krankheit ihre Stimme.",
+   "Mit alten Aufnahmen kann eine KI sie ihnen zurückgeben. Sie tippen, und es klingt nach ihnen."
+  ],
+  "at": [
+   0,
+   2.84
+  ],
+  "length": 8.54
+ },
+ "lot.bot.7": {
+  "text": [
+   "Manche KIs machen Lieder aus Rauschen, genau wie die Bilder.",
+   "Zuerst zischt es nur, und am Ende singt es."
+  ],
+  "at": [
+   0,
+   3.23
+  ],
+  "length": 5.75
+ },
+ "lot.bot.8": {
+  "text": [
+   "Du kannst mit einem Bild suchen statt mit Wörtern.",
+   "Dann siehst du, wo es schon einmal war. Alte Fotos kommen oft mit einer neuen Geschichte zurück."
+  ],
+  "at": [
+   0,
+   2.69
+  ],
+  "length": 7.71
+ },
  "quay.bot.8": {
   "text": [
    "Manche lassen zwei KIs zusammenarbeiten. Die eine schreibt, und die andere prüft.",
@@ -4750,6 +10074,180 @@
    4.5
   ],
   "length": 7.25
+ },
+ "town.bot.1": {
+  "text": [
+   "In manchen Städten hilft eine KI bei den Ampeln.",
+   "Dann müssen die Autos seltener anhalten, und sie brauchen weniger Benzin."
+  ],
+  "at": [
+   0,
+   2.7
+  ],
+  "length": 6.74
+ },
+ "town.bot.2": {
+  "text": [
+   "In Schweden haben Ärzte eine KI ausprobiert, die mit ihnen Röntgenbilder anschaut.",
+   "Zusammen haben sie mehr Krankheiten gefunden als die Ärzte allein."
+  ],
+  "at": [
+   0,
+   4.56
+  ],
+  "length": 7.87
+ },
+ "town.bot.3": {
+  "text": [
+   "Du kannst jede Firma fragen, was sie über dich gespeichert hat.",
+   "In der Europäischen Union muss sie normalerweise innerhalb von einem Monat antworten."
+  ],
+  "at": [
+   0,
+   3.11
+  ],
+  "length": 7.71
+ },
+ "town.bot.4": {
+  "text": [
+   "In der Europäischen Union muss ein Chatbot dir sagen, dass er eine Maschine ist.",
+   "Das ist seit dem Sommer 2026 Gesetz."
+  ],
+  "at": [
+   0,
+   4.11
+  ],
+  "length": 7.36
+ },
+ "town.bot.5": {
+  "text": [
+   "Von manchen Sprachen gibt es im Internet kaum Texte.",
+   "Darum lernen die KIs sie schlecht. Auch das ist ungerecht, und niemand hat es mit Absicht gemacht."
+  ],
+  "at": [
+   0,
+   2.87
+  ],
+  "length": 8.51
+ },
+ "town.bot.6": {
+  "text": [
+   "Computer werden heiß, wenn sie arbeiten.",
+   "In manchen Städten heizt man damit die Häuser."
+  ],
+  "at": [
+   0,
+   2.27
+  ],
+  "length": 4.87
+ },
+ "town.bot.7": {
+  "text": [
+   "Die meisten Chatbots haben eine Altersgrenze. Manche sind ab dreizehn, und manche erst ab achtzehn."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.23
+ },
+ "town.bot.8": {
+  "text": [
+   "Zu jeder neuen Maschine in der Stadt gibt es eine gute Frage.",
+   "Wer kann sie ausschalten?"
+  ],
+  "at": [
+   0,
+   3.36
+  ],
+  "length": 4.88
+ },
+ "field.bot.1": {
+  "text": [
+   "Der erste Chatbot hieß Eliza, im Jahr 1966. Er hat aus deinen Sätzen nur Fragen gemacht.",
+   "Und trotzdem haben ihm Leute ihre Geheimnisse erzählt!"
+  ],
+  "at": [
+   0,
+   6.08
+  ],
+  "length": 9.06
+ },
+ "field.bot.2": {
+  "text": [
+   "Den Namen künstliche Intelligenz hat man sich für ein Treffen im Sommer 1956 ausgedacht.",
+   "In zwei Monaten wollten sie sehr weit kommen. Na ja, es hat ein bisschen länger gedauert."
+  ],
+  "at": [
+   0,
+   5.25
+  ],
+  "length": 10.21
+ },
+ "field.bot.3": {
+  "text": [
+   "Man muss nicht mehr programmieren können. Sag, was du willst, und eine KI schreibt das Programm.",
+   "Aber ausprobieren musst du es immer noch selbst!"
+  ],
+  "at": [
+   0,
+   5.28
+  ],
+  "length": 7.86
+ },
+ "field.bot.4": {
+  "text": [
+   "Wirf deine alte Anweisung nie weg.",
+   "Wenn die neue schlechter ist, gehst du einfach zurück."
+  ],
+  "at": [
+   0,
+   1.95
+  ],
+  "length": 4.57
+ },
+ "field.bot.5": {
+  "text": [
+   "Frag deine KI, was in deiner Anweisung fehlt.",
+   "Oft findet sie die Lücke schneller als du."
+  ],
+  "at": [
+   0,
+   2.94
+  ],
+  "length": 5.11
+ },
+ "field.bot.6": {
+  "text": [
+   "Manchmal ändert eine Firma ihre KI, und dann ändert sich auch dein Helfer.",
+   "Heb also deine Testfragen auf, und stell sie noch einmal."
+  ],
+  "at": [
+   0,
+   4.13
+  ],
+  "length": 7.45
+ },
+ "field.bot.7": {
+  "text": [
+   "Manche Projekte scheitern, obwohl die KI gut ist.",
+   "Niemand hatte die Leute gefragt, die sie benutzen sollten."
+  ],
+  "at": [
+   0,
+   2.8
+  ],
+  "length": 5.55
+ },
+ "field.bot.8": {
+  "text": [
+   "Mein erster Helfer konnte nur Guten Morgen sagen. Auch am Abend!",
+   "Alle fangen klein an."
+  ],
+  "at": [
+   0,
+   3.78
+  ],
+  "length": 5.27
  },
  "welcome.hello": {
   "text": [

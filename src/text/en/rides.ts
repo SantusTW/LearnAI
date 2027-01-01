@@ -8,7 +8,6 @@ export const rides = {
   guests: 'Something went wrong with their AI. Find the reason.',
   pip: 'Pip wants to tell you something.',
   out: (name: string) => `Go to the door and get off: ${name}.`,
-  wait: 'The next chapter is still being built. Press Esc to go wherever you like.',
   door: (name: string) => `get off: ${name}`,
   on: 'get on the train',
   radio: 'listen to the radio again',
@@ -95,6 +94,60 @@ export const rides = {
         { text: 'It had no end and no limit', reply: 'ride3.hotel.right', right: true },
         { text: 'There are too many hotels in Rome', reply: 'ride3.hotel.rome' },
         { text: 'It was too slow', reply: 'ride3.hotel.slow' }] },
+    ] as Question[],
+  },
+  4: {
+    lines: [11, 14],
+    questions: [
+      { ask: 'ride4.ada.diffusion', text: 'Ada: “Its pictures come from a diffusion model.”', answers: [
+        { text: 'It removes noise until a picture appears', reply: 'ride4.diffusion.right', right: true },
+        { text: 'It searches through a big photo album', reply: 'ride4.diffusion.search' },
+        { text: 'It mixes colours like a painter', reply: 'ride4.diffusion.colours' }] },
+      { ask: 'ride4.theo.multimodal', text: 'Theo: “Is it multimodal?”', answers: [
+        { text: 'Does it speak many languages?', reply: 'ride4.multimodal.languages' },
+        { text: 'Does it run on many computers?', reply: 'ride4.multimodal.computers' },
+        { text: 'Does it work with pictures and sound too?', reply: 'ride4.multimodal.right', right: true }] },
+      { ask: 'ride4.ada.watermark', text: 'Ada: “Each picture has a watermark.”', answers: [
+        { text: 'Proof that the picture is true', reply: 'ride4.watermark.true' },
+        { text: 'A hidden sign: made by an AI', reply: 'ride4.watermark.right', right: true },
+        { text: 'A spot from a glass of water', reply: 'ride4.watermark.spot' }] },
+    ] as Question[],
+    guests: [
+      { ask: 'ride4.guest.clock', text: '“The clock always shows ten past ten!” Why did that go wrong?', answers: [
+        { text: 'Six o\'clock is too early for it', reply: 'ride4.clock.early' },
+        { text: 'Twenty times is not enough', reply: 'ride4.clock.more' },
+        { text: 'It paints what it has seen most often', reply: 'ride4.clock.right', right: true }] },
+      { ask: 'ride4.guest.call', text: '“It was her voice!” Why did that go wrong?', answers: [
+        { text: 'A voice proves nothing, and nobody called back', reply: 'ride4.call.right', right: true },
+        { text: 'The daughter has forgotten it', reply: 'ride4.call.forgot' },
+        { text: 'Their ears are not good enough', reply: 'ride4.call.ears' }] },
+    ] as Question[],
+  },
+  5: {
+    lines: [13, 16],
+    questions: [
+      { ask: 'ride5.theo.bias', text: 'Theo: “And the bias?”', answers: [
+        { text: 'Does it take too long to answer?', reply: 'ride5.bias.slow' },
+        { text: 'Is it unfair to some people?', reply: 'ride5.bias.right', right: true },
+        { text: 'Does the computer stand crooked?', reply: 'ride5.bias.crooked' }] },
+      { ask: 'ride5.ada.alignment', text: 'Ada: “Better, since the last round of alignment.”', answers: [
+        { text: 'It has learned to behave the way people want', reply: 'ride5.alignment.right', right: true },
+        { text: 'It has read a lot more books', reply: 'ride5.alignment.books' },
+        { text: 'The computers now stand in a straight line', reply: 'ride5.alignment.line' }] },
+      { ask: 'ride5.ada.inference', text: 'Ada: “Inference is cheap.”', answers: [
+        { text: 'It was cheap to train', reply: 'ride5.inference.train' },
+        { text: 'It was bought in a sale', reply: 'ride5.inference.sale' },
+        { text: 'It does not cost much to use it', reply: 'ride5.inference.right', right: true }] },
+    ] as Question[],
+    guests: [
+      { ask: 'ride5.guest.fish', text: '“It called my idea brilliant!” Why did that go wrong?', answers: [
+        { text: 'It says what people like to hear', reply: 'ride5.fish.right', right: true },
+        { text: 'It knows nothing about fish', reply: 'ride5.fish.fish' },
+        { text: 'The umbrellas had the wrong colour', reply: 'ride5.fish.colour' }] },
+      { ask: 'ride5.guest.tennis', text: '“It only invites people who play tennis!” Why did that go wrong?', answers: [
+        { text: 'It is a fan of tennis', reply: 'ride5.tennis.fan' },
+        { text: 'People who play tennis work better', reply: 'ride5.tennis.better' },
+        { text: 'It has learned from old decisions', reply: 'ride5.tennis.right', right: true }] },
     ] as Question[],
   },
 };

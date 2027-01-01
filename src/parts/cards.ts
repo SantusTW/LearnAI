@@ -18,10 +18,10 @@ export class Card3 {
   private readonly paper: Paper;
 
   /** `hint` says what a click does, or null if nothing. */
-  constructor(frame: Frame, x: number, z: number, wide: number, name: string, words: string, hint: (card: Card3) => string | null, click: (card: Card3) => void, high = HIGH) {
+  constructor(frame: Frame, x: number, z: number, wide: number, name: string, words: string, hint: (card: Card3) => string | null, click: (card: Card3) => void, high = HIGH, up = 0) {
     this.frame = frame;
-    const post = box(0.24, 0.6, 0.24, '#7c543b');
-    post.position.set(0, 0.3, -0.05);
+    const post = box(0.24, 0.6 + up, 0.24, '#7c543b');
+    post.position.set(0, 0.3 - up / 2, -0.05);
     const top = new Group();
     this.rim = box(wide + 0.16, high + 0.16, 0.1, '#8d6247');
     this.paper = new Paper(wide, high, { size: 0.26 / high, middle: true, pad: 0.06 }, 150);
@@ -30,9 +30,9 @@ export class Card3 {
     top.position.y = 0.86 + (high - HIGH) * 0.3;
     top.rotation.x = -0.5;
     this.body.add(post, top);
-    this.body.position.set(x, 0, z);
+    this.body.position.set(x, up, z);
     frame.add(this.body);
-    this.thing = { name, box: frame.area(x, 0, z, wide + 0.2, 1.35, 0.8), solid: true, reach: 9, hint: () => hint(this), use: () => click(this) };
+    this.thing = { name, box: frame.area(x, up, z, wide + 0.2, 1.35 + Math.max(0, high - HIGH) * 0.6, 0.8), solid: true, reach: 9, hint: () => hint(this), use: () => click(this) };
     this.say(words);
     this.show(false);
   }
@@ -65,7 +65,7 @@ export class Pick<N extends string> {
   private picked: ((n: N) => void) | null = null;
   private frameOf: Frame;
 
-  constructor(frame: Frame, z: number, wide: number, list: Record<N, string>, hint: string, at: (i: number, of: number) => number = (i, of) => (i - (of - 1) / 2) * (wide + 0.5)) {
+  constructor(frame: Frame, z: number, wide: number, list: Record<N, string>, hint: string, at: (i: number, of: number) => number = (i, of) => (i - (of - 1) / 2) * (wide + 0.5), high?: number) {
     this.frameOf = frame;
     const names = Object.keys(list) as N[];
     this.cards = Object.fromEntries(names.map((n, i) => [n, new Card3(frame, at(i, names.length), z, wide, n, list[n], () => (this.picked ? hint : null), () => {
@@ -75,7 +75,7 @@ export class Pick<N extends string> {
       frame.game.sound.button();
       this.mark(n);
       done(n);
-    })])) as Record<N, Card3>;
+    }, high)])) as Record<N, Card3>;
   }
   private get all(): [N, Card3][] {
     return Object.entries(this.cards) as [N, Card3][];

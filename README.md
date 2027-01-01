@@ -59,11 +59,56 @@ something goes wrong, you turn back time.
 | The harbour office | stamp ten slips, then sort them | what cannot be undone needs your yes |
 | The Nonstop | fix the order of a machine that never stops | what you remember from the places |
 
+## Chapter 4: Pictures, voices and fakes
+
+A film studio at night. A picture in the newspaper shows Rosa as a thief, and you find out how it was made.
+
+| Place | You | You find out |
+|---|---|---|
+| The darkroom | watch a picture come out of the noise | a picture AI does not know if something ever happened |
+| The prop store | order a clock that shows six | it paints what things usually look like |
+| The camera | look through Pip's eyes | small things get lost, so cut out what matters |
+| The sound booth | copy a voice | a voice does not prove who is speaking |
+| The evidence room | sort real and painted pictures | ask where it comes from instead of staring at it |
+| The customs | look for a hidden seal | a seal proves something, no seal proves nothing |
+| The phone box | answer a call from somebody who sounds like Pip | hang up, call back, and have a secret word |
+| The Copycat | find four fakes with four tools | what you remember from the places |
+
+## Chapter 5: AI and us
+
+A town that has to decide how it wants to use AI. With every place the year moves on.
+
+| Place | You | You find out |
+|---|---|---|
+| The glass letterbox | black out private things | the answer is just as good without them |
+| The job office | train a small helper on old decisions | it learns our mistakes, too |
+| The mirror shop | click on the answer you like | it learns what people like, not what is true |
+| The power station | choose an engine for every job | small is often enough |
+| The bakery | sort the tasks of a job | jobs change, and people decide how |
+| The library | choose between the counter and the shelf | closed and open AIs both have a bad side |
+| The court | say who answers for a mistake | whoever uses it answers for it |
+| The town meeting | find ideas that two thirds vote for | nobody should be left out |
+
+## Chapter 6: Your own project
+
+An open field. You choose an idea, give it a name and build it, and your house grows with it.
+
+| Place | You | You find out |
+|---|---|---|
+| The kites | let the unsuitable ideas go | begin small, often and harmless |
+| The tool shed | walk to the right tool | take the smallest one that is enough |
+| The foundation | lay six blocks | what belongs into an instruction that stays |
+| The test track | judge eight answers | first the test, then the change |
+| The repair shop | change one part at a time | one repair can break something else |
+| The open doors | show it to three people first | say honestly that it is an AI |
+| Your own desk | write one for your real life and take it with you | how to begin for real |
+| The table | explain to your friends what two experts say | how much you understand by now |
+
 ## One thread through the whole game
 
 A little train connects the chapters. On its radio, two experts talk about AI. At the beginning it is
-noise. Every word that you have learned lights up, until you can follow the whole talk. The plan for all
-six chapters is in [docs/journey.md](docs/journey.md).
+noise. Every word that you have learned lights up, until you can follow the whole talk. At the end, you sit at
+their table. How all six chapters belong together is in [docs/journey.md](docs/journey.md).
 
 ## What is real
 
@@ -71,7 +116,9 @@ The machines in chapter 1 are real: a very small language model learns in your b
 In German it learns from German books, and the German word city is built from German word data.
 The answers in chapter 2 are real too: they were recorded from a real AI, in each language, and are shown
 word for word, with its name and the date. In chapter 3, a real AI worked as an agent with the tools of the
-harbour, and the boards show what it thought, did and saw. What was made up for the game says so.
+harbour, and the boards show what it thought, did and saw. In chapter 4, a small picture AI paints in your
+browser, and a hidden seal is really measured. In chapter 5, two tiny AIs learn from decisions and from clicks.
+The answers in chapter 6 were written by us. Whatever was made up for the game says so.
 Nothing you do or write leaves your computer.
 
 ## Run it on your computer
@@ -96,12 +143,13 @@ The game captures the mouse so you can look around. **Esc gives it back.**
 | `node scripts/answers.ts <Claude program> en\|de` | asks a real AI again after changing `requests.ts` of a language; the script explains what it needs |
 | `node scripts/runs.ts <Claude program> en\|de` | lets a real AI do the orders of chapter 3 again after changing `harbour.ts` of a language |
 | `npm run pretrain en\|de` | trains the machine of room 1 again; needed after changing the books of a language |
+| `node scripts/painter.ts <voice tool>` | trains the small picture AI of chapter 4 again; needed after changing `drawings.ts` |
 | `node scripts/voice.ts <voice tool> en\|de` | records what changed in the spoken lines of a language; the script explains how to get the voice tool |
 
-- `src/ai` the language model, without any 3D
+- `src/ai` the small AIs, without any 3D
 - `src/world` blocks, light, movement
 - `src/worlds` one file per chapter: its surroundings and its rooms, `src/chapters.ts` lists them
-- `src/rooms` one file per room, `src/rooms/two` and `src/rooms/three` those of chapters 2 and 3, `src/places` what they look like
+- `src/rooms` one file per room, `src/rooms/two` to `src/rooms/six` those of the later chapters, `src/places` what they look like
 - `src/world/workers.ts` the little robots; what they know is in `voice-bots.ts` of each language
 - `src/text/en`, `src/text/de` everything that depends on the language, in one folder each
 

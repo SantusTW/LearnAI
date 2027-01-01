@@ -15,6 +15,11 @@ import { blocksOf, type Mark } from '../../src/world/paper.ts';
 const CHAPTER_1 = ['welcome', 'nextWord', 'feed', 'hill', 'chopper', 'city', 'spots', 'shelf', 'trust', 'build', 'boss'];
 const CHAPTER_2 = ['gaps', 'background', 'show', 'letter', 'steps', 'magic', 'desk', 'twister'];
 const CHAPTER_3 = ['lookout', 'crane', 'cargo', 'plug', 'archive', 'bottle', 'stamp', 'nonstop'];
+const CHAPTER_4 = ['darkroom', 'propstore', 'camera', 'seal', 'booth', 'evidence', 'call', 'copycat'];
+const CHAPTER_5 = ['glass', 'files', 'mirror', 'power', 'tasks', 'open', 'court', 'meeting'];
+const CHAPTER_6 = ['idea', 'shed', 'base', 'track', 'repair', 'market', 'plan', 'table'];
+/** What the player has done after none, one, two … chapters. */
+const AFTER = [CHAPTER_1, CHAPTER_2, CHAPTER_3, CHAPTER_4, CHAPTER_5, CHAPTER_6].reduce<string[][]>((all, c) => [...all, [...all.at(-1)!, ...c]], [[]]);
 const said = (m: Mark) => (typeof m === 'string' ? m : m[0]);
 
 describe('recorded answers', () => {
@@ -100,14 +105,17 @@ describe('your own request', () => {
   });
 });
 
-describe('questions in the village, in the harbour and in the train', () => {
+describe('questions in every chapter and in the train', () => {
   const all: [string, Question][] = [
     ...Object.entries(text.two.quiz) as [string, Question][],
     ...Object.entries(text.three.quiz) as [string, Question][],
-    ...([1, 2, 3] as const).flatMap((n) => [...text.rides[n].questions, ...text.rides[n].guests].map((q, i): [string, Question] => [`ride ${n}, question ${i + 1}`, q as Question])),
+    ...Object.entries(text.four.quiz) as [string, Question][],
+    ...Object.entries(text.five.quiz) as [string, Question][],
+    ...Object.entries(text.six.quiz) as [string, Question][],
+    ...([1, 2, 3, 4, 5] as const).flatMap((n) => [...text.rides[n].questions, ...text.rides[n].guests].map((q, i): [string, Question] => [`ride ${n}, question ${i + 1}`, q as Question])),
   ];
   it('have exactly one right answer, and a spoken reply for each', () => {
-    expect(all.length).toBeGreaterThan(24);
+    expect(all.length).toBeGreaterThan(50);
     for (const [name, q] of all) {
       expect(q.answers.filter((a) => a.right), name).toHaveLength(1);
       for (const a of q.answers) expect(a.reply! in voice, `${name}: ${a.text}`).toBe(true);
@@ -121,28 +129,21 @@ describe('questions in the village, in the harbour and in the train', () => {
 });
 
 describe('the talk of the experts', () => {
-  const built = [...CHAPTER_1, ...CHAPTER_2, ...CHAPTER_3];
   it('uses every word once, and only words from the list', () => {
     const used = pack.expert.talk.flatMap((l) => partsOf(l.text)).flatMap((p) => (p.word ? [p.word] : []));
     expect([...used].sort()).toEqual([...WORD_IDS].sort());
   });
-  it('names a room that exists for every word of the chapters that are built', () => {
+  it('names a room that exists for every word', () => {
     for (const id of WORD_IDS) {
-      const w = WORDS[id] as { chapter: number; room?: string };
-      if (w.chapter === 1) expect(CHAPTER_1, id).toContain(w.room);
-      else if (w.chapter === 2) expect(CHAPTER_2, id).toContain(w.room);
-      else if (w.chapter === 3) expect(CHAPTER_3, id).toContain(w.room);
-      else expect(w.room, id).toBeUndefined();
+      const w = WORDS[id];
+      expect([CHAPTER_1, CHAPTER_2, CHAPTER_3, CHAPTER_4, CHAPTER_5, CHAPTER_6][w.chapter - 1], id).toContain(w.room);
     }
-    for (const r of REASON_ROOMS) expect(built).toContain(r);
+    for (const r of REASON_ROOMS) expect(AFTER.at(-1)).toContain(r);
     expect(pack.expert.reasons).toHaveLength(REASON_ROOMS.length);
   });
   it('gets clearer with every chapter', () => {
-    const [none, one, two, three] = [[], CHAPTER_1, [...CHAPTER_1, ...CHAPTER_2], built].map((d) => wordsKnown(d).known.length);
-    expect(none).toBe(0);
-    expect(one).toBe(9);
-    expect(two).toBe(15);
-    expect(three).toBe(22);
-    expect(isKnown('diffusion', built)).toBe(false);
+    expect(AFTER.map((d) => wordsKnown(d).known.length)).toEqual([0, 9, 15, 22, 26, 30, 32]);
+    expect(isKnown('diffusion', AFTER[3]!)).toBe(false);
+    expect(isKnown('diffusion', AFTER[4]!)).toBe(true);
   });
 });

@@ -99,5 +99,69 @@ export const rideVoice = {
 
   'ride3.pip.sea': ['That was the best trip of my life!', 'I steered the ship with my own hands. And before every rock, I asked Rosa first.'],
   'ride3.pip.wish': ['She took pictures the whole time. But I can only read.', 'What does the sea look like? I would love to see it.'],
-  'ride3.end': ['Then the next stop is the right one for you, Pip: the film studio.', 'There, AIs make pictures, voices and whole films. And we find out what is real, and what is not.', 'But the studio is still being built.', 'You have come as far as the rails go. Thank you for travelling with us!'],
+  'ride3.end': ['Then the next stop is the right one for you, Pip: the film studio.', 'There, AIs make pictures, voices and whole films. And we find out what is real, and what is not.', 'Look, it is getting dark, and the lights are going on! Go to the door, and get off.'],
+
+  'ride4.in': ['All aboard! The night is over, and outside the sun is coming up.', 'Listen to the radio. Those two are still talking.'],
+  'ride4.heard': ['Pictures, films and fakes: you understand all of that now.', 'Only the last two lines were still noise. That is what comes next.', 'But first, three of your new words in plain English.'],
+
+  'ride4.ada.diffusion': ['Its pictures come from a diffusion model.'],
+  'ride4.diffusion.right': ['Right.', 'At the beginning there is only noise, and your words say where it goes.'],
+  'ride4.diffusion.search': ['There are no finished pictures in the machine.', 'What was on the screen in the darkroom when you started? Try again.'],
+  'ride4.diffusion.colours': ['It has no brush and no colours to mix.', 'What was on the screen in the darkroom when you started? Try again.'],
+
+  'ride4.theo.multimodal': ['Is it multimodal?'],
+  'ride4.multimodal.right': ['Right.', 'Pip is multimodal now, too. First only text, then a voice and ears, and now eyes.'],
+  'ride4.multimodal.languages': ['Most of them do speak many languages, but that is not what he asks.', 'What is new about Pip since the studio? Try again.'],
+  'ride4.multimodal.computers': ['It does not matter where it runs.', 'What is new about Pip since the studio? Try again.'],
+
+  'ride4.ada.watermark': ['Each picture has a watermark.'],
+  'ride4.watermark.right': ['Right.', 'If it is there, you know that an AI made the picture. If it is missing, you know nothing.'],
+  'ride4.watermark.spot': ['Nobody has spilled anything.', 'What did the lantern in the customs office find? Try again.'],
+  'ride4.watermark.true': ['It says nothing about that. Rosa never baked that cake.', 'What did the lantern in the customs office find? Try again.'],
+
+  'ride4.guests': ['Good morning, our two passengers! They did not sleep well.'],
+  'ride4.guest.clock': ['I asked an AI for a picture of my bakery. We open at six o\'clock.', 'But the clock in the picture always shows ten past ten! I have tried it twenty times!'],
+  'ride4.clock.right': ['Right.', 'It has seen thousands of clocks from adverts. A real photo of the bakery would be quicker here.'],
+  'ride4.clock.early': ['An AI never sleeps.', 'Think of the wall full of clocks in the prop store. Try again.'],
+  'ride4.clock.more': ['It would be the same after a hundred times.', 'Think of the wall full of clocks in the prop store. Try again.'],
+  'ride4.guest.call': ['My daughter called me. It was her voice, I am quite sure!', 'She needed money, and quickly. So I sent it. And she knows nothing about it!'],
+  'ride4.call.right': ['Right.', 'That can happen to anybody. Next time: hang up, call the daughter, and ask for your secret word.'],
+  'ride4.call.forgot': ['She has not forgotten it. She never called.', 'Think of the phone box. Try again.'],
+  'ride4.call.ears': ['Their ears are fine. Nobody could have heard the difference.', 'Think of the phone box. Try again.'],
+
+  'ride4.pip.eyes': ['I have seen the sea! In the pictures that Rosa took. It is even bigger than you said!', 'And I was in a film, with my own eyes and my own hands.'],
+  'ride4.pip.wish': ['But do you know what I have noticed? Everybody wants something else from me.', 'One wants it quickly, one wants it carefully, and one wants me to keep a secret. What is right, then?', 'I would love to have something that shows me the way. A compass!'],
+  'ride4.end': ['Then the next stop is the right one for you, Pip: the town.', 'Many people live there, together with many AIs. And somebody has to decide how that works.', 'You! Go to the door, and get off.'],
+
+  'ride5.in': ['All aboard! Outside it is still snowing, and in here it is nice and warm.', 'Listen to the radio once more. This is the end of their talk.'],
+  'ride5.heard': ['Have you noticed? Only two words were still noise. You understand nearly everything that those two say!', 'You will get the last two at the next stop.', 'But first, three of your new words in plain English.'],
+
+  'ride5.theo.bias': ['And the bias?'],
+  'ride5.bias.right': ['Right.', 'And how do you find out? You test it with two people who differ in only one thing.'],
+  'ride5.bias.slow': ['He is not asking how fast it is.', 'What was wrong with the machine in the job office? Try again.'],
+  'ride5.bias.crooked': ['That would be easy to repair.', 'What was wrong with the machine in the job office? Try again.'],
+
+  'ride5.ada.alignment': ['Better, since the last round of alignment.'],
+  'ride5.alignment.right': ['Right.', 'And what people want is something that people have to decide first. You did that in the mirror shop.'],
+  'ride5.alignment.books': ['More books teach it more, but not how to behave.', 'What did you do with the helper in the mirror shop? Try again.'],
+  'ride5.alignment.line': ['That would look very tidy. But it would not help anybody.', 'What did you do with the helper in the mirror shop? Try again.'],
+
+  'ride5.ada.inference': ['Inference is cheap.'],
+  'ride5.inference.right': ['Right.', 'Training happens once. Using it happens millions of times, every day. So that is where the lamps go out.'],
+  'ride5.inference.train': ['Training is the time before. And that is hardly ever cheap.', 'What did the engines do in the power station? Try again.'],
+  'ride5.inference.sale': ['You cannot get that in a shop.', 'What did the engines do in the power station? Try again.'],
+
+  'ride5.guests': ['And here they are once more, our two passengers. They have been busy.'],
+  'ride5.guest.fish': ['I told my AI about my idea. Umbrellas for fish!', 'It said that it was brilliant! Now I have five hundred of them in my garage, and nobody wants one.'],
+  'ride5.fish.right': ['Right.', 'Ask what speaks against it. Then you hear at once that fish are wet already.'],
+  'ride5.fish.fish': ['It knows that fish are wet. It just did not say so.', 'Think of the friendly helper in the mirror shop. Try again.'],
+  'ride5.fish.colour': ['I am afraid that it is not the colour.', 'Think of the friendly helper in the mirror shop. Try again.'],
+  'ride5.guest.tennis': ['In my company, an AI reads the letters of people who want to work for us.', 'And it only invites people who play tennis! We repair heaters!'],
+  'ride5.tennis.right': ['Right.', 'The old boss played tennis, and so did everybody that the old boss hired. The AI has learned just that.'],
+  'ride5.tennis.fan': ['It does not like anything, not even tennis.', 'Think of the rowing club. Try again.'],
+  'ride5.tennis.better': ['A heater does not care about that.', 'Think of the rowing club. Try again.'],
+
+  'ride5.pip.compass': ['A voice, ears, hands, eyes, and now a compass. I think that I am finished!', 'When you found me on the hill, I did not even know where down was.'],
+  'ride5.pip.wish': ['There is only one thing left that I would like to do.', 'All this time, we have been helping others. I would love to make something that is our own, just you and me.'],
+  'ride5.end': ['Then the last stop is the right one for both of you. There is nothing there at all. Only a green field, and it is spring.', 'What will stand there in the end is up to you.', 'Look, the snow is melting! Go to the door, and get off.'],
 } satisfies Record<string, string[]>;

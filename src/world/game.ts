@@ -5,7 +5,7 @@ import { BrainClient } from '../ai/client.ts';
 import { loadSave, store } from '../save.ts';
 import { addressIn, type Lang, text, voice, type VoiceId } from '../text/lang.ts';
 import { reasonsKnown, wordsKnown } from '../data/expert-words.ts';
-import { addressOf, CHAPTERS, type Chapter } from '../chapters.ts';
+import { addressOf, CHAPTERS, type Chapter, throughWith } from '../chapters.ts';
 import { Guide } from '../ui/guide.ts';
 import { type Ground, type Place, Sound } from '../ui/sound.ts';
 import { type Card, Ui } from '../ui/ui.ts';
@@ -82,9 +82,9 @@ export const bounce = (k: number) => 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2
 const REACH = 7;
 /** Meters per footstep. */
 const STRIDE = 2.05;
-const GRASSY = new Set([blockId('grass'), blockId('soil'), blockId('hedge')]);
+const GRASSY = new Set([blockId('grass'), blockId('soil'), blockId('hedge'), blockId('leafy')]);
 const WOODEN = new Set([blockId('plank'), blockId('parquet'), blockId('walnut'), blockId('carpet'), blockId('velvet'), blockId('boards')]);
-const SANDY = blockId('path');
+const SANDY = new Set((['path', 'snow'] as const).map(blockId));
 const SOFT = new Set((['carpet', 'velvet'] as const).map(blockId));
 
 export class Game {
@@ -260,7 +260,7 @@ export class Game {
     const { x, y, z } = this.player.at;
     const id = this.grid.get(Math.floor(x), Math.floor(y - 0.5), Math.floor(z));
     if (id) this.soft = SOFT.has(id);
-    if (id) this.under = WOODEN.has(id) ? 'wood' : id === SANDY ? 'path' : GRASSY.has(id) ? 'grass' : 'stone';
+    if (id) this.under = WOODEN.has(id) ? 'wood' : SANDY.has(id) ? 'path' : GRASSY.has(id) ? 'grass' : 'stone';
     return this.under;
   }
   private under: Ground = 'grass';
@@ -394,7 +394,7 @@ export class Game {
     this.ui.title({
       begun,
       chapter: this.chapter.id,
-      stops: CHAPTERS.map((c) => ({ id: c.id, address: c.load ? addressOf(c.id) : null, done: this.save.done.includes(`ride${c.id}`) })),
+      stops: CHAPTERS.map((c) => ({ id: c.id, address: addressOf(c.id), done: throughWith(c.id, this.save.done) })),
       words: wordsKnown(this.save.done),
       onStart: () => {
         this.goTo(begun ? next : this.rooms[0]!);

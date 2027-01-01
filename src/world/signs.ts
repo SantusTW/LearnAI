@@ -77,6 +77,8 @@ export class Sign extends Mesh<PlaneGeometry, MeshBasicMaterial> {
   private readonly canvas: HTMLCanvasElement;
   private readonly look: Style;
   private last = '';
+  /** What it says now. */
+  text = '';
 
   constructor(w: number, h: number, words: string, style: Style = {}, sharp = 128) {
     const canvas = canvasFor(w, h, sharp);
@@ -90,6 +92,7 @@ export class Sign extends Mesh<PlaneGeometry, MeshBasicMaterial> {
     const key = words + JSON.stringify(extra);
     if (key === this.last) return;
     this.last = key;
+    this.text = words;
     paint(this.canvas, words, { ...this.look, ...extra });
     this.material.map!.needsUpdate = true;
   }

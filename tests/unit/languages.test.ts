@@ -42,7 +42,7 @@ describe('every language', () => {
   });
 
   // Names, and expert words that are the same in both.
-  const SAME = /^(LearnAI|Pip|Rosa|Ada|Theo|Mia|Ben|Lina|Tom|Start|Paris|Lyon|W A S D|Esc|Agent|Chat|Prompt|Token|Training|Loss|Attention|Embedding|Grounding|MCP|RAG)?$/;
+  const SAME = /^(LearnAI|Pip|Rosa|Ada|Theo|Mia|Ben|Lina|Tom|Start|Paris|Lyon|W A S D|Esc|Agent|Chat|Prompt|Token|Training|Loss|Attention|Embedding|Grounding|MCP|RAG|Olga Berg|Tom Krause)?$/;
   it('is written in its own words', () => {
     const other = new Map(written(english));
     const left = written(german).filter(([at, s]) => s === other.get(at) && /\p{L}{3}.*[ ]\p{L}{3}/u.test(s) && !SAME.test(s) && !s.startsWith('http'));

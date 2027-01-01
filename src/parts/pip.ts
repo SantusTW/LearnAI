@@ -5,7 +5,7 @@ import type { Game } from '../world/game.ts';
 import { floatingSign } from '../world/signs.ts';
 import { box } from './parts.ts';
 
-/** What Pip gets on the journey, one part per chapter. */
+/** What Pip gets on the journey, one part per chapter: to speak, to understand, to do things, to see, and to know what is right. */
 export type Part = 'voice' | 'ears' | 'hands' | 'eyes' | 'compass';
 
 export interface FigureLook {
@@ -13,6 +13,8 @@ export interface FigureLook {
   size?: number;
   name?: string;
   parts?: readonly Part[];
+  /** Somebody made of flesh and blood has no lamp on the head. */
+  person?: boolean;
   /** Moves when this voice is heard. */
   speaks?: Speaker;
 }
@@ -32,7 +34,7 @@ export class Figure {
 
   /** Looks along +z at first. */
   constructor(game: Game, look: FigureLook = {}) {
-    const { color = '#cf9455', size = 1, name, parts = ['voice'], speaks } = look;
+    const { color = '#cf9455', size = 1, name, parts = ['voice'], speaks, person = false } = look;
     this.game = game;
     this.speaks = speaks ?? null;
     const { body, group } = this;
@@ -53,8 +55,9 @@ export class Figure {
     }
     this.mouth = add(0.36, 0.1, 0.06, '#26303a', 0, 0.56, 0.52);
     this.mouth.visible = false;
-    add(0.08, 0.5, 0.08, '#55616f', 0, 1.4, 0);
+    const pole = add(0.08, 0.5, 0.08, '#55616f', 0, 1.4, 0);
     this.lamp = add(0.22, 0.22, 0.22, '#edc35a', 0, 1.7, 0, 0.6);
+    pole.visible = this.lamp.visible = !person;
     for (const p of parts) this.give(p);
     group.add(body);
     group.scale.setScalar(size);
@@ -83,10 +86,20 @@ export class Figure {
       this.body.add(m);
     };
     if (part === 'voice') this.mouth.visible = true;
+    if (part === 'compass') {
+      add(0.44, 0.44, 0.06, '#edc35a', 0, 0.44, 0.52);
+      add(0.32, 0.32, 0.04, '#fbf4e6', 0, 0.44, 0.55);
+      add(0.06, 0.26, 0.03, '#c9443a', 0, 0.44, 0.58);
+    }
     for (const s of [-1, 1]) {
       if (part === 'ears') {
         add(0.1, 0.42, 0.42, '#4a9c95', s * 0.52, 0.95, 0);
         add(0.1, 0.2, 0.2, '#edc35a', s * 0.6, 0.95, 0);
+      } else if (part === 'eyes') {
+        // Two lenses in front of the lamps that were there before.
+        add(0.36, 0.36, 0.1, '#4a9c95', s * 0.22, 0.9, 0.55);
+        add(0.26, 0.26, 0.06, '#cfefff', s * 0.22, 0.9, 0.6);
+        add(0.12, 0.14, 0.04, '#26303a', s * 0.22, 0.9, 0.64);
       } else if (part === 'hands') add(0.16, 0.5, 0.16, '#55616f', s * 0.56, 0.55, 0.12);
     }
   }

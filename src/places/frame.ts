@@ -39,6 +39,11 @@ export class Frame {
     game.stage.scene.add(this.group);
   }
 
+  /** A second frame for the same place, for things that come and go. */
+  copy(): Frame {
+    return new Frame(this.game, this.plot, this.floor);
+  }
+
   /** From inside to the real world. */
   at(x: number, z: number): [number, number] {
     return [this.plot.x + x * this.cos + z * this.sin, this.plot.z - x * this.sin + z * this.cos];

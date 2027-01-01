@@ -1,7 +1,10 @@
 /** Every text on the screen in chapter 1, and around it. What is spoken is in voice.ts. */
 import type { ClaimId } from '../../data/claims.ts';
 import type { Question } from '../../parts/quiz.ts';
+import { five } from './five.ts';
+import { four } from './four.ts';
 import { rides } from './rides.ts';
+import { six } from './six.ts';
 import { three } from './three.ts';
 import { two } from './two.ts';
 
@@ -11,10 +14,13 @@ export const en = {
   rides,
   two,
   three,
+  four,
+  five,
+  six,
   title: {
     name: 'LearnAI',
     /** One per chapter. */
-    lines: ['Walk inside an AI and find out how it works.', 'Prepare a party with an AI, and learn to get what you need from it.', 'Give the orders in a harbour, and learn how AIs get things done on their own.'],
+    lines: ['Walk inside an AI and find out how it works.', 'Prepare a party with an AI, and learn to get what you need from it.', 'Give the orders in a harbour, and learn how AIs get things done on their own.', 'Be a detective in a film studio, and find out which pictures and voices you can trust.', 'Decide how a whole town lives with AI, and learn what is fair, safe and worth it.', 'Build a little helper of your own, from the first idea to the open doors.'],
     chapter: (n: number, name: string) => `Chapter ${n}: ${name}`,
     page: 'LearnAI: walk inside an AI',
     /** For search engines and previews of a link. */
@@ -23,7 +29,6 @@ export const en = {
     world: 'The 3D world',
     map: 'The journey',
     stop: (n: number, name: string) => `Chapter ${n}: ${name}`,
-    later: 'later',
     words: (n: number, of: number) => (n === 0 ? 'Two experts are talking on the radio. You do not understand a word. Yet.' : `You understand ${n} of ${of} expert words.`),
     start: 'Start',
     resume: 'Continue',
@@ -42,7 +47,7 @@ export const en = {
   },
   /** In the order of the journey. */
   chapters: ['How AI works', 'How to ask', 'Agents', 'Pictures, voices and fakes', 'AI and us', 'Your own project'],
-  speakers: { guide: '', boss: 'Know-It-All', ai: 'The AI', pip: 'Pip', ada: 'Ada, AI expert', theo: 'Theo, AI expert', rosa: 'Grandma Rosa', twister: 'Wish-Twister', nonstop: 'The Nonstop', guest: 'Passenger', bot: 'Robot' },
+  speakers: { guide: '', boss: 'Know-It-All', ai: 'The AI', pip: 'Pip', ada: 'Ada, AI expert', theo: 'Theo, AI expert', rosa: 'Grandma Rosa', twister: 'Wish-Twister', nonstop: 'The Nonstop', guest: 'Passenger', bot: 'Robot', copycat: 'The Copycat', caller: 'On the phone', tape: 'On the tape', mayor: 'The mayor', yes: 'Yes-Sayer' },
   coffee: {
     link: 'https://buymeacoffee.com/santustw',
     address: 'buymeacoffee.com/santustw',

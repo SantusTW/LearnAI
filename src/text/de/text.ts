@@ -2,7 +2,10 @@
 import type { ClaimId } from '../../data/claims.ts';
 import type { Question } from '../../parts/quiz.ts';
 import type { Text } from '../en/text.ts';
+import { five } from './five.ts';
+import { four } from './four.ts';
 import { rides } from './rides.ts';
+import { six } from './six.ts';
 import { three } from './three.ts';
 import { two } from './two.ts';
 
@@ -12,9 +15,12 @@ export const de: Text = {
   rides,
   two,
   three,
+  four,
+  five,
+  six,
   title: {
     name: 'LearnAI',
-    lines: ['Geh in eine KI hinein und finde heraus, wie sie funktioniert.', 'Plane mit einer KI ein Fest und lerne, wie du von ihr bekommst, was du brauchst.', 'Gib im Hafen die Aufträge und lerne, wie KIs selbst etwas erledigen.'],
+    lines: ['Geh in eine KI hinein und finde heraus, wie sie funktioniert.', 'Plane mit einer KI ein Fest und lerne, wie du von ihr bekommst, was du brauchst.', 'Gib im Hafen die Aufträge und lerne, wie KIs selbst etwas erledigen.', 'Sei Detektiv im Filmstudio und finde heraus, welchen Bildern und Stimmen du trauen kannst.', 'Entscheide, wie eine ganze Stadt mit KI lebt, und lerne, was gerecht, sicher und sinnvoll ist.', 'Bau deinen eigenen kleinen Helfer, von der ersten Idee bis zu den offenen Türen.'],
     chapter: (n: number, name: string) => `Kapitel ${n}: ${name}`,
     page: 'LearnAI: Geh in eine KI hinein',
     about: 'Eine 3D-Welt aus Blöcken, in der du lernst, wie KI funktioniert, indem du durch sie hindurchgehst.',
@@ -22,7 +28,6 @@ export const de: Text = {
     world: 'Die 3D-Welt',
     map: 'Die Reise',
     stop: (n: number, name: string) => `Kapitel ${n}: ${name}`,
-    later: 'später',
     words: (n: number, of: number) => (n === 0 ? 'Im Radio reden zwei Fachleute über KI. Du verstehst kein Wort. Noch nicht.' : `Du verstehst ${n} von ${of} Fachwörtern.`),
     start: 'Start',
     resume: 'Weiter',
@@ -40,7 +45,7 @@ export const de: Text = {
     broken: 'Beim Laden ist etwas schiefgegangen: ',
   },
   chapters: ['Wie KI funktioniert', 'Wie man fragt', 'Agenten', 'Bilder, Stimmen und Fälschungen', 'KI und wir', 'Dein eigenes Projekt'],
-  speakers: { guide: '', boss: 'Besserwisser', ai: 'Die KI', pip: 'Pip', ada: 'Ada, KI-Expertin', theo: 'Theo, KI-Experte', rosa: 'Oma Rosa', twister: 'Wunschverdreher', nonstop: 'Die Nimmersatt', guest: 'Fahrgast', bot: 'Roboter' },
+  speakers: { guide: '', boss: 'Besserwisser', ai: 'Die KI', pip: 'Pip', ada: 'Ada, KI-Expertin', theo: 'Theo, KI-Experte', rosa: 'Oma Rosa', twister: 'Wunschverdreher', nonstop: 'Die Nimmersatt', guest: 'Fahrgast', bot: 'Roboter', copycat: 'Kopierkatze', caller: 'Am Telefon', tape: 'Vom Band', mayor: 'Aus dem Rathaus', yes: 'Jasager' },
   coffee: {
     link: 'https://buymeacoffee.com/santustw',
     address: 'buymeacoffee.com/santustw',

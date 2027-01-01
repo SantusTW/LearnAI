@@ -99,5 +99,69 @@ export const rideVoice = {
 
   'ride3.pip.sea': ['Das war die schönste Fahrt meines Lebens!', 'Ich habe das Schiff mit meinen eigenen Händen gesteuert. Und vor jedem Felsen habe ich zuerst Rosa gefragt.'],
   'ride3.pip.wish': ['Sie hat die ganze Zeit Fotos gemacht. Aber ich kann nur lesen.', 'Wie sieht das Meer denn aus? Ich würde es so gern sehen.'],
-  'ride3.end': ['Dann ist der nächste Halt genau richtig für dich, Pip: das Filmstudio.', 'Dort machen KIs Bilder, Stimmen und ganze Filme. Und wir finden heraus, was echt ist, und was nicht.', 'Aber das Studio wird noch gebaut.', 'Du bist so weit gekommen, wie die Schienen reichen. Danke, dass du mit uns gefahren bist!'],
+  'ride3.end': ['Dann ist der nächste Halt genau richtig für dich, Pip: das Filmstudio.', 'Dort machen KIs Bilder, Stimmen und ganze Filme. Und wir finden heraus, was echt ist, und was nicht.', 'Schau, es wird schon dunkel, und die Lichter gehen an! Geh zur Tür, und steig aus.'],
+
+  'ride4.in': ['Alle einsteigen! Die Nacht ist vorbei, und draußen geht die Sonne auf.', 'Hör dir das Radio an. Die zwei reden immer noch.'],
+  'ride4.heard': ['Bilder, Filme und Fälschungen: Das verstehst du jetzt alles.', 'Nur die letzten zwei Zeilen waren noch Rauschen. Das kommt als Nächstes.', 'Aber zuerst drei von deinen neuen Wörtern, ganz einfach gesagt.'],
+
+  'ride4.ada.diffusion': ['Seine Bilder kommen aus einem Diffusionsmodell.'],
+  'ride4.diffusion.right': ['Richtig.', 'Am Anfang ist da nur Rauschen, und deine Wörter sagen, wohin es geht.'],
+  'ride4.diffusion.search': ['In der Maschine gibt es keine fertigen Bilder.', 'Was war in der Dunkelkammer am Anfang auf dem Bildschirm? Versuch es noch einmal.'],
+  'ride4.diffusion.colours': ['Sie hat keinen Pinsel und keine Farben zum Mischen.', 'Was war in der Dunkelkammer am Anfang auf dem Bildschirm? Versuch es noch einmal.'],
+
+  'ride4.theo.multimodal': ['Ist es multimodal?'],
+  'ride4.multimodal.right': ['Richtig.', 'Auch Pip ist jetzt multimodal. Erst nur Text, dann eine Stimme und Ohren, und jetzt Augen.'],
+  'ride4.multimodal.languages': ['Viele Sprachen können die meisten, aber danach fragt er nicht.', 'Was ist seit dem Studio neu an Pip? Versuch es noch einmal.'],
+  'ride4.multimodal.computers': ['Wo es läuft, ist ganz egal.', 'Was ist seit dem Studio neu an Pip? Versuch es noch einmal.'],
+
+  'ride4.ada.watermark': ['Jedes Bild hat ein Wasserzeichen.'],
+  'ride4.watermark.right': ['Richtig.', 'Ist es da, weißt du, dass eine KI das Bild gemacht hat. Fehlt es, weißt du nichts.'],
+  'ride4.watermark.spot': ['Hier hat niemand etwas verschüttet.', 'Was hat die Laterne im Zollamt gefunden? Versuch es noch einmal.'],
+  'ride4.watermark.true': ['Darüber sagt es nichts. Den Kuchen hat Rosa nie gebacken.', 'Was hat die Laterne im Zollamt gefunden? Versuch es noch einmal.'],
+
+  'ride4.guests': ['Guten Morgen, ihr zwei! Unsere Fahrgäste haben schlecht geschlafen.'],
+  'ride4.guest.clock': ['Ich habe mir von einer KI ein Bild von meiner Bäckerei machen lassen. Wir öffnen um sechs Uhr.', 'Aber die Uhr im Bild zeigt immer zehn nach zehn! Ich habe es zwanzigmal probiert!'],
+  'ride4.clock.right': ['Richtig.', 'Sie hat Tausende Uhren aus der Werbung gesehen. Ein echtes Foto von der Bäckerei ginge hier schneller.'],
+  'ride4.clock.early': ['Eine KI schläft nie.', 'Denk an die Wand voller Uhren im Requisitenkeller. Versuch es noch einmal.'],
+  'ride4.clock.more': ['Nach hundertmal wäre es genauso.', 'Denk an die Wand voller Uhren im Requisitenkeller. Versuch es noch einmal.'],
+  'ride4.guest.call': ['Meine Tochter hat mich angerufen. Es war ihre Stimme, ich bin ganz sicher!', 'Sie brauchte Geld, und zwar schnell. Also habe ich es geschickt. Und sie weiß von nichts!'],
+  'ride4.call.right': ['Richtig.', 'Das kann jedem passieren. Nächstes Mal: auflegen, die Tochter anrufen und nach dem Geheimwort fragen.'],
+  'ride4.call.forgot': ['Sie hat es nicht vergessen. Sie hat nie angerufen.', 'Denk an die Telefonzelle. Versuch es noch einmal.'],
+  'ride4.call.ears': ['An den Ohren liegt es nicht. Den Unterschied hätte niemand gehört.', 'Denk an die Telefonzelle. Versuch es noch einmal.'],
+
+  'ride4.pip.eyes': ['Ich habe das Meer gesehen! Auf den Bildern von Rosa. Es ist noch viel größer, als du gesagt hast!', 'Und ich war in einem Film, mit meinen eigenen Augen und meinen eigenen Händen.'],
+  'ride4.pip.wish': ['Aber weißt du, was mir aufgefallen ist? Jeder will etwas anderes von mir.', 'Einer will es schnell, einer will es gründlich, und einer will, dass ich etwas verschweige. Was ist denn nun richtig?', 'Ich hätte so gern etwas, das mir den Weg zeigt. Einen Kompass!'],
+  'ride4.end': ['Dann ist der nächste Halt genau richtig für dich, Pip: die Stadt.', 'Dort leben viele Menschen zusammen mit vielen KIs. Und jemand muss entscheiden, wie das gehen soll.', 'Du! Geh zur Tür, und steig aus.'],
+
+  'ride5.in': ['Alle einsteigen! Draußen schneit es immer noch, und hier drinnen ist es schön warm.', 'Hör dir das Radio noch einmal an. Das ist das Ende von ihrem Gespräch.'],
+  'ride5.heard': ['Hast du es gemerkt? Nur zwei Wörter waren noch Rauschen. Du verstehst fast alles, was die beiden sagen!', 'Die letzten zwei bekommst du am nächsten Halt.', 'Aber zuerst drei von deinen neuen Wörtern, ganz einfach gesagt.'],
+
+  'ride5.theo.bias': ['Und der Bias?'],
+  'ride5.bias.right': ['Richtig.', 'Und wie findet man das heraus? Man prüft es mit zwei Menschen, die sich nur in einer Sache unterscheiden.'],
+  'ride5.bias.slow': ['Er fragt nicht, wie schnell es ist.', 'Was stimmte nicht mit der Maschine im Arbeitsamt? Versuch es noch einmal.'],
+  'ride5.bias.crooked': ['Das könnte man leicht reparieren.', 'Was stimmte nicht mit der Maschine im Arbeitsamt? Versuch es noch einmal.'],
+
+  'ride5.ada.alignment': ['Besser, seit der letzten Runde Alignment.'],
+  'ride5.alignment.right': ['Richtig.', 'Und was Menschen wollen, das müssen Menschen erst einmal entscheiden. Im Spiegelladen warst du das.'],
+  'ride5.alignment.books': ['Aus mehr Büchern lernt es mehr, aber nicht, wie man sich benimmt.', 'Was hast du im Spiegelladen mit dem Helfer gemacht? Versuch es noch einmal.'],
+  'ride5.alignment.line': ['Das sähe sehr ordentlich aus. Aber es würde niemandem helfen.', 'Was hast du im Spiegelladen mit dem Helfer gemacht? Versuch es noch einmal.'],
+
+  'ride5.ada.inference': ['Die Inferenz ist billig.'],
+  'ride5.inference.right': ['Richtig.', 'Trainiert wird einmal. Benutzt wird es jeden Tag, millionenfach. Und genau da gehen die Lampen aus.'],
+  'ride5.inference.train': ['Das Training kommt vorher. Und billig ist es fast nie.', 'Was haben die Motoren im Kraftwerk gemacht? Versuch es noch einmal.'],
+  'ride5.inference.sale': ['Im Laden bekommt man das nicht.', 'Was haben die Motoren im Kraftwerk gemacht? Versuch es noch einmal.'],
+
+  'ride5.guests': ['Und da sind sie noch einmal, unsere zwei Fahrgäste. Sie waren fleißig.'],
+  'ride5.guest.fish': ['Ich habe meiner KI von meiner Idee erzählt. Regenschirme für Fische!', 'Sie fand das genial! Jetzt stehen fünfhundert davon in meiner Garage, und niemand will einen.'],
+  'ride5.fish.right': ['Richtig.', 'Frag, was dagegen spricht. Dann hörst du sofort, dass Fische schon nass sind.'],
+  'ride5.fish.fish': ['Dass Fische nass sind, weiß sie. Sie hat es nur nicht gesagt.', 'Denk an den freundlichen Helfer im Spiegelladen. Versuch es noch einmal.'],
+  'ride5.fish.colour': ['An der Farbe liegt es leider nicht.', 'Denk an den freundlichen Helfer im Spiegelladen. Versuch es noch einmal.'],
+  'ride5.guest.tennis': ['In meiner Firma liest eine KI die Briefe von Leuten, die bei uns arbeiten wollen.', 'Und sie lädt nur Leute ein, die Tennis spielen! Wir reparieren Heizungen!'],
+  'ride5.tennis.right': ['Richtig.', 'Der alte Chef hat Tennis gespielt, und alle, die er eingestellt hat, auch. Genau das hat die KI gelernt.'],
+  'ride5.tennis.fan': ['Sie mag gar nichts, nicht einmal Tennis.', 'Denk an den Ruderclub. Versuch es noch einmal.'],
+  'ride5.tennis.better': ['Einer Heizung ist das ganz egal.', 'Denk an den Ruderclub. Versuch es noch einmal.'],
+
+  'ride5.pip.compass': ['Eine Stimme, Ohren, Hände, Augen, und jetzt ein Kompass. Ich glaube, ich bin fertig!', 'Als du mich auf dem Hügel gefunden hast, wusste ich nicht einmal, wo unten ist.'],
+  'ride5.pip.wish': ['Nur eins würde ich gern noch machen.', 'Die ganze Zeit haben wir anderen geholfen. Ich möchte etwas bauen, das uns gehört, nur dir und mir.'],
+  'ride5.end': ['Dann ist der letzte Halt genau richtig für euch beide. Dort ist noch gar nichts. Nur eine grüne Wiese, und es ist Frühling.', 'Was am Ende dort steht, das bestimmst du.', 'Schau, der Schnee schmilzt! Geh zur Tür, und steig aus.'],
 } satisfies Record<string, string[]>;

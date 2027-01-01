@@ -63,7 +63,7 @@ the number is the chapter.
 > **Theo:** How do you know that it is good enough?
 > **Ada:** *Evals* (6). Fifty real cases, every night. First we fix the prompt, then we add *RAG* (3), and only then comes *fine-tuning* (6).
 
-After chapter 1 a player understands 9 of these 32 words, after chapter 2 it is 15, and after chapter 3 it is 22.
+After chapter 1 a player understands 9 of these 32 words, after chapter 2 it is 15, after chapter 3 it is 22, then 26 and 30, and at the end all 32.
 
 ## The six chapters
 
@@ -113,57 +113,67 @@ With every finished place the steamer is more ready, and the morning goes from t
 Comes back from before: whoever leaves something out gets what nobody wanted (2), and the search in the
 archive works with a map of meanings (1).
 
-### 4. Pictures, voices and fakes: the film studio, you investigate
+### 4. Pictures, voices and fakes: the film studio, you investigate (done)
 
-*A picture is no proof any more. Ask where it comes from.* Every place is a case in your detective's notebook.
+Everything about it, and what is real in it, is in [chapter-4.md](chapter-4.md).
 
-| Place | You | Expert words |
-|---|---|---|
-| Out of the fog (darkroom) | turn noise into a picture, step by step; a real small model does it | diffusion |
-| What the words pull (prop store) | find out why hands, writing and numbers go wrong | |
-| Pip's eyes (camera) | see a photo the way an AI sees it: in tiles | multimodal, patches |
-| The borrowed voice (sound booth) | find out that the voice that has guided you since chapter 1 is an AI voice | voice cloning |
-| Real or fake? (evidence room) | learn that staring at pictures does not help, but looking for the source does | deepfake |
-| The seal (customs) | check what a watermark proves, and what not | watermark, provenance |
-| The call (phone box) | save grandma from a caller who sounds like Pip | |
-| The Copycat | tell two identical Pips apart; only the secret word from the phone box helps | |
-
-Comes back: pictures are pieces too (1), words pull towards their place on the map (1), check what matters (1).
-
-### 5. AI and us: the town, you decide
-
-*AI does not decide how we live with it. People do.* Every decision changes the town, and the seasons pass.
+*A picture is no proof any more. Ask where it comes from.* It is night, and a picture in the newspaper shows
+Rosa as a thief. Every place is a case.
 
 | Place | You | Expert words |
 |---|---|---|
-| The glass letterbox (post) | sort what may go into a chat, and what never | data protection |
-| The old files (job office) | train a helper on old decisions, and it repeats the old unfairness | bias |
-| The yes-sayer (mirror shop) | praise a robot for pleasant answers, until it only flatters | RLHF, alignment, sycophancy |
-| The power station | pick the right size of AI for each job, and watch the lights | inference |
-| Jobs and tasks (workshop street) | take a job apart into tasks, and see which ones change | |
-| Open or locked? (library) | compare an AI on your own shelf with one behind a counter | open weights |
-| Who is liable? (court) | find out who answers for a mistake | guardrails, regulation |
-| The town meeting | vote on questions that have more than one good answer | |
+| The darkroom | watch a picture come out of the noise, painted by a real small picture AI | diffusion |
+| The prop store | order a clock that shows six, and always get ten past ten | |
+| The camera | see a photo the way an AI sees it: in tiles | multimodal |
+| The sound booth | find out that the voice that has guided you since chapter 1 comes from a computer | |
+| The evidence room | learn that staring at pictures does not help, but looking for the source does | deepfake |
+| The customs | check what a hidden seal proves, and what not | watermark |
+| The phone box | pick up when somebody calls who sounds like Pip, and agree on a secret word | |
+| The Copycat | find four fakes with four tools, and keep an eye on them | |
+
+Comes back: pictures are pieces too (1), it learns what it reads (1), check what matters (1).
+
+### 5. AI and us: the town, you decide (done)
+
+Everything about it, and what is real in it, is in [chapter-5.md](chapter-5.md).
+
+*AI does not decide how we live with it. People do.* With every place the year moves on, and the town changes.
+
+| Place | You | Expert words |
+|---|---|---|
+| The glass letterbox | black out what an AI does not need to know | |
+| The job office | train a helper on old decisions, and it repeats the old unfairness | bias |
+| The mirror shop | reward a helper for pleasant answers, until it only flatters | alignment |
+| The power station | pick the right engine for each job, and watch the lights | inference |
+| The bakery | take a job apart into tasks, and see which ones change | |
+| The library | compare an AI on your own shelf with one behind a counter | open weights |
+| The court | find out who answers for a mistake | |
+| The town meeting | find ideas that two thirds vote for, and that leave nobody out | |
 
 Comes back: it learns from what it reads (1), the knobs follow what is rewarded (1), permissions (3).
 
-### 6. Your own project: empty land, you create
+### 6. Your own project: the open field, you build (done)
 
-*Small, tested, useful.* Nothing is there until you build it, with your own AI next to the game.
+Everything about it, and what is real in it, is in [chapter-6.md](chapter-6.md).
+
+*Small, tested, useful.* Nothing is there until you build it. Your project gets a name, and your house grows with it.
 
 | Place | You | Expert words |
 |---|---|---|
-| Is this a job for AI? (first stone) | bring three ideas from your life and keep the best one | use case |
-| Which tool? (tool shed) | choose between a chat, a saved assistant, an agent, or no AI at all | |
-| The instruction (foundation) | turn your request from chapter 2 into a lasting one | system prompt |
-| Ten test cases (test track) | write down first what a good answer is | evals |
-| Why did that go wrong? (repair shop) | find the reason for each mistake, and change one thing at a time | iterating, fine-tuning, RAG |
-| Open the doors (market) | share it, and say honestly where AI is in it | |
-| **The table** | sit down with Ada and Theo, understand every word, and answer them | all |
+| The kites | let the unsuitable ideas go, and keep one | |
+| The tool shed | choose between no AI, a chat, a saved assistant and an agent | |
+| The foundation | build an instruction out of six blocks, without the hollow ones | |
+| The test track | write down first what a good answer is, and then count | evals |
+| The repair shop | find the reason for each mistake, and change one thing at a time | fine-tuning |
+| The open doors | show it to three people first, and say honestly that it is an AI | |
+| Your own desk | write one for your real life, and take it with you | |
+| **The table** | sit down with Ada and Theo, and explain to the others what they say | all |
+
+Comes back: everything. The things with which you explain at the table are those of chapters 1 to 4.
 
 ## "Why did that go wrong?"
 
-The list grows with the chapters. Each reason has been *experienced* in a room, not only read.
+The list grows with the chapters, up to thirty reasons. Each one has been *experienced* in a room, not only read. These are from the first three chapters:
 
 | What people say | The reason | Where |
 |---|---|---|

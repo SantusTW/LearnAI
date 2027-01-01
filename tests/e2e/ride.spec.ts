@@ -61,9 +61,8 @@ test('the line map leads to every chapter that exists, and remembers the last on
   await open(page);
   const stops = page.locator('.stops li');
   await expect(stops).toHaveCount(6);
-  await expect(page.locator('.stops a')).toHaveCount(2);
+  await expect(page.locator('.stops a')).toHaveCount(5);
   await expect(stops.nth(0).locator('b')).toHaveAttribute('aria-current', 'step');
-  for (const i of [3, 4, 5]) await expect(stops.nth(i)).toContainText(text.title.later);
   await page.locator('.stops a').first().click();
   await page.waitForURL(/chapter=2/);
   await expect(page.locator('.intro .chapter')).toHaveText(text.title.chapter(2, text.chapters[1]!));
@@ -73,8 +72,8 @@ test('the line map leads to every chapter that exists, and remembers the last on
   await open(page, 1);
   await expect(page.locator('.intro .chapter')).toHaveText(text.title.chapter(1, text.chapters[0]!));
   await page.locator('.stops a').last().click();
-  await page.waitForURL(/chapter=3/);
-  await expect(page.locator('.intro .chapter')).toHaveText(text.title.chapter(3, text.chapters[2]!));
+  await page.waitForURL(/chapter=6/);
+  await expect(page.locator('.intro .chapter')).toHaveText(text.title.chapter(6, text.chapters[5]!));
   await open(page, 1);
   await open(page, 77);
   await expect(page.locator('.intro .chapter')).toHaveText(text.title.chapter(1, text.chapters[0]!));
@@ -112,7 +111,7 @@ test('the ride after chapter 2 leads to the harbour', async ({ page }) => {
   await expect(page.locator('.intro .chapter')).toHaveText(text.title.chapter(3, text.chapters[2]!));
 });
 
-test('the ride after chapter 3: 22 expert words are clear now, and the next stop is still being built', async ({ page }) => {
+test('the ride after chapter 3: 22 expert words are clear now, and the next stop is the studio', async ({ page }) => {
   await open(page, 3, [...ONE, ...TWO, ...THREE]);
   await expect(page.locator('.map p')).toContainText(text.title.words(22, WORD_IDS.length));
   await page.screenshot({ path: 'test-results/three-title.png' });
@@ -133,5 +132,66 @@ test('the ride after chapter 3: 22 expert words are clear now, and the next stop
   await answer(page, 1);
   await isDone(page, 'ride3');
   await spoken(page, 'ride3.end');
-  await expect(goal(page)).toContainText(text.rides.wait);
+  await expect(goal(page)).toContainText(text.chapters[3]!);
+  await clickThing(page, 'door', 4);
+  await page.waitForURL(/chapter=4/);
+  await expect(page.locator('.intro .chapter')).toHaveText(text.title.chapter(4, text.chapters[3]!));
+});
+
+const FOUR = ['darkroom', 'propstore', 'camera', 'seal', 'booth', 'evidence', 'call', 'copycat'];
+const FIVE = ['glass', 'files', 'mirror', 'power', 'tasks', 'open', 'court', 'meeting'];
+
+test('the ride after chapter 4 leads through the morning to the town', async ({ page }) => {
+  await open(page, 4, [...ONE, ...TWO, ...THREE, ...FOUR]);
+  await expect(page.locator('.map p')).toContainText(text.title.words(26, WORD_IDS.length));
+  await page.locator('button.main').click();
+  await page.mouse.move(640, 360);
+  await spoken(page, 'radio.14');
+  for (const n of [1, 3, 2]) await answer(page, n);
+  await spoken(page, 'ride4.guest.clock');
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: 'test-results/four-ride.png' });
+  for (const n of [3, 1]) await answer(page, n);
+  await isDone(page, 'ride4');
+  await spoken(page, 'ride4.end');
+  await expect(goal(page)).toContainText(text.chapters[4]!);
+  await clickThing(page, 'door', 4);
+  await page.waitForURL(/chapter=5/);
+});
+
+test('the ride after chapter 5: 30 of 32 words, and the last stop is the open field', async ({ page }) => {
+  await open(page, 5, [...ONE, ...TWO, ...THREE, ...FOUR, ...FIVE]);
+  await expect(page.locator('.map p')).toContainText(text.title.words(30, WORD_IDS.length));
+  await page.locator('button.main').click();
+  await page.mouse.move(640, 360);
+  await spoken(page, 'radio.16');
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: 'test-results/five-ride.png' });
+  for (const n of [2, 1, 3]) await answer(page, n);
+  await spoken(page, 'ride5.guest.fish');
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: 'test-results/five-ride-guests.png' });
+  await answer(page, 2);
+  await spoken(page, 'ride5.fish.fish');
+  for (const n of [1, 3]) await answer(page, n);
+  await isDone(page, 'ride5');
+  await spoken(page, 'ride5.end');
+  await expect(goal(page)).toContainText(text.chapters[5]!);
+  await clickThing(page, 'door', 4);
+  await page.waitForURL(/chapter=6/);
+  await expect(page.locator('.intro .chapter')).toHaveText(text.title.chapter(6, text.chapters[5]!));
+});
+
+const SIX = ['idea', 'shed', 'base', 'track', 'repair', 'market', 'plan', 'table'];
+
+test('at the end of the journey, all 32 expert words are clear, and no train leads any further', async ({ page }) => {
+  await open(page, 6, [...ONE, ...TWO, ...THREE, ...FOUR, ...FIVE, ...SIX]);
+  await expect(page.locator('.map p')).toContainText(text.title.words(WORD_IDS.length, WORD_IDS.length));
+  await page.screenshot({ path: 'test-results/six-title.png' });
+  await page.locator('button.main').click();
+  await page.mouse.move(640, 360);
+  await page.keyboard.press('KeyM');
+  await expect(page.locator('.words dt')).toHaveCount(WORD_IDS.length);
+  await page.screenshot({ path: 'test-results/six-notebook.png' });
+  expect(await page.evaluate(() => window.learnai.rooms.some((r: { id: string }) => r.id.startsWith('ride')))).toBe(false);
 });

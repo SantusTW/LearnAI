@@ -1,4 +1,4 @@
-/** The village and the harbour themselves: everything can be reached and seen, and nobody gets lost. */
+/** The worlds outdoors themselves: everything can be reached and seen, and nobody gets lost. */
 import { expect, open, test } from './helpers.ts';
 
 type P3 = { x: number; y: number; z: number };
@@ -6,6 +6,9 @@ const WORLDS = [
   // The edges, and how far down the ground may go.
   { name: 'village', chapter: 2, passage: 'way', places: ['gaps', 'background', 'show', 'letter', 'steps', 'magic', 'desk', 'twister'], edge: [9, 154, 9, 87], down: 0 },
   { name: 'harbour', chapter: 3, passage: 'quay', places: ['lookout', 'crane', 'cargo', 'plug', 'archive', 'bottle', 'stamp', 'nonstop'], edge: [9, 152, 23, 84], down: 2 },
+  { name: 'studio', chapter: 4, passage: 'lot', places: ['darkroom', 'propstore', 'camera', 'booth', 'evidence', 'seal', 'call', 'copycat'], edge: [9, 151, 17, 81], down: 0 },
+  { name: 'town', chapter: 5, passage: 'town', places: ['glass', 'files', 'mirror', 'power', 'tasks', 'open', 'court', 'meeting'], edge: [9, 158, 14, 83], down: 0 },
+  { name: 'field', chapter: 6, passage: 'field', places: ['idea', 'shed', 'base', 'track', 'repair', 'market', 'plan', 'table'], edge: [9, 158, 14, 83], down: 0 },
 ] as const;
 
 for (const { name, chapter, passage, places: PLACES, edge, down } of WORLDS) test.describe(`the ${name}`, () => {
@@ -49,6 +52,8 @@ test('from where a player starts, nothing hides a board, a card or a button', as
         for (let row = 0; row < 6; row++) for (const x of [-3, 0, 3]) aims.push([`sign ${x} in row ${row + 1}`, room.frame.point(x, 0.8, -5.1 - row * 3)]);
         for (const [x, up] of [[0, 8], [-4, 5], [4, 5]] as const) aims.push(['the Wish-Twister', room.frame.point(x, up, -16)]);
       }
+      // The pits of the foundation. Its blocks are only there once the lesson has begun.
+      if (id === 'base') for (const t of g.things) if (t.name.startsWith('slot')) aims.push([t.name, t.box.getCenter(new V())]);
       looked[id] = aims.length;
       for (const [x, z] of [[0, 0], [-2, -1], [2, -1]] as const) {
         const eye = room.frame.point(x, 1.6, z);
@@ -73,7 +78,8 @@ test('from where a player starts, nothing hides a board, a card or a button', as
     return { hidden, looked };
   }, PLACES as readonly string[]);
   expect(hidden).toEqual([]);
-  for (const id of PLACES) expect(looked[id], id).toBeGreaterThan(id === 'twister' ? 5 : 8);
+  // The tool shed has one board and nothing to click: walking is the answer there.
+  for (const id of PLACES) expect(looked[id], id).toBeGreaterThan(id === 'shed' ? 4 : id === 'twister' ? 5 : 8);
 });
 
 test('every place can be reached on foot, before and after the party is ready, and nobody can leave', async ({ page }) => {
@@ -109,7 +115,7 @@ test('every place can be reached on foot, before and after the party is ready, a
   expect(before).toMatchObject(all);
   await page.evaluate((ids) => {
     const { life } = window.room(ids[0]!);
-    for (const id of ids) (life.party ?? life.steamer).show(id, true);
+    for (const id of ids) (life.party ?? life.steamer ?? life.house).show(id, true);
   }, PLACES as readonly string[]);
   const after = await walk();
   expect(after).toMatchObject(all);
@@ -122,7 +128,7 @@ test('villagers, Pip and Rosa never walk through a wall', async ({ page }) => {
   const { bad, ways } = await page.evaluate(({ ids, passage }) => {
     const g = window.learnai;
     const { life } = window.room(ids[0]!);
-    for (const id of ids) (life.party ?? life.steamer).show(id, true);
+    for (const id of ids) (life.party ?? life.steamer ?? life.house).show(id, true);
     const ways: [string, { x: number; z: number }[]][] = window.room(passage).crew.jobs.map((j: { way: { x: number; z: number }[] }, i: number) => [`villager ${i}`, [...j.way, j.way[0]!]]);
     // Every way Pip can be sent, and the ways of the end. The figures only note where they should go.
     const note = (who: string, f: { at: P3; walk: unknown }) => (f.walk = (way: [number, number][]) => {

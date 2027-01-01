@@ -34,8 +34,7 @@ export interface Card {
 export interface TitleInfo {
   begun: boolean;
   chapter: number;
-  /** Chapters without an address have not been built yet. */
-  stops: { id: number; address: string | null; done: boolean }[];
+  stops: { id: number; address: string; done: boolean }[];
   words: Known;
   onStart: () => void;
   onLang: (l: Lang) => void;
@@ -240,11 +239,10 @@ export class Ui {
       const name = text.chapters[s.id - 1]!;
       const here = s.id === info.chapter;
       const dot = el('i', '', s.done ? '✓' : String(s.id));
-      const stop = s.address && !here ? Object.assign(el('a', '', dot, el('span', '', name)), { href: s.address }) : el('b', '', dot, el('span', '', name));
-      if (!s.address) stop.append(el('small', '', t.later));
+      const stop = here ? el('b', '', dot, el('span', '', name)) : Object.assign(el('a', '', dot, el('span', '', name)), { href: s.address });
       if (here) stop.setAttribute('aria-current', 'step');
-      stop.setAttribute('aria-label', t.stop(s.id, name) + (s.address ? '' : `, ${t.later}`));
-      stops.append(el('li', `${s.done ? 'done' : ''} ${here ? 'here' : ''} ${s.address ? '' : 'later'}`, stop));
+      stop.setAttribute('aria-label', t.stop(s.id, name));
+      stops.append(el('li', `${s.done ? 'done' : ''} ${here ? 'here' : ''}`, stop));
     }
     const map = el('nav', 'map', stops, el('p', '', t.words(info.words.known.length, info.words.of)));
     map.setAttribute('aria-label', t.map);

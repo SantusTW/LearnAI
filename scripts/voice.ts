@@ -83,6 +83,8 @@ if (lang === 'en') {
   const VOICES: Record<Sentence['who'], [string, number, number?]> = {
     guide: ['af_heart', 0.95], ai: ['am_michael', 1.05], boss: ['bm_george', 1.12, 0.86], pip: ['am_puck', 0.9, 1.17],
     ada: ['bf_emma', 1], theo: ['bm_lewis', 1], rosa: ['bf_isabella', 0.88], twister: ['bm_fable', 1.12, 0.88], nonstop: ['am_onyx', 1.18, 0.92], guest: ['am_fenrir', 1], bot: ['af_bella', 0.98, 1.1],
+    copycat: ['am_puck', 1.16, 1.34], caller: ['am_puck', 0.9, 1.17], tape: ['bf_isabella', 0.88],
+    mayor: ['bm_daniel', 0.98], yes: ['am_liam', 1.12, 1.1],
     word: ['am_michael', 1.15],
   };
   speak = async ({ who, text }) => {
@@ -99,15 +101,18 @@ if (lang === 'en') {
 } else {
   /** Words that the voice reads wrongly when they are written as usual. */
   const SOUNDS: [RegExp, string][] = [[/\bEvals\b/g, 'Ievals'], [/\bRAG\b/g, 'Räg'], [/\bArrgh\b/g, 'Ahhh']];
-  const DEEPER: Partial<Record<Sentence['who'], number>> = { boss: 0.94, twister: 0.9, nonstop: 0.88 };
+  const DEEPER: Partial<Record<Sentence['who'], number>> = { boss: 0.94, twister: 0.9, nonstop: 0.88, copycat: 1.13 };
+  /** Some voices are copies, as the story of chapter 4 tells: the Copycat and the caller sound like Pip, the tapes like Rosa. */
+  const SAME: Partial<Record<Sentence['who'], Speaker>> = { copycat: 'pip', caller: 'pip', tape: 'rosa' };
+  const voiceOf = (s: Sentence) => SAME[s.who] ?? s.who;
   const say = (s: string) => SOUNDS.reduce((t, [a, b]) => t.replace(a, b), s);
   const hash = (s: string) => createHash('sha256').update(s).digest('hex').slice(0, 16);
-  const fileOf = (s: Sentence) => hash(`${s.who}|${say(s.text)}`);
+  const fileOf = (s: Sentence) => hash(`${voiceOf(s)}|${say(s.text)}`);
   const wavOf = (s: Sentence) => join(tool, 'lines', fileOf(s) + '.wav');
   prepare = (list) => {
     const missing = [...new Map(list.filter((s) => !existsSync(wavOf(s))).map((s) => [fileOf(s), s])).values()];
     if (!missing.length) return;
-    const wanted = missing.filter((s) => s.who !== 'word').map((s): object => ({ file: fileOf(s), who: s.who, say: say(s.text), text: s.text }));
+    const wanted = missing.filter((s) => s.who !== 'word').map((s): object => ({ file: fileOf(s), who: voiceOf(s), say: say(s.text), text: s.text }));
     // The voice cannot say a single word. So it reads lists of up to eight, which are then cut. Mixed, because words that look alike are easily confused.
     const words = missing.filter((s) => s.who === 'word').sort((a, b) => (fileOf(a) < fileOf(b) ? -1 : 1));
     const lists = Math.ceil(words.length / 8);

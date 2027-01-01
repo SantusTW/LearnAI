@@ -13,6 +13,7 @@ const SUN = new Vector3(-0.45, 0.8, 0.42).normalize();
 /** In the evening the sun is low, and everything throws long shadows. */
 const LOW_SUN = new Vector3(-0.8, 0.36, 0.3).normalize();
 const mix = (from: string, to: string, k: number) => new Color(from).lerp(new Color(to), k);
+const SUNNY: NonNullable<Look['light']> = { sun: '#fff0d6', bright: 2.3, above: '#dcefff', below: '#c9a983', soft: 1.5 };
 const SHADOW_REACH = 34;
 
 /** How far the camera sees, normally and in thick fog. */
@@ -23,11 +24,12 @@ export class Stage {
   readonly scene = new Scene();
   readonly camera = new PerspectiveCamera(72, 1, 0.05, CLEAR);
   readonly renderer: WebGLRenderer;
-  private readonly sun = new DirectionalLight('#fff0d6', 2.3);
+  private readonly light: NonNullable<Look['light']>;
+  private readonly sun: DirectionalLight;
   private readonly sky: Mesh;
   private readonly clouds: InstancedMesh | null;
   private readonly look: Look;
-  private readonly soft = new HemisphereLight('#dcefff', '#c9a983', 1.5);
+  private readonly soft: HemisphereLight;
   private readonly even = new AmbientLight('#fff', 0.25);
   private readonly fog: Fog;
   /** The sky at the horizon right now. */
@@ -46,6 +48,9 @@ export class Stage {
 
   constructor(canvas: HTMLCanvasElement, look: Look) {
     this.look = look;
+    this.light = look.light ?? SUNNY;
+    this.sun = new DirectionalLight(this.light.sun);
+    this.soft = new HemisphereLight(this.light.above, this.light.below);
     this.fog = new Fog(look.horizon, ...look.fog);
     this.low = new Color(look.horizon);
     this.renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -128,8 +133,8 @@ export class Stage {
       this.camera.updateProjectionMatrix();
     }
     const e = this.evening;
-    this.sun.intensity = 2.3 * (1 - 0.93 * d) * (1 - 0.6 * m) * (1 - 0.3 * e);
-    this.soft.intensity = 1.5 * (1 - 0.62 * d) * (1 - 0.35 * e);
+    this.sun.intensity = this.light.bright * (1 - 0.93 * d) * (1 - 0.6 * m) * (1 - 0.3 * e);
+    this.soft.intensity = this.light.soft * (1 - 0.62 * d) * (1 - 0.35 * e);
     this.even.intensity = 0.25 + 0.3 * m;
     const { uniforms } = this.sky.material as ShaderMaterial;
     uniforms.mist!.value = m;
@@ -143,13 +148,16 @@ export class Stage {
     const { evening = look } = look;
     this.painted = e;
     const { uniforms } = this.sky.material as ShaderMaterial;
-    uniforms.evening!.value = look.evening ? e : 0;
+    uniforms.evening!.value = look.evening && !look.light ? e : 0;
     this.low.copy(mix(look.horizon, evening.horizon, e));
     (uniforms.middle!.value as Color).copy(mix(look.haze, evening.haze, e));
     (uniforms.high!.value as Color).copy(mix(look.zenith, evening.zenith, e));
-    this.sun.color.copy(mix('#fff0d6', '#ffa467', e));
-    this.soft.color.copy(mix('#dcefff', '#c3b2e0', e));
-    this.soft.groundColor.copy(mix('#c9a983', '#b9846c', e));
+    // At night, no sunset changes the colour of the light.
+    if (!look.light) {
+      this.sun.color.copy(mix(this.light.sun, '#ffa467', e));
+      this.soft.color.copy(mix(this.light.above, '#c3b2e0', e));
+      this.soft.groundColor.copy(mix(this.light.below, '#b9846c', e));
+    }
     if (this.clouds) (this.clouds.material as MeshBasicMaterial).color.copy(mix('#fffaf0', '#ffc8ac', e));
     this.toSun.copy(SUN).lerp(look.lowSun ? new Vector3(...look.lowSun).normalize() : LOW_SUN, e).normalize();
     this.sun.position.copy(this.sun.target.position).addScaledVector(this.toSun, 70);

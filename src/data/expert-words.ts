@@ -31,19 +31,19 @@ export const WORDS = {
   human: { chapter: 3, room: 'stamp' },
   rag: { chapter: 3, room: 'archive' },
 
-  multimodal: { chapter: 4 },
-  diffusion: { chapter: 4 },
-  watermark: { chapter: 4 },
-  deepfake: { chapter: 4 },
+  multimodal: { chapter: 4, room: 'camera' },
+  diffusion: { chapter: 4, room: 'darkroom' },
+  watermark: { chapter: 4, room: 'seal' },
+  deepfake: { chapter: 4, room: 'evidence' },
 
-  bias: { chapter: 5 },
-  alignment: { chapter: 5 },
-  open: { chapter: 5 },
-  inference: { chapter: 5 },
+  bias: { chapter: 5, room: 'files' },
+  alignment: { chapter: 5, room: 'mirror' },
+  open: { chapter: 5, room: 'open' },
+  inference: { chapter: 5, room: 'power' },
 
-  evals: { chapter: 6 },
-  tuning: { chapter: 6 },
-} as const satisfies Record<string, { chapter: number; /** Missing as long as that room has not been built. */ room?: string }>;
+  evals: { chapter: 6, room: 'track' },
+  tuning: { chapter: 6, room: 'repair' },
+} as const satisfies Record<string, { chapter: number; room: string }>;
 export type WordId = keyof typeof WORDS;
 export const WORD_IDS = Object.keys(WORDS) as WordId[];
 
@@ -60,10 +60,7 @@ export function partsOf(line: string): TalkPart[] {
 }
 export const spoken = (line: string): string => partsOf(line).map((p) => p.text).join('');
 
-export const isKnown = (id: WordId, done: readonly string[]): boolean => {
-  const { room } = WORDS[id] as { room?: string };
-  return room !== undefined && done.includes(room);
-};
+export const isKnown = (id: WordId, done: readonly string[]): boolean => done.includes(WORDS[id].room);
 export interface Known {
   known: { word: string; plain: string }[];
   of: number;
@@ -71,5 +68,5 @@ export interface Known {
 export const wordsKnown = (done: readonly string[]): Known => ({ known: WORD_IDS.filter((id) => isKnown(id, done)).map((id) => pack.expert.words[id]), of: WORD_IDS.length });
 
 /** The room in which the player finds out why something goes wrong, for each of the reasons. */
-export const REASON_ROOMS = ['nextWord', 'trust', 'feed', 'chopper', 'spots', 'shelf', 'gaps', 'background', 'show', 'letter', 'steps', 'magic', 'lookout', 'crane', 'cargo', 'archive', 'bottle', 'stamp'] as const;
+export const REASON_ROOMS = ['nextWord', 'trust', 'feed', 'chopper', 'spots', 'shelf', 'gaps', 'background', 'show', 'letter', 'steps', 'magic', 'lookout', 'crane', 'cargo', 'archive', 'bottle', 'stamp', 'darkroom', 'propstore', 'camera', 'evidence', 'glass', 'files', 'mirror', 'power', 'court', 'shed', 'track', 'repair'] as const;
 export const reasonsKnown = (done: readonly string[]) => pack.expert.reasons.filter((_, i) => done.includes(REASON_ROOMS[i]!));

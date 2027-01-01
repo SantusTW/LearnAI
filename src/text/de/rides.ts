@@ -8,7 +8,6 @@ export const rides: Text['rides'] = {
   guests: 'Mit ihrer KI ist etwas schiefgegangen. Finde den Grund.',
   pip: 'Pip will dir etwas erzählen.',
   out: (name: string) => `Geh zur Tür und steig aus: ${name}.`,
-  wait: 'Das nächste Kapitel wird noch gebaut. Drück Esc und geh, wohin du willst.',
   door: (name: string) => `aussteigen: ${name}`,
   on: 'in die Bahn einsteigen',
   radio: 'das Radio noch einmal hören',
@@ -94,6 +93,60 @@ export const rides: Text['rides'] = {
         { text: 'Er hatte kein Ende und keine Grenze', reply: 'ride3.hotel.right', right: true },
         { text: 'In Rom gibt es zu viele Hotels', reply: 'ride3.hotel.rome' },
         { text: 'Er war zu langsam', reply: 'ride3.hotel.slow' }] },
+    ],
+  },
+  4: {
+    lines: [11, 14],
+    questions: [
+      { ask: 'ride4.ada.diffusion', text: 'Ada: „Seine Bilder kommen aus einem Diffusionsmodell.“', answers: [
+        { text: 'Es entfernt Rauschen, bis ein Bild da ist', reply: 'ride4.diffusion.right', right: true },
+        { text: 'Es sucht in einem großen Fotoalbum', reply: 'ride4.diffusion.search' },
+        { text: 'Es mischt Farben wie ein Maler', reply: 'ride4.diffusion.colours' }] },
+      { ask: 'ride4.theo.multimodal', text: 'Theo: „Ist es multimodal?“', answers: [
+        { text: 'Kann es viele Sprachen?', reply: 'ride4.multimodal.languages' },
+        { text: 'Läuft es auf vielen Computern?', reply: 'ride4.multimodal.computers' },
+        { text: 'Kann es auch mit Bildern und Ton arbeiten?', reply: 'ride4.multimodal.right', right: true }] },
+      { ask: 'ride4.ada.watermark', text: 'Ada: „Jedes Bild hat ein Wasserzeichen.“', answers: [
+        { text: 'Den Beweis, dass das Bild stimmt', reply: 'ride4.watermark.true' },
+        { text: 'Ein verstecktes Zeichen: von einer KI gemacht', reply: 'ride4.watermark.right', right: true },
+        { text: 'Einen Fleck von einem Wasserglas', reply: 'ride4.watermark.spot' }] },
+    ],
+    guests: [
+      { ask: 'ride4.guest.clock', text: '„Die Uhr zeigt immer zehn nach zehn!“ Warum ging das schief?', answers: [
+        { text: 'Sechs Uhr ist ihr zu früh', reply: 'ride4.clock.early' },
+        { text: 'Zwanzigmal reicht nicht', reply: 'ride4.clock.more' },
+        { text: 'Sie malt, was sie am häufigsten gesehen hat', reply: 'ride4.clock.right', right: true }] },
+      { ask: 'ride4.guest.call', text: '„Es war ihre Stimme!“ Warum ging das schief?', answers: [
+        { text: 'Eine Stimme beweist nichts, und niemand hat zurückgerufen', reply: 'ride4.call.right', right: true },
+        { text: 'Die Tochter hat es vergessen', reply: 'ride4.call.forgot' },
+        { text: 'Die Ohren sind nicht gut genug', reply: 'ride4.call.ears' }] },
+    ],
+  },
+  5: {
+    lines: [13, 16],
+    questions: [
+      { ask: 'ride5.theo.bias', text: 'Theo: „Und der Bias?“', answers: [
+        { text: 'Braucht es zu lange für eine Antwort?', reply: 'ride5.bias.slow' },
+        { text: 'Ist es ungerecht zu manchen Menschen?', reply: 'ride5.bias.right', right: true },
+        { text: 'Steht der Computer schief?', reply: 'ride5.bias.crooked' }] },
+      { ask: 'ride5.ada.alignment', text: 'Ada: „Besser, seit der letzten Runde Alignment.“', answers: [
+        { text: 'Es hat gelernt, sich so zu verhalten, wie Menschen es wollen', reply: 'ride5.alignment.right', right: true },
+        { text: 'Es hat noch viel mehr Bücher gelesen', reply: 'ride5.alignment.books' },
+        { text: 'Die Computer stehen jetzt in einer geraden Linie', reply: 'ride5.alignment.line' }] },
+      { ask: 'ride5.ada.inference', text: 'Ada: „Die Inferenz ist billig.“', answers: [
+        { text: 'Das Training war billig', reply: 'ride5.inference.train' },
+        { text: 'Es war ein Sonderangebot', reply: 'ride5.inference.sale' },
+        { text: 'Es kostet nicht viel, es zu benutzen', reply: 'ride5.inference.right', right: true }] },
+    ],
+    guests: [
+      { ask: 'ride5.guest.fish', text: '„Sie fand meine Idee genial!“ Warum ging das schief?', answers: [
+        { text: 'Sie sagt, was man gern hört', reply: 'ride5.fish.right', right: true },
+        { text: 'Sie weiß nichts über Fische', reply: 'ride5.fish.fish' },
+        { text: 'Die Schirme hatten die falsche Farbe', reply: 'ride5.fish.colour' }] },
+      { ask: 'ride5.guest.tennis', text: '„Sie lädt nur Leute ein, die Tennis spielen!“ Warum ging das schief?', answers: [
+        { text: 'Sie ist ein Fan von Tennis', reply: 'ride5.tennis.fan' },
+        { text: 'Wer Tennis spielt, arbeitet besser', reply: 'ride5.tennis.better' },
+        { text: 'Sie hat aus alten Entscheidungen gelernt', reply: 'ride5.tennis.right', right: true }] },
     ],
   },
 };

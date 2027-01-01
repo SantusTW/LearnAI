@@ -147,9 +147,6 @@ button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px 
 .stops .done i { color: #fff; background: #6f9a4e; }
 .stops .here i { color: #fff; background: var(--clay); box-shadow: 0 0 0 4px rgb(185 83 47 / 0.25); }
 .stops .here b { font-weight: 700; }
-.stops .later b { color: var(--soft); }
-.stops .later i { color: var(--soft); background: transparent; box-shadow: inset 0 0 0 2px var(--line); }
-.stops small { font-size: 0.75rem; }
 .note textarea { width: 100%; padding: 12px 14px; font: inherit; line-height: 1.5; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 10px; resize: vertical; }
 .note textarea:focus { outline: none; border-color: #4e9fb0; }
 .words { display: grid; gap: 8px; }

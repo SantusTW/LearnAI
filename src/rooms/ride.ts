@@ -4,7 +4,6 @@
  */
 import { BackSide, BoxGeometry, Color, Group, Mesh, MeshBasicMaterial, MeshLambertMaterial } from 'three';
 import { makeRng } from '../ai/rng.ts';
-import { CHAPTERS } from '../chapters.ts';
 import { isKnown, partsOf, wordsKnown } from '../data/expert-words.ts';
 import { box, boxAt } from '../parts/parts.ts';
 import { Figure, makePip, type Part } from '../parts/pip.ts';
@@ -23,10 +22,21 @@ const LONG = 15;
 const HALF = 4.5;
 const HIGH = 4.6;
 const Z = MID + 0.5;
-const SKY = '#bfe0e2';
 const TREES = 46;
 
-const PARTS: Record<1 | 2 | 3, readonly Part[]> = { 1: ['voice'], 2: ['voice', 'ears'], 3: ['voice', 'ears', 'hands'] };
+/** The chapter that has just been finished. */
+export type RideNo = 1 | 2 | 3 | 4 | 5;
+const PARTS: Record<RideNo, readonly Part[]> = { 1: ['voice'], 2: ['voice', 'ears'], 3: ['voice', 'ears', 'hands'], 4: ['voice', 'ears', 'hands', 'eyes'], 5: ['voice', 'ears', 'hands', 'eyes', 'compass'] };
+/** What the land looks like on the way: day, evening, early morning, winter. */
+interface Land { sky: string; ground: string; hills: readonly string[]; crowns: readonly string[]; sea?: string }
+const DAY: Land = { sky: '#bfe0e2', ground: '#9dbb78', hills: ['#a9c79a', '#9abf9a', '#b5cfa0'], crowns: ['#7ba067', '#6d9159', '#eab7ae', '#8aa95c'] };
+const LANDS: Record<RideNo, Land> = {
+  1: DAY,
+  2: { ...DAY, sea: '#63b0c2' },
+  3: { sky: '#eaa88f', ground: '#6f7c63', hills: ['#8a7f86', '#7d7685', '#96848a'], crowns: ['#56704f', '#4c6348', '#9a6f74', '#617650'], sea: '#7d8fa6' },
+  4: { sky: '#f8dcc0', ground: '#a8bd84', hills: ['#c9b9a6', '#bdb5a8', '#d3c3a8'], crowns: ['#8aa870', '#7c9a62', '#eab7ae', '#98b068'] },
+  5: { sky: '#cfdfe8', ground: '#eef3f4', hills: ['#dde7ec', '#d0dde4', '#e6edf0'], crowns: ['#f4f8f9', '#dfe9ec', '#5f8a6a', '#e8eff1'] },
+};
 const GUESTS = ['#6c86b8', '#a583b5'];
 
 export class Ride extends Room {
@@ -43,7 +53,7 @@ export class Ride extends Room {
   readonly bridge = null;
   protected readonly lines: readonly string[];
   protected readonly after: string;
-  private readonly n: 1 | 2 | 3;
+  private readonly n: RideNo;
   private readonly x: number;
   private readonly floor: number;
   private readonly inside = new Group();
@@ -61,7 +71,7 @@ export class Ride extends Room {
   private clack = 0;
 
   /** `n` is the chapter that has just been finished. `x` is the back wall of the wagon. */
-  constructor(game: Game, n: 1 | 2 | 3, { x, floor }: { x: number; floor: number }) {
+  constructor(game: Game, n: RideNo, { x, floor }: { x: number; floor: number }) {
     super(game);
     this.n = n;
     this.x = x;
@@ -73,8 +83,7 @@ export class Ride extends Room {
     this.lines = [`ride${n}.`, 'radio.'];
     this.steps = 4;
     this.say = t.listen;
-    const next = CHAPTERS[n]!.load ? text.chapters[n]! : null;
-    this.after = next ? t.out(next) : t.wait;
+    this.after = t.out(text.chapters[n]!);
 
     // What can be walked on is unseen, so that the wagon does not show from other rooms.
     const { grid } = game;
@@ -102,7 +111,7 @@ export class Ride extends Room {
     this.inside.add(this.doorLight);
     this.door = {
       name: 'door', box: boxAt(x + 3.6, floor, Z - HALF + 0.1, wide, 3.2, 0.4), reach: 9,
-      hint: () => (this.done && next ? t.door(next) : null),
+      hint: () => (this.done ? t.door(text.chapters[n]!) : null),
       use: () => {
         game.sound.door();
         game.travel(n + 1);
@@ -173,17 +182,18 @@ export class Ride extends Room {
 
   private buildLand(): void {
     const { x, floor, outside } = this;
+    const look = LANDS[this.n];
     const mid = x + LONG / 2;
     const flat = (color: string) => new MeshBasicMaterial({ color, fog: false });
-    const sky = new Mesh(new BoxGeometry(220, 120, 200), new MeshBasicMaterial({ color: SKY, side: BackSide, fog: false }));
+    const sky = new Mesh(new BoxGeometry(220, 120, 200), new MeshBasicMaterial({ color: look.sky, side: BackSide, fog: false }));
     sky.position.set(mid, floor + 20, Z);
-    const ground = new Mesh(new BoxGeometry(220, 1, 200), flat('#9dbb78'));
+    const ground = new Mesh(new BoxGeometry(220, 1, 200), flat(look.ground));
     ground.position.set(mid, floor - 2.6, Z);
     outside.add(sky, ground);
-    // From the second ride on, the sea lies on the left. The land stays on the right.
-    const coast = this.n > 1;
-    if (coast) {
-      const sea = new Mesh(new BoxGeometry(220, 1, 100), flat('#63b0c2'));
+    // To the harbour and away from it, the sea lies on the left. The land stays on the right.
+    const coast = look.sea !== undefined;
+    if (look.sea) {
+      const sea = new Mesh(new BoxGeometry(220, 1, 100), flat(look.sea));
       sea.position.set(mid, floor - 2.5, Z - 62);
       const sand = new Mesh(new BoxGeometry(220, 1, 3), flat('#e3d0ab'));
       sand.position.set(mid, floor - 2.45, Z - 13);
@@ -197,9 +207,9 @@ export class Ride extends Room {
     const rng = makeRng(77 + this.n);
     // Far hills go by slowly, trees in the middle faster, and poles at the track very fast.
     const hills = Array.from({ length: 22 }, () => ({ at: rng() * 220, z: side(60 + rng() * 25), w: 26 + rng() * 30, h: 10 + rng() * 16 }));
-    const far = new Swarm(hills.map((_, i) => ['#a9c79a', '#9abf9a', '#b5cfa0'][i % 3]!), new MeshBasicMaterial({ fog: false }));
+    const far = new Swarm(hills.map((_, i) => look.hills[i % 3]!), new MeshBasicMaterial({ fog: false }));
     const trees = Array.from({ length: TREES }, () => ({ at: rng() * 180, z: side(13 + rng() * 32), h: 2.5 + rng() * 2.5 }));
-    const crowns = new Swarm(trees.map((_, i) => ['#7ba067', '#6d9159', '#eab7ae', '#8aa95c'][i % 4]!), new MeshLambertMaterial());
+    const crowns = new Swarm(trees.map((_, i) => look.crowns[i % 4]!), new MeshLambertMaterial());
     const trunks = new Swarm(trees.map(() => '#a5784a'), new MeshLambertMaterial());
     const poles = new Swarm(Array.from({ length: 8 }, () => '#8d6247'), new MeshLambertMaterial());
     const wrap = (at: number, way: number, long: number) => mid + long / 2 - ((((way - at) % long) + long) % long);
@@ -275,7 +285,9 @@ export class Ride extends Room {
       this.pip.give('ears');
       game.sound.win();
       await this.tellNow('ride2.pip.ears', 'ride2.pip.wish');
-    } else await this.tellNow('ride3.pip.sea', 'ride3.pip.wish');
+    } else if (n === 3) await this.tellNow('ride3.pip.sea', 'ride3.pip.wish');
+    else if (n === 4) await this.tellNow('ride4.pip.eyes', 'ride4.pip.wish');
+    else await this.tellNow('ride5.pip.compass', 'ride5.pip.wish');
     void this.tell(id('end'));
     await game.tween(3, (k) => (this.speed = 1 - k));
     game.sound.steam();
@@ -285,7 +297,7 @@ export class Ride extends Room {
     if (this.n === 2 && instantly) this.pip.give('ears');
     this.daylight();
     this.speed = 0;
-    this.doorLight.visible = CHAPTERS[this.n]!.load !== undefined;
+    this.doorLight.visible = true;
   }
   private daylight(): void {
     if (!this.tunnel.visible) return;

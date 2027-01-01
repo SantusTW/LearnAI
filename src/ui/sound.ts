@@ -8,7 +8,7 @@ import type { Speaker } from '../text/speakers.ts';
 
 export type Ground = 'grass' | 'path' | 'stone' | 'wood';
 /** Where the player is, for what can be heard in the background. */
-export type Place = 'hall' | 'print' | 'library' | 'hill' | 'factory' | 'city' | 'theatre' | 'store' | 'lab' | 'workshop' | 'arena' | 'train' | 'village' | 'harbour';
+export type Place = 'hall' | 'print' | 'library' | 'hill' | 'factory' | 'city' | 'theatre' | 'store' | 'lab' | 'workshop' | 'arena' | 'train' | 'village' | 'harbour' | 'studio' | 'town' | 'field';
 /** Start and length of every recorded step, left and right foot in turn. */
 const STEPS = stepTimes as unknown as Record<Ground, [number, number][]>;
 
@@ -292,6 +292,9 @@ export class Sound {
     train: [() => this.note(1480, 0, 0.5, 0.03, 'sine')],
     village: [() => this.birdsong(), () => this.birdsong(), () => this.rustle(900, 0, 1.4, 0.05, 0.4)],
     harbour: [() => this.wave(), () => this.wave(), () => this.gull(), () => this.gull(), () => this.bell()],
+    town: [() => this.birdsong(), () => this.birdsong(), () => this.bicycle(), () => this.murmur(4, 0.025), () => this.tower()],
+    field: [() => this.birdsong(), () => this.birdsong(), () => this.sheep(), () => this.rustle(900, 0, 1.6, 0.05, 0.4)],
+    studio: [() => this.crickets(), () => this.crickets(), () => this.projector(), () => this.clapper(0.1), () => this.murmur(4, 0.03)],
   };
   /** Water runs up against the quay and back again. */
   private wave(): void { this.rustle(620, 0, 1.5, 0.16, 0.4); this.rustle(1500, 0.5, 1.5, 0.08, 0.5); }
@@ -299,6 +302,19 @@ export class Sound {
   gull(loud = 0.035): void { for (let i = 0, n = 2 + Math.floor(Math.random() * 2); i < n; i++) { const f = 1250 + Math.random() * 160; this.note(f, i * 0.34, 0.26, loud, 'sawtooth', f * 0.72); this.note(f * 1.5, i * 0.34, 0.2, loud * 0.5, 'triangle', f * 1.1); } }
   /** A bell on a buoy, far out. */
   private bell(): void { [0, 0.7].forEach((at) => { this.note(523, at, 0.8, 0.045, 'sine'); this.note(1320, at, 0.5, 0.02, 'sine'); }); }
+  /** A sheep, far away on the meadow. */
+  private sheep(): void { const f = 290 + Math.random() * 90; for (let i = 0; i < 7; i++) this.note(f * (i % 2 ? 1.05 : 0.97), i * 0.085, 0.1, 0.022, 'sawtooth', f * (i % 2 ? 0.97 : 1.05)); }
+  /** A bicycle rings twice. */
+  private bicycle(): void { for (const at of [0, 0.13, 0.5, 0.63]) this.note(2350, at, 0.16, 0.035, 'triangle', 2300); }
+  /** The clock of the church, far away. */
+  private tower(): void { [659, 523].forEach((f, i) => { this.note(f, i * 0.8, 1.3, 0.05, 'sine'); this.note(f * 2.76, i * 0.8, 0.5, 0.014, 'sine'); }); }
+  private crickets(): void { for (let i = 0; i < 3; i++) for (let k = 0; k < 5; k++) this.note(4300, i * 0.5 + k * 0.045, 0.03, 0.018, 'sine', 4350); }
+  /** A film runs through a projector. */
+  projector(length = 1.4, loud = 0.06): void { for (let at = 0; at < length; at += 0.065) this.rustle(2100, at, 0.025, loud, 1.1); }
+  /** Somebody claps two pieces of wood together, and the scene starts. */
+  clapper(loud = 0.9): void { this.rustle(1900, 0, 0.05, loud, 0.9); this.note(620, 0, 0.06, loud * 0.35, 'triangle', 480); }
+  /** An old telephone. */
+  phone(): void { for (const at of [0, 0.5]) for (let i = 0; i < 9; i++) { this.note(1180, at + i * 0.04, 0.04, 0.12, 'triangle'); this.note(1480, at + 0.02 + i * 0.04, 0.04, 0.1, 'triangle'); } }
   /** Many small voices far away. */
   private murmur(n: number, loud: number): void { for (let i = 0; i < n; i++) { const f = 300 + Math.random() * 320; this.note(f, Math.random() * 0.8, 0.13, loud, 'triangle', f * (0.85 + Math.random() * 0.4)); } }
   private birdsong(): void { const f = 2100 + Math.random() * 900; for (let i = 0, n = 2 + Math.floor(Math.random() * 3); i < n; i++) this.note(f, i * 0.16, 0.1, 0.07, 'sine', f * (i % 2 ? 0.82 : 1.25)); }
@@ -337,7 +353,7 @@ export class Sound {
     const src = ctx.createBufferSource();
     const g = ctx.createGain();
     src.buffer = buffer;
-    src.connect(g).connect({ guide: this.guide!, boss: this.arena!, ai: this.robot!, pip: this.guide!, ada: this.radio!, theo: this.radio!, rosa: this.guide!, twister: this.arena!, nonstop: this.arena!, guest: this.guide!, bot: this.guide! }[who]);
+    src.connect(g).connect({ guide: this.guide!, boss: this.arena!, ai: this.robot!, pip: this.guide!, ada: this.radio!, theo: this.radio!, rosa: this.guide!, twister: this.arena!, nonstop: this.arena!, guest: this.guide!, bot: this.guide!, copycat: this.guide!, caller: this.radio!, tape: this.radio!, mayor: this.guide!, yes: this.guide! }[who]);
     src.start();
     return () => {
       g.gain.setTargetAtTime(0, ctx.currentTime, 0.04);
