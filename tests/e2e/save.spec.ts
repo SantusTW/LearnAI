@@ -23,6 +23,7 @@ test('progress is kept, shown in the menu and can be deleted', async ({ page }) 
   const file = await page.request.get(new URL((await credits.getAttribute('href'))!, page.url()).href);
   expect(file.headers()['content-type']).toContain('text/plain');
   expect(await file.text()).toContain('SIL OPEN FONT LICENSE');
+  for (const icon of await page.locator('head link[rel*="icon"]').all()) expect((await page.request.get(new URL((await icon.getAttribute('href'))!, page.url()).href)).headers()['content-type']).toContain('image/');
   const reset = page.locator('.menu .plain');
   await reset.click();
   await reset.click();
