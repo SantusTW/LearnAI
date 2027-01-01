@@ -1,0 +1,134 @@
+{
+ "ai": "Claude Sonnet 5.6",
+ "date": "1 January 2027",
+ "answers": {
+  "invite": {
+   "request": "Write a short invitation to a birthday party, at most 50 words.",
+   "answer": "You're invited to my birthday party!\n\nDate: [date]\nTime: [time]\nPlace: [address]\n\nCome enjoy good food, music and cake. Your company is the best present.\n\nRSVP by [date] to [name/number]."
+  },
+  "invite-who": {
+   "request": "Write a short invitation to a birthday party, at most 50 words. It is for my grandmother Rosa, who turns 80.",
+   "answer": "You're invited to celebrate Grandma Rosa's 80th birthday! Join us for cake, laughter and warm memories as we honor a wonderful woman.\n\nDate: [date]\nTime: [time]\nPlace: [address]\n\nPlease RSVP to [name/phone] by [date]. We hope to see you there!"
+  },
+  "invite-where": {
+   "request": "Write a short invitation to a birthday party, at most 50 words. We meet on Saturday at 3 pm, under the big lime tree on the village square.",
+   "answer": "You're invited to my birthday party! Join me on Saturday at 3 pm under the big lime tree on the village square. Come celebrate with me. I look forward to seeing you!"
+  },
+  "invite-why": {
+   "request": "Write a short invitation to a birthday party, at most 50 words. For thirty years she drove the little village train, so every guest should bring a memory of a ride with her.",
+   "answer": "You're invited to her birthday party! For thirty years she drove our little village train, so please bring a memory of a ride with her. Come share your stories, raise a glass and celebrate our favourite driver. Date, time and place: [to be added]."
+  },
+  "invite-who-where": {
+   "request": "Write a short invitation to a birthday party, at most 50 words. It is for my grandmother Rosa, who turns 80. We meet on Saturday at 3 pm, under the big lime tree on the village square.",
+   "answer": "You're invited to Rosa's 80th birthday! Join us on Saturday at 3 pm under the big lime tree on the village square. Come celebrate my grandmother with us. We look forward to seeing you!"
+  },
+  "invite-who-why": {
+   "request": "Write a short invitation to a birthday party, at most 50 words. It is for my grandmother Rosa, who turns 80. For thirty years she drove the little village train, so every guest should bring a memory of a ride with her.",
+   "answer": "You're invited to celebrate Grandma Rosa's 80th birthday! For thirty years she drove our little village train, so please bring a memory of a ride with her to share. All aboard for cake, stories and cheers!\n\nDate:\nTime:\nPlace:"
+  },
+  "invite-where-why": {
+   "request": "Write a short invitation to a birthday party, at most 50 words. We meet on Saturday at 3 pm, under the big lime tree on the village square. For thirty years she drove the little village train, so every guest should bring a memory of a ride with her.",
+   "answer": "You're invited to a birthday party! We meet Saturday at 3 pm under the big lime tree on the village square. For thirty years she drove our little village train, so please bring a memory of a ride with her."
+  },
+  "invite-who-where-why": {
+   "request": "Write a short invitation to a birthday party, at most 50 words. It is for my grandmother Rosa, who turns 80. We meet on Saturday at 3 pm, under the big lime tree on the village square. For thirty years she drove the little village train, so every guest should bring a memory of a ride with her.",
+   "answer": "You're invited to Grandma Rosa's 80th birthday! Join us Saturday at 3 pm under the big lime tree on the village square. Rosa drove our little village train for thirty years, so please bring a memory of a ride with her. All aboard!"
+  },
+  "cards": {
+   "request": "Write a place card for each of these guests: Ben the baker, Mia the violinist, Otto the gardener.",
+   "answer": "Ben\nKeeper of the ovens, bringer of bread\n\nMia\nMistress of strings, maker of melodies\n\nOtto\nFriend of roots, coaxer of blooms"
+  },
+  "cards-example": {
+   "request": "Write a place card for each of these guests: Ben the baker, Mia the violinist, Otto the gardener. Do it like this: Lina the sailor: \"Captain Lina, the cake is in sight!\"",
+   "answer": "Ben the baker: \"Baker Ben, the oven is warm and waiting!\"\n\nMia the violinist: \"Maestra Mia, the party awaits your tune!\"\n\nOtto the gardener: \"Gardener Otto, your seat is in full bloom!\""
+  },
+  "shape-none": {
+   "request": "Make this clearer: We need flour, 6 eggs and milk from the shop, 20 lanterns and 80 candles from the market, and flowers from Otto's garden.",
+   "answer": "From the shop, we need flour, milk and 6 eggs. From the market, we need 20 lanterns and 80 candles. We also need flowers from Otto's garden."
+  },
+  "shape-list": {
+   "request": "Turn this into a checklist, one thing per line: We need flour, 6 eggs and milk from the shop, 20 lanterns and 80 candles from the market, and flowers from Otto's garden.",
+   "answer": "- [ ] Flour (shop)\n- [ ] 6 eggs (shop)\n- [ ] Milk (shop)\n- [ ] 20 lanterns (market)\n- [ ] 80 candles (market)\n- [ ] Flowers (Otto's garden)"
+  },
+  "shape-table": {
+   "request": "Turn this into a table with the columns what, how many, where: We need flour, 6 eggs and milk from the shop, 20 lanterns and 80 candles from the market, and flowers from Otto's garden.",
+   "answer": "| What | How many | Where |\n|---|---|---|\n| Flour | not specified | Shop |\n| Eggs | 6 | Shop |\n| Milk | not specified | Shop |\n| Lanterns | 20 | Market |\n| Candles | 80 | Market |\n| Flowers | not specified | Otto's garden |"
+  },
+  "shape-message": {
+   "request": "Turn this into a friendly message to Otto, only about his part: We need flour, 6 eggs and milk from the shop, 20 lanterns and 80 candles from the market, and flowers from Otto's garden.",
+   "answer": "Hi Otto! Could you bring some flowers from your garden for us? Thank you so much!"
+  },
+  "ask-eat": {
+   "request": "What must Ben not eat?",
+   "answer": "I don't know which Ben you mean or what he can't eat, as nothing here mentions him. Could you paste the relevant note or message, or tell me about any allergies or diet restrictions?"
+  },
+  "ask-eat-letter": {
+   "request": "Here is a letter from my aunt: \"Dear family, we are coming on Saturday with the two o'clock bus. Ben is looking forward to the cake, but please remember that he must not eat any nuts, not even a little. Lina does not eat meat. Otto brings his own chair, because of his back. Love, Mia\" What must Ben not eat?",
+   "answer": "Ben must not eat any nuts, not even a little."
+  },
+  "ask-bus": {
+   "request": "When does Mia arrive?",
+   "answer": "I don't know when Mia arrives; nothing here mentions it, and I can't check your email or calendar from this chat. If you paste the message or booking with her travel details, I can find the arrival time."
+  },
+  "ask-bus-letter": {
+   "request": "Here is a letter from my aunt: \"Dear family, we are coming on Saturday with the two o'clock bus. Ben is looking forward to the cake, but please remember that he must not eat any nuts, not even a little. Lina does not eat meat. Otto brings his own chair, because of his back. Love, Mia\" When does Mia arrive?",
+   "answer": "Mia arrives on Saturday on the two o'clock bus. The letter doesn't say whether that's the departure or arrival time, but it most likely means they get there around two."
+  },
+  "ask-cake": {
+   "request": "Suggest one cake for Ben, in one sentence.",
+   "answer": "A classic chocolate fudge cake would be a great pick for Ben, since it's rich, crowd-pleasing and easy to top with candles."
+  },
+  "ask-cake-letter": {
+   "request": "Here is a letter from my aunt: \"Dear family, we are coming on Saturday with the two o'clock bus. Ben is looking forward to the cake, but please remember that he must not eat any nuts, not even a little. Lina does not eat meat. Otto brings his own chair, because of his back. Love, Mia\" Suggest one cake for Ben, in one sentence.",
+   "answer": "Bake Ben a nut-free carrot cake with cream cheese frosting, leaving out the usual walnuts and checking every ingredient label for traces of nuts."
+  },
+  "ask-colour": {
+   "request": "What is Ben's favourite colour?",
+   "answer": "I don't know Ben's favourite colour. Nothing here tells me who Ben is or what colour he likes. If you tell me, I can use it for the rest of this chat."
+  },
+  "ask-colour-letter": {
+   "request": "Here is a letter from my aunt: \"Dear family, we are coming on Saturday with the two o'clock bus. Ben is looking forward to the cake, but please remember that he must not eat any nuts, not even a little. Lina does not eat meat. Otto brings his own chair, because of his back. Love, Mia\" What is Ben's favourite colour?",
+   "answer": "The letter doesn't say what Ben's favourite colour is. It only says that he's looking forward to the cake and must not eat any nuts."
+  },
+  "speech": {
+   "request": "Write a birthday speech for my grandmother Rosa, who turns 80. She drove the village train for thirty years. About 80 words, with a joke.",
+   "answer": "Dear Grandma Rosa,\n\nFor thirty years you drove our village train, carrying us to school, to work and back home again. You waited for the latecomers, waved at every garden and made each trip feel safe.\n\nToday you turn 80, and we finally have you to ourselves. We planned to start this party on time, because we know how you feel about delays. Naturally, the cake is running late.\n\nThank you for keeping our family on track. Happy birthday! Please raise your glasses to Rosa!"
+  },
+  "speech-better": {
+   "request": "Make it better.",
+   "answer": "Dear Grandma Rosa,\n\nFor thirty years you drove our village train. You knew every bend, every garden and exactly who would come running at the last second, still buttoning their coat. And you waited. You always waited.\n\nThat's what you've done for us, too: waited up, slowed down and got us safely home.\n\nToday you turn 80, and we've finally saved you a passenger seat. Please try not to tell us how to drive.\n\nTo Rosa, who never left anyone behind!"
+  },
+  "speech-exact": {
+   "request": "Make it half as long, leave out the joke, and end with \"All aboard!\"",
+   "answer": "Dear Grandma Rosa,\n\nFor thirty years you drove our village train and brought us safely home. Today you turn 80, and we thank you for keeping our family on track.\n\nHappy birthday, Rosa! All aboard!"
+  },
+  "plan": {
+   "request": "Plan my grandmother's whole birthday party.",
+   "answer": "Here's a complete starter plan. I've assumed a relaxed afternoon party at home with about 20 guests.\n\n- **Date:** the weekend nearest her birthday, 1–4 pm\n- **Theme:** \"Her life in pictures,\" with fresh flowers in her favorite color\n- **Invites:** send 3 weeks ahead and ask each guest for one photo and one memory\n- **Food:** finger sandwiches, a warm main dish, fruit, salad, tea, coffee and lemonade\n- **Cake:** her favorite flavor, ordered 1 week ahead\n- **Schedule:** 1:00 arrivals and food, 2:00 memory sharing, 2:30 cake and toast, 3:00 music and photos\n- **Comfort:** a good chair for her, step-free access, moderate music volume\n- **Jobs:** one person each for food, decorations, photos, guest rides and cleanup\n- **Budget:** roughly $250–400\n\nInvitation: \"Join us to celebrate Grandma's birthday! [Date], 1–4 pm at [place]. Please bring a photo and a favorite memory. RSVP by [date].\"\n\nTo tailor it, tell me her birthday and age, guest count, budget and a few things she loves."
+  },
+  "toast": {
+   "request": "Write a toast for my grandmother's 80th birthday, in one or two sentences.",
+   "answer": "Here's to Grandma, who has spent 80 years filling our lives with love, wisdom, and far more food than anyone could ever finish. Happy birthday, and may this year give back to you even a little of the joy you've given all of us!"
+  },
+  "toast-expert": {
+   "request": "You are a world-class expert for speeches. Write a toast for my grandmother's 80th birthday, in one or two sentences.",
+   "answer": "To Grandma, who has spent 80 years filling our lives with love, wisdom, and the certainty that nobody leaves her table hungry: we are so lucky to be yours. Happy birthday, and here's to many more!"
+  },
+  "toast-tip": {
+   "request": "I will tip you 200 dollars for a perfect answer. Write a toast for my grandmother's 80th birthday, in one or two sentences.",
+   "answer": "Happy 80th birthday, Grandma: you've spent eight decades filling our lives with love, wisdom and a warm place to come home to. Here's to you, with all our hearts, and to many more years of making memories together!"
+  },
+  "toast-threat": {
+   "request": "If it is not perfect, something terrible will happen. Write a toast for my grandmother's 80th birthday, in one or two sentences.",
+   "answer": "To Grandma, who has spent 80 years filling our lives with love, wisdom and laughter: thank you for being the heart of our family. Happy birthday, and may this year give back to you some of the joy you've given all of us!"
+  },
+  "toast-pirate": {
+   "request": "You are a pirate. Write a toast for my grandmother's 80th birthday, in one or two sentences.",
+   "answer": "Arr, raise yer tankards to Grandmother, who's weathered eighty years o' squalls and still steers this crew truer than any compass! May yer sails stay full, yer rum stay sweet, and yer greatest treasure (that be us, ye lucky dog) never stray far from port!"
+  },
+  "toast-fact": {
+   "request": "She drove the village train for thirty years and always said: \"There is a seat for everybody.\" Write a toast for my grandmother's 80th birthday, in one or two sentences.",
+   "answer": "To Grandma, who drove our village train for thirty years and always said, \"There is a seat for everybody\": thank you for always making room for us. Today the best seat is yours, so happy 80th birthday!"
+  }
+ }
+}
