@@ -4,7 +4,7 @@
  * real AI works. Nothing here can be touched, and everything repeated is drawn at once.
  */
 import {
-  BoxGeometry, BufferAttribute, type BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, CylinderGeometry, InstancedBufferAttribute, InstancedMesh, Matrix4,
+  BoxGeometry, BufferAttribute, type BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, CylinderGeometry, InstancedMesh, Matrix4,
   Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, Quaternion, RepeatWrapping, type Scene, SRGBColorSpace, TubeGeometry, Vector3,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -12,6 +12,7 @@ import { makeRng } from '../ai/rng.ts';
 import { riverWords } from '../data/river.ts';
 import { Boxes } from './boxes.ts';
 import { MID } from './land.ts';
+import { Letters } from './letters.ts';
 
 /** The hall from one end to the other, in steps of one bay. Both ends are lost in the haze. */
 const X0 = -110;
@@ -301,20 +302,20 @@ export class Hall {
     this.scene.add(water);
 
     // Every piece is a tile of its own. Until the cut, the tiles of one word stand side by side.
-    const { texture, size } = writePieces([...new Set(riverWords().flat())]);
-    const scale = TALL * 0.0118;
+    const pieces = riverWords().flat();
+    const widths = new Map(new Letters(pieces).widths.map((w, i) => [pieces[i]!, w * TALL]));
     const tiles: { text: string; word: number; part: number; parts: number; w: number; before: number; color: Color }[] = [];
     const words: { at: number; w: number }[] = [];
     const rng = makeRng(5);
     let at = 0;
     while (at < long) {
       for (const pieces of riverWords()) {
-        const widths = pieces.map((p) => size.get(p)!.w * scale);
-        const w = widths.reduce((a, b) => a + b, 0);
+        const wide = pieces.map((p) => widths.get(p)!);
+        const w = wide.reduce((a, b) => a + b, 0);
         let before = 0;
         pieces.forEach((p, part) => {
-          tiles.push({ text: p, word: words.length, part, parts: pieces.length, w: widths[part]!, before, color: new Color(HOUSES[Math.floor(rng() * HOUSES.length)]!) });
-          before += widths[part]!;
+          tiles.push({ text: p, word: words.length, part, parts: pieces.length, w: wide[part]!, before, color: new Color(HOUSES[Math.floor(rng() * HOUSES.length)]!) });
+          before += wide[part]!;
         });
         words.push({ at, w });
         at += w + pieces.length * 1.7 + 2.2;
@@ -323,16 +324,8 @@ export class Hall {
     }
     const loop = at;
     const body = new InstancedMesh(new BoxGeometry(1, 1, 0.7), new MeshLambertMaterial(), tiles.length);
-    const face = new PlaneGeometry(1, 1);
-    const where = new Float32Array(tiles.length * 4);
-    tiles.forEach(({ text }, i) => where.set(size.get(text)!.uv, i * 4));
-    face.setAttribute('where', new InstancedBufferAttribute(where, 4));
-    const ink = new MeshBasicMaterial({ map: texture, transparent: true, color: '#26303a' });
-    ink.onBeforeCompile = (s) => {
-      s.vertexShader = 'attribute vec4 where;\n' + s.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\nvMapUv = where.xy + uv * where.zw;');
-    };
-    const letters = new InstancedMesh(face, ink, tiles.length);
-    body.frustumCulled = letters.frustumCulled = false;
+    const letters = new Letters(tiles.map((t) => t.text));
+    body.frustumCulled = false;
     const m = new Matrix4();
     const q = new Quaternion();
     const pos = new Vector3();
@@ -355,15 +348,13 @@ export class Hall {
         // The first ones flow out of the haze, the last ones back into it.
         pos.set(x0 + w / 2, y, Z);
         body.setMatrixAt(i, m.compose(pos, q, grow.set(w, TALL, 1)));
-        pos.set(left + t.before + cut * t.part * 1.7 + t.w / 2, y, Z + 0.38);
-        letters.setMatrixAt(i, m.compose(pos, q, grow.set(t.w, TALL, 1)));
+        letters.put(i, left + t.before + cut * t.part * 1.7 + t.w / 2, y, Z + 0.38, TALL);
         body.setColorAt(i, c.copy(plain).lerp(t.color, near(left, PLACED, 8) * 0.75));
       });
       body.instanceMatrix.needsUpdate = true;
-      letters.instanceMatrix.needsUpdate = true;
       body.instanceColor!.needsUpdate = true;
     });
-    this.scene.add(body, letters);
+    this.scene.add(body, letters.mesh);
   }
 
   // --- cables ----------------------------------------------------------------------
@@ -397,7 +388,7 @@ export function painted<G extends BufferGeometry>(g: G, color: string): G {
 }
 
 /** A gear made of blocks. Its teeth start at angle 0. */
-function gear(teeth: number, size: number): BufferGeometry {
+export function gear(teeth: number, size: number): BufferGeometry {
   const r = (teeth * size) / 2;
   const parts: BufferGeometry[] = [];
   const block = (far: number, angle: number, w: number, h: number, d: number, shade: string) => {
@@ -441,33 +432,4 @@ function ripples(times: number): CanvasTexture {
   t.wrapS = RepeatWrapping;
   t.repeat.x = times;
   return t;
-}
-
-/** Writes all pieces on one picture. Returns the width of each and where it is. */
-function writePieces(pieces: readonly string[]): { texture: CanvasTexture; size: Map<string, { w: number; uv: number[] }> } {
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 1024;
-  const c = canvas.getContext('2d')!;
-  const line = 85;
-  c.font = "700 56px 'Lexend Variable', system-ui, sans-serif";
-  c.textBaseline = 'middle';
-  c.fillStyle = '#ffffff';
-  const size = new Map<string, { w: number; uv: number[] }>();
-  let x = 4;
-  let y = 0;
-  for (const p of pieces) {
-    const w = c.measureText(p).width;
-    if (x + w + 4 > canvas.width) {
-      x = 4;
-      y += line;
-    }
-    if (y + line > canvas.height) throw new Error('Too many words for the river.');
-    c.fillText(p, x, y + line / 2);
-    size.set(p, { w, uv: [x / 1024, 1 - (y + line) / 1024, w / 1024, line / 1024] });
-    x += w + 12;
-  }
-  const texture = new CanvasTexture(canvas);
-  texture.colorSpace = SRGBColorSpace;
-  texture.anisotropy = 4;
-  return { texture, size };
 }

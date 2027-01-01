@@ -1,5 +1,6 @@
 /** Everything flat on the screen: goal, hints, cards, menu. Plain HTML. */
 import type { SaveData, Settings } from '../save.ts';
+import { COFFEE_CODE } from '../parts/coffee.ts';
 import { text } from '../text/en.ts';
 
 type Child = Node | string;
@@ -211,7 +212,7 @@ export class Ui {
     const keys = el('dl', 'keys');
     for (const [k, what] of t.keys) keys.append(el('div', '', el('dt', '', ...k.split(' ').map((c) => el('kbd', '', c))), el('dd', '', what)));
     const start = button(canContinue ? t.resume : t.start, 'main', onStart);
-    this.show(el('div', 'layer title', el('div', 'intro', el('h1', '', t.name), el('p', 'line', t.line), start, el('p', 'chapter', t.chapter), keys)));
+    this.show(el('div', 'layer title', el('div', 'intro', el('h1', '', t.name), el('p', 'line', t.line), start, el('p', 'chapter', t.chapter), keys), coffee()));
   }
 
   message(what: string): void {
@@ -269,6 +270,16 @@ export class Ui {
       resume,
     );
   }
+}
+
+/** For people who want to say thank you: a link, and the same as a code for the phone. */
+function coffee(): HTMLElement {
+  const c = text.coffee;
+  const code = el('img');
+  Object.assign(code, { src: COFFEE_CODE, alt: c.code, width: 124, height: 124 });
+  const link = el('a', '', c.button);
+  Object.assign(link, { href: c.link, target: '_blank', rel: 'noopener' });
+  return el('aside', 'coffee', code, el('div', '', el('p', '', c.line), link));
 }
 
 function more(c: Card): HTMLElement {

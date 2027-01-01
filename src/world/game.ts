@@ -78,9 +78,9 @@ const REACH = 7;
 /** Meters per footstep. */
 const STRIDE = 2.05;
 const GRASSY = new Set([blockId('grass'), blockId('soil'), blockId('hedge')]);
-const WOODEN = new Set([blockId('plank'), blockId('parquet'), blockId('walnut'), blockId('carpet')]);
+const WOODEN = new Set([blockId('plank'), blockId('parquet'), blockId('walnut'), blockId('carpet'), blockId('velvet')]);
 const SANDY = blockId('path');
-const SOFT = blockId('carpet');
+const SOFT = new Set((['carpet', 'velvet'] as const).map(blockId));
 
 export class Game {
   readonly grid = new Grid(552, 50, 96);
@@ -239,7 +239,7 @@ export class Game {
   ground(): Ground {
     const { x, y, z } = this.player.at;
     const id = this.grid.get(Math.floor(x), Math.floor(y - 0.5), Math.floor(z));
-    if (id) this.soft = id === SOFT;
+    if (id) this.soft = SOFT.has(id);
     if (id) this.under = WOODEN.has(id) ? 'wood' : id === SANDY ? 'path' : GRASSY.has(id) ? 'grass' : 'stone';
     return this.under;
   }

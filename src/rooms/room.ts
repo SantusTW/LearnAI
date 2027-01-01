@@ -3,6 +3,7 @@ import type { Place } from '../ui/sound.ts';
 import type { Card } from '../ui/ui.ts';
 import type { Game, RoomLike } from '../world/game.ts';
 import { FLOOR, layBridge } from '../world/land.ts';
+import type { Crew } from '../world/workers.ts';
 
 /** What all rooms share: steps, a finish, and a bridge to the next room. */
 export abstract class Room implements RoomLike {
@@ -24,6 +25,8 @@ export abstract class Room implements RoomLike {
   protected steps = 1;
   protected say = '';
   done = false;
+  /** The little robots that work here. */
+  crew: Crew | null = null;
 
   constructor(game: Game) {
     this.game = game;

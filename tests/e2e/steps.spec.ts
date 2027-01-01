@@ -11,9 +11,12 @@ test('footsteps fit the ground, and really play', async ({ page }) => {
       g.player.put(x, y, z, 0);
       return g.ground();
     };
-    return { bridge: on(63, 26, 48.5), stage: on(211.5, 26, 48.5), street: on(302, 15, 48.5), arena: on(515, 15, 48.5), meadow: on(525, 15, 34.5), lastBridge: on(498, 15, 48.5) };
+    const soft = (x: number, y: number, z: number) => on(x, y, z) + (g.soft ? ', soft' : '');
+    return { bridge: on(63, 26, 48.5), stage: on(211.5, 26, 48.5), street: on(302, 15, 48.5), arena: on(515, 15, 48.5), lastBridge: on(498, 15, 48.5),
+      meadow: on(116.5, window.room('hill').ground(116.5, 56.5), 56.5), keyboard: on(8, 26, 41), printShop: on(36, 26, 40), library: on(72, 26, 55), factory: on(168, 26, 38), theatre: on(318, 15, 38), redCarpet: soft(317, 15, 48.5), store: on(362, 15, 36), laboratory: on(404, 15, 36), workshop: on(450, 15, 36), seats: on(507, 15, 38) };
   });
-  expect(grounds).toEqual({ bridge: 'wood', stage: 'stone', street: 'path', arena: 'stone', meadow: 'grass', lastBridge: 'wood' });
+  expect(grounds).toEqual({ bridge: 'wood', stage: 'stone', street: 'path', arena: 'stone', lastBridge: 'wood',
+    meadow: 'grass', keyboard: 'stone', printShop: 'stone', library: 'wood', factory: 'stone', theatre: 'wood', redCarpet: 'wood, soft', store: 'stone', laboratory: 'stone', workshop: 'wood', seats: 'wood' });
 
   // Walk 14 meters over the last bridge and count. A step is about two meters long.
   const heard = await page.evaluate(async () => {

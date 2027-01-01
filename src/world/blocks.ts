@@ -27,6 +27,9 @@ const KINDS = {
   carpet: kind('#a94d3c', '#97402f'),
   walnut: kind('#8d6247', '#7c543b'),
   parquet: kind('#dcb888', '#c79f6c'),
+  concrete: kind('#c3c5c0', '#aeb1ad'),
+  mint: kind('#cfe2d8', '#b9d0c5'),
+  velvet: kind('#9a3038', '#86262f'),
   // Houses of the word city.
   h0: kind('#d97b5a', '#d97b5a'),
   h1: kind('#4e9fb0', '#4e9fb0'),

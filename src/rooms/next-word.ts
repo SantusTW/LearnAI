@@ -3,7 +3,9 @@ import { PushButton, WordPillar } from '../parts/parts.ts';
 import { askQuestion } from '../parts/quiz.ts';
 import { text } from '../text/en.ts';
 import type { Game } from '../world/game.ts';
-import { FLOOR, makeIsland, MID, tree } from '../world/land.ts';
+import { printShop } from '../places/printshop.ts';
+import { Decor } from '../world/decor.ts';
+import { FLOOR, makeIsland, MID } from '../world/land.ts';
 import { Sign } from '../world/signs.ts';
 import { AHEAD, Room } from './room.ts';
 
@@ -25,6 +27,7 @@ export class NextWord extends Room {
   protected readonly lines = ['word.', 'quiz.twice.'];
   readonly name = t.name;
   readonly card = text.cards.nextWord;
+  override readonly around = 'print';
   readonly from = 27;
   readonly to = 62;
   readonly spawn = { x: 36, y: FLOOR, z: MID + 0.5, yaw: AHEAD, pitch: 0.12 };
@@ -48,14 +51,13 @@ export class NextWord extends Room {
     this.say = t.guess;
     this.ready = new Promise((ok) => (this.modelLoaded = ok));
     const { grid } = game;
-    makeIsland(grid, { x0: 30, x1: 59, z0: 34, z1: 62, floor: FLOOR, ground: 'grass', corner: 2.8, depth: 11, seed: 8 });
+    makeIsland(grid, { x0: 30, x1: 59, z0: 29, z1: 67, floor: FLOOR, ground: 'concrete', corner: 6, depth: 11, seed: 8, rim: 'slate', under: ['copper', 'slate'] });
     grid.fill(32, FLOOR - 1, MID - 1, 58, FLOOR - 1, MID + 1, 'path');
     // Stage in front of the pillars, and the frame that carries the sentence.
     for (let x = 43; x <= 53; x++) for (let z = 38; z <= 58; z++) if ((x - 42) ** 2 / 121 + (z - MID) ** 2 / 118 <= 1) grid.set(x, FLOOR - 1, z, 'cream');
     for (const z of [38, 57]) grid.fill(55, FLOOR, z, 56, FLOOR + 5, z + 1, 'teal');
     grid.fill(55, FLOOR + 6, 38, 56, FLOOR + 10, 58, 'teal');
-    tree(grid, 36, FLOOR, 39, 'bloom', 3);
-    tree(grid, 39, FLOOR, 58, 'hedge', 4);
+    this.crew = printShop(new Decor(game, this, FLOOR));
 
     this.board = new Sign(19, 3, '', { back: '#fbf4e6', max: 0.42, weight: 700 }, 96);
     this.strip = new Sign(19, 1, '', { color: '#fbf4e6', max: 0.62 }, 80);

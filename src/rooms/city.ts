@@ -6,7 +6,9 @@ import { text } from '../text/en.ts';
 import type { VoiceId } from '../text/voice-en.ts';
 import type { BlockName } from '../world/blocks.ts';
 import type { Game } from '../world/game.ts';
-import { FLOOR, LOW, makeIsland, MID, tree } from '../world/land.ts';
+import { FLOOR, LOW, makeIsland, MID } from '../world/land.ts';
+import { garden, town, windows } from '../places/town.ts';
+import { Decor } from '../world/decor.ts';
 import { floatingSign, Sign } from '../world/signs.ts';
 import { AHEAD, Room } from './room.ts';
 
@@ -42,6 +44,7 @@ export class City extends Room {
   protected readonly lines = ['city.', 'quiz.search.'];
   readonly name = t.name;
   readonly card = text.cards.city;
+  override readonly around = 'city';
   readonly from = W - 3;
   readonly to = W + 103;
   readonly spawn = { x: W + 4.5, y: FLOOR, z: MID + 0.5, yaw: AHEAD, pitch: -0.2 };
@@ -60,20 +63,22 @@ export class City extends Room {
     this.steps = LOST.length + 2;
     this.say = t.take;
     const { grid } = game;
-    makeIsland(grid, { x0: W, x1: W + 98, z0: 9, z1: 88, floor: GROUND, ground: 'path', corner: 7, depth: 9, seed: 33 });
+    makeIsland(grid, { x0: W, x1: W + 98, z0: 9, z1: 88, floor: GROUND, ground: 'path', corner: 7, depth: 9, seed: 33, rim: 'cream', under: ['copper', 'slate'] });
+    const decor = new Decor(game, this, GROUND);
     this.buildEntrance();
     for (const h of HOUSES) {
       this.addHouse(h);
-      if (!LOST.some((l) => l.w === h.w)) this.raiseHouse(h);
+      if (LOST.some((l) => l.w === h.w)) continue;
+      this.raiseHouse(h);
+      windows(decor, ...this.corner(h));
     }
     // Gardens on the lots nobody lives on.
     const taken = new Set(HOUSES.map((h) => `${h.x},${h.z}`));
     for (let x = 0; x < data.lots; x++) for (let z = 0; z < data.lots; z++) {
       if (taken.has(`${x},${z}`)) continue;
-      const [bx, bz] = [X0 + x * LOT, Z0 + z * LOT];
-      grid.fill(bx, GROUND - 1, bz, bx + 1, GROUND - 1, bz + 1, 'grass');
-      if ((x * 7 + z * 3) % 4 === 0) tree(grid, bx, GROUND, bz, (x + z) % 3 === 0 ? 'bloom' : 'hedge', 3);
+      garden(decor, X0 + x * LOT, Z0 + z * LOT, (x * 5 + z * 3) % 7);
     }
+    this.crew = town(decor);
     this.beacon = new Mesh(new CylinderGeometry(0.7, 0.7, 40, 12, 1, true), new MeshBasicMaterial({ color: '#fff3c4', transparent: true, opacity: 0.45, side: DoubleSide, depthWrite: false, fog: false }));
     this.beacon.visible = false;
     game.stage.scene.add(this.links, this.beacon);
@@ -241,6 +246,9 @@ export class City extends Room {
     await game.tween(0.8, (k) => falling.position.set(x + 1, GROUND + tall / 2 + (1 - k) * 16, z + 1), (k) => k * k);
     game.stage.scene.remove(falling);
     this.raiseHouse(home);
+    const lit = new Decor(game, this, GROUND);
+    windows(lit, ...this.corner(home));
+    lit.place();
     game.sound.good();
     const near = home.near.filter((w) => this.stands(w)).slice(0, 3);
     this.connect(home, near);

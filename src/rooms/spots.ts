@@ -5,7 +5,9 @@ import { askQuestion } from '../parts/quiz.ts';
 import { discard, lightCone, Tile, tileWidth } from '../parts/tools.ts';
 import { text } from '../text/en.ts';
 import type { Game, Thing } from '../world/game.ts';
-import { LOW, makeIsland, MID, tree } from '../world/land.ts';
+import { LOW, makeIsland, MID } from '../world/land.ts';
+import { theatre } from '../places/theatre.ts';
+import { Decor } from '../world/decor.ts';
 import { floatingSign } from '../world/signs.ts';
 import { AHEAD, Room } from './room.ts';
 
@@ -35,6 +37,7 @@ export class Spots extends Room {
   readonly id = 'spots';
   readonly name = t.name;
   readonly card = text.cards.spots;
+  override readonly around = 'theatre';
   readonly from = W - 5;
   readonly to = W + 39;
   readonly spawn = { x: W + 7, y: FLOOR, z: Z, yaw: AHEAD, pitch: 0.12 };
@@ -57,8 +60,8 @@ export class Spots extends Room {
     this.steps = 4;
     this.say = t.first;
     const { grid } = game;
-    makeIsland(grid, { x0: W, x1: W + 35, z0: 30, z1: 66, floor: FLOOR, ground: 'grass', corner: 3, depth: 11, seed: 41 });
-    grid.fill(W + 1, FLOOR - 1, MID - 1, W + 34, FLOOR - 1, MID + 1, 'path');
+    makeIsland(grid, { x0: W, x1: W + 35, z0: 27, z1: 69, floor: FLOOR, ground: 'walnut', corner: 6, depth: 11, seed: 41, rim: 'velvet', under: ['copper', 'slate'] });
+    grid.fill(W + 1, FLOOR - 1, MID - 1, W + 34, FLOOR - 1, MID + 1, 'velvet');
     for (let x = W + 4; x <= W + 26; x++) for (let z = 34; z <= 62; z++) if (Math.hypot((x - W - 16) * 1.15, z - MID) < 13) grid.set(x, FLOOR - 1, z, 'slate');
     // The wall, with a gate in the middle to walk through.
     grid.fill(WALL + 1, FLOOR, 37, WALL + 1, FLOOR + 8, 59, 'ink');
@@ -67,8 +70,7 @@ export class Spots extends Room {
       grid.fill(WALL, FLOOR, z, WALL + 1, FLOOR + 9, z, 'copper');
       game.stage.scene.add(this.lampPost(z + 0.5));
     }
-    tree(grid, W + 5, FLOOR, 37, 'bloom', 4);
-    tree(grid, W + 6, FLOOR, 59, 'hedge', 3);
+    this.crew = theatre(new Decor(game, this, FLOOR));
     this.buildRail();
     game.stage.scene.add(this.beams, this.rail);
     this.rail.visible = false;

@@ -8,6 +8,8 @@ import type { VoiceId } from '../text/voice-en.ts';
 import type { Game } from '../world/game.ts';
 import { BOTTOM, E, heightAt, mistakesAt, type Size, SIZES, type Spot, START, stepDown, VALLEY, W, WRONG, Z0, Z1 } from '../data/valley.ts';
 import { FLOOR, makeIsland, MID, tree } from '../world/land.ts';
+import { hillSide } from '../places/hill.ts';
+import { Decor } from '../world/decor.ts';
 import { floatingSign } from '../world/signs.ts';
 import { AHEAD, Room } from './room.ts';
 
@@ -29,6 +31,7 @@ export class Hill extends Room {
   readonly id = 'hill';
   readonly name = t.name;
   readonly card = text.cards.hill;
+  override readonly around = 'hill';
   readonly from = W - 4;
   readonly to = W + 52;
   readonly spawn = { x: W + 4.5, y: FLOOR, z: MID + 0.5, yaw: AHEAD, pitch: -0.1 };
@@ -71,7 +74,7 @@ export class Hill extends Room {
       grid.set(x, top - 2, z, 'soil');
     }
     grid.fill(W + 1, FLOOR - 1, MID - 1, W + 4, FLOOR - 1, MID + 1, 'path');
-    for (const [x, z] of [[W + 14, 31], [W + 24, 77], [W + 4, 60], [E - 6, 74]] as const) tree(grid, x, this.ground(x + 0.5, z + 0.5), z, (x + z) % 2 ? 'bloom' : 'hedge', 4);
+    for (const [x, z] of [[W + 15, 77], [W + 4, 62], [E - 15, 29]] as const) tree(grid, x, this.ground(x + 0.5, z + 0.5), z, (x + z) % 2 ? 'bloom' : 'hedge', 4);
     this.buildRobot();
     this.buildLid();
     for (const hole of [VALLEY, ...WRONG]) {
@@ -84,6 +87,7 @@ export class Hill extends Room {
     }
     game.stage.scene.add(this.trail, this.prints);
     this.buildTower();
+    this.crew = hillSide(new Decor(game, this, FLOOR), (x, z) => this.ground(x, z));
     const button = (side: number, label: string, color: string) => ({ ...onTower(3.5, side), label, color });
     this.buttons = new Buttons(game, TOWER.top - 1, {
       tiny: button(-10.2, t.tiny, '#4a9c95'), good: button(-6.3, t.good, '#edc35a'), giant: button(-2.6, t.giant, '#d0714f'), fading: button(2.8, t.fading, '#eab7ae'),

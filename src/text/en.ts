@@ -25,6 +25,14 @@ export const en = {
     noWebgl: 'Your browser could not start 3D graphics. Try a current version of Chrome, Edge or Firefox, and check that hardware acceleration is on.',
     broken: 'Something went wrong while loading: ',
   },
+  coffee: {
+    link: 'https://buymeacoffee.com/santustw',
+    address: 'buymeacoffee.com/santustw',
+    line: 'LearnAI is free. If you like it, you can buy me a coffee.',
+    button: 'Buy me a coffee',
+    hint: 'open buymeacoffee.com in a new tab',
+    code: 'The same link as a QR code for your phone',
+  },
   ui: {
     step: (n: number, of: number) => `Step ${n} of ${of}`,
     done: 'Room finished',

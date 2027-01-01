@@ -1,5 +1,5 @@
 /** Furniture that makes a room its own place. Blocks stop the player, everything else is only to look at. */
-import { BoxGeometry, Group, Mesh, MeshLambertMaterial, type Scene } from 'three';
+import { BoxGeometry, Group, Mesh, MeshLambertMaterial, type Object3D } from 'three';
 import { makeRng } from '../ai/rng.ts';
 import type { BlockName } from './blocks.ts';
 import type { Boxes } from './boxes.ts';
@@ -71,7 +71,7 @@ export function hangingLamp(boxes: Boxes, glow: Boxes, x: number, y: number, z: 
 }
 
 /** A big soft chair. Looks to +z, turned by `yaw`. */
-export function armchair(grid: Grid, scene: Scene, x: number, floor: number, z: number, yaw: number, color: string): void {
+export function armchair(grid: Grid, scene: Object3D, x: number, floor: number, z: number, yaw: number, color: string): void {
   const g = new Group();
   const soft = new MeshLambertMaterial({ color });
   const part = (px: number, py: number, pz: number, w: number, h: number, d: number) => {

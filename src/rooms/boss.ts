@@ -1,12 +1,16 @@
 /** The test at the end of the chapter: a giant machine claims wrong things, true answers break its shields. */
 import { Group, type Sprite, Vector3 } from 'three';
 import { type ClaimId, drawClaims, Score, shuffle, TESTED } from '../data/claims.ts';
+import { CoffeeStand } from '../parts/coffee.ts';
 import { burst, KnowItAll } from '../parts/know-it-all.ts';
 import { box, boxAt, PushButton } from '../parts/parts.ts';
 import { text } from '../text/en.ts';
 import type { VoiceId } from '../text/voice-en.ts';
 import { type Game, rayBox, type Thing } from '../world/game.ts';
-import { LOW, makeIsland, MID, tree } from '../world/land.ts';
+import { LOW, makeIsland, MID } from '../world/land.ts';
+import { arena } from '../places/arena.ts';
+import { Decor } from '../world/decor.ts';
+import type { Crowd } from '../world/crowd.ts';
 import { floatingSign, Sign } from '../world/signs.ts';
 import { AHEAD, Room } from './room.ts';
 
@@ -35,6 +39,7 @@ export class Boss extends Room {
   readonly id = 'boss';
   readonly name = t.name;
   readonly card = text.cards.boss;
+  override readonly around = 'arena';
   readonly from = W - 5;
   readonly to = Infinity;
   readonly spawn = { x: W + 4.5, y: FLOOR, z: Z, yaw: AHEAD, pitch: 0.1 };
@@ -48,6 +53,8 @@ export class Boss extends Room {
   private claim: Sprite | null = null;
   private blocks: Block[] = [];
   private readonly again: PushButton;
+  private readonly coffee: CoffeeStand;
+  private crowd!: Crowd;
   private readonly board = new Group();
   private readonly rows: Sign[] = [];
   private thrown: ((b: Block) => void) | null = null;
@@ -62,16 +69,18 @@ export class Boss extends Room {
     this.machine = new KnowItAll(game, HOME, SHIELDS);
     this.again = new PushButton(game, W + 20, FLOOR, Z + 7, t.again, '#d0714f', () => {
       this.again.show(false);
+      this.coffee.show(false);
       void this.fight(false);
     });
     this.again.show(false);
+    this.coffee = new CoffeeStand(game, W + 18.5, FLOOR, Z - 10);
     this.buildBoard();
   }
 
   private buildArena(): void {
     const { grid } = this.game;
-    const inside = makeIsland(grid, { x0: W, x1: W + 43, z0: 27, z1: 69, floor: FLOOR, ground: 'grass', corner: 2.4, depth: 12, seed: 71 });
-    for (let x = W; x <= W + 43; x++) for (let z = 27; z <= 69; z++) {
+    const inside = makeIsland(grid, { x0: W, x1: W + 43, z0: 20, z1: 76, floor: FLOOR, ground: 'parquet', corner: 2.6, depth: 12, seed: 71, rim: 'copper', under: ['copper', 'slate'] });
+    for (let x = W; x <= W + 43; x++) for (let z = 20; z <= 76; z++) {
       if (!inside(x, z)) continue;
       const plaza = Math.hypot(x + 0.5 - MIDDLE, z + 0.5 - Z);
       const pit = Math.hypot(x + 0.5 - HOME.x, z + 0.5 - HOME.z);
@@ -81,7 +90,7 @@ export class Boss extends Room {
       // Nobody walks into the machine.
       if (pit < 7) grid.fill(x, FLOOR, z, x, FLOOR + 5, z, 'barrier');
     }
-    // Columns around the arena, and a few trees behind them.
+    // Columns around the arena.
     for (let i = 0; i < 12; i++) {
       const a = (i / 12) * Math.PI * 2 + Math.PI / 12;
       const [x, z] = [Math.floor(MIDDLE + Math.cos(a) * 14.2), Math.floor(Z + Math.sin(a) * 14.2)];
@@ -90,7 +99,9 @@ export class Boss extends Room {
       grid.fill(x, FLOOR + 1, z, x + 1, FLOOR + 4 + (i % 3), z + 1, 'cream');
       grid.fill(x, FLOOR + 5 + (i % 3), z, x + 1, FLOOR + 5 + (i % 3), z + 1, 'gold');
     }
-    for (const [x, z] of [[W + 24, 32], [W + 24, 65], [W + 35, 36], [W + 35, 61]] as const) tree(grid, x, FLOOR, z, 'bloom', 4);
+    const { crew, crowd } = arena(new Decor(this.game, this, FLOOR), inside);
+    this.crew = crew;
+    this.crowd = crowd;
     for (const s of STANDS) {
       const stand = box(1.5, 1, 1.5, '#55616f');
       stand.position.set(s.x, s.y + 0.5, s.z);
@@ -132,6 +143,7 @@ export class Boss extends Room {
     this.machine?.remove();
     this.machine = null;
     this.again.show(true);
+    this.coffee.show(true);
   }
 
   private async fight(first: boolean): Promise<void> {
@@ -172,6 +184,8 @@ export class Boss extends Room {
     this.seen.clear();
     this.showClaim(null);
     void this.tellNow('boss.says.end');
+    this.crowd.cheer(7);
+    game.sound.cheer();
     await machine.fallApart(STANDS[1]!.clone().setY(FLOOR + 1));
     await this.showScore(score);
     this.fighting = false;
@@ -179,6 +193,7 @@ export class Boss extends Room {
     if (first) await this.tellNow('boss.win', 'boss.lesson', 'boss.next');
     else game.sound.win();
     this.again.show(true);
+    this.coffee.show(true);
   }
   /** Claims that were answered wrong and come back. */
   private readonly seen = new Set<ClaimId>();
@@ -233,11 +248,14 @@ export class Boss extends Room {
     this.now = null;
     this.say = b.answer === 0 ? t.good : t.back;
     if (b.answer !== 0) {
+      this.crowd.sigh();
       void machine.laugh();
       void game.wait(1.6).then(() => machine.openWall());
       return false;
     }
     this.showClaim(t.truth(answers[0]), true);
+    this.crowd.cheer();
+    game.sound.cheer();
     await machine.hurt();
     return true;
   }

@@ -7,7 +7,9 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import type { Game, RoomLike } from './game.ts';
 import { painted } from './hall.ts';
 
-export type Load = 'book' | 'broom' | 'cart';
+export type Load = 'book' | 'broom' | 'cart' | 'paper' | 'letter' | 'crate' | 'crates' | 'flask' | 'cog' | 'lantern';
+/** Held in the right hand all the time. */
+export type Tool = 'hammer' | 'flag';
 export interface Stop {
   x: number;
   z: number;
@@ -27,6 +29,7 @@ export interface Job {
   /** Meters per second. */
   speed?: number;
   sits?: boolean;
+  tool?: Tool;
 }
 
 /** From here the robots see the player, and after a while they greet again. */
@@ -36,7 +39,7 @@ const WAVING = 2;
 /** The player can walk through a robot's way: it steps aside. */
 const ASIDE = 0.95;
 /** A bit smaller than the player, so that nobody hides behind them. */
-const SIZE = 1.22;
+export const SIZE = 1.22;
 /** Robots farther away than this are not drawn. */
 const FAR = 46;
 
@@ -72,8 +75,30 @@ function makeShapes() {
       ...['#6d9159', '#b9532f', '#4a5f94', '#c99433', '#a583b5', '#3d8a84'].map((c, i) => [(i % 2) * 0.05 - 0.02, 0.97 - (i % 3) * 0.02, -0.38 + i * 0.145, 0.34, 0.34 - (i % 3) * 0.04, 0.11, c] as const),
       ...['#d0714f', '#4e9fb0', '#8aa95c', '#e6b657'].map((c, i) => [0.02, 0.51, -0.32 + i * 0.17, 0.34, 0.28, 0.13, c] as const),
     ),
+    paper: shape([0, 0, 0, 0.52, 0.03, 0.68, WHITE], ...[-0.2, -0.08, 0.04, 0.16].map((z) => [0, 0.018, z, 0.38, 0.02, 0.05, '#8b95a1'] as const)),
+    // A cube of type with an A on it.
+    letter: shape([0, 0.1, 0, 0.5, 0.5, 0.44, '#f3e8d2'], ...[-1, 1].flatMap((s) => [[-0.11, 0.09, s * 0.225, 0.06, 0.3, 0.02, DARK], [0.11, 0.09, s * 0.225, 0.06, 0.3, 0.02, DARK], [0, 0.22, s * 0.225, 0.2, 0.06, 0.02, DARK], [0, 0.07, s * 0.225, 0.2, 0.05, 0.02, DARK]] as const)),
+    crate: shape([0, 0.1, 0, 0.56, 0.44, 0.46, '#c9a06a'], [0, 0.1, 0, 0.1, 0.46, 0.48, '#a87e4b'], [0.17, 0.14, 0.232, 0.14, 0.12, 0.02, WHITE]),
+    flask: shape([0, -0.02, 0, 0.3, 0.16, 0.3, '#57b7a8'], [0, 0.1, 0, 0.2, 0.1, 0.2, '#57b7a8'], [0, 0.24, 0, 0.1, 0.2, 0.1, '#dff1ee'], [0, 0.35, 0, 0.14, 0.03, 0.14, '#dff1ee']),
+    cog: shape(...[0, 1, 2, 3].map((i) => [0, 0.16, 0, i % 2 ? 0.34 : 0.64, i % 2 ? 0.64 : 0.34, 0.1, '#edc35a'] as const).slice(0, 2), [0, 0.16, 0, 0.5, 0.5, 0.13, '#dfb248'], [0, 0.16, 0, 0.16, 0.16, 0.16, STEEL]),
+    lantern: shape([0, 0.02, 0, 0.2, 0.26, 0.2, '#ffe9a8'], [0, 0.18, 0, 0.26, 0.06, 0.26, STEEL], [0, -0.13, 0, 0.26, 0.05, 0.26, STEEL], [0, 0.25, 0, 0.05, 0.1, 0.05, STEEL]),
+    crates: shape(
+      [0, 0.16, 0.1, 0.9, 0.1, 1.2, '#b48450'], [0, 0.55, -0.48, 0.8, 0.8, 0.07, STEEL],
+      [-0.2, 0.43, 0.3, 0.46, 0.44, 0.5, '#c9a06a'], [0.24, 0.39, 0.34, 0.38, 0.36, 0.42, '#4a9c95'], [-0.16, 0.41, -0.18, 0.5, 0.4, 0.42, '#d8b684'], [0.25, 0.43, -0.16, 0.34, 0.44, 0.44, '#c9a06a'], [-0.02, 0.84, 0.1, 0.5, 0.38, 0.46, '#d0714f'],
+      ...[-0.36, 0.36].flatMap((x) => [-0.36, 0.56].map((z) => [x, 0.06, z, 0.1, 0.13, 0.16, DARK] as const)),
+    ),
+    hammer: shape([0, -0.33, 0.16, 0.06, 0.06, 0.6, '#b48450'], [0, -0.33, 0.46, 0.14, 0.34, 0.16, STEEL]),
+    flag: shape([0, -0.33, 0.3, 0.05, 0.05, 0.95, '#b48450'], [0, -0.13, 0.6, 0.03, 0.34, 0.4, '#d0714f']),
   };
 }
+const bodyShape = (color: string) => shape([0, 0.48, 0, 0.5, 0.42, 0.36, color], [0, 0.5, 0.185, 0.2, 0.14, 0.02, '#f6cf62'], [0, 0.7, 0, 0.24, 0.04, 0.24, STEEL]);
+/** A whole robot without its arms in one piece, for crowds. */
+export function fullShape(color: string, sits: boolean): BufferGeometry {
+  shapes ??= makeShapes();
+  const legs = [-0.13, 0.13].map((x) => (sits ? shapes!.leg.clone().rotateX(-1.45) : shapes!.leg.clone()).translate(x, 0.28, 0));
+  return mergeGeometries([bodyShape(color), shapes.head.clone().translate(0, 0.72, 0), ...legs]);
+}
+export const armShape = (): BufferGeometry => (shapes ??= makeShapes()).arm;
 
 class Worker {
   readonly group = new Group();
@@ -106,7 +131,7 @@ class Worker {
       this.group.add(m);
       return m;
     };
-    part(shape([0, 0.48, 0, 0.5, 0.42, 0.36, job.color], [0, 0.5, 0.185, 0.2, 0.14, 0.02, '#f6cf62'], [0, 0.7, 0, 0.24, 0.04, 0.24, STEEL]), 0, 0);
+    part(bodyShape(job.color), 0, 0);
     this.head = part(shapes.head, 0, 0.72);
     this.arms = [-1, 1].map((s) => part(shapes!.arm, s * 0.33, 0.64));
     this.legs = [-1, 1].map((s) => part(shapes!.leg, s * 0.13, 0.28));
@@ -116,7 +141,11 @@ class Worker {
       m.visible = false;
       return m;
     };
-    this.loads = { book: carried(shapes.book, 0, 0.5, 0.36), open: carried(shapes.open, 0, 0.52, 0.36), broom: carried(shapes.broom, 0.1, 0.57, 0.42), cart: carried(shapes.cart, 0, 0, 0.95) };
+    this.loads = {
+      book: carried(shapes.book, 0, 0.5, 0.36), open: carried(shapes.open, 0, 0.52, 0.36), broom: carried(shapes.broom, 0.1, 0.57, 0.42), cart: carried(shapes.cart, 0, 0, 0.95), crates: carried(shapes.crates, 0, 0, 0.95),
+      paper: carried(shapes.paper, 0, 0.5, 0.46), letter: carried(shapes.letter, 0, 0.5, 0.42), crate: carried(shapes.crate, 0, 0.5, 0.42), flask: carried(shapes.flask, 0, 0.56, 0.36), cog: carried(shapes.cog, 0, 0.5, 0.36), lantern: carried(shapes.lantern, 0.28, 0.45, 0.4),
+    };
+    if (job.tool) this.arms[1]!.add(new Mesh(shapes[job.tool], material));
     this.loads.open.rotation.x = 0.5;
     this.loads.broom.rotation.x = -0.28;
     if (!job.sits) this.group.add(shadow.clone());
@@ -175,7 +204,8 @@ class Worker {
     } else if (here.face) want = Math.atan2(here.face[0] - at.x, here.face[1] - at.z);
     const greets = this.greeting > 0;
     const high = at.y > 0.3;
-    if (greets && !high && this.load !== 'cart') want = Math.atan2(dx, dz);
+    const pushes = this.load === 'cart' || this.load === 'crates';
+    if (greets && !high && !pushes) want = Math.atan2(dx, dz);
     this.yaw += turnTo(this.yaw, want) * Math.min(1, dt * 7);
     this.walks += ((moved > 0 ? 1 : 0) - this.walks) * Math.min(1, dt * 9);
     this.stride += moved * (climbs ? 9 : 7.5);
@@ -196,7 +226,7 @@ class Worker {
     const busy = greets ? null : this.waiting > 0 ? here.doing : null;
     const reads = here.doing === 'read' && this.waiting > 0;
     this.legs.forEach((l, i) => (l.rotation.x = job.sits ? -1.45 : (i ? 1 : -1) * swing * 0.75));
-    const hold = this.load === 'book' || reads ? -1.05 : this.load === 'cart' ? -1.25 : this.load === 'broom' ? -0.85 : 0;
+    const hold = pushes ? -1.25 : this.load === 'broom' ? -0.85 : this.load || reads ? -1.05 : 0;
     const breath = Math.sin(time * 1.7 + this.seed) * 0.03;
     this.arms.forEach((a, i) => {
       const s = i ? 1 : -1;
@@ -230,10 +260,13 @@ const turnTo = (from: number, to: number) => Math.atan2(Math.sin(to - from), Mat
 export class Crew {
   readonly workers: Worker[];
   readonly jobs: readonly Job[];
+  /** What the heights of the jobs count from. */
+  readonly floor: number;
   private pace = 1;
 
   constructor(game: Game, room: RoomLike, floor: number, jobs: readonly Job[]) {
     this.jobs = jobs;
+    this.floor = floor;
     const material = new MeshLambertMaterial({ vertexColors: true });
     const shadow = new Mesh(new PlaneGeometry(0.85, 0.7).rotateX(-Math.PI / 2).translate(0, 0.012, 0), new MeshBasicMaterial({ color: '#1d1a22', transparent: true, opacity: 0.24, depthWrite: false }));
     this.workers = jobs.map((j, i) => new Worker(j, i * 1.7 + 0.4, material, shadow));

@@ -50,6 +50,10 @@ export class Grid {
     for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) this.set(x, y, z, block);
   }
 
+  is(x: number, y: number, z: number, block: BlockName): boolean {
+    return this.get(x, y, z) === blockId(block);
+  }
+
   solid(x: number, y: number, z: number): boolean {
     return this.get(x, y, z) !== 0;
   }

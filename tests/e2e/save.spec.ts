@@ -31,6 +31,21 @@ test('progress is kept, shown in the menu and can be deleted', async ({ page }) 
   expect(await page.evaluate(() => window.learnai.save.done)).toEqual([]);
 });
 
+test('the start screen has a coffee link that never covers anything else', async ({ page }) => {
+  await open(page);
+  const card = page.locator('.coffee');
+  await expect(card.getByRole('link')).toHaveAttribute('href', 'https://buymeacoffee.com/santustw');
+  expect(await card.locator('img').evaluate(async (i: HTMLImageElement) => { await i.decode(); return i.naturalWidth; })).toBeGreaterThan(300);
+  for (const [width, height] of [[1920, 1080], [1280, 720], [1000, 640], [800, 600]] as const) {
+    await page.setViewportSize({ width, height });
+    const c = (await card.boundingBox())!;
+    const i = (await page.locator('.intro').boundingBox())!;
+    expect(c.x > i.x + i.width || c.y > i.y + i.height, `${width}`).toBe(true);
+  }
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(card).toHaveCount(0);
+});
+
 test('broken saved data does not stop the game', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('learnai', '{oops'));
   await open(page);

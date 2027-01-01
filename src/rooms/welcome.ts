@@ -1,8 +1,10 @@
+import { entrance, PLATE } from '../places/entrance.ts';
 import type { Card } from '../ui/ui.ts';
 import { box } from '../parts/parts.ts';
 import { text } from '../text/en.ts';
 import type { Game } from '../world/game.ts';
-import { FLOOR, makeIsland, MID, tree } from '../world/land.ts';
+import { Decor } from '../world/decor.ts';
+import { FLOOR, makeIsland, MID } from '../world/land.ts';
 import { Sign } from '../world/signs.ts';
 import { AHEAD, Room } from './room.ts';
 
@@ -22,19 +24,19 @@ export class Welcome extends Room {
     super(game);
     this.say = text.welcome.goal;
     const { grid } = game;
-    makeIsland(grid, { x0: 3, x1: 23, z0: 38, z1: 58, floor: FLOOR, ground: 'grass', corner: 2.4, depth: 9, seed: 3 });
-    grid.fill(5, FLOOR - 1, MID - 1, 22, FLOOR - 1, MID + 1, 'path');
-    tree(grid, 9, FLOOR, 41, 'bloom', 4);
-    tree(grid, 15, FLOOR, 55, 'hedge', 3);
-    grid.fill(15, FLOOR, 40, 15, FLOOR + 1, 45, 'cream');
-    grid.fill(15, FLOOR + 2, 40, 15, FLOOR + 3, 45, 'cream');
-    const sign = new Sign(5.4, 2.5, text.welcome.sign, { max: 0.19 });
-    const honest = new Sign(5.4, 0.9, text.welcome.honest, { max: 0.28, color: '#7c543b' });
-    sign.position.set(14.98, FLOOR + 2.6, 43);
-    honest.position.set(14.98, FLOOR + 0.75, 43);
+    makeIsland(grid, { x0: 3, x1: 23, z0: 38, z1: 58, floor: FLOOR, ground: 'slate', corner: 6, depth: 9, seed: 3, rim: 'copper', under: ['slate', 'ink'] });
+    // A screen that belongs to the keyboard.
+    grid.fill(15, FLOOR, 42, 15, FLOOR, 43, 'slate');
+    grid.fill(15, FLOOR + 1, 39, 15, FLOOR + 5, 46, 'ink');
+    grid.fill(15, FLOOR, 39, 15, FLOOR, 46, 'barrier');
+    const sign = new Sign(7.2, 3, text.welcome.sign, { max: 0.2, color: '#fbf4e6' });
+    const honest = new Sign(7.2, 1.2, text.welcome.honest, { max: 0.3, color: '#f0c875' });
+    sign.position.set(14.98, FLOOR + 4.2, 43);
+    honest.position.set(14.98, FLOOR + 1.9, 43);
     sign.rotation.y = honest.rotation.y = -Math.PI / 2;
-    this.plate.position.set(18, FLOOR + 0.06, MID + 0.5);
+    this.plate.position.set(PLATE, FLOOR + 0.06, MID + 0.5);
     game.stage.scene.add(sign, honest, this.plate);
+    this.crew = entrance(new Decor(game, this, FLOOR));
   }
 
   protected override async lesson(): Promise<void> {
@@ -44,7 +46,7 @@ export class Welcome extends Room {
   override update(): void {
     const { at } = this.game.player;
     this.plate.material.emissiveIntensity = this.done ? 0.1 : 0.55 + Math.sin(this.game.time * 3) * 0.3;
-    if (!this.done && Math.abs(at.x - 18) < 1.4 && Math.abs(at.z - MID - 0.5) < 1.4) {
+    if (!this.done && Math.abs(at.x - PLATE) < 1.4 && Math.abs(at.z - MID - 0.5) < 1.4) {
       this.game.finish(this);
       void this.tellNow('welcome.bridge');
     }
