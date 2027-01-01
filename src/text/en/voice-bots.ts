@@ -43,4 +43,12 @@ export const botVoice = {
   'way.bot.6': ['With a long text: first the text, then your question.', 'That often works better than the other way round.'],
   'way.bot.7': ['That request worked well? Keep it!', 'The next time, you only change the name.'],
   'way.bot.8': ['You do not have to write like a machine.', 'Write as if to a kind neighbour who knows nothing about your party yet.'],
+  'quay.bot.1': ['Twenty steps in a row, and each one works ninety-five times out of a hundred. Sounds good?', 'But all twenty together work only about one time in three. So check in between!'],
+  'quay.bot.2': ['Before every step, an agent reads everything again from the beginning.', 'That is why long jobs get expensive.'],
+  'quay.bot.3': ['Ask for a plan first. And only then say: now do it.', 'A bad plan is easier to change than a bad result.'],
+  'quay.bot.4': ['For a single question, a chat is enough.', 'You do not need a crane to lift a cup.'],
+  'quay.bot.5': ['Let an agent work on a copy.', 'Then nothing is lost when it goes wrong.'],
+  'quay.bot.6': ['My cousin welds cars in a factory, the same spot, all day long.', 'Very strong! But not an agent: my cousin never chooses what to do next.'],
+  'quay.bot.7': ['Agents are often good at writing programs. Do you know why?', 'They can try out at once whether the program works.'],
+  'quay.bot.8': ['Some people let two AIs work together. One writes, and the other one checks.', 'That costs more, but it often finds mistakes.'],
 } satisfies Record<string, string[]>;

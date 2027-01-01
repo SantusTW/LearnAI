@@ -61,10 +61,10 @@ test('the line map leads to every chapter that exists, and remembers the last on
   await open(page);
   const stops = page.locator('.stops li');
   await expect(stops).toHaveCount(6);
-  await expect(page.locator('.stops a')).toHaveCount(1);
+  await expect(page.locator('.stops a')).toHaveCount(2);
   await expect(stops.nth(0).locator('b')).toHaveAttribute('aria-current', 'step');
-  for (const i of [2, 3, 4, 5]) await expect(stops.nth(i)).toContainText(text.title.later);
-  await page.locator('.stops a').click();
+  for (const i of [3, 4, 5]) await expect(stops.nth(i)).toContainText(text.title.later);
+  await page.locator('.stops a').first().click();
   await page.waitForURL(/chapter=2/);
   await expect(page.locator('.intro .chapter')).toHaveText(text.title.chapter(2, text.chapters[1]!));
   // Without a number in the address, the last one opens again. Nonsense in the address does no harm.
@@ -72,6 +72,10 @@ test('the line map leads to every chapter that exists, and remembers the last on
   await expect(page.locator('.intro .chapter')).toHaveText(text.title.chapter(2, text.chapters[1]!));
   await open(page, 1);
   await expect(page.locator('.intro .chapter')).toHaveText(text.title.chapter(1, text.chapters[0]!));
+  await page.locator('.stops a').last().click();
+  await page.waitForURL(/chapter=3/);
+  await expect(page.locator('.intro .chapter')).toHaveText(text.title.chapter(3, text.chapters[2]!));
+  await open(page, 1);
   await open(page, 77);
   await expect(page.locator('.intro .chapter')).toHaveText(text.title.chapter(1, text.chapters[0]!));
 });
@@ -89,4 +93,45 @@ test('the notebook collects expert words and reasons, only from rooms that are d
   await page.screenshot({ path: 'test-results/notebook.png' });
   await page.getByRole('button', { name: text.ui.map }).click();
   await expect(page.getByRole('button', { name: text.title.resume })).toBeVisible();
+});
+
+const TWO = ['gaps', 'background', 'show', 'letter', 'steps', 'magic', 'desk', 'twister'];
+const THREE = ['lookout', 'crane', 'cargo', 'plug', 'archive', 'bottle', 'stamp', 'nonstop'];
+
+test('the ride after chapter 2 leads to the harbour', async ({ page }) => {
+  await open(page, 2, [...ONE, 'ride1', ...TWO]);
+  await page.locator('button.main').click();
+  await page.mouse.move(640, 360);
+  await expect(page.locator('.goal h2')).toHaveText(text.rides.name);
+  for (const n of [2, 1, 3, 2, 1]) await answer(page, n);
+  await isDone(page, 'ride2');
+  await spoken(page, 'ride2.end');
+  await expect(goal(page)).toContainText(text.chapters[2]!);
+  await clickThing(page, 'door', 4);
+  await page.waitForURL(/chapter=3/);
+  await expect(page.locator('.intro .chapter')).toHaveText(text.title.chapter(3, text.chapters[2]!));
+});
+
+test('the ride after chapter 3: 22 expert words are clear now, and the next stop is still being built', async ({ page }) => {
+  await open(page, 3, [...ONE, ...TWO, ...THREE]);
+  await expect(page.locator('.map p')).toContainText(text.title.words(22, WORD_IDS.length));
+  await page.screenshot({ path: 'test-results/three-title.png' });
+  await page.locator('button.main').click();
+  await page.mouse.move(640, 360);
+  await expect(page.locator('.goal h2')).toHaveText(text.rides.name);
+  await spoken(page, 'radio.12');
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: 'test-results/three-ride.png' });
+  await answer(page, 1);
+  await spoken(page, 'ride3.loop.same');
+  await answer(page, 2);
+  await answer(page, 3);
+  await answer(page, 1);
+  await answer(page, 2);
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: 'test-results/three-ride-guests.png' });
+  await answer(page, 1);
+  await isDone(page, 'ride3');
+  await spoken(page, 'ride3.end');
+  await expect(goal(page)).toContainText(text.rides.wait);
 });

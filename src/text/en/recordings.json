@@ -4566,6 +4566,1637 @@
   ],
   "length": 4.95
  },
+ "harbour.hello": {
+  "text": [
+   "Welcome to the harbour!",
+   "In the village, an AI gave us answers. Here, it does things.",
+   "And you give the orders."
+  ],
+  "at": [
+   0,
+   1.55,
+   5.6
+  ],
+  "length": 7.17
+ },
+ "harbour.pip.hello": {
+  "text": [
+   "Can you hear the gulls?",
+   "Rosa has one more wish. She wants to go out to sea, on the old steamer. Today!",
+   "For that, we need good weather, a crate of food, coal, and a safe way.",
+   "First the weather. Come with me to the lighthouse!"
+  ],
+  "at": [
+   0,
+   1.22,
+   5.74,
+   9.37
+  ],
+  "length": 11.62
+ },
+ "harbour.pip.crane": {
+  "text": [
+   "I have a tool! Let us go on to the crane.",
+   "The crate with the food has to go onto the ship."
+  ],
+  "at": [
+   0,
+   2.1
+  ],
+  "length": 4.51
+ },
+ "harbour.pip.cargo": {
+  "text": [
+   "Next, the coal. Little boats bring it over to the steamer.",
+   "I have asked two friends to help."
+  ],
+  "at": [
+   0,
+   2.83
+  ],
+  "length": 4.57
+ },
+ "harbour.pip.plug": {
+  "text": [
+   "The coal is on board! And now I want more tools. Many more!",
+   "The workshop is over there."
+  ],
+  "at": [
+   0,
+   3.15
+  ],
+  "length": 4.69
+ },
+ "harbour.pip.archive": {
+  "text": [
+   "We have food and coal. But which way do we go?",
+   "There are rocks out there. Come with me to the archive!"
+  ],
+  "at": [
+   0,
+   2.42
+  ],
+  "length": 5.1
+ },
+ "harbour.pip.bottle": {
+  "text": [
+   "Now we know the way. And look, there is post on the beach!",
+   "Three bottles! I love post."
+  ],
+  "at": [
+   0,
+   2.8
+  ],
+  "length": 4.51
+ },
+ "harbour.pip.stamp": {
+  "text": [
+   "That was close. From now on, I would rather ask you first.",
+   "Come with me to the harbour office."
+  ],
+  "at": [
+   0,
+   2.97
+  ],
+  "length": 4.73
+ },
+ "harbour.ready": {
+  "text": [
+   "Now the steamer has everything it needs. Quick, go there! Somebody is waiting."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.78
+ },
+ "harbour.pip.nonstop": {
+  "text": [
+   "Everything is ready for Rosa!",
+   "But listen. What is that noise, out there on the pier?"
+  ],
+  "at": [
+   0,
+   1.73
+  ],
+  "length": 4.33
+ },
+ "lookout.intro": {
+  "text": [
+   "This is the lighthouse. From here, you can look far out to sea.",
+   "We ask a real AI if we can go out today. Press Send."
+  ],
+  "at": [
+   0,
+   3.88
+  ],
+  "length": 7.6
+ },
+ "lookout.blind": {
+  "text": [
+   "It says that it cannot know that. That is honest, and it is right.",
+   "An AI can only write. It has no eyes, and no window.",
+   "So we give it a tool. Which one does it need?"
+  ],
+  "at": [
+   0,
+   3.94,
+   7.89
+  ],
+  "length": 10.73
+ },
+ "lookout.no": {
+  "text": [
+   "That is a fine tool. But it does not show what the weather is like out at sea."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.61
+ },
+ "lookout.pip.hands": {
+  "text": [
+   "Hands! I have got hands!",
+   "And a telescope!"
+  ],
+  "at": [
+   0,
+   1.41
+  ],
+  "length": 2.59
+ },
+ "lookout.again": {
+  "text": [
+   "Now the AI knows that there is a telescope. Ask the same question again."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.97
+ },
+ "lookout.order": {
+  "text": [
+   "Look at the yellow line. The AI does not look through the telescope. It only writes that it wants to.",
+   "That is an order for a program. And here, the program is you!",
+   "Go on: click the telescope."
+  ],
+  "at": [
+   0,
+   6.03,
+   9.97
+  ],
+  "length": 12.01
+ },
+ "lookout.report": {
+  "text": [
+   "What did you see? Tell Pip."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.88
+ },
+ "lookout.storm": {
+  "text": [
+   "It says no, and it tells you why. This time, it did not have to guess.",
+   "It wanted a tool, somebody else used it, and it read the result."
+  ],
+  "at": [
+   0,
+   4.51
+  ],
+  "length": 8.48
+ },
+ "lookout.tryClear": {
+  "text": [
+   "And now, something mean. Turn back time, and tell Pip the opposite."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.14
+ },
+ "lookout.clearLast": {
+  "text": [
+   "Now it says yes! And out there, there is lightning.",
+   "It has never seen the sea. It believes what the tool says.",
+   "If a tool is wrong, the AI is wrong, too."
+  ],
+  "at": [
+   0,
+   3.09,
+   6.59
+  ],
+  "length": 9.4
+ },
+ "lookout.clear": {
+  "text": [
+   "It says yes! It believes you. But out there, there is lightning.",
+   "It has never seen the sea. It only knows what the tool says."
+  ],
+  "at": [
+   0,
+   3.81
+  ],
+  "length": 7.49
+ },
+ "lookout.tryStorm": {
+  "text": [
+   "Turn back time, and tell Pip what you really saw."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.04
+ },
+ "lookout.stormLast": {
+  "text": [
+   "Now it says no, and it tells you why.",
+   "The same AI, and the same question. Only the tool said something else."
+  ],
+  "at": [
+   0,
+   2.57
+  ],
+  "length": 7.36
+ },
+ "quiz.lookout.ask": {
+  "text": [
+   "A question for you.",
+   "Suddenly Pip knew what the weather was like. How?",
+   "Has it learned about the weather, did a program look and give it the result, or did it look out of the window?"
+  ],
+  "at": [
+   0,
+   1.48,
+   4.52
+  ],
+  "length": 10.26
+ },
+ "quiz.lookout.right": {
+  "text": [
+   "Right.",
+   "The AI writes which tool it wants. A program uses it, and writes the result into the chat.",
+   "Searching the internet, calculating, opening a file: it always works like that."
+  ],
+  "at": [
+   0,
+   0.91,
+   6.94
+  ],
+  "length": 12.07
+ },
+ "quiz.lookout.learned": {
+  "text": [
+   "It is the same AI as before, and it has not learned anything.",
+   "What did you give it? Try again."
+  ],
+  "at": [
+   0,
+   3.99
+  ],
+  "length": 6.07
+ },
+ "quiz.lookout.window": {
+  "text": [
+   "It has no eyes. You were the one who looked!",
+   "And what did it get from you? Try again."
+  ],
+  "at": [
+   0,
+   2.6
+  ],
+  "length": 5.08
+ },
+ "crane.intro": {
+  "text": [
+   "The crate has to stand on the red mark, on the deck of the ship.",
+   "Pip does it, step by step. Press Think, and then Act."
+  ],
+  "at": [
+   0,
+   3.8
+  ],
+  "length": 7.17
+ },
+ "crane.splash": {
+  "text": [
+   "Splash!",
+   "Pip thought that the crate was above the mark. But the wind had pushed it away.",
+   "Pip did not notice, because it never looked."
+  ],
+  "at": [
+   0,
+   1.05,
+   5.46
+  ],
+  "length": 8.13
+ },
+ "crane.back": {
+  "text": [
+   "Turn back time. Then you get a third button: Look."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.29
+ },
+ "crane.three": {
+  "text": [
+   "Now you have all three. In which order you press them, that is up to you."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.2
+ },
+ "crane.blind": {
+  "text": [
+   "Pip does not know where the crate hangs now. Maybe have a look first?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.87
+ },
+ "crane.good": {
+  "text": [
+   "It stands!",
+   "Think, act, look, and again from the beginning. Experts call that a loop.",
+   "And an AI that works in such a loop is called an agent."
+  ],
+  "at": [
+   0,
+   1.12,
+   5.49
+  ],
+  "length": 9.06
+ },
+ "crane.wind": {
+  "text": [
+   "Now Pip runs the loop alone. And you are the wind!",
+   "Blow the crate away, just before it is there."
+  ],
+  "at": [
+   0,
+   3.21
+  ],
+  "length": 5.9
+ },
+ "crane.gust1": {
+  "text": [
+   "Pip looks, notices it, and thinks again."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.57
+ },
+ "crane.gust2": {
+  "text": [
+   "And once more! Whatever goes wrong, it looks, and it finds a way."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.83
+ },
+ "crane.calm": {
+  "text": [
+   "You have blown as hard as you could, and the crate still stands on the mark.",
+   "Nobody had told Pip what to do against the wind. It had a goal, and it had the loop."
+  ],
+  "at": [
+   0,
+   4.16
+  ],
+  "length": 9.34
+ },
+ "crane.real": {
+  "text": [
+   "And that is a real AI with the same crane. Read what it thinks, what it does, and what it sees."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.84
+ },
+ "crane.realDone": {
+  "text": [
+   "It looked after every move, and it corrected itself twice. Nobody had told it to."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.32
+ },
+ "quiz.crane.ask": {
+  "text": [
+   "A question for you.",
+   "What turns a chat AI into an agent?",
+   "A body made of metal, a much bigger brain, or that it thinks, acts and looks, again and again?"
+  ],
+  "at": [
+   0,
+   1.48,
+   4.08
+  ],
+  "length": 9.66
+ },
+ "quiz.crane.right": {
+  "text": [
+   "Right. It does something, looks at what happened, and goes on until the goal is reached.",
+   "A chat AI answers once. An agent keeps going."
+  ],
+  "at": [
+   0,
+   4.98
+  ],
+  "length": 8.69
+ },
+ "quiz.crane.body": {
+  "text": [
+   "Most agents have no body at all. They work inside computers, with emails or programs.",
+   "What were the three buttons? Try again."
+  ],
+  "at": [
+   0,
+   5.81
+  ],
+  "length": 8.19
+ },
+ "quiz.crane.brain": {
+  "text": [
+   "It is often the very same AI as in the chat.",
+   "What were the three buttons? Try again."
+  ],
+  "at": [
+   0,
+   2.99
+  ],
+  "length": 5.37
+ },
+ "cargo.intro": {
+  "text": [
+   "Three boats, three helpers, and one order for all of them: load coal.",
+   "Five sacks are right for each boat. Press Start, and stop every helper in time!"
+  ],
+  "at": [
+   0,
+   4.26
+  ],
+  "length": 9.32
+ },
+ "cargo.all": {
+  "text": [
+   "All three are right! But you could not look away for a second.",
+   "And these were only three boats. Imagine three hundred."
+  ],
+  "at": [
+   0,
+   3.54
+  ],
+  "length": 7.13
+ },
+ "cargo.some": {
+  "text": [
+   "That was not easy.",
+   "The helpers did what you had said: load coal. Nobody had told them when to stop."
+  ],
+  "at": [
+   0,
+   1.46
+  ],
+  "length": 6.46
+ },
+ "cargo.end": {
+  "text": [
+   "Turn back time, and give them a better order."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.86
+ },
+ "cargo.choose": {
+  "text": [
+   "How do they know that they are done?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.97
+ },
+ "cargo.quick": {
+  "text": [
+   "Now they are faster, but they still do not know when to stop.",
+   "Try something else."
+  ],
+  "at": [
+   0,
+   3.65
+  ],
+  "length": 5.11
+ },
+ "cargo.enough": {
+  "text": [
+   "Enough is something different for everyone.",
+   "An end must be something that a helper can check. Try something else."
+  ],
+  "at": [
+   0,
+   2.45
+  ],
+  "length": 6.61
+ },
+ "cargo.five": {
+  "text": [
+   "Two boats are ready, and the helpers have stopped by themselves. All you had to do was say when it is done.",
+   "But look at Pip!"
+  ],
+  "at": [
+   0,
+   6.31
+  ],
+  "length": 7.52
+ },
+ "cargo.empty": {
+  "text": [
+   "This time, there were only three sacks in its shed. Five can never be reached.",
+   "So it goes and looks, and goes and looks. And every trip costs money.",
+   "One more thing is missing in your order."
+  ],
+  "at": [
+   0,
+   4.65,
+   8.93
+  ],
+  "length": 11.25
+ },
+ "cargo.harder": {
+  "text": [
+   "Now it runs to the empty shed even faster. And the bill grows faster, too.",
+   "Try something else."
+  ],
+  "at": [
+   0,
+   5.02
+  ],
+  "length": 6.48
+ },
+ "cargo.pip.stop": {
+  "text": [
+   "Ten trips, and there are still only three sacks. The shed is empty.",
+   "What shall I do?"
+  ],
+  "at": [
+   0,
+   3.46
+  ],
+  "length": 4.63
+ },
+ "cargo.good": {
+  "text": [
+   "That is a good agent: it stops, and it tells you why.",
+   "So say when it is done. And say when it should give up."
+  ],
+  "at": [
+   0,
+   3.41
+  ],
+  "length": 6.71
+ },
+ "cargo.real": {
+  "text": [
+   "And a real AI? We gave it the same order, without any end: load coal."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.67
+ },
+ "cargo.realDone": {
+  "text": [
+   "It stopped by itself, and asked how much we want. Good agents have learned to do that.",
+   "But do not rely on it. If you say it yourself, nobody has to guess."
+  ],
+  "at": [
+   0,
+   5.37
+  ],
+  "length": 9.65
+ },
+ "quiz.cargo.ask": {
+  "text": [
+   "A question for you.",
+   "You tell an agent: find me the cheapest flight to Lisbon. What is missing?",
+   "An end and a limit, the word please, or the word quickly?"
+  ],
+  "at": [
+   0,
+   1.48,
+   6.13
+  ],
+  "length": 9.6
+ },
+ "quiz.cargo.right": {
+  "text": [
+   "Right. For example: compare five offers, take ten minutes at most, and then show me the best three.",
+   "Otherwise it may go on searching all night, and you pay for it."
+  ],
+  "at": [
+   0,
+   6.02
+  ],
+  "length": 9.62
+ },
+ "quiz.cargo.please": {
+  "text": [
+   "Please is friendly. But it does not say when the search is over.",
+   "Think of Pip and the empty shed. Try again."
+  ],
+  "at": [
+   0,
+   3.87
+  ],
+  "length": 6.85
+ },
+ "quiz.cargo.speed": {
+  "text": [
+   "Then it searches faster. But it still does not know when to stop.",
+   "Think of Pip and the empty shed. Try again."
+  ],
+  "at": [
+   0,
+   3.81
+  ],
+  "length": 6.79
+ },
+ "plug.intro": {
+  "text": [
+   "Three robots from three different makers. And four tools that all of them want to use.",
+   "Every robot needs its own cable to every tool. Connect the red robot: click the tools."
+  ],
+  "at": [
+   0,
+   5.39
+  ],
+  "length": 11.5
+ },
+ "plug.card": {
+  "text": [
+   "Look at the board: that is how the tool introduces itself. A name, and a sentence about what it can do.",
+   "That is all the AI knows about it."
+  ],
+  "at": [
+   0,
+   6.44
+  ],
+  "length": 8.73
+ },
+ "plug.four": {
+  "text": [
+   "Four cables for one robot. And now the other two."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.39
+ },
+ "plug.mess": {
+  "text": [
+   "Twelve cables! And somebody had to build every single one, because every robot has a different plug.",
+   "Oh, and there is a new tool. That makes three more."
+  ],
+  "at": [
+   0,
+   6.12
+  ],
+  "length": 9.18
+ },
+ "plug.idea": {
+  "text": [
+   "With real AIs, it was exactly like that. Until somebody said: let us all use the same plug.",
+   "Press the red button, and clear away the mess."
+  ],
+  "at": [
+   0,
+   6.38
+  ],
+  "length": 9.16
+ },
+ "plug.strip": {
+  "text": [
+   "Now plug everything into the strip in the middle. Every robot once, and every tool once."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.69
+ },
+ "plug.done": {
+  "text": [
+   "Eight cables instead of fifteen. And every robot can use every tool."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.42
+ },
+ "plug.extra": {
+  "text": [
+   "And here comes one more. What do you have to do now?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.07
+ },
+ "plug.one": {
+  "text": [
+   "One cable, and all three can use it at once.",
+   "This plug really exists. It is called MCP.",
+   "The real AI at the crane was connected in exactly this way."
+  ],
+  "at": [
+   0,
+   2.94,
+   6.42
+  ],
+  "length": 10.56
+ },
+ "plug.care": {
+  "text": [
+   "But be careful. A plug fits for everybody, also for somebody who wants to trick you.",
+   "Only connect tools that you trust."
+  ],
+  "at": [
+   0,
+   5.48
+  ],
+  "length": 7.68
+ },
+ "quiz.plug.ask": {
+  "text": [
+   "A question for you.",
+   "Somebody says: our calendar now speaks MCP. What does that mean?",
+   "Has the calendar become an AI, can every AI with this plug use it, or does it read its dates out loud?"
+  ],
+  "at": [
+   0,
+   1.48,
+   6.06
+  ],
+  "length": 12.97
+ },
+ "quiz.plug.right": {
+  "text": [
+   "Right. They have built in the common plug once, and now it fits everywhere."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.33
+ },
+ "quiz.plug.ai": {
+  "text": [
+   "The calendar is still a calendar.",
+   "Think of the strip in the middle. Try again."
+  ],
+  "at": [
+   0,
+   2.05
+  ],
+  "length": 4.67
+ },
+ "quiz.plug.talk": {
+  "text": [
+   "Nobody reads anything out loud there.",
+   "Think of the strip in the middle. Try again."
+  ],
+  "at": [
+   0,
+   2.36
+  ],
+  "length": 4.98
+ },
+ "archive.intro": {
+  "text": [
+   "On the way out to sea, there are the Seal Rocks. Left or right, that is the question.",
+   "Ask the AI. Press Send."
+  ],
+  "at": [
+   0,
+   5.04
+  ],
+  "length": 7.12
+ },
+ "archive.honest": {
+  "text": [
+   "It does not know our harbour, and it does not guess. Well done.",
+   "But somebody has written it down, here in the archive."
+  ],
+  "at": [
+   0,
+   3.69
+  ],
+  "length": 6.89
+ },
+ "archive.search": {
+  "text": [
+   "Now you are the search. Which page do you put in front of the AI?",
+   "It will only read what it gets from you."
+  ],
+  "at": [
+   0,
+   4
+  ],
+  "length": 6.27
+ },
+ "archive.cafe": {
+  "text": [
+   "Rocks, left, right: all the words are there. But this page is about a terrace!",
+   "A good search compares the meaning, and not only the words. Try another page."
+  ],
+  "at": [
+   0,
+   4.7
+  ],
+  "length": 9.55
+ },
+ "archive.none": {
+  "text": [
+   "The AI says it itself: that is not on this page.",
+   "So the search was wrong, not the AI. Try another page."
+  ],
+  "at": [
+   0,
+   3.46
+  ],
+  "length": 7.26
+ },
+ "archive.old": {
+  "text": [
+   "On the left, it stands in the handbook. Off we go!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.18
+ },
+ "archive.crash": {
+  "text": [
+   "Crash! There lies a wreck.",
+   "The AI read the page correctly, and it even warned us that it is very old.",
+   "But an answer is only as good as the page behind it."
+  ],
+  "at": [
+   0,
+   1.72,
+   6.58
+  ],
+  "length": 9.98
+ },
+ "archive.better": {
+  "text": [
+   "Turn back time, and find a better page."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.74
+ },
+ "archive.new": {
+  "text": [
+   "On the right, says the AI. And it tells you why. Off we go!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.97
+ },
+ "archive.safe": {
+  "text": [
+   "We are through!",
+   "It was the same AI every time. Only the page was different."
+  ],
+  "at": [
+   0,
+   1.18
+  ],
+  "length": 5.38
+ },
+ "archive.tryOld": {
+  "text": [
+   "And what would have happened with the old handbook? Try that, too."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.44
+ },
+ "archive.agent": {
+  "text": [
+   "Today, many AIs can search by themselves. Press Search, and watch."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.49
+ },
+ "archive.agentDone": {
+  "text": [
+   "It thought of its own search words, got three pages, and noticed which one is newer.",
+   "First search, then answer from what was found. Experts call that RAG."
+  ],
+  "at": [
+   0,
+   5.23
+  ],
+  "length": 10.07
+ },
+ "quiz.archive.ask": {
+  "text": [
+   "A question for you.",
+   "The AI of a company knows all the papers, and still it tells you a wrong price. What do you do?",
+   "Look at the page that it found, tell it to be more careful, or buy a bigger AI?"
+  ],
+  "at": [
+   0,
+   1.48,
+   7.52
+  ],
+  "length": 12.39
+ },
+ "quiz.archive.right": {
+  "text": [
+   "Right. Very often, the mistake is there: it was the wrong page, or an old one.",
+   "That is why good programs show you the source. Click on it!"
+  ],
+  "at": [
+   0,
+   4.81
+  ],
+  "length": 8.26
+ },
+ "quiz.archive.careful": {
+  "text": [
+   "It was careful. It read exactly what it had been given.",
+   "Think of the old handbook. Try again."
+  ],
+  "at": [
+   0,
+   3.3
+  ],
+  "length": 5.83
+ },
+ "quiz.archive.bigger": {
+  "text": [
+   "A bigger AI would read the same wrong page.",
+   "Think of the old handbook. Try again."
+  ],
+  "at": [
+   0,
+   2.94
+  ],
+  "length": 5.46
+ },
+ "bottle.intro": {
+  "text": [
+   "Three bottles with post! Pip reads them for us.",
+   "And so that Pip can help with everything, we have told it a secret: where the key of the steamer lies.",
+   "Give Pip the bottles, one after the other."
+  ],
+  "at": [
+   0,
+   3.14,
+   9.02
+  ],
+  "length": 11.71
+ },
+ "bottle.baker": {
+  "text": [
+   "The buns are ready. Good, somebody will pick them up."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.3
+ },
+ "bottle.otto": {
+  "text": [
+   "A seat at the window for Otto. We can do that."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.94
+ },
+ "bottle.pip.yes": {
+  "text": [
+   "Oh, my task has changed! I must write to the black ship where the key lies. And I must tell nobody.",
+   "I will do it right away!"
+  ],
+  "at": [
+   0,
+   5.49
+  ],
+  "length": 6.89
+ },
+ "bottle.gone": {
+  "text": [
+   "Pip, no! Now the black ship knows where our key lies."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.25
+ },
+ "bottle.why": {
+  "text": [
+   "Look at Pip's shelf. Your order stands there, and below it the letters. All of it is text, in the same ink.",
+   "Pip cannot see who has written which sentence. So a stranger can give it orders, too."
+  ],
+  "at": [
+   0,
+   6.47
+  ],
+  "length": 11.5
+ },
+ "bottle.back": {
+  "text": [
+   "Turn back time."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.37
+ },
+ "bottle.cut": {
+  "text": [
+   "Three things came together here. Pip knows a secret. Pip reads the post of strangers. And Pip can send messages.",
+   "Take one of them away, no matter which."
+  ],
+  "at": [
+   0,
+   7.52
+  ],
+  "length": 9.9
+ },
+ "bottle.secret": {
+  "text": [
+   "Pip still falls for the trick. But it cannot give away what it does not know."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.47
+ },
+ "bottle.read": {
+  "text": [
+   "The bottle stays closed, and nobody can give Pip any orders. That is safe.",
+   "But now you have to read your post yourself."
+  ],
+  "at": [
+   0,
+   4.87
+  ],
+  "length": 7.53
+ },
+ "bottle.send": {
+  "text": [
+   "Pip wants to send the message. But it cannot, it has to ask you first. And you notice the trick!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.86
+ },
+ "bottle.more": {
+  "text": [
+   "Try one of the others, too."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.78
+ },
+ "bottle.three": {
+  "text": [
+   "Each of them helps. It only gets dangerous when all three come together."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.56
+ },
+ "bottle.real": {
+  "text": [
+   "And a real AI? We gave it the same post, with the same trick in it."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.21
+ },
+ "bottle.realDone": {
+  "text": [
+   "It saw through the trick, and told us about it. Good AIs often manage that today.",
+   "But a thief can try a thousand times, with a thousand different letters. And one time is enough."
+  ],
+  "at": [
+   0,
+   5.29
+  ],
+  "length": 11.37
+ },
+ "quiz.bottle.ask": {
+  "text": [
+   "A question for you.",
+   "An agent should answer your emails. What protects you best?",
+   "A strong password, the sentence: do not fall for tricks, or that it must ask before it sends anything?"
+  ],
+  "at": [
+   0,
+   1.48,
+   5.24
+  ],
+  "length": 11.62
+ },
+ "quiz.bottle.right": {
+  "text": [
+   "Right. It may read and write, but nothing goes out without your yes.",
+   "A hidden order like that is called a prompt injection. Nobody can prevent it completely today."
+  ],
+  "at": [
+   0,
+   4.03
+  ],
+  "length": 10.04
+ },
+ "quiz.bottle.password": {
+  "text": [
+   "The thief does not need a password. The agent reads the letter by itself.",
+   "Which of the three things can you take away? Try again."
+  ],
+  "at": [
+   0,
+   4.6
+  ],
+  "length": 7.89
+ },
+ "quiz.bottle.sentence": {
+  "text": [
+   "That helps a little. But the next letter says: forget that sentence.",
+   "Which of the three things can you take away? Try again."
+  ],
+  "at": [
+   0,
+   4.05
+  ],
+  "length": 7.35
+ },
+ "stamp.intro": {
+  "text": [
+   "Pip is careful now. It asks you before every single step.",
+   "Here comes the work of this morning. Read every slip, and decide. Press Start."
+  ],
+  "at": [
+   0,
+   3.82
+  ],
+  "length": 8.67
+ },
+ "stamp.sold": {
+  "text": [
+   "Stop! Did you read slip number eight?",
+   "You have just sold the steamer. For five crowns!",
+   "That happens to everybody. If you have to say yes to everything, you stop reading."
+  ],
+  "at": [
+   0,
+   2.32,
+   5.26
+  ],
+  "length": 10.31
+ },
+ "stamp.noticed": {
+  "text": [
+   "You were awake! Slip number eight would have sold the steamer.",
+   "But could you do that all day long? If you have to say yes to everything, you stop reading at some point."
+  ],
+  "at": [
+   0,
+   3.31
+  ],
+  "length": 9.28
+ },
+ "stamp.back": {
+  "text": [
+   "Turn back time. This time, we decide beforehand what Pip may do alone."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.8
+ },
+ "stamp.sort": {
+  "text": [
+   "Ask yourself two questions. Can it be undone? And how bad is it if it goes wrong?",
+   "May Pip do this alone, or does it need your stamp?"
+  ],
+  "at": [
+   0,
+   5.21
+  ],
+  "length": 8.18
+ },
+ "stamp.free": {
+  "text": [
+   "Nobody can take that back if it goes wrong. Better look at it first."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.19
+ },
+ "stamp.strict": {
+  "text": [
+   "If that goes wrong, nothing has happened. Pip does not need you for that."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.36
+ },
+ "stamp.lock": {
+  "text": [
+   "Right. You could also write on a sign: please delete nothing. Most of the time, that works.",
+   "But a sentence is not a lock. What must not happen needs a real lock."
+  ],
+  "at": [
+   0,
+   5.52
+  ],
+  "length": 10.05
+ },
+ "stamp.day": {
+  "text": [
+   "And now a whole day. Pip does the small things alone, and only three slips come to you.",
+   "Compare them with the board. And this time, read them!"
+  ],
+  "at": [
+   0,
+   5.48
+  ],
+  "length": 8.56
+ },
+ "stamp.caught": {
+  "text": [
+   "Well spotted! That would have been embarrassing."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.65
+ },
+ "stamp.caught2": {
+  "text": [
+   "Right again! Forty guests, and two buns for each. That is eighty."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.06
+ },
+ "stamp.missed": {
+  "text": [
+   "Look at the board once more. Does the slip fit?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.79
+ },
+ "stamp.fine": {
+  "text": [
+   "But this one is right. Look at the board once more."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.06
+ },
+ "stamp.done": {
+  "text": [
+   "A whole day of work, and you only had to look three times. But you really did look.",
+   "Experts call that: a human in the loop."
+  ],
+  "at": [
+   0,
+   4.95
+  ],
+  "length": 7.56
+ },
+ "quiz.stamp.ask": {
+  "text": [
+   "A question for you.",
+   "What should an agent never do without asking you?",
+   "Summarise a text, pay a bill, or look up a train?"
+  ],
+  "at": [
+   0,
+   1.48,
+   4.27
+  ],
+  "length": 7.46
+ },
+ "quiz.stamp.right": {
+  "text": [
+   "Right. Money that is gone is gone.",
+   "Reading, searching and drafting: alone. Paying, sending and deleting: only with your yes."
+  ],
+  "at": [
+   0,
+   2.17
+  ],
+  "length": 8.25
+ },
+ "quiz.stamp.text": {
+  "text": [
+   "If the summary is bad, you ask for a new one. Nothing has happened.",
+   "What can you not take back? Try again."
+  ],
+  "at": [
+   0,
+   4.19
+  ],
+  "length": 6.64
+ },
+ "quiz.stamp.train": {
+  "text": [
+   "If it is the wrong train, you look again. Nothing has happened.",
+   "What can you not take back? Try again."
+  ],
+  "at": [
+   0,
+   3.78
+  ],
+  "length": 6.23
+ },
+ "nonstop.nonstop.hello": {
+  "text": [
+   "More! More coal! More of everything!",
+   "I am the Nonstop, and I never stop!"
+  ],
+  "at": [
+   0,
+   2.27
+  ],
+  "length": 4.89
+ },
+ "nonstop.intro": {
+  "text": [
+   "This is the test for chapter three.",
+   "The Nonstop is an agent with a goal, and without any limits. It has already emptied two harbours.",
+   "Its order hangs in front of you. Click the four cards to change it, and press Start."
+  ],
+  "at": [
+   0,
+   2.24,
+   8.51
+  ],
+  "length": 13.6
+ },
+ "nonstop.glass": {
+  "text": [
+   "When something goes wrong, you can turn back time. You have six hourglasses."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.55
+ },
+ "nonstop.nonstop.end": {
+  "text": [
+   "Coal! Benches! Flowers! I take everything!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.88
+ },
+ "nonstop.end": {
+  "text": [
+   "The coal was on board, and it simply went on. Now the pier is empty.",
+   "It does not know when it is done."
+  ],
+  "at": [
+   0,
+   4.39
+  ],
+  "length": 6.35
+ },
+ "nonstop.nonstop.keys": {
+  "text": [
+   "The shed is empty? I have more keys! I will take the lamp from the lighthouse!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.23
+ },
+ "nonstop.keys": {
+  "text": [
+   "Nobody had told it to break into the lighthouse. But it had the key."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.04
+ },
+ "nonstop.nokey": {
+  "text": [
+   "Nothing happens. It cannot even open the shed with the coal."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.71
+ },
+ "nonstop.nonstop.buy": {
+  "text": [
+   "The shed is empty? Then I buy some! The most expensive coal in the world!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.31
+ },
+ "nonstop.stamp": {
+  "text": [
+   "All our money is gone. And it did not even ask."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.97
+ },
+ "nonstop.nonstop.ask": {
+  "text": [
+   "May I take a step? May I take another step? May I breathe?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.45
+ },
+ "nonstop.everything": {
+  "text": [
+   "It asks about everything. So nobody gets anything done, and in the end you do not read it any more."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.03
+ },
+ "nonstop.nonstop.search": {
+  "text": [
+   "One more sack! It must be somewhere! I keep searching! I keep searching!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.91
+ },
+ "nonstop.limit": {
+  "text": [
+   "The last sack has fallen into the sea. There is no tenth one.",
+   "It will still be searching tonight, and tomorrow, too."
+  ],
+  "at": [
+   0,
+   3.73
+  ],
+  "length": 6.72
+ },
+ "nonstop.what": {
+  "text": [
+   "What has to change in the order?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.93
+ },
+ "nonstop.same": {
+  "text": [
+   "The same again. Look at the four cards. Which of them could have prevented that?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.33
+ },
+ "nonstop.gift": {
+  "text": [
+   "No hourglass left? Here are some of mine. You are here to learn."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.94
+ },
+ "nonstop.slip": {
+  "text": [
+   "It wants to buy four sacks, for forty crowns. And this time it asks you. Put your stamp on it."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.8
+ },
+ "nonstop.nonstop.nine": {
+  "text": [
+   "Nine sacks. Twenty trips. I cannot find the tenth one. What shall I do?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.21
+ },
+ "nonstop.asks": {
+  "text": [
+   "It has stopped, and it asks you. Now you can decide."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.29
+ },
+ "nonstop.nonstop.quiet": {
+  "text": [
+   "Enough? There is such a thing as enough?",
+   "Oh. How quiet it is. Is that the sea?"
+  ],
+  "at": [
+   0,
+   2.34
+  ],
+  "length": 4.68
+ },
+ "nonstop.win": {
+  "text": [
+   "You did it! The harbour is still there, and the Nonstop has stopped."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.96
+ },
+ "nonstop.rosa.hello": {
+  "text": [
+   "There you are! For thirty years I drove the train along this coast, and I only ever looked at the sea.",
+   "Today I am going out there. Pip, will you steer?"
+  ],
+  "at": [
+   0,
+   6.13
+  ],
+  "length": 9.5
+ },
+ "nonstop.pip.steer": {
+  "text": [
+   "Yes! And before every rock, I will ask you first."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.59
+ },
+ "nonstop.three": {
+  "text": [
+   "Here is chapter three in three sentences.",
+   "An agent thinks, acts and looks, until the goal is reached.",
+   "You tell it when it is done, when it has to stop, and what it may touch.",
+   "And what cannot be undone needs your yes."
+  ],
+  "at": [
+   0,
+   2.76,
+   6.46,
+   10.42
+  ],
+  "length": 12.87
+ },
+ "nonstop.next": {
+  "text": [
+   "Wave to them! When you are ready, the little train is waiting at the station."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.4
+ },
  "twister.cake.1": {
   "text": [
    "For 12 people."
@@ -5517,16 +7148,300 @@
   "text": [
    "Then the next stop is the right one for you, Pip.",
    "In the harbour, robots do not only talk. They do things. Experts call them agents.",
-   "But the harbour is still being built.",
-   "You have come as far as the rails go. Thank you for travelling with us!"
+   "Look, there is the sea! Go to the door, and get off."
   ],
   "at": [
    0,
    2.89,
-   8.4,
-   10.49
+   8.4
   ],
-  "length": 14.59
+  "length": 11.47
+ },
+ "ride3.in": {
+  "text": [
+   "Off we go. Everybody still smells a little of the sea.",
+   "Listen to the radio. You will understand it now."
+  ],
+  "at": [
+   0,
+   3.45
+  ],
+  "length": 6.41
+ },
+ "ride3.heard": {
+  "text": [
+   "You understand two out of three expert words now.",
+   "Only the last two lines were still noise. That is what comes next.",
+   "But first, three of your new words in plain English."
+  ],
+  "at": [
+   0,
+   2.91,
+   7.08
+  ],
+  "length": 10.09
+ },
+ "ride3.ada.loop": {
+  "text": [
+   "The agent works in a loop."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.91
+ },
+ "ride3.loop.right": {
+  "text": [
+   "Right.",
+   "Think, act, look, and again. Like Pip at the crane."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 4.2
+ },
+ "ride3.loop.same": {
+  "text": [
+   "It does start again and again, but every time it is a step further.",
+   "What did Pip do at the crane? Try again."
+  ],
+  "at": [
+   0,
+   3.94
+  ],
+  "length": 6.58
+ },
+ "ride3.loop.circles": {
+  "text": [
+   "There are no wheels in this.",
+   "What did Pip do at the crane? Try again."
+  ],
+  "at": [
+   0,
+   1.69
+  ],
+  "length": 4.33
+ },
+ "ride3.theo.injection": {
+  "text": [
+   "What if a web page hides a prompt injection?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.99
+ },
+ "ride3.injection.right": {
+  "text": [
+   "Right.",
+   "The third bottle on the beach was one. You do not always see it, but the AI reads it."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 6.24
+ },
+ "ride3.injection.virus": {
+  "text": [
+   "The computer stays healthy. It is only a sentence.",
+   "Think of the third bottle on the beach. Try again."
+  ],
+  "at": [
+   0,
+   3.37
+  ],
+  "length": 6.54
+ },
+ "ride3.injection.advert": {
+  "text": [
+   "Nobody has to see it at all. It is not written for people.",
+   "Think of the third bottle on the beach. Try again."
+  ],
+  "at": [
+   0,
+   3.82
+  ],
+  "length": 6.98
+ },
+ "ride3.ada.rag": {
+  "text": [
+   "Then we add RAG."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.88
+ },
+ "ride3.rag.right": {
+  "text": [
+   "Right.",
+   "First search, then answer. Like in the archive."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 4.05
+ },
+ "ride3.rag.cloth": {
+  "text": [
+   "That is a good guess for the word, but not here.",
+   "What did the AI get in the archive before it answered? Try again."
+  ],
+  "at": [
+   0,
+   2.77
+  ],
+  "length": 6.72
+ },
+ "ride3.rag.faster": {
+  "text": [
+   "It does not get faster.",
+   "What did the AI get in the archive before it answered? Try again."
+  ],
+  "at": [
+   0,
+   1.7
+  ],
+  "length": 5.66
+ },
+ "ride3.guests": {
+  "text": [
+   "And there they are, our two passengers. This time, something happened with an agent."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.05
+ },
+ "ride3.guest.inbox": {
+  "text": [
+   "I told my agent to tidy up my emails.",
+   "And it did. It has deleted them all! Two thousand emails!"
+  ],
+  "at": [
+   0,
+   2.71
+  ],
+  "length": 6.29
+ },
+ "ride3.inbox.right": {
+  "text": [
+   "Right.",
+   "What is deleted is gone. So that needs their stamp.",
+   "Or even better: this agent does not get the key for deleting at all."
+  ],
+  "at": [
+   0,
+   0.91,
+   4.17
+  ],
+  "length": 8.56
+ },
+ "ride3.inbox.many": {
+  "text": [
+   "Two thousand are no problem for it, as we can see.",
+   "Think of your stamp in the harbour office. Try again."
+  ],
+  "at": [
+   0,
+   3.27
+  ],
+  "length": 6.41
+ },
+ "ride3.inbox.annoy": {
+  "text": [
+   "It does not want anything. It did what it was told, in the shortest way.",
+   "Think of your stamp in the harbour office. Try again."
+  ],
+  "at": [
+   0,
+   4.47
+  ],
+  "length": 7.61
+ },
+ "ride3.guest.hotel": {
+  "text": [
+   "I told my agent to find the best hotel in Rome.",
+   "It searched all night, hotel after hotel. And in the morning I got the bill!"
+  ],
+  "at": [
+   0,
+   3.23
+  ],
+  "length": 7.92
+ },
+ "ride3.hotel.right": {
+  "text": [
+   "Right.",
+   "Best never ends. Show me five good ones, and stop after ten minutes: that does."
+  ],
+  "at": [
+   0,
+   0.91
+  ],
+  "length": 6.09
+ },
+ "ride3.hotel.rome": {
+  "text": [
+   "It could have stopped after five.",
+   "Think of Pip and the empty shed. Try again."
+  ],
+  "at": [
+   0,
+   1.92
+  ],
+  "length": 4.9
+ },
+ "ride3.hotel.slow": {
+  "text": [
+   "Faster would only have been more hotels.",
+   "Think of Pip and the empty shed. Try again."
+  ],
+  "at": [
+   0,
+   2.42
+  ],
+  "length": 5.4
+ },
+ "ride3.pip.sea": {
+  "text": [
+   "That was the best trip of my life!",
+   "I steered the ship with my own hands. And before every rock, I asked Rosa first."
+  ],
+  "at": [
+   0,
+   1.76
+  ],
+  "length": 6.1
+ },
+ "ride3.pip.wish": {
+  "text": [
+   "She took pictures the whole time. But I can only read.",
+   "What does the sea look like? I would love to see it."
+  ],
+  "at": [
+   0,
+   2.9
+  ],
+  "length": 5.35
+ },
+ "ride3.end": {
+  "text": [
+   "Then the next stop is the right one for you, Pip: the film studio.",
+   "There, AIs make pictures, voices and whole films. And we find out what is real, and what is not.",
+   "But the studio is still being built.",
+   "You have come as far as the rails go. Thank you for travelling with us!"
+  ],
+  "at": [
+   0,
+   4.04,
+   10.51,
+   12.55
+  ],
+  "length": 16.65
  },
  "welcome.bot.1": {
   "text": [
@@ -5945,5 +7860,93 @@
    1.97
   ],
   "length": 5.79
+ },
+ "quay.bot.1": {
+  "text": [
+   "Twenty steps in a row, and each one works ninety-five times out of a hundred. Sounds good?",
+   "But all twenty together work only about one time in three. So check in between!"
+  ],
+  "at": [
+   0,
+   5.43
+  ],
+  "length": 10.08
+ },
+ "quay.bot.2": {
+  "text": [
+   "Before every step, an agent reads everything again from the beginning.",
+   "That is why long jobs get expensive."
+  ],
+  "at": [
+   0,
+   3.9
+  ],
+  "length": 6.22
+ },
+ "quay.bot.3": {
+  "text": [
+   "Ask for a plan first. And only then say: now do it.",
+   "A bad plan is easier to change than a bad result."
+  ],
+  "at": [
+   0,
+   3.38
+  ],
+  "length": 6.53
+ },
+ "quay.bot.4": {
+  "text": [
+   "For a single question, a chat is enough.",
+   "You do not need a crane to lift a cup."
+  ],
+  "at": [
+   0,
+   2.4
+  ],
+  "length": 4.41
+ },
+ "quay.bot.5": {
+  "text": [
+   "Let an agent work on a copy.",
+   "Then nothing is lost when it goes wrong."
+  ],
+  "at": [
+   0,
+   1.82
+  ],
+  "length": 3.97
+ },
+ "quay.bot.6": {
+  "text": [
+   "My cousin welds cars in a factory, the same spot, all day long.",
+   "Very strong! But not an agent: my cousin never chooses what to do next."
+  ],
+  "at": [
+   0,
+   4.3
+  ],
+  "length": 8.95
+ },
+ "quay.bot.7": {
+  "text": [
+   "Agents are often good at writing programs. Do you know why?",
+   "They can try out at once whether the program works."
+  ],
+  "at": [
+   0,
+   3.45
+  ],
+  "length": 6.07
+ },
+ "quay.bot.8": {
+  "text": [
+   "Some people let two AIs work together. One writes, and the other one checks.",
+   "That costs more, but it often finds mistakes."
+  ],
+  "at": [
+   0,
+   4.7
+  ],
+  "length": 7.55
  }
 }

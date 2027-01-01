@@ -43,6 +43,22 @@ A village, where you prepare a birthday party with the help of an AI.
 | Your own request | write one for your real life and take it with you | how to use all of this |
 | The Wish-Twister | jump over the water to a genie that gets every wish wrong: only the stone with the missing piece carries you | what you remember from the places |
 
+## Chapter 3: Agents
+
+A harbour in the early morning, where an old steamer gets ready for the sea. You give the orders, and when
+something goes wrong, you turn back time.
+
+| Place | You | You find out |
+|---|---|---|
+| The lighthouse | give the AI a telescope, and look through it for the AI | it only writes, and a program does the rest |
+| The crane | think, act and look yourself, in strong wind | an agent is these three steps in a circle |
+| The coal boats | send three helpers without saying when they are done | every goal needs an end and a limit |
+| The workshop | connect five tools to three robots | one common plug saves a lot of cables |
+| The archive | choose the page that the AI answers from | the answer is only as good as the page that was found |
+| The beach | let Pip read a letter from a stranger | a text can give an AI orders |
+| The harbour office | stamp ten slips, then sort them | what cannot be undone needs your yes |
+| The Nonstop | fix the order of a machine that never stops | what you remember from the places |
+
 ## One thread through the whole game
 
 A little train connects the chapters. On its radio, two experts talk about AI. At the beginning it is
@@ -54,7 +70,8 @@ six chapters is in [docs/journey.md](docs/journey.md).
 The machines in chapter 1 are real: a very small language model learns in your browser while you watch.
 In German it learns from German books, and the German word city is built from German word data.
 The answers in chapter 2 are real too: they were recorded from a real AI, in each language, and are shown
-word for word, with its name and the date. What was made up for the game says so.
+word for word, with its name and the date. In chapter 3, a real AI worked as an agent with the tools of the
+harbour, and the boards show what it thought, did and saw. What was made up for the game says so.
 Nothing you do or write leaves your computer.
 
 ## Run it on your computer
@@ -77,13 +94,14 @@ The game captures the mouse so you can look around. **Esc gives it back.**
 | `npm test` | tests the model, the texts, movement and saving, once per language |
 | `npm run e2e` | builds the site and plays all rooms in a hidden Chrome, in every language; add `--project=de` for only one |
 | `node scripts/answers.ts <Claude program> en\|de` | asks a real AI again after changing `requests.ts` of a language; the script explains what it needs |
+| `node scripts/runs.ts <Claude program> en\|de` | lets a real AI do the orders of chapter 3 again after changing `harbour.ts` of a language |
 | `npm run pretrain en\|de` | trains the machine of room 1 again; needed after changing the books of a language |
 | `node scripts/voice.ts <voice tool> en\|de` | records what changed in the spoken lines of a language; the script explains how to get the voice tool |
 
 - `src/ai` the language model, without any 3D
 - `src/world` blocks, light, movement
 - `src/worlds` one file per chapter: its surroundings and its rooms, `src/chapters.ts` lists them
-- `src/rooms` one file per room, `src/rooms/two` those of chapter 2, `src/places` what they look like
+- `src/rooms` one file per room, `src/rooms/two` and `src/rooms/three` those of chapters 2 and 3, `src/places` what they look like
 - `src/world/workers.ts` the little robots; what they know is in `voice-bots.ts` of each language
 - `src/text/en`, `src/text/de` everything that depends on the language, in one folder each
 
@@ -95,7 +113,7 @@ the tests that every line has a recording, in both languages.
 
 A language is more than translated sentences. It also has its own books for the little machines
 (`books.ts`), its own word city (`wordcity.json`, made by `scripts/wordcity.ts`), its own recorded answers
-(`answers.json`), and examples that work in it: "strawberry" has three R, "Erdbeere" has four E.
+(`answers.json`, `runs.json`), and examples that work in it: "strawberry" has three R, "Erdbeere" has four E.
 To add one, copy `src/text/en`, translate it, add it to `src/text/pack.ts` and `src/text/lang.ts`, and the
 types and tests say what is missing. The list at the top right and the address (`/LearnAI/fr/`) come by
 themselves.

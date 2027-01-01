@@ -82,7 +82,7 @@ if (lang === 'en') {
   /** Voice, speed, and how much deeper. Pip is small, so its voice is higher; the two bosses are huge. */
   const VOICES: Record<Sentence['who'], [string, number, number?]> = {
     guide: ['af_heart', 0.95], ai: ['am_michael', 1.05], boss: ['bm_george', 1.12, 0.86], pip: ['am_puck', 0.9, 1.17],
-    ada: ['bf_emma', 1], theo: ['bm_lewis', 1], rosa: ['bf_isabella', 0.88], twister: ['bm_fable', 1.12, 0.88], guest: ['am_fenrir', 1], bot: ['af_bella', 0.98, 1.1],
+    ada: ['bf_emma', 1], theo: ['bm_lewis', 1], rosa: ['bf_isabella', 0.88], twister: ['bm_fable', 1.12, 0.88], nonstop: ['am_onyx', 1.18, 0.92], guest: ['am_fenrir', 1], bot: ['af_bella', 0.98, 1.1],
     word: ['am_michael', 1.15],
   };
   speak = async ({ who, text }) => {
@@ -99,7 +99,7 @@ if (lang === 'en') {
 } else {
   /** Words that the voice reads wrongly when they are written as usual. */
   const SOUNDS: [RegExp, string][] = [[/\bEvals\b/g, 'Ievals'], [/\bRAG\b/g, 'Räg'], [/\bArrgh\b/g, 'Ahhh']];
-  const DEEPER: Partial<Record<Sentence['who'], number>> = { boss: 0.94, twister: 0.9 };
+  const DEEPER: Partial<Record<Sentence['who'], number>> = { boss: 0.94, twister: 0.9, nonstop: 0.88 };
   const say = (s: string) => SOUNDS.reduce((t, [a, b]) => t.replace(a, b), s);
   const hash = (s: string) => createHash('sha256').update(s).digest('hex').slice(0, 16);
   const fileOf = (s: Sentence) => hash(`${s.who}|${say(s.text)}`);

@@ -18,16 +18,16 @@ export class Card3 {
   private readonly paper: Paper;
 
   /** `hint` says what a click does, or null if nothing. */
-  constructor(frame: Frame, x: number, z: number, wide: number, name: string, words: string, hint: (card: Card3) => string | null, click: (card: Card3) => void) {
+  constructor(frame: Frame, x: number, z: number, wide: number, name: string, words: string, hint: (card: Card3) => string | null, click: (card: Card3) => void, high = HIGH) {
     this.frame = frame;
     const post = box(0.24, 0.6, 0.24, '#7c543b');
     post.position.set(0, 0.3, -0.05);
     const top = new Group();
-    this.rim = box(wide + 0.16, HIGH + 0.16, 0.1, '#8d6247');
-    this.paper = new Paper(wide, HIGH, { size: 0.27, middle: true, pad: 0.06 }, 150);
+    this.rim = box(wide + 0.16, high + 0.16, 0.1, '#8d6247');
+    this.paper = new Paper(wide, high, { size: 0.26 / high, middle: true, pad: 0.06 }, 150);
     this.paper.position.z = 0.06;
     top.add(this.rim, this.paper);
-    top.position.y = 0.86;
+    top.position.y = 0.86 + (high - HIGH) * 0.3;
     top.rotation.x = -0.5;
     this.body.add(post, top);
     this.body.position.set(x, 0, z);
@@ -37,8 +37,9 @@ export class Card3 {
     this.show(false);
   }
 
-  say(words: string): void {
-    this.paper.show([line(words, 'bold')]);
+  /** With a `question` above it, if there is one. */
+  say(words: string, question?: string): void {
+    this.paper.show([...(question ? [line(question, 'soft', { size: 0.8 })] : []), line(words, 'bold', { above: question ? 0.15 : 0 })]);
   }
   /** Chosen cards have a golden frame and come a little closer. */
   choose(on: boolean): void {

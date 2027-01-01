@@ -360,7 +360,7 @@ test('the Wish-Twister, and the party after it', async ({ page }) => {
   await page.screenshot({ path: 'test-results/two-ride.png' });
   for (const n of [2, 1, 3, 2, 1]) await answer(page, n);
   await isDone(page, 'ride2');
-  await expect(goal(page)).toContainText(text.rides.wait);
+  await expect(goal(page)).toContainText(text.chapters[2]!);
 });
 
 test('an open question stays at its place, and is still there when the player comes back', async ({ page }) => {

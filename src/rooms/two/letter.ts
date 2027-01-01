@@ -9,14 +9,14 @@ import { type Ask, LETTER, QUESTIONS } from '../../data/requests.ts';
 import { pack, text } from '../../text/lang.ts';
 import type { Game, Thing } from '../../world/game.ts';
 import { line, runsOf } from '../../world/paper.ts';
-import { Place } from './place.ts';
+import { Place } from '../place.ts';
 
 const t = text.two.letter;
 export const MARKS = pack.requests.marks.answers;
 /** The sentence in the letter that the answers come from. */
 const SOURCE: Partial<Record<Ask, string>> = { eat: pack.requests.marks.source, cake: pack.requests.marks.source };
 
-export class Letter extends Place {
+export class Letter extends Place<VillageLife> {
   readonly board: Board;
   private readonly questions: Pick<Ask>;
   private readonly sheet = new Group();

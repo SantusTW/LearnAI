@@ -7,14 +7,14 @@ import { CARDS, EXAMPLE, type Shape, SHAPES, SHOPPING } from '../../data/request
 import { pack, text } from '../../text/lang.ts';
 import type { Game } from '../../world/game.ts';
 import { line } from '../../world/paper.ts';
-import { Place } from './place.ts';
+import { Place } from '../place.ts';
 
 const t = text.two.show;
 type Guess = keyof typeof t.guesses;
 type Fit = keyof typeof t.fits;
 type Way = keyof typeof t.buttons;
 
-export class Show extends Place {
+export class Show extends Place<VillageLife> {
   readonly board: Board;
   private readonly guesses: Pick<Guess>;
   private readonly fits: Pick<Fit>;

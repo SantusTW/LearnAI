@@ -67,5 +67,37 @@ export const rideVoice = {
 
   'ride2.pip.ears': ['Das war das beste Fest im ganzen Dorf!', 'Und schau, ich habe Ohren bekommen! Ich verstehe jetzt, was die Leute meinen. Jedenfalls, wenn sie es mir sagen.'],
   'ride2.pip.wish': ['Aber eine Sache macht mich traurig.', 'Ich kann nur reden. Ich kann eine Einkaufsliste schreiben, aber einkaufen kann ich nicht.', 'Ich hätte so gern Hände.'],
-  'ride2.end': ['Dann ist der nächste Halt genau richtig für dich, Pip.', 'Im Hafen reden die Roboter nicht nur. Sie tun etwas. Fachleute nennen sie Agenten.', 'Aber der Hafen wird noch gebaut.', 'Du bist so weit gekommen, wie die Schienen reichen. Danke, dass du mit uns gefahren bist!'],
+  'ride2.end': ['Dann ist der nächste Halt genau richtig für dich, Pip.', 'Im Hafen reden die Roboter nicht nur. Sie tun etwas. Fachleute nennen sie Agenten.', 'Schau, da ist das Meer! Geh zur Tür, und steig aus.'],
+
+  'ride3.in': ['Los geht es! Alle riechen noch ein wenig nach Meer.', 'Hör dir das Radio an. Jetzt verstehst du es.'],
+  'ride3.heard': ['Zwei von drei Wörtern der Fachleute verstehst du jetzt.', 'Nur die letzten zwei Zeilen waren noch Rauschen. Das kommt als Nächstes.', 'Aber zuerst drei von deinen neuen Wörtern, ganz einfach gesagt.'],
+
+  'ride3.ada.loop': ['Der Agent arbeitet in einem Loop.'],
+  'ride3.loop.right': ['Richtig.', 'Denken, handeln, schauen, und wieder von vorn. Wie Pip am Kran.'],
+  'ride3.loop.same': ['Er fängt zwar immer wieder an, aber jedes Mal ist er einen Schritt weiter.', 'Was hat Pip am Kran gemacht? Versuch es noch einmal.'],
+  'ride3.loop.circles': ['Räder gibt es hier keine.', 'Was hat Pip am Kran gemacht? Versuch es noch einmal.'],
+
+  'ride3.theo.injection': ['Und wenn eine Webseite eine Prompt Injection versteckt?'],
+  'ride3.injection.right': ['Richtig.', 'Die dritte Flasche am Strand war so eine. Du siehst sie nicht immer, aber die KI liest sie.'],
+  'ride3.injection.virus': ['Der Computer bleibt gesund. Es ist nur ein Satz.', 'Denk an die dritte Flasche am Strand. Versuch es noch einmal.'],
+  'ride3.injection.advert': ['Es muss sie gar niemand sehen. Sie ist nicht für Menschen geschrieben.', 'Denk an die dritte Flasche am Strand. Versuch es noch einmal.'],
+
+  'ride3.ada.rag': ['Dann kommt RAG dazu.'],
+  'ride3.rag.right': ['Richtig.', 'Erst suchen, dann antworten. Wie im Archiv.'],
+  'ride3.rag.cloth': ['Sauber ist gut, aber darum geht es hier nicht.', 'Was hat die KI im Archiv bekommen, bevor sie geantwortet hat? Versuch es noch einmal.'],
+  'ride3.rag.faster': ['Schneller wird sie davon nicht.', 'Was hat die KI im Archiv bekommen, bevor sie geantwortet hat? Versuch es noch einmal.'],
+
+  'ride3.guests': ['Und da sind sie, unsere zwei Fahrgäste. Diesmal ist etwas mit einem Agenten passiert.'],
+  'ride3.guest.inbox': ['Ich habe meinem Agenten gesagt, er soll meine E-Mails aufräumen.', 'Und das hat er getan. Er hat sie alle gelöscht! Zweitausend E-Mails!'],
+  'ride3.inbox.right': ['Richtig.', 'Was gelöscht ist, ist weg. Dafür braucht es einen Stempel.', 'Oder noch besser: Dieser Agent bekommt den Schlüssel zum Löschen gar nicht erst.'],
+  'ride3.inbox.many': ['Zweitausend sind für ihn kein Problem, das sieht man ja.', 'Denk an deinen Stempel im Hafenbüro. Versuch es noch einmal.'],
+  'ride3.inbox.annoy': ['Er will gar nichts. Er hat getan, was man ihm gesagt hat, auf dem kürzesten Weg.', 'Denk an deinen Stempel im Hafenbüro. Versuch es noch einmal.'],
+  'ride3.guest.hotel': ['Ich habe meinem Agenten gesagt, er soll das beste Hotel in Rom finden.', 'Er hat die ganze Nacht gesucht, ein Hotel nach dem anderen. Und am Morgen bekam ich die Rechnung!'],
+  'ride3.hotel.right': ['Richtig.', 'Das beste, das hört nie auf. Zeig mir fünf gute, und hör nach zehn Minuten auf: das schon.'],
+  'ride3.hotel.rome': ['Nach fünf hätte er ja aufhören können.', 'Denk an Pip und den leeren Schuppen. Versuch es noch einmal.'],
+  'ride3.hotel.slow': ['Schneller, das wären nur noch mehr Hotels gewesen.', 'Denk an Pip und den leeren Schuppen. Versuch es noch einmal.'],
+
+  'ride3.pip.sea': ['Das war die schönste Fahrt meines Lebens!', 'Ich habe das Schiff mit meinen eigenen Händen gesteuert. Und vor jedem Felsen habe ich zuerst Rosa gefragt.'],
+  'ride3.pip.wish': ['Sie hat die ganze Zeit Fotos gemacht. Aber ich kann nur lesen.', 'Wie sieht das Meer denn aus? Ich würde es so gern sehen.'],
+  'ride3.end': ['Dann ist der nächste Halt genau richtig für dich, Pip: das Filmstudio.', 'Dort machen KIs Bilder, Stimmen und ganze Filme. Und wir finden heraus, was echt ist, und was nicht.', 'Aber das Studio wird noch gebaut.', 'Du bist so weit gekommen, wie die Schienen reichen. Danke, dass du mit uns gefahren bist!'],
 } satisfies Record<string, string[]>;

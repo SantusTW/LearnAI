@@ -3,6 +3,7 @@ import type { ClaimId } from '../../data/claims.ts';
 import type { Question } from '../../parts/quiz.ts';
 import type { Text } from '../en/text.ts';
 import { rides } from './rides.ts';
+import { three } from './three.ts';
 import { two } from './two.ts';
 
 export const de: Text = {
@@ -10,9 +11,10 @@ export const de: Text = {
   percent: ' %',
   rides,
   two,
+  three,
   title: {
     name: 'LearnAI',
-    lines: ['Geh in eine KI hinein und finde heraus, wie sie funktioniert.', 'Plane mit einer KI ein Fest und lerne, wie du von ihr bekommst, was du brauchst.'],
+    lines: ['Geh in eine KI hinein und finde heraus, wie sie funktioniert.', 'Plane mit einer KI ein Fest und lerne, wie du von ihr bekommst, was du brauchst.', 'Gib im Hafen die Aufträge und lerne, wie KIs selbst etwas erledigen.'],
     chapter: (n: number, name: string) => `Kapitel ${n}: ${name}`,
     page: 'LearnAI: Geh in eine KI hinein',
     about: 'Eine 3D-Welt aus Blöcken, in der du lernst, wie KI funktioniert, indem du durch sie hindurchgehst.',
@@ -38,7 +40,7 @@ export const de: Text = {
     broken: 'Beim Laden ist etwas schiefgegangen: ',
   },
   chapters: ['Wie KI funktioniert', 'Wie man fragt', 'Agenten', 'Bilder, Stimmen und Fälschungen', 'KI und wir', 'Dein eigenes Projekt'],
-  speakers: { guide: '', boss: 'Besserwisser', ai: 'Die KI', pip: 'Pip', ada: 'Ada, KI-Expertin', theo: 'Theo, KI-Experte', rosa: 'Oma Rosa', twister: 'Wunschverdreher', guest: 'Fahrgast', bot: 'Roboter' },
+  speakers: { guide: '', boss: 'Besserwisser', ai: 'Die KI', pip: 'Pip', ada: 'Ada, KI-Expertin', theo: 'Theo, KI-Experte', rosa: 'Oma Rosa', twister: 'Wunschverdreher', nonstop: 'Die Nimmersatt', guest: 'Fahrgast', bot: 'Roboter' },
   coffee: {
     link: 'https://buymeacoffee.com/santustw',
     address: 'buymeacoffee.com/santustw',

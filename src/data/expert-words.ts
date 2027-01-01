@@ -23,13 +23,13 @@ export const WORDS = {
   iterate: { chapter: 2, room: 'steps' },
   system: { chapter: 2, room: 'magic' },
 
-  tools: { chapter: 3 },
-  mcp: { chapter: 3 },
-  agent: { chapter: 3 },
-  loop: { chapter: 3 },
-  injection: { chapter: 3 },
-  human: { chapter: 3 },
-  rag: { chapter: 3 },
+  tools: { chapter: 3, room: 'lookout' },
+  mcp: { chapter: 3, room: 'plug' },
+  agent: { chapter: 3, room: 'crane' },
+  loop: { chapter: 3, room: 'crane' },
+  injection: { chapter: 3, room: 'bottle' },
+  human: { chapter: 3, room: 'stamp' },
+  rag: { chapter: 3, room: 'archive' },
 
   multimodal: { chapter: 4 },
   diffusion: { chapter: 4 },
@@ -71,5 +71,5 @@ export interface Known {
 export const wordsKnown = (done: readonly string[]): Known => ({ known: WORD_IDS.filter((id) => isKnown(id, done)).map((id) => pack.expert.words[id]), of: WORD_IDS.length });
 
 /** The room in which the player finds out why something goes wrong, for each of the reasons. */
-export const REASON_ROOMS = ['nextWord', 'trust', 'feed', 'chopper', 'spots', 'shelf', 'gaps', 'background', 'show', 'letter', 'steps', 'magic'] as const;
+export const REASON_ROOMS = ['nextWord', 'trust', 'feed', 'chopper', 'spots', 'shelf', 'gaps', 'background', 'show', 'letter', 'steps', 'magic', 'lookout', 'crane', 'cargo', 'archive', 'bottle', 'stamp'] as const;
 export const reasonsKnown = (done: readonly string[]) => pack.expert.reasons.filter((_, i) => done.includes(REASON_ROOMS[i]!));

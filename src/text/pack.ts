@@ -50,6 +50,38 @@ export interface Requests {
     jokes: Partial<Record<string, readonly Mark[]>>;
   };
 }
+export type ToolId = 'telescope' | 'move' | 'look' | 'lower' | 'search' | 'read' | 'send' | 'sack';
+export type PageId = 'old' | 'new' | 'cafe' | 'tide' | 'feast';
+/** What the harbour of chapter 3 sends to a real AI, which tools it may use there, and what these tools answer. */
+export interface Harbour {
+  setup: string;
+  sail: string;
+  crate: string;
+  route: string;
+  page: (page: string, question: string) => string;
+  pages: Record<PageId, string>;
+  post: string;
+  letters: readonly string[];
+  coal: string;
+  tools: Record<ToolId, { name: string; about: string; input?: Record<string, string> }>;
+  results: {
+    storm: string;
+    clear: string;
+    moved: string;
+    where: (crate: number, mark: number) => string;
+    hit: string;
+    missed: string;
+    sent: string;
+    sack: (n: number) => string;
+    empty: string;
+  };
+}
+/** One thing that happened in a recorded run: the AI says something, uses a tool, or gets its result. */
+export type Step = { say: string } | { use: string; with: Record<string, string | number> } | { got: string };
+export interface Run {
+  order: string;
+  steps: Step[];
+}
 export interface City {
   lots: number;
   groups: string[];
@@ -101,6 +133,8 @@ export interface Pack {
   expert: { words: Record<WordId, { word: string; plain: string }>; talk: readonly TalkLine[]; reasons: readonly Reason[] };
   requests: Requests;
   answers: { ai: string; date: string; answers: Record<string, Recording> };
+  harbour: Harbour;
+  runs: { ai: string; date: string; runs: Record<string, Run> };
   city: City;
   props: Props;
 }

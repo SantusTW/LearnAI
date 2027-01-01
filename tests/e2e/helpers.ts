@@ -31,7 +31,8 @@ export const test = base.extend<{ page: Page }, { words: void }>({
 });
 export { expect };
 
-export async function open(page: Page, chapter?: number): Promise<void> {
+export async function open(page: Page, chapter?: number, done?: readonly string[]): Promise<void> {
+  if (done) await page.addInitScript((done) => localStorage.getItem('learnai') ?? localStorage.setItem('learnai', JSON.stringify({ version: 2, done })), done);
   await page.goto(chapter ? `./?chapter=${chapter}` : './');
   await page.waitForFunction(() => window.learnai?.ready);
   // Same lesson, but the guide and all pauses are fast.
@@ -62,11 +63,11 @@ export async function open(page: Page, chapter?: number): Promise<void> {
 /** Goes to a room the way a player does: through the menu. */
 export async function enter(page: Page, room: string): Promise<void> {
   const names = text as unknown as Record<string, { name: string }>;
-  const two = text.two as unknown as Record<string, { name: string }>;
+  const [two, three] = [text.two, text.three] as unknown as Record<string, { name: string }>[];
   await page.locator('button.main').click();
   await page.mouse.move(640, 360);
   await page.keyboard.press('KeyM');
-  await page.getByRole('button', { name: (names[room] ?? two[room])!.name }).click();
+  await page.getByRole('button', { name: (names[room] ?? two![room] ?? three![room])!.name }).click();
   await page.mouse.move(640, 360);
   // Coming from the button, the pretended mouse has turned the head. A captured mouse cannot do that.
   await page.evaluate((room) => {

@@ -63,7 +63,7 @@ the number is the chapter.
 > **Theo:** How do you know that it is good enough?
 > **Ada:** *Evals* (6). Fifty real cases, every night. First we fix the prompt, then we add *RAG* (3), and only then comes *fine-tuning* (6).
 
-After chapter 1 a player understands 9 of these 32 words, after chapter 2 it is 15.
+After chapter 1 a player understands 9 of these 32 words, after chapter 2 it is 15, and after chapter 3 it is 22.
 
 ## The six chapters
 
@@ -91,25 +91,27 @@ boards were recorded from a real AI, word for word, once in English and once in 
 | Your own request (your desk) | write one for your real life | |
 | The Wish-Twister (stage) | win against a genie that fulfils every wish in the silliest way | |
 
-### 3. Agents: the harbour, you command
+### 3. Agents: the harbour, you command (done)
 
-The detailed plan is in [chapter-3.md](chapter-3.md).
+Everything about it, and what is real in it, is in [chapter-3.md](chapter-3.md).
 
 *An agent is an AI that may do things, again and again, until the goal is reached. You set the goal, the
-tools and the limits.* You do not do the work, you give orders and watch. Time can be turned back.
+tools and the limits.* You give orders and watch, and time can be turned back. Rosa wants to go out to sea.
+With every finished place the steamer is more ready, and the morning goes from the first light to noon.
 
 | Place | You | Expert words |
 |---|---|---|
-| Only words (lighthouse) | ask Pip for the weather at sea; it can only guess, until it gets a telescope | tool use |
-| The loop (crane) | press think, act, look yourself, then let it run alone | agent, loop |
-| When is it done? (loading pier) | let a ship be loaded without an end, and it sinks | goal, stop condition |
-| One plug for all (workshop) | connect six tools to three robots, first with eighteen cables, then with one plug | MCP |
-| Look it up (archive) | ask for the way around the rocks; first Pip invents one, then it looks for the right page | RAG |
-| The message in a bottle (beach) | find the letter that gives Pip secret orders, and take away what makes it dangerous | prompt injection |
-| The stamp (harbour office) | decide what Pip may do alone, and what needs your stamp | permissions, human in the loop |
-| The ship that does not stop | find out which limit is missing, before the coal is gone | |
+| The lighthouse | give the AI a telescope, and are the program that looks through it | tools |
+| The crane | press think, act, look yourself, then let it run alone | agent, loop |
+| The coal boats | let boats be loaded without an end, and they sink | |
+| The workshop | connect five tools to three robots, first with fifteen cables, then with one plug | MCP |
+| The archive | choose the page that the AI answers from, and see where the ship goes | RAG |
+| The beach | let Pip read a letter with secret orders, and take away what makes it dangerous | prompt injection |
+| The harbour office | decide what Pip may do alone, and what needs your stamp | human in the loop |
+| The Nonstop | fix the order of a machine that never stops, and turn back time whenever it goes wrong | |
 
-Comes back from before: the shelf is full after many steps (1), a goal with gaps is fulfilled wrongly (2).
+Comes back from before: whoever leaves something out gets what nobody wanted (2), and the search in the
+archive works with a map of meanings (1).
 
 ### 4. Pictures, voices and fakes: the film studio, you investigate
 
@@ -176,3 +178,9 @@ The list grows with the chapters. Each reason has been *experienced* in a room, 
 | "It never looks the way I want." | You described it instead of showing it. | Show it |
 | "It invented something about my contract." | It never saw the contract. | Bring the letter |
 | "The long plan is full of mistakes." | One early mistake, and everything stands on it. | Step by step |
+| "It says that it cannot open my calendar." | Nobody has given it that tool. | The lighthouse |
+| "It says 'done', but it does not work." | It has never looked at the result. | The crane |
+| "My agent never gets finished." | It does not know when to stop. | The coal boats |
+| "It knows our papers, and is still wrong." | It has found the wrong page, or an old one. | The archive |
+| "My assistant suddenly does strange things." | An order was hidden in a text that it has read. | The beach |
+| "It deleted something I still needed." | It had the key, and nobody had to say yes. | The harbour office |

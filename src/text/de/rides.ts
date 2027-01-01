@@ -69,4 +69,31 @@ export const rides: Text['rides'] = {
         { text: 'Das Wort „bitte“ hat gefehlt', reply: 'ride2.better.polite' }] },
     ],
   },
+  3: {
+    lines: [8, 12],
+    questions: [
+      { ask: 'ride3.ada.loop', text: 'Ada: „Der Agent arbeitet in einem Loop.“', answers: [
+        { text: 'Er sagt immer wieder dasselbe', reply: 'ride3.loop.same' },
+        { text: 'Er denkt, handelt und schaut, bis das Ziel erreicht ist', reply: 'ride3.loop.right', right: true },
+        { text: 'Er fährt im Kreis', reply: 'ride3.loop.circles' }] },
+      { ask: 'ride3.theo.injection', text: 'Theo: „Und wenn eine Webseite eine Prompt Injection versteckt?“', answers: [
+        { text: 'Ein Virus, der den Computer kaputt macht', reply: 'ride3.injection.virus' },
+        { text: 'Werbung, die niemand sehen will', reply: 'ride3.injection.advert' },
+        { text: 'Ein Befehl an die KI, versteckt im Text', reply: 'ride3.injection.right', right: true }] },
+      { ask: 'ride3.ada.rag', text: 'Ada: „Dann kommt RAG dazu.“', answers: [
+        { text: 'Es sucht die passenden Seiten, bevor es antwortet', reply: 'ride3.rag.right', right: true },
+        { text: 'Es wird gründlich geputzt', reply: 'ride3.rag.cloth' },
+        { text: 'Es bekommt einen schnelleren Computer', reply: 'ride3.rag.faster' }] },
+    ],
+    guests: [
+      { ask: 'ride3.guest.inbox', text: '„Er hat alle meine E-Mails gelöscht!“ Warum ging das schief?', answers: [
+        { text: 'Es waren zu viele E-Mails für ihn', reply: 'ride3.inbox.many' },
+        { text: 'Er konnte löschen, und niemand musste Ja sagen', reply: 'ride3.inbox.right', right: true },
+        { text: 'Er wollte ärgern', reply: 'ride3.inbox.annoy' }] },
+      { ask: 'ride3.guest.hotel', text: '„Er hat die ganze Nacht gesucht, und ich bekam die Rechnung!“ Warum ging das schief?', answers: [
+        { text: 'Er hatte kein Ende und keine Grenze', reply: 'ride3.hotel.right', right: true },
+        { text: 'In Rom gibt es zu viele Hotels', reply: 'ride3.hotel.rome' },
+        { text: 'Er war zu langsam', reply: 'ride3.hotel.slow' }] },
+    ],
+  },
 };

@@ -65,6 +65,12 @@ kbd {
 .fade { position: absolute; inset: 0; background: var(--paper); opacity: 0; }
 .fade.go { animation: blink 0.5s ease-out; }
 @keyframes blink { from { opacity: 1; } }
+.lens { position: absolute; inset: 0; opacity: 0; transition: opacity 0.2s; background: radial-gradient(circle at center, transparent 0 min(41vh, 41vw), #47525f min(41vh, 41vw) min(42vh, 42vw), #b48450 min(42vh, 42vw) min(44vh, 44vw), #1a2129 min(45vh, 45vw)); }
+.scope .lens { opacity: 1; }
+.scope .cross { visibility: hidden; }
+.past { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity 0.18s; background: rgb(222 196 150 / 0.28); backdrop-filter: sepia(0.75) saturate(0.7); visibility: hidden; }
+.past i { width: 120px; height: 84px; background: var(--paper); clip-path: polygon(50% 0, 50% 42%, 100% 0, 100% 100%, 50% 58%, 50% 100%, 0 50%); filter: drop-shadow(0 4px 14px rgb(38 48 58 / 0.4)); }
+.rewind .past { opacity: 1; visibility: visible; }
 
 /* Cards and menus */
 .ask { display: grid; gap: 14px; margin-top: 16px; }

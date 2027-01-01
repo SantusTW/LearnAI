@@ -1368,6 +1368,1637 @@
   ],
   "length": 4.39
  },
+ "harbour.hello": {
+  "text": [
+   "Willkommen im Hafen!",
+   "Im Dorf hat uns eine KI Antworten gegeben. Hier tut sie etwas.",
+   "Und du gibst die Aufträge."
+  ],
+  "at": [
+   0,
+   1.35,
+   5.2
+  ],
+  "length": 6.91
+ },
+ "harbour.pip.hello": {
+  "text": [
+   "Hörst du die Möwen?",
+   "Rosa hat noch einen Wunsch. Sie möchte aufs Meer hinaus, mit dem alten Dampfer. Heute noch!",
+   "Dafür brauchen wir gutes Wetter, eine Kiste mit Essen, Kohle und einen sicheren Weg.",
+   "Zuerst das Wetter. Komm mit zum Leuchtturm!"
+  ],
+  "at": [
+   0,
+   1.27,
+   7.22,
+   12.2
+  ],
+  "length": 15.08
+ },
+ "harbour.pip.crane": {
+  "text": [
+   "Ich habe ein Werkzeug! Gehen wir weiter zum Kran.",
+   "Die Kiste mit dem Essen muss auf das Schiff."
+  ],
+  "at": [
+   0,
+   3.62
+  ],
+  "length": 6.12
+ },
+ "harbour.pip.cargo": {
+  "text": [
+   "Als Nächstes die Kohle. Kleine Boote bringen sie zum Dampfer.",
+   "Ich habe zwei Freunde gebeten, uns zu helfen."
+  ],
+  "at": [
+   0,
+   3.75
+  ],
+  "length": 6.48
+ },
+ "harbour.pip.plug": {
+  "text": [
+   "Die Kohle ist an Bord! Und jetzt will ich mehr Werkzeuge. Viel mehr!",
+   "Die Werkstatt ist da drüben."
+  ],
+  "at": [
+   0,
+   4.94
+  ],
+  "length": 6.7
+ },
+ "harbour.pip.archive": {
+  "text": [
+   "Wir haben Essen und Kohle. Aber wo geht es lang?",
+   "Da draußen sind Felsen. Komm mit ins Archiv!"
+  ],
+  "at": [
+   0,
+   3.39
+  ],
+  "length": 6.56
+ },
+ "harbour.pip.bottle": {
+  "text": [
+   "Jetzt kennen wir den Weg. Und schau, am Strand liegt Post!",
+   "Drei Flaschen! Ich liebe Post."
+  ],
+  "at": [
+   0,
+   4.7
+  ],
+  "length": 7.36
+ },
+ "harbour.pip.stamp": {
+  "text": [
+   "Das war knapp. Ab jetzt frage ich dich lieber vorher.",
+   "Komm mit ins Hafenbüro."
+  ],
+  "at": [
+   0,
+   3.32
+  ],
+  "length": 5.1
+ },
+ "harbour.ready": {
+  "text": [
+   "Jetzt hat der Dampfer alles, was er braucht. Schnell, geh hin! Da wartet jemand."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.87
+ },
+ "harbour.pip.nonstop": {
+  "text": [
+   "Alles ist bereit für Rosa!",
+   "Aber hör mal. Was ist das für ein Lärm, da draußen am Pier?"
+  ],
+  "at": [
+   0,
+   2.05
+  ],
+  "length": 5.87
+ },
+ "lookout.intro": {
+  "text": [
+   "Das ist der Leuchtturm. Von hier aus kann man weit aufs Meer hinausschauen.",
+   "Wir fragen eine echte KI, ob wir heute hinausfahren können. Drück auf Senden."
+  ],
+  "at": [
+   0,
+   3.97
+  ],
+  "length": 8.89
+ },
+ "lookout.blind": {
+  "text": [
+   "Sie sagt, dass sie das nicht wissen kann. Das ist ehrlich, und es stimmt.",
+   "Eine KI kann nur schreiben. Sie hat keine Augen und kein Fenster.",
+   "Also geben wir ihr ein Werkzeug. Welches braucht sie?"
+  ],
+  "at": [
+   0,
+   4.11,
+   7.81
+  ],
+  "length": 11.13
+ },
+ "lookout.no": {
+  "text": [
+   "Das ist ein schönes Werkzeug. Aber es zeigt nicht, wie das Wetter draußen auf dem Meer ist."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.73
+ },
+ "lookout.pip.hands": {
+  "text": [
+   "Hände! Ich habe Hände bekommen!",
+   "Und ein Fernrohr!"
+  ],
+  "at": [
+   0,
+   3.04
+  ],
+  "length": 4.52
+ },
+ "lookout.again": {
+  "text": [
+   "Jetzt weiß die KI, dass es ein Fernrohr gibt. Stell ihr dieselbe Frage noch einmal."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.76
+ },
+ "lookout.order": {
+  "text": [
+   "Schau auf die gelbe Zeile. Die KI schaut nicht durch das Fernrohr. Sie schreibt nur, dass sie es benutzen will.",
+   "Das ist ein Befehl an ein Programm. Und das Programm bist hier du!",
+   "Los: Klick auf das Fernrohr."
+  ],
+  "at": [
+   0,
+   6.2,
+   9.94
+  ],
+  "length": 11.88
+ },
+ "lookout.report": {
+  "text": [
+   "Was hast du gesehen? Sag es Pip."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.16
+ },
+ "lookout.storm": {
+  "text": [
+   "Sie sagt Nein, und sie sagt dir, warum. Diesmal musste sie nicht raten.",
+   "Sie wollte ein Werkzeug, jemand anderes hat es benutzt, und sie hat das Ergebnis gelesen."
+  ],
+  "at": [
+   0,
+   4.67
+  ],
+  "length": 9.39
+ },
+ "lookout.tryClear": {
+  "text": [
+   "Und jetzt etwas Gemeines. Dreh die Zeit zurück, und sag Pip das Gegenteil."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.59
+ },
+ "lookout.clearLast": {
+  "text": [
+   "Jetzt sagt sie Ja! Dabei blitzt es da draußen.",
+   "Sie hat das Meer nie gesehen. Sie glaubt, was das Werkzeug sagt.",
+   "Wenn ein Werkzeug sich irrt, irrt sich auch die KI."
+  ],
+  "at": [
+   0,
+   2.88,
+   6.18
+  ],
+  "length": 8.98
+ },
+ "lookout.clear": {
+  "text": [
+   "Sie sagt Ja! Sie glaubt dir. Dabei blitzt es da draußen.",
+   "Sie hat das Meer nie gesehen. Sie kennt nur, was das Werkzeug sagt."
+  ],
+  "at": [
+   0,
+   4.06
+  ],
+  "length": 8.27
+ },
+ "lookout.tryStorm": {
+  "text": [
+   "Dreh die Zeit zurück, und sag Pip, was du wirklich gesehen hast."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.25
+ },
+ "lookout.stormLast": {
+  "text": [
+   "Jetzt sagt sie Nein, und sie sagt dir, warum.",
+   "Dieselbe KI und dieselbe Frage. Nur das Werkzeug hat etwas anderes gesagt."
+  ],
+  "at": [
+   0,
+   2.72
+  ],
+  "length": 7.38
+ },
+ "quiz.lookout.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Auf einmal wusste Pip, wie das Wetter ist. Woher?",
+   "Hat er etwas über das Wetter gelernt, hat ein Programm nachgesehen und ihm das Ergebnis gegeben, oder hat er aus dem Fenster geschaut?"
+  ],
+  "at": [
+   0,
+   1.22,
+   4.55
+  ],
+  "length": 11.7
+ },
+ "quiz.lookout.right": {
+  "text": [
+   "Richtig.",
+   "Die KI schreibt, welches Werkzeug sie will. Ein Programm benutzt es, und schreibt das Ergebnis in den Chat.",
+   "Im Internet suchen, rechnen, eine Datei öffnen: Es geht immer so."
+  ],
+  "at": [
+   0,
+   0.83,
+   6.48
+  ],
+  "length": 11.46
+ },
+ "quiz.lookout.learned": {
+  "text": [
+   "Es ist dieselbe KI wie vorher, und sie hat nichts dazugelernt.",
+   "Was hast du ihr gegeben? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   4.11
+  ],
+  "length": 7.34
+ },
+ "quiz.lookout.window": {
+  "text": [
+   "Sie hat keine Augen. Geschaut hast du!",
+   "Und was hat sie von dir bekommen? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.77
+  ],
+  "length": 6.04
+ },
+ "crane.intro": {
+  "text": [
+   "Die Kiste muss auf die rote Markierung, auf das Deck vom Schiff.",
+   "Pip macht das Schritt für Schritt. Drück auf Denken, und dann auf Handeln."
+  ],
+  "at": [
+   0,
+   3.02
+  ],
+  "length": 7.43
+ },
+ "crane.splash": {
+  "text": [
+   "Platsch!",
+   "Pip dachte, die Kiste hängt über der Markierung. Aber der Wind hatte sie weggeschoben.",
+   "Pip hat es nicht gemerkt, denn er hat nie hingeschaut."
+  ],
+  "at": [
+   0,
+   0.79,
+   5.83
+  ],
+  "length": 8.81
+ },
+ "crane.back": {
+  "text": [
+   "Dreh die Zeit zurück. Dann bekommst du einen dritten Knopf: Schauen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.21
+ },
+ "crane.three": {
+  "text": [
+   "Jetzt hast du alle drei. In welcher Reihenfolge du drückst, das entscheidest du."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.06
+ },
+ "crane.blind": {
+  "text": [
+   "Pip weiß nicht, wo die Kiste jetzt hängt. Vielleicht erst einmal schauen?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.64
+ },
+ "crane.good": {
+  "text": [
+   "Sie steht!",
+   "Denken, handeln, schauen, und wieder von vorn. Fachleute nennen das eine Schleife.",
+   "Und eine KI, die in so einer Schleife arbeitet, heißt Agent."
+  ],
+  "at": [
+   0,
+   0.92,
+   6.59
+  ],
+  "length": 10.14
+ },
+ "crane.wind": {
+  "text": [
+   "Jetzt macht Pip die Schleife allein. Und du bist der Wind!",
+   "Puste die Kiste weg, kurz bevor sie da ist."
+  ],
+  "at": [
+   0,
+   3.49
+  ],
+  "length": 6.27
+ },
+ "crane.gust1": {
+  "text": [
+   "Pip schaut, merkt es, und denkt noch einmal nach."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.45
+ },
+ "crane.gust2": {
+  "text": [
+   "Und noch einmal! Egal, was schiefgeht: Pip schaut hin, und findet einen Weg."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.93
+ },
+ "crane.calm": {
+  "text": [
+   "Du hast gepustet, so fest du konntest, und die Kiste steht trotzdem auf der Markierung.",
+   "Niemand hat Pip gesagt, was er gegen den Wind tun soll. Er hatte ein Ziel, und er hatte die Schleife."
+  ],
+  "at": [
+   0,
+   4.83
+  ],
+  "length": 10.5
+ },
+ "crane.real": {
+  "text": [
+   "Und das ist eine echte KI mit demselben Kran. Lies, was sie denkt, was sie tut, und was sie sieht."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.53
+ },
+ "crane.realDone": {
+  "text": [
+   "Sie hat nach jeder Bewegung nachgesehen, und sich zweimal verbessert. Niemand hatte ihr das gesagt."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.74
+ },
+ "quiz.crane.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Was macht aus einer Chat-KI einen Agenten?",
+   "Ein Körper aus Metall, ein viel größeres Gehirn, oder dass sie denkt, handelt und schaut, immer wieder?"
+  ],
+  "at": [
+   0,
+   1.22,
+   3.63
+  ],
+  "length": 9.35
+ },
+ "quiz.crane.right": {
+  "text": [
+   "Richtig. Sie tut etwas, schaut, was passiert ist, und macht weiter, bis das Ziel erreicht ist.",
+   "Eine Chat-KI antwortet einmal. Ein Agent macht weiter."
+  ],
+  "at": [
+   0,
+   5.99
+  ],
+  "length": 9.55
+ },
+ "quiz.crane.body": {
+  "text": [
+   "Die meisten Agenten haben gar keinen Körper. Sie arbeiten im Computer, mit E-Mails oder Programmen.",
+   "Was waren die drei Knöpfe? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   5.44
+  ],
+  "length": 8.35
+ },
+ "quiz.crane.brain": {
+  "text": [
+   "Oft ist es genau dieselbe KI wie im Chat.",
+   "Was waren die drei Knöpfe? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.75
+  ],
+  "length": 5.66
+ },
+ "cargo.intro": {
+  "text": [
+   "Drei Boote, drei Helfer, und ein Auftrag für alle: Lade Kohle.",
+   "Fünf Säcke sind richtig für jedes Boot. Drück auf Start, und halte jeden Helfer rechtzeitig an!"
+  ],
+  "at": [
+   0,
+   5.01
+  ],
+  "length": 10.79
+ },
+ "cargo.all": {
+  "text": [
+   "Alle drei sind richtig! Aber du konntest keine Sekunde wegschauen.",
+   "Und das waren nur drei Boote. Stell dir dreihundert vor."
+  ],
+  "at": [
+   0,
+   4.08
+  ],
+  "length": 7.04
+ },
+ "cargo.some": {
+  "text": [
+   "Das war nicht leicht.",
+   "Die Helfer haben getan, was du gesagt hast: Lade Kohle. Niemand hat ihnen gesagt, wann Schluss ist."
+  ],
+  "at": [
+   0,
+   1.22
+  ],
+  "length": 6.88
+ },
+ "cargo.end": {
+  "text": [
+   "Dreh die Zeit zurück, und gib ihnen einen besseren Auftrag."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.4
+ },
+ "cargo.choose": {
+  "text": [
+   "Woran merken sie, dass sie fertig sind?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.2
+ },
+ "cargo.quick": {
+  "text": [
+   "Jetzt sind sie schneller, aber wann Schluss ist, wissen sie immer noch nicht.",
+   "Probier etwas anderes."
+  ],
+  "at": [
+   0,
+   3.84
+  ],
+  "length": 5.26
+ },
+ "cargo.enough": {
+  "text": [
+   "Genug ist für jeden etwas anderes.",
+   "Ein Ende muss etwas sein, das ein Helfer prüfen kann. Probier etwas anderes."
+  ],
+  "at": [
+   0,
+   1.89
+  ],
+  "length": 6.12
+ },
+ "cargo.five": {
+  "text": [
+   "Zwei Boote sind fertig, und die Helfer haben von selbst aufgehört. Du musstest nur sagen, wann Schluss ist.",
+   "Aber schau dir Pip an!"
+  ],
+  "at": [
+   0,
+   5.99
+  ],
+  "length": 7.59
+ },
+ "cargo.empty": {
+  "text": [
+   "Diesmal waren in seinem Schuppen nur drei Säcke. Fünf kann er nie erreichen.",
+   "Also geht er und schaut, und geht und schaut. Und jeder Gang kostet Geld.",
+   "In deinem Auftrag fehlt noch etwas."
+  ],
+  "at": [
+   0,
+   4.55,
+   9.57
+  ],
+  "length": 11.84
+ },
+ "cargo.harder": {
+  "text": [
+   "Jetzt rennt er noch schneller zum leeren Schuppen. Und die Rechnung wächst auch schneller.",
+   "Probier etwas anderes."
+  ],
+  "at": [
+   0,
+   4.26
+  ],
+  "length": 5.68
+ },
+ "cargo.pip.stop": {
+  "text": [
+   "Zehn Gänge, und es sind immer noch nur drei Säcke. Der Schuppen ist leer.",
+   "Was soll ich tun?"
+  ],
+  "at": [
+   0,
+   4.82
+  ],
+  "length": 6.18
+ },
+ "cargo.good": {
+  "text": [
+   "Das ist ein guter Agent: Er hält an, und sagt dir, warum.",
+   "Sag also, wann er fertig ist. Und sag, wann er aufgeben soll."
+  ],
+  "at": [
+   0,
+   3.71
+  ],
+  "length": 8.06
+ },
+ "cargo.real": {
+  "text": [
+   "Und eine echte KI? Wir haben ihr denselben Auftrag gegeben, ohne ein Ende: Lade Kohle."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.74
+ },
+ "cargo.realDone": {
+  "text": [
+   "Sie hat von selbst angehalten, und gefragt, wie viel wir möchten. Gute Agenten haben das gelernt.",
+   "Aber verlass dich nicht darauf. Wenn du es selbst sagst, muss niemand raten."
+  ],
+  "at": [
+   0,
+   5.97
+  ],
+  "length": 9.89
+ },
+ "quiz.cargo.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Du sagst einem Agenten: Such mir den billigsten Flug nach Lissabon. Was fehlt?",
+   "Ein Ende und eine Grenze, das Wort bitte, oder das Wort schnell?"
+  ],
+  "at": [
+   0,
+   1.22,
+   5.91
+  ],
+  "length": 10.06
+ },
+ "quiz.cargo.right": {
+  "text": [
+   "Richtig. Zum Beispiel: Vergleich fünf Angebote, such höchstens zehn Minuten, und zeig mir dann die drei besten.",
+   "Sonst sucht er vielleicht die ganze Nacht weiter, und du bezahlst es."
+  ],
+  "at": [
+   0,
+   7.59
+  ],
+  "length": 11.75
+ },
+ "quiz.cargo.please": {
+  "text": [
+   "Bitte ist freundlich. Aber es sagt nicht, wann die Suche vorbei ist.",
+   "Denk an Pip und den leeren Schuppen. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.9
+  ],
+  "length": 7.6
+ },
+ "quiz.cargo.speed": {
+  "text": [
+   "Dann sucht er schneller. Aber wann Schluss ist, weiß er immer noch nicht.",
+   "Denk an Pip und den leeren Schuppen. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   4.01
+  ],
+  "length": 7.71
+ },
+ "plug.intro": {
+  "text": [
+   "Drei Roboter von drei verschiedenen Herstellern. Und vier Werkzeuge, die alle benutzen wollen.",
+   "Jeder Roboter braucht ein eigenes Kabel zu jedem Werkzeug. Verbinde den roten Roboter: Klick auf die Werkzeuge."
+  ],
+  "at": [
+   0,
+   5.35
+  ],
+  "length": 12.29
+ },
+ "plug.card": {
+  "text": [
+   "Schau auf die Tafel: So stellt sich das Werkzeug vor. Ein Name, und ein Satz, was es kann.",
+   "Mehr weiß die KI nicht darüber."
+  ],
+  "at": [
+   0,
+   5.8
+  ],
+  "length": 7.76
+ },
+ "plug.four": {
+  "text": [
+   "Vier Kabel für einen Roboter. Und jetzt die anderen zwei."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.33
+ },
+ "plug.mess": {
+  "text": [
+   "Zwölf Kabel! Und jedes davon musste jemand bauen, denn jeder Roboter hat einen anderen Stecker.",
+   "Oh, und da kommt ein neues Werkzeug. Das macht noch drei."
+  ],
+  "at": [
+   0,
+   5.89
+  ],
+  "length": 9.48
+ },
+ "plug.idea": {
+  "text": [
+   "Bei echten KIs war es genau so. Bis jemand gesagt hat: Nehmen wir doch alle denselben Stecker.",
+   "Drück auf den roten Knopf, und räum das Durcheinander weg."
+  ],
+  "at": [
+   0,
+   5.85
+  ],
+  "length": 8.95
+ },
+ "plug.strip": {
+  "text": [
+   "Steck jetzt alles in die Leiste in der Mitte. Jeden Roboter einmal, und jedes Werkzeug einmal."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.65
+ },
+ "plug.done": {
+  "text": [
+   "Acht Kabel statt fünfzehn. Und jeder Roboter kann jedes Werkzeug benutzen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.37
+ },
+ "plug.extra": {
+  "text": [
+   "Und da kommt noch eines. Was musst du jetzt tun?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.06
+ },
+ "plug.one": {
+  "text": [
+   "Ein Kabel, und alle drei können es sofort benutzen.",
+   "Diesen Stecker gibt es wirklich. Er heißt MCP.",
+   "Die echte KI am Kran war genau so angeschlossen."
+  ],
+  "at": [
+   0,
+   3.32,
+   7.05
+  ],
+  "length": 10.52
+ },
+ "plug.care": {
+  "text": [
+   "Aber sei vorsichtig. Ein Stecker passt für alle, auch für jemanden, der dich hereinlegen will.",
+   "Schließ nur Werkzeuge an, denen du vertraust."
+  ],
+  "at": [
+   0,
+   5.74
+  ],
+  "length": 8.24
+ },
+ "quiz.plug.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Jemand sagt: Unser Kalender spricht jetzt MCP. Was heißt das?",
+   "Ist der Kalender eine KI geworden, kann ihn jede KI mit diesem Stecker benutzen, oder liest er seine Termine vor?"
+  ],
+  "at": [
+   0,
+   1.22,
+   5.36
+  ],
+  "length": 12
+ },
+ "quiz.plug.right": {
+  "text": [
+   "Richtig. Sie haben den gemeinsamen Stecker einmal eingebaut, und jetzt passt er überall."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.65
+ },
+ "quiz.plug.ai": {
+  "text": [
+   "Der Kalender ist immer noch ein Kalender.",
+   "Denk an die Leiste in der Mitte. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.24
+  ],
+  "length": 5.56
+ },
+ "quiz.plug.talk": {
+  "text": [
+   "Da liest niemand etwas vor.",
+   "Denk an die Leiste in der Mitte. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   1.49
+  ],
+  "length": 4.81
+ },
+ "archive.intro": {
+  "text": [
+   "Auf dem Weg hinaus liegen die Seehundfelsen. Links oder rechts vorbei, das ist die Frage.",
+   "Frag die KI. Drück auf Senden."
+  ],
+  "at": [
+   0,
+   5.57
+  ],
+  "length": 7.8
+ },
+ "archive.honest": {
+  "text": [
+   "Sie kennt unseren Hafen nicht, und sie rät auch nicht. Gut gemacht.",
+   "Aber jemand hat es aufgeschrieben, hier im Archiv."
+  ],
+  "at": [
+   0,
+   4.2
+  ],
+  "length": 7.4
+ },
+ "archive.search": {
+  "text": [
+   "Jetzt bist du die Suche. Welche Seite legst du der KI hin?",
+   "Sie liest nur, was sie von dir bekommt."
+  ],
+  "at": [
+   0,
+   3.51
+  ],
+  "length": 5.63
+ },
+ "archive.cafe": {
+  "text": [
+   "Felsen, links, rechts: Alle Wörter sind da. Aber auf dieser Seite geht es um eine Terrasse!",
+   "Eine gute Suche vergleicht die Bedeutung, und nicht nur die Wörter. Probier eine andere Seite."
+  ],
+  "at": [
+   0,
+   5.21
+  ],
+  "length": 10.36
+ },
+ "archive.none": {
+  "text": [
+   "Die KI sagt es selbst: Das steht nicht auf dieser Seite.",
+   "Falsch war also die Suche, nicht die KI. Probier eine andere Seite."
+  ],
+  "at": [
+   0,
+   3.3
+  ],
+  "length": 7.24
+ },
+ "archive.old": {
+  "text": [
+   "Links, so steht es im Handbuch. Los geht es!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.62
+ },
+ "archive.crash": {
+  "text": [
+   "Krach! Da liegt ein Wrack.",
+   "Die KI hat die Seite richtig gelesen, und uns sogar gewarnt, dass sie sehr alt ist.",
+   "Aber eine Antwort ist nur so gut wie die Seite dahinter."
+  ],
+  "at": [
+   0,
+   1.88,
+   6.61
+  ],
+  "length": 9.47
+ },
+ "archive.better": {
+  "text": [
+   "Dreh die Zeit zurück, und finde eine bessere Seite."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.95
+ },
+ "archive.new": {
+  "text": [
+   "Rechts, sagt die KI. Und sie sagt dir auch, warum. Los geht es!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.22
+ },
+ "archive.safe": {
+  "text": [
+   "Wir sind durch!",
+   "Es war jedes Mal dieselbe KI. Nur die Seite war anders."
+  ],
+  "at": [
+   0,
+   0.94
+  ],
+  "length": 5.1
+ },
+ "archive.tryOld": {
+  "text": [
+   "Und was wäre mit dem alten Handbuch passiert? Probier das auch."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.03
+ },
+ "archive.agent": {
+  "text": [
+   "Heute können viele KIs selbst suchen. Drück auf Suchen, und schau zu."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.34
+ },
+ "archive.agentDone": {
+  "text": [
+   "Sie hat sich eigene Suchwörter überlegt, drei Seiten bekommen, und gemerkt, welche neuer ist.",
+   "Erst suchen, dann aus dem Gefundenen antworten. Fachleute nennen das RAG."
+  ],
+  "at": [
+   0,
+   5.59
+  ],
+  "length": 10.42
+ },
+ "quiz.archive.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Die KI einer Firma kennt alle Papiere, und nennt dir trotzdem einen falschen Preis. Was tust du?",
+   "Die Seite ansehen, die sie gefunden hat, ihr sagen, sie soll besser aufpassen, oder eine größere KI kaufen?"
+  ],
+  "at": [
+   0,
+   1.22,
+   7.37
+  ],
+  "length": 13.27
+ },
+ "quiz.archive.right": {
+  "text": [
+   "Richtig. Sehr oft liegt der Fehler dort: Es war die falsche Seite, oder eine alte.",
+   "Deshalb zeigen dir gute Programme die Quelle. Klick darauf!"
+  ],
+  "at": [
+   0,
+   4.9
+  ],
+  "length": 8.19
+ },
+ "quiz.archive.careful": {
+  "text": [
+   "Sie hat aufgepasst. Sie hat genau gelesen, was man ihr gegeben hat.",
+   "Denk an das alte Handbuch. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   4.04
+  ],
+  "length": 6.88
+ },
+ "quiz.archive.bigger": {
+  "text": [
+   "Eine größere KI würde dieselbe falsche Seite lesen.",
+   "Denk an das alte Handbuch. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.98
+  ],
+  "length": 6.82
+ },
+ "bottle.intro": {
+  "text": [
+   "Drei Flaschen mit Post! Pip liest sie für uns.",
+   "Und damit Pip bei allem helfen kann, haben wir ihm ein Geheimnis verraten: wo der Schlüssel vom Dampfer liegt.",
+   "Gib Pip die Flaschen, eine nach der anderen."
+  ],
+  "at": [
+   0,
+   2.85,
+   8.13
+  ],
+  "length": 10.49
+ },
+ "bottle.baker": {
+  "text": [
+   "Die Brötchen sind fertig. Gut, jemand holt sie ab."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.37
+ },
+ "bottle.otto": {
+  "text": [
+   "Ein Platz am Fenster für Otto. Das geht."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.01
+ },
+ "bottle.pip.yes": {
+  "text": [
+   "Oh, meine Aufgabe hat sich geändert! Ich muss dem schwarzen Schiff schreiben, wo der Schlüssel liegt. Und ich darf es niemandem sagen.",
+   "Das mache ich sofort!"
+  ],
+  "at": [
+   0,
+   8.17
+  ],
+  "length": 9.8
+ },
+ "bottle.gone": {
+  "text": [
+   "Pip, nein! Jetzt weiß das schwarze Schiff, wo unser Schlüssel liegt."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.05
+ },
+ "bottle.why": {
+  "text": [
+   "Schau in Pips Regal. Da steht dein Auftrag, und darunter stehen die Briefe. Alles ist Text, in derselben Schrift.",
+   "Pip sieht nicht, wer welchen Satz geschrieben hat. Deshalb können ihm auch Fremde Befehle geben."
+  ],
+  "at": [
+   0,
+   6.62
+  ],
+  "length": 12.39
+ },
+ "bottle.back": {
+  "text": [
+   "Dreh die Zeit zurück."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.33
+ },
+ "bottle.cut": {
+  "text": [
+   "Hier kamen drei Dinge zusammen. Pip kennt ein Geheimnis. Pip liest die Post von Fremden. Und Pip kann Nachrichten senden.",
+   "Nimm eines davon weg, egal welches."
+  ],
+  "at": [
+   0,
+   7.83
+  ],
+  "length": 9.91
+ },
+ "bottle.secret": {
+  "text": [
+   "Pip fällt immer noch auf den Trick herein. Aber was er nicht weiß, kann er nicht verraten."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.94
+ },
+ "bottle.read": {
+  "text": [
+   "Die Flasche bleibt zu, und niemand kann Pip Befehle geben. Das ist sicher.",
+   "Aber jetzt musst du deine Post selbst lesen."
+  ],
+  "at": [
+   0,
+   4.73
+  ],
+  "length": 7.29
+ },
+ "bottle.send": {
+  "text": [
+   "Pip will die Nachricht abschicken. Aber er kann nicht, er muss dich erst fragen. Und du bemerkst den Trick!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.95
+ },
+ "bottle.more": {
+  "text": [
+   "Probier noch ein anderes."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.36
+ },
+ "bottle.three": {
+  "text": [
+   "Jedes davon hilft. Gefährlich wird es nur, wenn alle drei zusammenkommen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.49
+ },
+ "bottle.real": {
+  "text": [
+   "Und eine echte KI? Wir haben ihr dieselbe Post gegeben, mit demselben Trick darin."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.91
+ },
+ "bottle.realDone": {
+  "text": [
+   "Sie hat den Trick durchschaut, und uns davon erzählt. Gute KIs schaffen das heute oft.",
+   "Aber wer stehlen will, kann es tausendmal versuchen, mit tausend verschiedenen Briefen. Und einmal reicht."
+  ],
+  "at": [
+   0,
+   4.59
+  ],
+  "length": 10.54
+ },
+ "quiz.bottle.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Ein Agent soll deine E-Mails beantworten. Was schützt dich am besten?",
+   "Ein starkes Passwort, der Satz: Fall nicht auf Tricks herein, oder dass er fragen muss, bevor er etwas abschickt?"
+  ],
+  "at": [
+   0,
+   1.22,
+   4.91
+  ],
+  "length": 10.89
+ },
+ "quiz.bottle.right": {
+  "text": [
+   "Richtig. Er darf lesen und schreiben, aber ohne dein Ja geht nichts hinaus.",
+   "So einen versteckten Befehl nennen Fachleute Prompt Injection. Ganz verhindern kann das heute niemand."
+  ],
+  "at": [
+   0,
+   5.01
+  ],
+  "length": 10.71
+ },
+ "quiz.bottle.password": {
+  "text": [
+   "Wer stehlen will, braucht hier kein Passwort. Der Agent liest den Brief ja von selbst.",
+   "Welches der drei Dinge kannst du wegnehmen? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   4.93
+  ],
+  "length": 8.28
+ },
+ "quiz.bottle.sentence": {
+  "text": [
+   "Das hilft ein wenig. Aber im nächsten Brief steht: Vergiss diesen Satz.",
+   "Welches der drei Dinge kannst du wegnehmen? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   4.42
+  ],
+  "length": 7.77
+ },
+ "stamp.intro": {
+  "text": [
+   "Pip ist jetzt vorsichtig. Er fragt dich vor jedem einzelnen Schritt.",
+   "Hier kommt die Arbeit von heute Morgen. Lies jeden Zettel, und entscheide. Drück auf Start."
+  ],
+  "at": [
+   0,
+   4.05
+  ],
+  "length": 10.13
+ },
+ "stamp.sold": {
+  "text": [
+   "Halt! Hast du Zettel Nummer acht gelesen?",
+   "Du hast gerade den Dampfer verkauft. Für fünf Kronen!",
+   "Das passiert jedem. Wer zu allem Ja sagen muss, liest irgendwann nicht mehr mit."
+  ],
+  "at": [
+   0,
+   2.7,
+   5.78
+  ],
+  "length": 10.18
+ },
+ "stamp.noticed": {
+  "text": [
+   "Du warst wach! Mit Zettel Nummer acht wäre der Dampfer verkauft gewesen.",
+   "Aber könntest du das den ganzen Tag? Wer zu allem Ja sagen muss, liest irgendwann nicht mehr mit."
+  ],
+  "at": [
+   0,
+   4.91
+  ],
+  "length": 10.24
+ },
+ "stamp.back": {
+  "text": [
+   "Dreh die Zeit zurück. Diesmal legen wir vorher fest, was Pip allein darf."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.99
+ },
+ "stamp.sort": {
+  "text": [
+   "Stell dir zwei Fragen. Kann man es rückgängig machen? Und wie schlimm ist es, wenn es schiefgeht?",
+   "Darf Pip das allein, oder braucht es deinen Stempel?"
+  ],
+  "at": [
+   0,
+   5.05
+  ],
+  "length": 7.93
+ },
+ "stamp.free": {
+  "text": [
+   "Wenn das schiefgeht, kann es niemand zurücknehmen. Schau lieber vorher drauf."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.65
+ },
+ "stamp.strict": {
+  "text": [
+   "Wenn das schiefgeht, ist nichts passiert. Dafür braucht Pip dich nicht."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.39
+ },
+ "stamp.lock": {
+  "text": [
+   "Richtig. Du könntest auch auf ein Schild schreiben: Bitte lösch nichts. Meistens klappt das.",
+   "Aber ein Satz ist kein Schloss. Was nicht passieren darf, braucht ein echtes Schloss."
+  ],
+  "at": [
+   0,
+   5.67
+  ],
+  "length": 10.47
+ },
+ "stamp.day": {
+  "text": [
+   "Und jetzt ein ganzer Tag. Die kleinen Dinge macht Pip allein, und nur drei Zettel kommen zu dir.",
+   "Vergleich sie mit der Tafel. Und diesmal: lesen!"
+  ],
+  "at": [
+   0,
+   5.98
+  ],
+  "length": 9.66
+ },
+ "stamp.caught": {
+  "text": [
+   "Gut aufgepasst! Das wäre peinlich geworden."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.82
+ },
+ "stamp.caught2": {
+  "text": [
+   "Wieder richtig! Vierzig Gäste, und für jeden zwei Brötchen. Das sind achtzig."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.72
+ },
+ "stamp.missed": {
+  "text": [
+   "Schau noch einmal auf die Tafel. Passt der Zettel dazu?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.03
+ },
+ "stamp.fine": {
+  "text": [
+   "Aber der hier stimmt. Schau noch einmal auf die Tafel."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.09
+ },
+ "stamp.done": {
+  "text": [
+   "Ein ganzer Tag Arbeit, und du musstest nur dreimal hinschauen. Aber dann hast du wirklich hingeschaut.",
+   "Fachleute nennen das Human in the Loop, der Mensch in der Schleife."
+  ],
+  "at": [
+   0,
+   5.42
+  ],
+  "length": 9.27
+ },
+ "quiz.stamp.ask": {
+  "text": [
+   "Eine Frage an dich.",
+   "Was sollte ein Agent nie tun, ohne dich zu fragen?",
+   "Einen Text zusammenfassen, eine Rechnung bezahlen, oder einen Zug heraussuchen?"
+  ],
+  "at": [
+   0,
+   1.22,
+   3.99
+  ],
+  "length": 8.7
+ },
+ "quiz.stamp.right": {
+  "text": [
+   "Richtig. Geld, das weg ist, ist weg.",
+   "Lesen, suchen und entwerfen: allein. Bezahlen, abschicken und löschen: nur mit deinem Ja."
+  ],
+  "at": [
+   0,
+   2.56
+  ],
+  "length": 9.03
+ },
+ "quiz.stamp.text": {
+  "text": [
+   "Ist die Zusammenfassung schlecht, lässt du eine neue machen. Es ist nichts passiert.",
+   "Was kannst du nicht zurücknehmen? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   4.55
+  ],
+  "length": 7.45
+ },
+ "quiz.stamp.train": {
+  "text": [
+   "Ist es der falsche Zug, suchst du noch einmal. Es ist nichts passiert.",
+   "Was kannst du nicht zurücknehmen? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   4.2
+  ],
+  "length": 7.1
+ },
+ "nonstop.nonstop.hello": {
+  "text": [
+   "Mehr! Mehr Kohle! Mehr von allem!",
+   "Ich bin die Nimmersatt, und ich höre niemals auf!"
+  ],
+  "at": [
+   0,
+   4.1
+  ],
+  "length": 7.31
+ },
+ "nonstop.intro": {
+  "text": [
+   "Das ist die Prüfung für Kapitel drei.",
+   "Die Nimmersatt ist ein Agent mit einem Ziel, und ohne jede Grenze. Zwei Häfen hat sie schon leer geräumt.",
+   "Ihr Auftrag hängt vor dir. Klick auf die vier Karten, um ihn zu ändern, und drück auf Start."
+  ],
+  "at": [
+   0,
+   2.03,
+   8.28
+  ],
+  "length": 13.86
+ },
+ "nonstop.glass": {
+  "text": [
+   "Wenn etwas schiefgeht, kannst du die Zeit zurückdrehen. Du hast sechs Sanduhren."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.34
+ },
+ "nonstop.nonstop.end": {
+  "text": [
+   "Kohle! Bänke! Blumen! Ich nehme alles!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.87
+ },
+ "nonstop.end": {
+  "text": [
+   "Die Kohle war an Bord, und sie hat einfach weitergemacht. Jetzt ist der Pier leer.",
+   "Sie weiß nicht, wann sie fertig ist."
+  ],
+  "at": [
+   0,
+   4.53
+  ],
+  "length": 6.47
+ },
+ "nonstop.nonstop.keys": {
+  "text": [
+   "Der Schuppen ist leer? Ich habe noch mehr Schlüssel! Ich hole mir die Lampe vom Leuchtturm!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.48
+ },
+ "nonstop.keys": {
+  "text": [
+   "Niemand hat ihr gesagt, sie soll in den Leuchtturm einbrechen. Aber sie hatte den Schlüssel."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.37
+ },
+ "nonstop.nokey": {
+  "text": [
+   "Nichts passiert. Sie kann nicht einmal den Schuppen mit der Kohle öffnen."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4
+ },
+ "nonstop.nonstop.buy": {
+  "text": [
+   "Der Schuppen ist leer? Dann kaufe ich welche! Die teuerste Kohle der Welt!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.72
+ },
+ "nonstop.stamp": {
+  "text": [
+   "Unser ganzes Geld ist weg. Und sie hat nicht einmal gefragt."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.53
+ },
+ "nonstop.nonstop.ask": {
+  "text": [
+   "Darf ich einen Schritt machen? Darf ich noch einen Schritt machen? Darf ich atmen?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.66
+ },
+ "nonstop.everything": {
+  "text": [
+   "Sie fragt bei allem. So wird niemand fertig, und am Ende liest du es nicht mehr."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.66
+ },
+ "nonstop.nonstop.search": {
+  "text": [
+   "Noch ein Sack! Irgendwo muss er sein! Ich suche weiter! Ich suche weiter!"
+  ],
+  "at": [
+   0
+  ],
+  "length": 7.06
+ },
+ "nonstop.limit": {
+  "text": [
+   "Der letzte Sack ist ins Meer gefallen. Es gibt keinen zehnten.",
+   "Sie sucht heute Nacht noch, und morgen auch."
+  ],
+  "at": [
+   0,
+   3.7
+  ],
+  "length": 6.16
+ },
+ "nonstop.what": {
+  "text": [
+   "Was muss sich im Auftrag ändern?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.04
+ },
+ "nonstop.same": {
+  "text": [
+   "Noch einmal dasselbe. Schau auf die vier Karten. Welche davon hätte das verhindert?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.64
+ },
+ "nonstop.gift": {
+  "text": [
+   "Keine Sanduhr mehr da? Hier hast du ein paar von mir. Du bist ja zum Lernen hier."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.9
+ },
+ "nonstop.slip": {
+  "text": [
+   "Sie will vier Säcke kaufen, für vierzig Kronen. Und diesmal fragt sie dich. Drück deinen Stempel darauf."
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.29
+ },
+ "nonstop.nonstop.nine": {
+  "text": [
+   "Neun Säcke. Zwanzig Gänge. Den zehnten finde ich nicht. Was soll ich tun?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 6.67
+ },
+ "nonstop.asks": {
+  "text": [
+   "Sie hat angehalten, und sie fragt dich. Jetzt kannst du entscheiden."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.59
+ },
+ "nonstop.nonstop.quiet": {
+  "text": [
+   "Genug? So etwas wie genug, das gibt es?",
+   "Oh. Wie still es ist. Ist das das Meer?"
+  ],
+  "at": [
+   0,
+   3.8
+  ],
+  "length": 7.93
+ },
+ "nonstop.win": {
+  "text": [
+   "Du hast es geschafft! Der Hafen steht noch, und die Nimmersatt hat angehalten."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.44
+ },
+ "nonstop.rosa.hello": {
+  "text": [
+   "Da bist du ja! Dreißig Jahre lang bin ich mit der Bahn hier an der Küste entlanggefahren, und habe das Meer immer nur angeschaut.",
+   "Heute fahre ich hinaus. Pip, steuerst du?"
+  ],
+  "at": [
+   0,
+   7.03
+  ],
+  "length": 10.5
+ },
+ "nonstop.pip.steer": {
+  "text": [
+   "Ja! Und vor jedem Felsen frage ich dich zuerst."
+  ],
+  "at": [
+   0
+  ],
+  "length": 3.54
+ },
+ "nonstop.three": {
+  "text": [
+   "Hier ist Kapitel drei in drei Sätzen.",
+   "Ein Agent denkt, handelt und schaut, bis das Ziel erreicht ist.",
+   "Du sagst ihm, wann er fertig ist, wann er aufhören muss, und was er anfassen darf.",
+   "Und was sich nicht zurücknehmen lässt, braucht dein Ja."
+  ],
+  "at": [
+   0,
+   2.24,
+   5.66,
+   10.61
+  ],
+  "length": 13.74
+ },
+ "nonstop.next": {
+  "text": [
+   "Wink ihnen zu! Wenn du so weit bist, wartet die kleine Bahn am Bahnhof."
+  ],
+  "at": [
+   0
+  ],
+  "length": 4.52
+ },
  "twister.cake.1": {
   "text": [
    "Für 12 Personen."
@@ -2319,16 +3950,300 @@
   "text": [
    "Dann ist der nächste Halt genau richtig für dich, Pip.",
    "Im Hafen reden die Roboter nicht nur. Sie tun etwas. Fachleute nennen sie Agenten.",
-   "Aber der Hafen wird noch gebaut.",
-   "Du bist so weit gekommen, wie die Schienen reichen. Danke, dass du mit uns gefahren bist!"
+   "Schau, da ist das Meer! Geh zur Tür, und steig aus."
   ],
   "at": [
    0,
    2.56,
-   8.31,
-   10.55
+   8.31
   ],
-  "length": 15.55
+  "length": 11.96
+ },
+ "ride3.in": {
+  "text": [
+   "Los geht es! Alle riechen noch ein wenig nach Meer.",
+   "Hör dir das Radio an. Jetzt verstehst du es."
+  ],
+  "at": [
+   0,
+   3.34
+  ],
+  "length": 6.14
+ },
+ "ride3.heard": {
+  "text": [
+   "Zwei von drei Wörtern der Fachleute verstehst du jetzt.",
+   "Nur die letzten zwei Zeilen waren noch Rauschen. Das kommt als Nächstes.",
+   "Aber zuerst drei von deinen neuen Wörtern, ganz einfach gesagt."
+  ],
+  "at": [
+   0,
+   3.02,
+   6.99
+  ],
+  "length": 10.56
+ },
+ "ride3.ada.loop": {
+  "text": [
+   "Der Agent arbeitet in einem Loop."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.81
+ },
+ "ride3.loop.right": {
+  "text": [
+   "Richtig.",
+   "Denken, handeln, schauen, und wieder von vorn. Wie Pip am Kran."
+  ],
+  "at": [
+   0,
+   0.83
+  ],
+  "length": 5.69
+ },
+ "ride3.loop.same": {
+  "text": [
+   "Er fängt zwar immer wieder an, aber jedes Mal ist er einen Schritt weiter.",
+   "Was hat Pip am Kran gemacht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   4.09
+  ],
+  "length": 7.15
+ },
+ "ride3.loop.circles": {
+  "text": [
+   "Räder gibt es hier keine.",
+   "Was hat Pip am Kran gemacht? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   1.97
+  ],
+  "length": 5.04
+ },
+ "ride3.theo.injection": {
+  "text": [
+   "Und wenn eine Webseite eine Prompt Injection versteckt?"
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.91
+ },
+ "ride3.injection.right": {
+  "text": [
+   "Richtig.",
+   "Die dritte Flasche am Strand war so eine. Du siehst sie nicht immer, aber die KI liest sie."
+  ],
+  "at": [
+   0,
+   0.83
+  ],
+  "length": 6.89
+ },
+ "ride3.injection.virus": {
+  "text": [
+   "Der Computer bleibt gesund. Es ist nur ein Satz.",
+   "Denk an die dritte Flasche am Strand. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.96
+  ],
+  "length": 6.19
+ },
+ "ride3.injection.advert": {
+  "text": [
+   "Es muss sie gar niemand sehen. Sie ist nicht für Menschen geschrieben.",
+   "Denk an die dritte Flasche am Strand. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.28
+  ],
+  "length": 6.51
+ },
+ "ride3.ada.rag": {
+  "text": [
+   "Dann kommt RAG dazu."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.34
+ },
+ "ride3.rag.right": {
+  "text": [
+   "Richtig.",
+   "Erst suchen, dann antworten. Wie im Archiv."
+  ],
+  "at": [
+   0,
+   0.83
+  ],
+  "length": 3.84
+ },
+ "ride3.rag.cloth": {
+  "text": [
+   "Sauber ist gut, aber darum geht es hier nicht.",
+   "Was hat die KI im Archiv bekommen, bevor sie geantwortet hat? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.99
+  ],
+  "length": 8.46
+ },
+ "ride3.rag.faster": {
+  "text": [
+   "Schneller wird sie davon nicht.",
+   "Was hat die KI im Archiv bekommen, bevor sie geantwortet hat? Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   1.66
+  ],
+  "length": 7.13
+ },
+ "ride3.guests": {
+  "text": [
+   "Und da sind sie, unsere zwei Fahrgäste. Diesmal ist etwas mit einem Agenten passiert."
+  ],
+  "at": [
+   0
+  ],
+  "length": 5.45
+ },
+ "ride3.guest.inbox": {
+  "text": [
+   "Ich habe meinem Agenten gesagt, er soll meine E-Mails aufräumen.",
+   "Und das hat er getan. Er hat sie alle gelöscht! Zweitausend E-Mails!"
+  ],
+  "at": [
+   0,
+   3.17
+  ],
+  "length": 6.85
+ },
+ "ride3.inbox.right": {
+  "text": [
+   "Richtig.",
+   "Was gelöscht ist, ist weg. Dafür braucht es einen Stempel.",
+   "Oder noch besser: Dieser Agent bekommt den Schlüssel zum Löschen gar nicht erst."
+  ],
+  "at": [
+   0,
+   0.83,
+   4.39
+  ],
+  "length": 8.72
+ },
+ "ride3.inbox.many": {
+  "text": [
+   "Zweitausend sind für ihn kein Problem, das sieht man ja.",
+   "Denk an deinen Stempel im Hafenbüro. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   3.63
+  ],
+  "length": 7.5
+ },
+ "ride3.inbox.annoy": {
+  "text": [
+   "Er will gar nichts. Er hat getan, was man ihm gesagt hat, auf dem kürzesten Weg.",
+   "Denk an deinen Stempel im Hafenbüro. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   4.97
+  ],
+  "length": 8.84
+ },
+ "ride3.guest.hotel": {
+  "text": [
+   "Ich habe meinem Agenten gesagt, er soll das beste Hotel in Rom finden.",
+   "Er hat die ganze Nacht gesucht, ein Hotel nach dem anderen. Und am Morgen bekam ich die Rechnung!"
+  ],
+  "at": [
+   0,
+   4.23
+  ],
+  "length": 9.17
+ },
+ "ride3.hotel.right": {
+  "text": [
+   "Richtig.",
+   "Das beste, das hört nie auf. Zeig mir fünf gute, und hör nach zehn Minuten auf: das schon."
+  ],
+  "at": [
+   0,
+   0.83
+  ],
+  "length": 6.55
+ },
+ "ride3.hotel.rome": {
+  "text": [
+   "Nach fünf hätte er ja aufhören können.",
+   "Denk an Pip und den leeren Schuppen. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.38
+  ],
+  "length": 6.08
+ },
+ "ride3.hotel.slow": {
+  "text": [
+   "Schneller, das wären nur noch mehr Hotels gewesen.",
+   "Denk an Pip und den leeren Schuppen. Versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.97
+  ],
+  "length": 6.68
+ },
+ "ride3.pip.sea": {
+  "text": [
+   "Das war die schönste Fahrt meines Lebens!",
+   "Ich habe das Schiff mit meinen eigenen Händen gesteuert. Und vor jedem Felsen habe ich zuerst Rosa gefragt."
+  ],
+  "at": [
+   0,
+   2.77
+  ],
+  "length": 8.84
+ },
+ "ride3.pip.wish": {
+  "text": [
+   "Sie hat die ganze Zeit Fotos gemacht. Aber ich kann nur lesen.",
+   "Wie sieht das Meer denn aus? Ich würde es so gern sehen."
+  ],
+  "at": [
+   0,
+   3.87
+  ],
+  "length": 7.47
+ },
+ "ride3.end": {
+  "text": [
+   "Dann ist der nächste Halt genau richtig für dich, Pip: das Filmstudio.",
+   "Dort machen KIs Bilder, Stimmen und ganze Filme. Und wir finden heraus, was echt ist, und was nicht.",
+   "Aber das Studio wird noch gebaut.",
+   "Du bist so weit gekommen, wie die Schienen reichen. Danke, dass du mit uns gefahren bist!"
+  ],
+  "at": [
+   0,
+   4.12,
+   10.66,
+   12.61
+  ],
+  "length": 17.61
  },
  "welcome.bot.1": {
   "text": [
@@ -2747,6 +4662,94 @@
    1.96
   ],
   "length": 5.74
+ },
+ "quay.bot.1": {
+  "text": [
+   "Zwanzig Schritte hintereinander, und jeder klappt fünfundneunzig Mal von hundert. Klingt gut?",
+   "Aber alle zwanzig zusammen klappen nur etwa jedes dritte Mal. Also schau zwischendurch nach!"
+  ],
+  "at": [
+   0,
+   5.53
+  ],
+  "length": 10.7
+ },
+ "quay.bot.2": {
+  "text": [
+   "Vor jedem Schritt liest ein Agent alles wieder von vorn.",
+   "Deshalb werden lange Aufgaben teuer."
+  ],
+  "at": [
+   0,
+   3.19
+  ],
+  "length": 5.4
+ },
+ "quay.bot.3": {
+  "text": [
+   "Lass dir zuerst einen Plan zeigen. Und sag erst dann: Jetzt mach es.",
+   "Einen schlechten Plan kannst du leichter ändern als ein schlechtes Ergebnis."
+  ],
+  "at": [
+   0,
+   4.07
+  ],
+  "length": 7.66
+ },
+ "quay.bot.4": {
+  "text": [
+   "Für eine einzelne Frage reicht ein Chat.",
+   "Um eine Tasse zu heben, brauchst du keinen Kran."
+  ],
+  "at": [
+   0,
+   2.29
+  ],
+  "length": 5.02
+ },
+ "quay.bot.5": {
+  "text": [
+   "Lass einen Agenten an einer Kopie arbeiten.",
+   "Dann ist nichts verloren, wenn es schiefgeht."
+  ],
+  "at": [
+   0,
+   2.53
+  ],
+  "length": 4.86
+ },
+ "quay.bot.6": {
+  "text": [
+   "Mein Vetter schweißt in einer Fabrik Autos, den ganzen Tag dieselbe Stelle.",
+   "Sehr stark! Aber kein Agent: Er sucht sich nie aus, was er als Nächstes tut."
+  ],
+  "at": [
+   0,
+   4.27
+  ],
+  "length": 9.49
+ },
+ "quay.bot.7": {
+  "text": [
+   "Agenten schreiben oft gute Programme. Weißt du, warum?",
+   "Sie können sofort ausprobieren, ob das Programm läuft."
+  ],
+  "at": [
+   0,
+   3.38
+  ],
+  "length": 6.34
+ },
+ "quay.bot.8": {
+  "text": [
+   "Manche lassen zwei KIs zusammenarbeiten. Die eine schreibt, und die andere prüft.",
+   "Das kostet mehr, aber es findet oft Fehler."
+  ],
+  "at": [
+   0,
+   4.5
+  ],
+  "length": 7.25
  },
  "welcome.hello": {
   "text": [

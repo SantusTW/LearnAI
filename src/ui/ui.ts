@@ -68,6 +68,9 @@ export class Ui {
   /** Set by whoever shows the meter in this frame. */
   meterWanted = false;
   private readonly fade = el('div', 'fade');
+  /** Lies over the world while somebody looks through a telescope, and while time runs backwards. */
+  private readonly lens = el('div', 'lens');
+  private readonly past = el('div', 'past', el('i'));
   private layer: HTMLElement | null = null;
   private goalKey = '';
   private hintKey = '';
@@ -79,9 +82,15 @@ export class Ui {
     this.toastBox.setAttribute('role', 'status');
     const [name, number, bar, knobs] = this.meterParts;
     this.meterBox.append(name, number, el('div', 'bar', bar), knobs);
-    root.append(this.cross, this.goalBox, this.hintBox, this.heldBox, this.meterBox, el('div', 'below', this.toastBox, this.captionBox), this.fade);
+    root.append(this.lens, this.past, this.cross, this.goalBox, this.hintBox, this.heldBox, this.meterBox, el('div', 'below', this.toastBox, this.captionBox), this.fade);
   }
 
+  scope(on: boolean): void {
+    this.root.classList.toggle('scope', on);
+  }
+  rewinding(on: boolean): void {
+    this.root.classList.toggle('rewind', on);
+  }
   playing(on: boolean): void {
     this.root.classList.toggle('playing', on);
   }

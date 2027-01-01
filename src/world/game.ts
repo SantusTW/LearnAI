@@ -113,6 +113,8 @@ export class Game {
   readonly lessMovement = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /** Tests let animations and pauses run faster. */
   hurry = 1;
+  /** Through a telescope, the head has to turn more slowly. */
+  steady = 1;
   /** Questions that are open. Name tags would stand in their way. */
   asking = 0;
 
@@ -485,7 +487,7 @@ export class Game {
     const turn = (e: MouseEvent) => {
       // Browsers sometimes report one huge jump when they capture the mouse.
       if (Math.abs(e.movementX) > 350 || Math.abs(e.movementY) > 350) return;
-      const s = 0.0022 * this.save.settings.mouse;
+      const s = 0.0022 * this.save.settings.mouse * this.steady;
       this.player.look(e.movementX * s, e.movementY * s);
     };
     this.canvas.addEventListener('mousedown', (e) => {

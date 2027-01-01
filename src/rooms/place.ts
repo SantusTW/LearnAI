@@ -1,13 +1,14 @@
-/** What the eight places of the village share. */
-import type { VillageLife } from '../../parts/village-life.ts';
-import { Frame, type Plot } from '../../places/frame.ts';
-import { PushButton } from '../../parts/parts.ts';
-import { askQuestion, type Question } from '../../parts/quiz.ts';
-import type { VoiceId } from '../../text/lang.ts';
-import type { Card } from '../../ui/ui.ts';
-import type { Game } from '../../world/game.ts';
-import { LOW } from '../../world/land.ts';
-import { Room } from '../room.ts';
+/** What the places of the village and of the harbour share. */
+import type { Story } from '../parts/story.ts';
+import { Frame, type Plot } from '../places/frame.ts';
+import { PushButton } from '../parts/parts.ts';
+import { askQuestion, type Question } from '../parts/quiz.ts';
+import type { VoiceId } from '../text/lang.ts';
+import type { Place as Around } from '../ui/sound.ts';
+import type { Card } from '../ui/ui.ts';
+import type { Game } from '../world/game.ts';
+import { LOW } from '../world/land.ts';
+import { Room } from './room.ts';
 
 /** Half the width of a place, and where it begins and ends, seen from its first step. */
 const HALF = 12.5;
@@ -24,24 +25,25 @@ export interface PlaceInfo {
   say: string;
 }
 
-export abstract class Place extends Room {
+export abstract class Place<S extends Story = Story> extends Room {
   readonly id: string;
   readonly name: string;
   readonly card: Card | null;
-  override readonly around = 'village';
+  override readonly around: Around;
   readonly from: number;
   readonly to: number;
   readonly spawn;
   readonly bridge = null;
   protected readonly lines: readonly string[];
   readonly frame: Frame;
-  protected readonly life: VillageLife;
+  protected readonly life: S;
   /** Where Pip waits, seen from the player's first step. */
   readonly pipAt: readonly [number, number] = [-9.5, -3.5];
 
-  constructor(game: Game, life: VillageLife, info: PlaceInfo) {
+  constructor(game: Game, life: S, info: PlaceInfo) {
     super(game);
     this.life = life;
+    this.around = life.around;
     this.id = info.id;
     this.name = info.name;
     this.card = info.card;

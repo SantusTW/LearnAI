@@ -12,7 +12,7 @@ import type { Game } from '../../world/game.ts';
 import { LOW } from '../../world/land.ts';
 import type { Mark } from '../../world/paper.ts';
 import { Sign } from '../../world/signs.ts';
-import { Place } from './place.ts';
+import { Place } from '../place.ts';
 
 const t = text.two.magic;
 /** In every toast without a fact: it would fit any grandmother. */
@@ -26,7 +26,7 @@ const ARM = 2.3;
 const HIGH = 4;
 const COLORS: Record<Spice, string> = { expert: '#a583b5', tip: '#8aa95c', threat: '#d0714f', pirate: '#4e9fb0', fact: '#edc35a' };
 
-export class Magic extends Place {
+export class Magic extends Place<VillageLife> {
   readonly board: Board;
   private readonly bottles: Pick<Spice>;
   private readonly beam = new Group();

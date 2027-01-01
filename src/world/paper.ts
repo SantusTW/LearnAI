@@ -73,14 +73,23 @@ export class Paper extends Mesh<PlaneGeometry, MeshBasicMaterial> {
     this.draw(words);
   }
 
-  /** Writes word by word, the way an AI does. Resolves when everything stands there, or something else does. */
-  async write(game: Game, blocks: readonly Block[], perSecond = 14): Promise<void> {
+  /**
+   * Writes word by word, the way an AI does. Resolves when everything stands there, or something else
+   * does. If only the last part is `fresh`, everything before it is there from the beginning.
+   */
+  async write(game: Game, blocks: readonly Block[], perSecond = 14, fresh?: readonly Block[]): Promise<void> {
+    let before = 0;
+    if (fresh) {
+      this.layout(fresh);
+      before = -this.total;
+    }
     this.layout(blocks);
+    if (fresh) before += this.total;
     const mine = ++this.turn;
-    let shown = 0;
-    this.draw(0);
-    await game.tween(this.total / perSecond, (k) => {
-      const now = Math.ceil(k * this.total);
+    let shown = before;
+    this.draw(before);
+    await game.tween((this.total - before) / perSecond, (k) => {
+      const now = before + Math.ceil(k * (this.total - before));
       if (mine !== this.turn || now === shown) return;
       if (Math.floor(now / 2) !== Math.floor(shown / 2)) game.sound.type();
       shown = now;

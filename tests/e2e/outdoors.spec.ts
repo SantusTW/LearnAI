@@ -1,11 +1,17 @@
-/** The village itself: everything can be reached and seen, and nobody gets lost. */
+/** The village and the harbour themselves: everything can be reached and seen, and nobody gets lost. */
 import { expect, open, test } from './helpers.ts';
 
-const PLACES = ['gaps', 'background', 'show', 'letter', 'steps', 'magic', 'desk', 'twister'];
 type P3 = { x: number; y: number; z: number };
+const WORLDS = [
+  // The edges, and how far down the ground may go.
+  { name: 'village', chapter: 2, passage: 'way', places: ['gaps', 'background', 'show', 'letter', 'steps', 'magic', 'desk', 'twister'], edge: [9, 154, 9, 87], down: 0 },
+  { name: 'harbour', chapter: 3, passage: 'quay', places: ['lookout', 'crane', 'cargo', 'plug', 'archive', 'bottle', 'stamp', 'nonstop'], edge: [9, 152, 23, 84], down: 2 },
+] as const;
+
+for (const { name, chapter, passage, places: PLACES, edge, down } of WORLDS) test.describe(`the ${name}`, () => {
 
 test('from where a player starts, nothing hides a board, a card or a button', async ({ page }) => {
-  await open(page, 2);
+  await open(page, chapter);
   await page.locator('button.main').click();
   const { hidden, looked } = await page.evaluate((ids) => {
     const g = window.learnai;
@@ -16,6 +22,7 @@ test('from where a player starts, nothing hides a board, a card or a button', as
     g.stage.scene.traverse((o: { name: string }) => o.name === 'decor' && furniture.push(o));
     // The edge of the platform is an unseen wall.
     const unseen = g.grid.get(9, 16, 48);
+    if (!unseen) throw new Error('no edge');
     const hidden: string[] = [];
     const looked: Record<string, number> = {};
     for (const id of ids) {
@@ -30,7 +37,7 @@ test('from where a player starts, nothing hides a board, a card or a button', as
         for (const w of Object.values(v)) dig(w, deep + 1);
       };
       dig(room, 0);
-      const sheets = Object.entries({ ...room.board, ...room }).filter(([, v]) => (v as { isMesh?: boolean } | null)?.isMesh) as [string, any][]; // eslint-disable-line @typescript-eslint/no-explicit-any
+      const sheets = Object.entries({ ...room.board, ...room.slate, ...room }).filter(([, v]) => (v as { isMesh?: boolean } | null)?.isMesh) as [string, any][]; // eslint-disable-line @typescript-eslint/no-explicit-any
       for (const [sheet, mesh] of sheets) {
         mesh.geometry.computeBoundingBox();
         const { min, max } = mesh.geometry.boundingBox;
@@ -64,17 +71,17 @@ test('from where a player starts, nothing hides a board, a card or a button', as
       }
     }
     return { hidden, looked };
-  }, PLACES);
+  }, PLACES as readonly string[]);
   expect(hidden).toEqual([]);
   for (const id of PLACES) expect(looked[id], id).toBeGreaterThan(id === 'twister' ? 5 : 8);
 });
 
 test('every place can be reached on foot, before and after the party is ready, and nobody can leave', async ({ page }) => {
-  await open(page, 2);
-  const walk = () => page.evaluate(() => {
+  await open(page, chapter);
+  const walk = () => page.evaluate(({ passage, edge, down }) => {
     const g = window.learnai;
     const { grid } = g;
-    const s = window.room('way').spawn;
+    const s = window.room(passage).spawn;
     const key = (x: number, y: number, z: number) => `${x},${y},${z}`;
     const queue: [number, number, number][] = [[Math.floor(s.x), s.y, Math.floor(s.z)]];
     const seen = new Set([key(...queue[0]!)]);
@@ -85,7 +92,7 @@ test('every place can be reached on foot, before and after the party is ready, a
       if (grid.solid(i, y + up, k) || grid.solid(i, y + up + 1, k) || (up && grid.solid(x, y + 2, z))) continue;
       let j = y + up;
       while (j > 0 && !grid.solid(i, j - 1, k)) j--;
-      if (j < s.y || i < 9 || i > 154 || k < 9 || k > 87) out.push(key(i, j, k));
+      if (j < s.y - down || i < edge[0] || i > edge[1] || k < edge[2] || k > edge[3]) out.push(key(i, j, k));
       else if (!seen.has(key(i, j, k))) {
         seen.add(key(i, j, k));
         high = Math.max(high, j - s.y);
@@ -96,14 +103,14 @@ test('every place can be reached on foot, before and after the party is ready, a
       out: out.slice(0, 5), high,
       places: g.rooms.filter((r: { spawn: P3 }) => seen.has(key(Math.floor(r.spawn.x), r.spawn.y, Math.floor(r.spawn.z)))).map((r: { id: string }) => r.id),
     };
-  });
-  const all = { out: [], places: ['way', ...PLACES] };
+  }, { passage, edge, down });
+  const all = { out: [], places: [passage, ...PLACES] };
   const before = await walk();
   expect(before).toMatchObject(all);
   await page.evaluate((ids) => {
-    const { life } = window.room('gaps');
-    for (const id of ids) life.party.show(id, true);
-  }, PLACES);
+    const { life } = window.room(ids[0]!);
+    for (const id of ids) (life.party ?? life.steamer).show(id, true);
+  }, PLACES as readonly string[]);
   const after = await walk();
   expect(after).toMatchObject(all);
   // A bench is fine. A roof is not.
@@ -111,12 +118,12 @@ test('every place can be reached on foot, before and after the party is ready, a
 });
 
 test('villagers, Pip and Rosa never walk through a wall', async ({ page }) => {
-  await open(page, 2);
-  const { bad, ways } = await page.evaluate((ids) => {
+  await open(page, chapter);
+  const { bad, ways } = await page.evaluate(({ ids, passage }) => {
     const g = window.learnai;
-    const { life } = window.room('gaps');
-    for (const id of ids) life.party.show(id, true);
-    const ways: [string, { x: number; z: number }[]][] = window.room('way').crew.jobs.map((j: { way: { x: number; z: number }[] }, i: number) => [`villager ${i}`, [...j.way, j.way[0]!]]);
+    const { life } = window.room(ids[0]!);
+    for (const id of ids) (life.party ?? life.steamer).show(id, true);
+    const ways: [string, { x: number; z: number }[]][] = window.room(passage).crew.jobs.map((j: { way: { x: number; z: number }[] }, i: number) => [`villager ${i}`, [...j.way, j.way[0]!]]);
     // Every way Pip can be sent, and the ways of the end. The figures only note where they should go.
     const note = (who: string, f: { at: P3; walk: unknown }) => (f.walk = (way: [number, number][]) => {
       ways.push([who, [{ x: f.at.x, z: f.at.z }, ...way.map(([x, z]) => ({ x, z }))]]);
@@ -140,19 +147,19 @@ test('villagers, Pip and Rosa never walk through a wall', async ({ page }) => {
       }
       return { bad: [...new Set(solid)], ways: ways.length };
     })();
-  }, PLACES);
+  }, { ids: PLACES as readonly string[], passage });
   expect(ways).toBeGreaterThan(100);
   expect(bad).toEqual([]);
 });
 
-test('the village is alive, and stands still for people who want less movement', async ({ page }) => {
-  const places = () => page.evaluate(() => {
+test('it is alive, and stands still for people who want less movement', async ({ page }) => {
+  const places = () => page.evaluate((passage) => {
     const g = window.learnai;
-    const all: number[] = window.room('way').crew.workers.flatMap((w: { at: P3 }) => [w.at.x, w.at.z]);
+    const all: number[] = window.room(passage).crew.workers.flatMap((w: { at: P3 }) => [w.at.x, w.at.z]);
     g.stage.scene.updateMatrixWorld(true);
     g.land.traverse((o: { matrixWorld: { elements: number[] }; instanceMatrix?: { array: Float32Array } }) => all.push(...o.matrixWorld.elements, ...(o.instanceMatrix?.array ?? [])));
     return all;
-  });
+  }, passage);
   const moved = async () => {
     const before = await places();
     await page.evaluate(() => { for (let i = 0; i < 100; i++) for (const f of window.learnai.everyFrame) f(0.05); });
@@ -160,12 +167,13 @@ test('the village is alive, and stands still for people who want less movement',
     const after = await places();
     return before.filter((v, i) => Math.abs(v - after[i]!) > 0.001).length;
   };
-  await open(page, 2);
+  await open(page, chapter);
   await page.locator('button.main').click();
   expect(await moved()).toBeGreaterThan(5);
-  expect(await page.evaluate(() => window.learnai.sound.small.village.length)).toBeGreaterThan(2);
+  expect(await page.evaluate((n) => window.learnai.sound.small[n].length, name)).toBeGreaterThan(2);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await open(page, 2);
+  await open(page, chapter);
   await page.locator('button.main').click();
   expect(await moved()).toBe(0);
+});
 });

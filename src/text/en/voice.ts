@@ -1,5 +1,6 @@
 import { botVoice } from './voice-bots.ts';
 import { radioVoice, rideVoice } from './voice-rides.ts';
+import { three } from './voice-three.ts';
 import { two, wishVoice } from './voice-two.ts';
 
 /**
@@ -333,6 +334,6 @@ const one = {
   'boss.medicine.no': ['Think of the red gate.', 'When a mistake is dangerous, ask a person who knows.'],
 } satisfies Record<string, string[]>;
 
-export type VoiceId = keyof typeof one | keyof typeof two | keyof typeof wishVoice | keyof typeof rideVoice | keyof typeof radioVoice | keyof typeof botVoice;
+export type VoiceId = keyof typeof one | keyof typeof two | keyof typeof three | keyof typeof wishVoice | keyof typeof rideVoice | keyof typeof radioVoice | keyof typeof botVoice;
 /** Everything that is spoken in the whole game. */
-export const voice: Readonly<Record<VoiceId, string[]>> = { ...one, ...two, ...wishVoice, ...radioVoice, ...rideVoice, ...botVoice };
+export const voice: Readonly<Record<VoiceId, string[]>> = { ...one, ...two, ...three, ...wishVoice, ...radioVoice, ...rideVoice, ...botVoice };

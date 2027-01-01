@@ -10,7 +10,7 @@ export interface Chapter {
 export const CHAPTERS: readonly Chapter[] = [
   { id: 1, load: async () => (await import('./worlds/machine.ts')).machine },
   { id: 2, load: async () => (await import('./worlds/village.ts')).village() },
-  { id: 3 },
+  { id: 3, load: async () => (await import('./worlds/harbour.ts')).harbour() },
   { id: 4 },
   { id: 5 },
   { id: 6 },

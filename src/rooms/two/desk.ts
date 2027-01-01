@@ -8,13 +8,13 @@ import { text } from '../../text/lang.ts';
 import type { Game } from '../../world/game.ts';
 import { type Block, line, Paper } from '../../world/paper.ts';
 import { Sign } from '../../world/signs.ts';
-import { Place } from './place.ts';
+import { Place } from '../place.ts';
 
 const t = text.two.desk;
 export type Drawer = keyof typeof t.parts;
 const DRAWERS = Object.keys(t.parts) as Drawer[];
 
-export class Desk extends Place {
+export class Desk extends Place<VillageLife> {
   /** What the player has written. Only in the memory of this page. */
   readonly written: Record<Drawer, string> = { what: '', who: '', know: '', look: '' };
   private readonly paper: Paper;

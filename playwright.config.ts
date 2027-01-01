@@ -19,7 +19,7 @@ export default defineConfig({
   // do with language (the scenery, the steps) is tested once.
   projects: [
     { name: 'en', use: { locale: 'en-US' } },
-    { name: 'de', use: { locale: 'de-DE' }, testIgnore: ['**/world.spec.ts', '**/village-world.spec.ts', '**/steps.spec.ts'] },
+    { name: 'de', use: { locale: 'de-DE' }, testIgnore: ['**/world.spec.ts', '**/outdoors.spec.ts', '**/steps.spec.ts'] },
   ],
   webServer: { command: 'npx vite build && npx vite preview --port 4173 --strictPort', url: 'http://localhost:4173/LearnAI/', reuseExistingServer: false },
 });

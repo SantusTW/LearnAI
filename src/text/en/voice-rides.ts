@@ -67,5 +67,37 @@ export const rideVoice = {
 
   'ride2.pip.ears': ['That was the best party in the whole village!', 'And look, I have got ears! I understand now what people mean. At least when they tell me.'],
   'ride2.pip.wish': ['But there is one thing that makes me sad.', 'I can only talk. I can write a shopping list, but I cannot go shopping.', 'I would love to have hands.'],
-  'ride2.end': ['Then the next stop is the right one for you, Pip.', 'In the harbour, robots do not only talk. They do things. Experts call them agents.', 'But the harbour is still being built.', 'You have come as far as the rails go. Thank you for travelling with us!'],
+  'ride2.end': ['Then the next stop is the right one for you, Pip.', 'In the harbour, robots do not only talk. They do things. Experts call them agents.', 'Look, there is the sea! Go to the door, and get off.'],
+
+  'ride3.in': ['Off we go. Everybody still smells a little of the sea.', 'Listen to the radio. You will understand it now.'],
+  'ride3.heard': ['You understand two out of three expert words now.', 'Only the last two lines were still noise. That is what comes next.', 'But first, three of your new words in plain English.'],
+
+  'ride3.ada.loop': ['The agent works in a loop.'],
+  'ride3.loop.right': ['Right.', 'Think, act, look, and again. Like Pip at the crane.'],
+  'ride3.loop.same': ['It does start again and again, but every time it is a step further.', 'What did Pip do at the crane? Try again.'],
+  'ride3.loop.circles': ['There are no wheels in this.', 'What did Pip do at the crane? Try again.'],
+
+  'ride3.theo.injection': ['What if a web page hides a prompt injection?'],
+  'ride3.injection.right': ['Right.', 'The third bottle on the beach was one. You do not always see it, but the AI reads it.'],
+  'ride3.injection.virus': ['The computer stays healthy. It is only a sentence.', 'Think of the third bottle on the beach. Try again.'],
+  'ride3.injection.advert': ['Nobody has to see it at all. It is not written for people.', 'Think of the third bottle on the beach. Try again.'],
+
+  'ride3.ada.rag': ['Then we add RAG.'],
+  'ride3.rag.right': ['Right.', 'First search, then answer. Like in the archive.'],
+  'ride3.rag.cloth': ['That is a good guess for the word, but not here.', 'What did the AI get in the archive before it answered? Try again.'],
+  'ride3.rag.faster': ['It does not get faster.', 'What did the AI get in the archive before it answered? Try again.'],
+
+  'ride3.guests': ['And there they are, our two passengers. This time, something happened with an agent.'],
+  'ride3.guest.inbox': ['I told my agent to tidy up my emails.', 'And it did. It has deleted them all! Two thousand emails!'],
+  'ride3.inbox.right': ['Right.', 'What is deleted is gone. So that needs their stamp.', 'Or even better: this agent does not get the key for deleting at all.'],
+  'ride3.inbox.many': ['Two thousand are no problem for it, as we can see.', 'Think of your stamp in the harbour office. Try again.'],
+  'ride3.inbox.annoy': ['It does not want anything. It did what it was told, in the shortest way.', 'Think of your stamp in the harbour office. Try again.'],
+  'ride3.guest.hotel': ['I told my agent to find the best hotel in Rome.', 'It searched all night, hotel after hotel. And in the morning I got the bill!'],
+  'ride3.hotel.right': ['Right.', 'Best never ends. Show me five good ones, and stop after ten minutes: that does.'],
+  'ride3.hotel.rome': ['It could have stopped after five.', 'Think of Pip and the empty shed. Try again.'],
+  'ride3.hotel.slow': ['Faster would only have been more hotels.', 'Think of Pip and the empty shed. Try again.'],
+
+  'ride3.pip.sea': ['That was the best trip of my life!', 'I steered the ship with my own hands. And before every rock, I asked Rosa first.'],
+  'ride3.pip.wish': ['She took pictures the whole time. But I can only read.', 'What does the sea look like? I would love to see it.'],
+  'ride3.end': ['Then the next stop is the right one for you, Pip: the film studio.', 'There, AIs make pictures, voices and whole films. And we find out what is real, and what is not.', 'But the studio is still being built.', 'You have come as far as the rails go. Thank you for travelling with us!'],
 } satisfies Record<string, string[]>;

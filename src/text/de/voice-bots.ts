@@ -40,4 +40,12 @@ export const botVoice: Record<keyof typeof english, string[]> = {
   'way.bot.6': ['Bei einem langen Text: zuerst der Text, dann deine Frage.', 'Das klappt oft besser als umgekehrt.'],
   'way.bot.7': ['Diese Anfrage hat gut funktioniert? Heb sie auf!', 'Beim nächsten Mal änderst du nur den Namen.'],
   'way.bot.8': ['Du musst nicht schreiben wie eine Maschine.', 'Schreib wie an eine nette Nachbarin, die noch nichts von deinem Fest weiß.'],
+  'quay.bot.1': ['Zwanzig Schritte hintereinander, und jeder klappt fünfundneunzig Mal von hundert. Klingt gut?', 'Aber alle zwanzig zusammen klappen nur etwa jedes dritte Mal. Also schau zwischendurch nach!'],
+  'quay.bot.2': ['Vor jedem Schritt liest ein Agent alles wieder von vorn.', 'Deshalb werden lange Aufgaben teuer.'],
+  'quay.bot.3': ['Lass dir zuerst einen Plan zeigen. Und sag erst dann: Jetzt mach es.', 'Einen schlechten Plan kannst du leichter ändern als ein schlechtes Ergebnis.'],
+  'quay.bot.4': ['Für eine einzelne Frage reicht ein Chat.', 'Um eine Tasse zu heben, brauchst du keinen Kran.'],
+  'quay.bot.5': ['Lass einen Agenten an einer Kopie arbeiten.', 'Dann ist nichts verloren, wenn es schiefgeht.'],
+  'quay.bot.6': ['Mein Vetter schweißt in einer Fabrik Autos, den ganzen Tag dieselbe Stelle.', 'Sehr stark! Aber kein Agent: Er sucht sich nie aus, was er als Nächstes tut.'],
+  'quay.bot.7': ['Agenten schreiben oft gute Programme. Weißt du, warum?', 'Sie können sofort ausprobieren, ob das Programm läuft.'],
+  'quay.bot.8': ['Manche lassen zwei KIs zusammenarbeiten. Die eine schreibt, und die andere prüft.', 'Das kostet mehr, aber es findet oft Fehler.'],
 };

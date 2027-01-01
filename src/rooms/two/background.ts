@@ -7,7 +7,7 @@ import { type Fact, FACTS, INVITE, inviteId } from '../../data/requests.ts';
 import { pack, text } from '../../text/lang.ts';
 import type { Game } from '../../world/game.ts';
 import type { Mark, Run } from '../../world/paper.ts';
-import { Place } from './place.ts';
+import { Place } from '../place.ts';
 
 const t = text.two.background;
 const FACT_IDS = Object.keys(FACTS) as Fact[];
@@ -17,7 +17,7 @@ export const HOLES: readonly Mark[] = pack.requests.marks.holes.map((m) => [m, '
 export const KNOWN = pack.requests.marks.known;
 export const marksFor = (facts: readonly Fact[]): Mark[] => [...facts.flatMap((f) => KNOWN[f]), ...HOLES];
 
-export class Background extends Place {
+export class Background extends Place<VillageLife> {
   readonly told = new Set<Fact>();
   readonly board: Board;
   private readonly cards: Record<Fact, Card3>;

@@ -9,10 +9,11 @@ export class Buttons<N extends string> {
   private readonly all: Record<N, PushButton>;
   private pressed: ((name: N) => void) | null = null;
 
-  constructor(game: Game, y: number, list: Record<N, { x: number; z: number; label: string; color: string }>) {
+  constructor(game: Game, y: number, list: Record<N, { x: number; z: number; label: string; color: string; reach?: number }>) {
     this.all = Object.fromEntries((Object.keys(list) as N[]).map((name) => {
-      const { x, z, label, color } = list[name];
+      const { x, z, label, color, reach } = list[name];
       const b = new PushButton(game, x, y, z, label, color, () => this.pressed?.(name));
+      if (reach) b.thing.reach = reach;
       b.show(false);
       return [name, b];
     })) as Record<N, PushButton>;

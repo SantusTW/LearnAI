@@ -9,6 +9,12 @@ const PATIENCE = 1.5;
 /** Whoever has heard this share of an aside knows what it is about. */
 const ENOUGH = 0.7;
 
+/** A line without a recording still has subtitles, as long as it takes to read them. */
+function silent(text: string[]): Spoken {
+  const long = text.map((t) => 0.8 + t.length * 0.06);
+  return { text, at: long.map((_, i) => long.slice(0, i).reduce((a, b) => a + b, 0)), length: long.reduce((a, b) => a + b, 0) };
+}
+
 interface Job {
   id: VoiceId;
   end: () => void;
@@ -161,7 +167,7 @@ export class Guide {
     return Promise.race([this.load(id), new Promise<null>((r) => setTimeout(r, PATIENCE * 1000, null))]);
   }
   private begin(job: Job, buffer: AudioBuffer | null): Running {
-    const line = pack.recordings[job.id]!;
+    const line = pack.recordings[job.id] ?? silent(voice[job.id]);
     const stop = buffer ? this.sound.speak(buffer, speakerOf(job.id)) : () => {};
     return (this.current = { job, line, t: 0, from: buffer ? this.sound.now : null, stop });
   }

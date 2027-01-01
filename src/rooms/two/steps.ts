@@ -11,7 +11,7 @@ import { pack, text } from '../../text/lang.ts';
 import type { Game } from '../../world/game.ts';
 import { line, type Mark } from '../../world/paper.ts';
 import { Sign } from '../../world/signs.ts';
-import { Place } from './place.ts';
+import { Place } from '../place.ts';
 
 const t = text.two.steps;
 /** What nobody had told the AI. */
@@ -21,7 +21,7 @@ const TOWER = [7.6, -7.4] as const;
 const BLOCK = 1.05;
 const COLORS = ['#4a9c95', '#edc35a', '#6c86b8', '#d0714f', '#a583b5'];
 
-export class Steps extends Place {
+export class Steps extends Place<VillageLife> {
   override readonly pipAt = [9.9, -4.6] as const;
   readonly board: Board;
   /** What is standing there now, from the bottom up. */

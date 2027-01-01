@@ -72,5 +72,11 @@ export const expert: Pack['expert'] = {
     { says: 'Sie hat etwas über meinen Brief erfunden.', why: 'Sie hat den Brief nie gesehen.', try: 'Stell den ganzen Text in den Chat.' },
     { says: 'Der lange Plan ist voller Fehler.', why: 'Ein früher Fehler, und alles andere steht darauf.', try: 'Geh Schritt für Schritt vor und prüf jeden Schritt.' },
     { says: 'Ich habe sie Experte genannt, und nichts wurde besser.', why: 'Eine Rolle ändert den Ton, nicht das Wissen.', try: 'Schreib lieber eine Tatsache dazu.' },
+    { says: 'Sie sagt, dass sie meinen Kalender nicht öffnen kann.', why: 'Niemand hat ihr dieses Werkzeug gegeben.', try: 'Schau in die Einstellungen der App und verbinde ihn dort.' },
+    { says: 'Sie sagt „fertig“, aber es funktioniert nicht.', why: 'Sie hat sich das Ergebnis nie angeschaut.', try: 'Sag ihr, wie sie ihre Arbeit prüfen kann.' },
+    { says: 'Mein Agent arbeitet und arbeitet und wird nie fertig.', why: 'Er weiß nicht, wann Schluss ist.', try: 'Gib ihm ein Ende, das er prüfen kann, und eine Grenze.' },
+    { says: 'Sie kennt unsere Papiere, und die Antwort ist trotzdem falsch.', why: 'Sie hat die falsche Seite gefunden, oder eine alte.', try: 'Öffne die Quelle und schau auf das Datum.' },
+    { says: 'Mein Assistent macht plötzlich seltsame Dinge.', why: 'In einem Text, den er gelesen hat, war ein Befehl versteckt.', try: 'Lass ihn nichts abschicken ohne dein Ja.' },
+    { says: 'Er hat etwas gelöscht, das ich noch brauche.', why: 'Er hatte den Schlüssel, und niemand musste Ja sagen.', try: 'Nimm ihm den Schlüssel weg oder lass ihn vorher fragen.' },
   ],
 };

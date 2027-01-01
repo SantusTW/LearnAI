@@ -2,6 +2,7 @@
 import type { ClaimId } from '../../data/claims.ts';
 import type { Question } from '../../parts/quiz.ts';
 import { rides } from './rides.ts';
+import { three } from './three.ts';
 import { two } from './two.ts';
 
 export const en = {
@@ -9,10 +10,11 @@ export const en = {
   percent: '%',
   rides,
   two,
+  three,
   title: {
     name: 'LearnAI',
     /** One per chapter. */
-    lines: ['Walk inside an AI and find out how it works.', 'Prepare a party with an AI, and learn to get what you need from it.'],
+    lines: ['Walk inside an AI and find out how it works.', 'Prepare a party with an AI, and learn to get what you need from it.', 'Give the orders in a harbour, and learn how AIs get things done on their own.'],
     chapter: (n: number, name: string) => `Chapter ${n}: ${name}`,
     page: 'LearnAI: walk inside an AI',
     /** For search engines and previews of a link. */
@@ -40,7 +42,7 @@ export const en = {
   },
   /** In the order of the journey. */
   chapters: ['How AI works', 'How to ask', 'Agents', 'Pictures, voices and fakes', 'AI and us', 'Your own project'],
-  speakers: { guide: '', boss: 'Know-It-All', ai: 'The AI', pip: 'Pip', ada: 'Ada, AI expert', theo: 'Theo, AI expert', rosa: 'Grandma Rosa', twister: 'Wish-Twister', guest: 'Passenger', bot: 'Robot' },
+  speakers: { guide: '', boss: 'Know-It-All', ai: 'The AI', pip: 'Pip', ada: 'Ada, AI expert', theo: 'Theo, AI expert', rosa: 'Grandma Rosa', twister: 'Wish-Twister', nonstop: 'The Nonstop', guest: 'Passenger', bot: 'Robot' },
   coffee: {
     link: 'https://buymeacoffee.com/santustw',
     address: 'buymeacoffee.com/santustw',

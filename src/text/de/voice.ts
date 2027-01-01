@@ -5,10 +5,11 @@
 import type { Pack } from '../pack.ts';
 import { botVoice } from './voice-bots.ts';
 import { radioVoice, rideVoice } from './voice-rides.ts';
+import { three } from './voice-three.ts';
 import { two, wishVoice } from './voice-two.ts';
 
 export const voice: Pack['voice'] = {
-  ...two, ...wishVoice, ...radioVoice, ...rideVoice, ...botVoice,
+  ...two, ...three, ...wishVoice, ...radioVoice, ...rideVoice, ...botVoice,
 
   'welcome.hello': ['Hallo! Ich begleite dich auf dieser Reise.', 'Bevor wir anfangen, hör kurz ins Radio. Da reden zwei Fachleute über KI.'],
   'welcome.promise': ['Hast du das verstanden? Kaum jemand versteht das.', 'Aber am Ende unserer Reise sitzt du bei ihnen am Tisch und verstehst jedes Wort.'],

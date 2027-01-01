@@ -70,4 +70,31 @@ export const rides = {
         { text: 'The word “please” was missing', reply: 'ride2.better.polite' }] },
     ] as Question[],
   },
+  3: {
+    lines: [8, 12],
+    questions: [
+      { ask: 'ride3.ada.loop', text: 'Ada: “The agent works in a loop.”', answers: [
+        { text: 'It says the same thing again and again', reply: 'ride3.loop.same' },
+        { text: 'It thinks, acts and looks, until the goal is reached', reply: 'ride3.loop.right', right: true },
+        { text: 'It drives in circles', reply: 'ride3.loop.circles' }] },
+      { ask: 'ride3.theo.injection', text: 'Theo: “What if a web page hides a prompt injection?”', answers: [
+        { text: 'A virus that breaks the computer', reply: 'ride3.injection.virus' },
+        { text: 'An advert that nobody wants to see', reply: 'ride3.injection.advert' },
+        { text: 'An order for the AI, hidden in the text', reply: 'ride3.injection.right', right: true }] },
+      { ask: 'ride3.ada.rag', text: 'Ada: “Then we add RAG.”', answers: [
+        { text: 'It looks up the right pages before it answers', reply: 'ride3.rag.right', right: true },
+        { text: 'It gets an old cloth for cleaning', reply: 'ride3.rag.cloth' },
+        { text: 'It gets a faster computer', reply: 'ride3.rag.faster' }] },
+    ] as Question[],
+    guests: [
+      { ask: 'ride3.guest.inbox', text: '“It has deleted all my emails!” Why did that go wrong?', answers: [
+        { text: 'There were too many emails for it', reply: 'ride3.inbox.many' },
+        { text: 'It could delete, and nobody had to say yes', reply: 'ride3.inbox.right', right: true },
+        { text: 'It wanted to annoy them', reply: 'ride3.inbox.annoy' }] },
+      { ask: 'ride3.guest.hotel', text: '“It searched all night, and I got the bill!” Why did that go wrong?', answers: [
+        { text: 'It had no end and no limit', reply: 'ride3.hotel.right', right: true },
+        { text: 'There are too many hotels in Rome', reply: 'ride3.hotel.rome' },
+        { text: 'It was too slow', reply: 'ride3.hotel.slow' }] },
+    ] as Question[],
+  },
 };

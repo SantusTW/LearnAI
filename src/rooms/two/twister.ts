@@ -14,7 +14,7 @@ import type { WishId } from '../../text/en/wishes.ts';
 import { text, type VoiceId } from '../../text/lang.ts';
 import type { Game } from '../../world/game.ts';
 import { floatingSign } from '../../world/signs.ts';
-import { Place } from './place.ts';
+import { Place } from '../place.ts';
 
 const t = text.two.twister;
 export const WISHES = Object.keys(t.wishes) as WishId[];
@@ -24,7 +24,7 @@ const SIZES = [0.85, 0.7, 0.56, 0.43, 0.31, 0.21, 0.11] as const;
 /** Where his jokes appear: to the side, forward, and how big. They come closer together with him. */
 const JOKES = [[10, -17, 1], [10, -19, 0.9], [9, -20, 0.8], [7.6, -20.5, 0.62], [6.2, -21.5, 0.48], [5, -22.6, 0.4]] as const;
 
-export class Twister extends Place {
+export class Twister extends Place<VillageLife> {
   override readonly pipAt = [-9.6, -0.6] as const;
   /** Which wish is being asked, also for the browser tests. */
   now: WishId | null = null;

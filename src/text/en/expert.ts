@@ -73,5 +73,11 @@ export const expert: Pack['expert'] = {
     { says: 'It invented something about my letter.', why: 'It has never seen the letter.', try: 'Put the whole text into the chat.' },
     { says: 'The long plan is full of mistakes.', why: 'One early mistake, and everything else stands on it.', try: 'Go step by step, and check every step.' },
     { says: 'I called it an expert, and nothing got better.', why: 'A role changes the tone, not what it knows.', try: 'Add a fact instead.' },
+    { says: 'It says that it cannot open my calendar.', why: 'Nobody has given it that tool.', try: 'Look in the settings of the app, and connect it there.' },
+    { says: 'It says “done”, but it does not work.', why: 'It has never looked at the result.', try: 'Tell it how to check its work.' },
+    { says: 'My agent works and works, and never gets finished.', why: 'It does not know when to stop.', try: 'Give it an end that it can check, and a limit.' },
+    { says: 'It knows our papers, and the answer is still wrong.', why: 'It has found the wrong page, or an old one.', try: 'Open the source, and look at the date.' },
+    { says: 'My assistant suddenly does strange things.', why: 'An order was hidden in a text that it has read.', try: 'Let it send nothing without your yes.' },
+    { says: 'It deleted something that I still needed.', why: 'It had the key, and nobody had to say yes.', try: 'Take the key away, or let it ask first.' },
   ],
 };
