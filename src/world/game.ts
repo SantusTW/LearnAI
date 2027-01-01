@@ -195,7 +195,8 @@ export class Game {
     if (this.mode === 'play' && room !== this.inRoom) {
       this.inRoom?.leave?.();
       this.inRoom = room;
-      this.guide.hush();
+      // On the way between two places, everybody may finish their sentence.
+      if (!room.passage) this.guide.hush();
       room.enter();
     }
     this.stage.mood(0, 0);

@@ -3,6 +3,7 @@ import type { VillageLife } from '../../parts/village-life.ts';
 import { Frame, type Plot } from '../../places/frame.ts';
 import { PushButton } from '../../parts/parts.ts';
 import { askQuestion, type Question } from '../../parts/quiz.ts';
+import type { VoiceId } from '../../text/voice-en.ts';
 import type { Card } from '../../ui/ui.ts';
 import type { Game } from '../../world/game.ts';
 import { LOW } from '../../world/land.ts';
@@ -84,10 +85,19 @@ export abstract class Place extends Room {
     return b;
   }
 
-  private back: (() => void) | null = null;
+  private back: (() => void)[] = [];
   /** Waits until the player is here, in case they went for a walk. */
   protected here(): Promise<void> {
-    return this.game.room === this ? Promise.resolve() : new Promise((ok) => (this.back = ok));
+    return this.game.room === this ? Promise.resolve() : new Promise((ok) => this.back.push(ok));
+  }
+  /** Nobody hears about this place while they are at another one. */
+  protected override async tell(...ids: VoiceId[]): Promise<void> {
+    await this.here();
+    await super.tell(...ids);
+  }
+  protected override async tellNow(...ids: VoiceId[]): Promise<void> {
+    await this.here();
+    await super.tellNow(...ids);
   }
   protected async quiz(q: Question, lift = 0): Promise<void> {
     await this.here();
@@ -99,8 +109,7 @@ export abstract class Place extends Room {
   }
   override update(_dt: number): void {
     this.life.mood();
-    this.back?.();
-    this.back = null;
+    for (const ok of this.back.splice(0)) ok();
   }
   override openWay(instantly: boolean): void {
     this.life.finished(this, instantly);

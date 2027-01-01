@@ -90,6 +90,8 @@ boards were recorded from a real AI, word for word (`src/data/answers.json`).
 
 ### 3. Agents: the harbour, you command
 
+The detailed plan is in [chapter-3.md](chapter-3.md).
+
 *An agent is an AI that may do things, again and again, until the goal is reached. You set the goal, the
 tools and the limits.* You do not do the work, you give orders and watch. Time can be turned back.
 
@@ -98,9 +100,9 @@ tools and the limits.* You do not do the work, you give orders and watch. Time c
 | Only words (lighthouse) | ask Pip for the weather at sea; it can only guess, until it gets a telescope | tool use |
 | The loop (crane) | press think, act, look yourself, then let it run alone | agent, loop |
 | When is it done? (loading pier) | let a ship be loaded without an end, and it sinks | goal, stop condition |
-| One plug for all (workshop) | connect ten tools, first with ten plugs, then with one | MCP |
-| Look it up (archive) | let Pip search papers and keep a logbook | RAG, memory |
-| The message in a bottle (beach) | find the letter that gives Pip secret orders | prompt injection |
+| One plug for all (workshop) | connect six tools to three robots, first with eighteen cables, then with one plug | MCP |
+| Look it up (archive) | ask for the way around the rocks; first Pip invents one, then it looks for the right page | RAG |
+| The message in a bottle (beach) | find the letter that gives Pip secret orders, and take away what makes it dangerous | prompt injection |
 | The stamp (harbour office) | decide what Pip may do alone, and what needs your stamp | permissions, human in the loop |
 | The ship that does not stop | find out which limit is missing, before the coal is gone | |
 

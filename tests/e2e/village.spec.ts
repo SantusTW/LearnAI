@@ -301,6 +301,30 @@ test('the Wish-Twister, and the party after it', async ({ page }) => {
   await expect(goal(page)).toContainText('still being built');
 });
 
+test('an open question stays at its place, and is still there when the player comes back', async ({ page }) => {
+  await open(page, 2);
+  await enter(page, 'The gaps');
+  await clickThing(page, 'Build');
+  for (const gap of ['people', 'high', 'where']) await clickThing(page, gap);
+  await clickThing(page, 'Build');
+  const question = () => page.evaluate(() => {
+    const g = window.learnai;
+    const t = [...g.things].find((x) => x.name === 'answer 2');
+    const signs = g.stage.scene.children.filter((o: { isSprite?: boolean; renderOrder: number; visible: boolean }) => o.isSprite && o.renderOrder === 10 && o.visible).length;
+    return { there: !!t, can: !!t?.hint(), signs, asking: g.asking };
+  });
+  const open4 = { there: true, can: true, signs: 4, asking: 1 };
+  await expect.poll(question, { timeout: 20_000 }).toEqual(open4);
+  const go = (id: string) => page.evaluate((id) => window.learnai.goTo(window.room(id)), id);
+  await go('show');
+  await expect.poll(question).toEqual({ there: true, can: false, signs: 0, asking: 0 });
+  await go('gaps');
+  await expect.poll(question).toEqual(open4);
+  await answer(page, 2);
+  await isDone(page, 'gaps');
+  expect(await question()).toEqual({ there: false, can: false, signs: 0, asking: 0 });
+});
+
 test('Pip leads through the village, waits for the player, and the day goes by', async ({ page }) => {
   await open(page, 2);
   await page.locator('button.main').click();
