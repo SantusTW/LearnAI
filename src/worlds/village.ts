@@ -1,5 +1,6 @@
 /** Chapter 2: the village, where a party is prepared. All places lie around the streets, in any order. */
 import { VillageLife } from '../parts/village-life.ts';
+import { PLATFORM } from '../parts/station.ts';
 import { Ride } from '../rooms/ride.ts';
 import { Background } from '../rooms/two/background.ts';
 import { Desk } from '../rooms/two/desk.ts';
@@ -31,7 +32,7 @@ export function village(): World {
         new Gaps(game, life), new Background(game, life), new Show(game, life), new Letter(game, life),
         new Steps(game, life), new Magic(game, life), new Desk(game, life), new Twister(game, life),
       ];
-      return [way, ...life.places, new Ride(game, 2, { x: TRAIN, floor: 15 })];
+      return [way, ...life.places, new Ride(game, 2, { x: TRAIN, floor: 15, out: PLATFORM })];
     },
     ready: () => life.begin(),
   };

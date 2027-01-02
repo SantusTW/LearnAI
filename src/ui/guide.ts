@@ -47,6 +47,7 @@ export class Guide {
   private last: VoiceId[] = [];
   /** Seconds since the last word. */
   quietFor = 0;
+  private over = false;
   /** Everything said so far, by room, to read again. */
   readonly said = new Map<string, VoiceId[]>();
 
@@ -86,6 +87,7 @@ export class Guide {
 
   /** Say these lines after what is being said now. Resolves when they are over or skipped. */
   say(...ids: VoiceId[]): Promise<void> {
+    if (this.over) return new Promise(() => {});
     this.dismiss();
     this.last = ids;
     const all = Promise.all(ids.map((id) => new Promise<void>((end) => this.queue.push({ id, end }))));
@@ -123,6 +125,14 @@ export class Guide {
     current?.job.end();
     for (const j of jobs) j.end();
     this.checkQuiet();
+  }
+  /** This world is over. No lesson of it goes on, not even those that wait for the end of a sentence. */
+  end(): void {
+    this.over = true;
+    this.turn++;
+    this.current?.stop();
+    this.current = this.loading = null;
+    this.queue.length = this.quiet.length = 0;
   }
   /** Resolves when nothing is being said. */
   settled(): Promise<void> {

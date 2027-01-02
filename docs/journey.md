@@ -33,11 +33,16 @@ Three things run through every chapter, and they belong together:
 
 ## From chapter to chapter: the train
 
-- **The ride.** At the end of a chapter the little train comes. Inside: the radio with the expert talk,
-  three sentences to put into plain words, two passengers with a broken AI, and Pip with the new part.
-  Three minutes, then the train stops in the next world.
-- **The line map.** The start screen shows the six stops. Every finished chapter can be entered
-  directly, in any order. Nobody has to play from the beginning to get to what they need today.
+- **Getting on and off.** The train stands at every station, with its door open. In chapter 1 it comes
+  when the Know-It-All is beaten. Whoever gets off stands on the platform, without a start screen in between.
+- **The line map** hangs at the front of the train: six stops. The train goes back at any time, and on as
+  soon as every place of the chapter is finished. A closed stop says what is missing. The start screen
+  shows the same six stops, but only to see how far you are.
+- **The whole ride** comes once after every chapter. Inside: the radio with the expert talk, three sentences
+  to put into plain words, two passengers with a broken AI, and Pip with the new part. Three minutes, then
+  the train stops in the next world. Every other ride is short, without questions.
+- **In the tunnel**, the next world is built around the wagon. The page stays the same, and so do the sound
+  and the captured mouse (`src/begin.ts`).
 - **The notebook** (Esc) keeps everything: one card per room, the expert words with their plain meaning,
   and the list "Why did that go wrong?". After the game it is a book you wrote yourself.
 

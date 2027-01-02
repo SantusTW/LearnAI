@@ -180,7 +180,7 @@ export class Sound {
   /** An AI writes another word. */
   type(): void { this.rustle(3200, 0, 0.018, 0.22, 1.3); }
   /** The wheels of the train cross a gap between two rails. */
-  rail(quiet: boolean): void { const l = quiet ? 0.05 : 0.11; [0, 0.13].forEach((at) => { this.note(92, at, 0.07, l, 'sine', 70); this.rustle(1100, at, 0.03, l * 0.9, 1); }); }
+  rail(quiet: boolean, after = 0): void { const l = quiet ? 0.05 : 0.11; [after, after + 0.13].forEach((at) => { this.note(92, at, 0.07, l, 'sine', 70); this.rustle(1100, at, 0.03, l * 0.9, 1); }); }
   whistle(): void { [[740, 0, 0.35], [880, 0, 0.35], [740, 0.45, 0.8], [880, 0.45, 0.8]].forEach(([f, at, long]) => this.note(f!, at!, long!, 0.12, 'triangle', f! * 0.985)); this.rustle(2600, 0, 1.2, 0.05, 0.6); }
   steam(): void { this.rustle(3600, 0, 1.3, 0.28, 0.4); this.rustle(2000, 0.1, 0.9, 0.15, 0.5); }
   /** The horn of a big ship. */

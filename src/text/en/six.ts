@@ -50,7 +50,6 @@ export const six = {
     listen: 'Listen. This evening is yours.',
     train: 'You have finished the whole journey. The train takes you to every place again.',
     station: 'The End of the Line',
-    board: 'back to the map',
     yours: 'your own land',
     built: 'built by you',
   },

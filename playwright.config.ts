@@ -21,5 +21,11 @@ export default defineConfig({
     { name: 'en', use: { locale: 'en-US' } },
     { name: 'de', use: { locale: 'de-DE' }, testIgnore: ['**/world.spec.ts', '**/outdoors.spec.ts', '**/steps.spec.ts'] },
   ],
-  webServer: { command: 'npx vite build && npx vite preview --port 4173 --strictPort', url: 'http://localhost:4173/LearnAI/', reuseExistingServer: false },
+  // The same files at two addresses: on `localhost`, chapters can be changed by hand. At 127.0.0.1 the game
+  // behaves as it does online, see src/testing.ts. The second server starts when the first one has built everything,
+  // and Vite has to be told that two of them are wanted.
+  webServer: [
+    { command: 'npx vite build && npx vite preview --port 4173 --strictPort', url: 'http://localhost:4173/LearnAI/', reuseExistingServer: false },
+    { command: 'npx vite preview --host 127.0.0.1 --port 4174 --strictPort --bypass-lock', url: 'http://127.0.0.1:4174/LearnAI/', reuseExistingServer: false },
+  ],
 });

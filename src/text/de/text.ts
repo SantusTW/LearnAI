@@ -29,6 +29,7 @@ export const de: Text = {
     map: 'Die Reise',
     stop: (n: number, name: string) => `Kapitel ${n}: ${name}`,
     words: (n: number, of: number) => (n === 0 ? 'Im Radio reden zwei Fachleute über KI. Du verstehst kein Wort. Noch nicht.' : `Du verstehst ${n} von ${of} Fachwörtern.`),
+    testing: 'Nur auf deinem eigenen Computer, zum Testen: Klick auf einen Halt, um dorthin zu springen.',
     start: 'Start',
     resume: 'Weiter',
     loading: 'Die Welt wird gebaut …',

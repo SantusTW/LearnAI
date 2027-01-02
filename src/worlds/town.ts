@@ -9,6 +9,7 @@ import { Open } from '../rooms/five/open.ts';
 import { Power } from '../rooms/five/power.ts';
 import { Streets } from '../rooms/five/streets.ts';
 import { Tasks } from '../rooms/five/tasks.ts';
+import { PLATFORM } from '../parts/station.ts';
 import { Ride } from '../rooms/ride.ts';
 import { TOWN } from '../world/looks.ts';
 import { Riverland } from '../world/riverland.ts';
@@ -30,7 +31,7 @@ export function town(): World {
       const streets = new Streets(game, life);
       life.places = [new Glass(game, life), new Files(game, life), new Mirror(game, life), new Power(game, life), new Tasks(game, life), new Open(game, life), new Court(game, life), new Meeting(game, life)];
       land.plant();
-      return [streets, ...life.places, new Ride(game, 5, { x: TRAIN, floor: 15 })];
+      return [streets, ...life.places, new Ride(game, 5, { x: TRAIN, floor: 15, out: PLATFORM })];
     },
     ready: () => life.begin(),
   };

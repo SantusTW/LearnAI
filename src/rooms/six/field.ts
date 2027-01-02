@@ -1,15 +1,10 @@
 /** The open field between the places. Nothing to finish here: Pip shows the way, and the road grows. */
-import { addressOf } from '../../chapters.ts';
-import { CoffeeStand } from '../../parts/coffee.ts';
 import type { LandLife } from '../../parts/land-life.ts';
-import { boxAt } from '../../parts/parts.ts';
-import { DOOR, makeTrain } from '../../parts/train.ts';
+import { station } from '../../parts/station.ts';
 import { buildField } from '../../places/openfield.ts';
 import { text } from '../../text/lang.ts';
-import { TRACK } from '../../world/countryside.ts';
 import type { Game, RoomLike } from '../../world/game.ts';
 import { LOW } from '../../world/land.ts';
-import { floatingSign } from '../../world/signs.ts';
 import { AHEAD, Room } from '../room.ts';
 
 const t = text.six.way;
@@ -35,29 +30,7 @@ export class Field extends Room {
     this.crew = buildField(game, this);
     // The end of the story belongs to those who sit at the table.
     this.crew.hushed = () => life.special !== null;
-    const train = makeTrain();
-    train.rotation.y = -Math.PI / 2;
-    train.position.set(TRACK, LOW, 48.5);
-    game.stage.scene.add(train);
-    // This is the last stop. The train leads back to the map, and from there to every chapter.
-    game.things.add({
-      name: 'train', box: boxAt(TRACK, LOW, 48.5 + DOOR, 2.9, 4.4, 7), reach: 12, hint: () => (life.next || life.special ? null : t.board),
-      use: () => {
-        game.sound.door();
-        location.assign(addressOf(game.chapter.id));
-      },
-    });
-    const sign = floatingSign(t.board, 0.7, { back: '#edc35a', weight: 700 });
-    sign.position.set(TRACK + 2, LOW + 5.2, 48.5 + DOOR);
-    sign.visible = false;
-    game.stage.scene.add(sign);
-    const coffee = new CoffeeStand(game, 15.2, LOW, 56.4, true);
-    game.everyFrame.add(() => {
-      const over = !life.next && !life.special;
-      if (over === sign.visible) return;
-      sign.visible = over;
-      coffee.show(over);
-    });
+    station(game, life, 56.4);
   }
 
   /** Everything that belongs to no other room. */

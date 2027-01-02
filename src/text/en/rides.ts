@@ -10,6 +10,18 @@ export const rides = {
   out: (name: string) => `Go to the door and get off: ${name}.`,
   door: (name: string) => `get off: ${name}`,
   on: 'get on the train',
+  /** What stands on the map at the front of the train. */
+  choose: 'Where do you want to go? Choose a stop on the map.',
+  ask: 'Where do you want to go?',
+  next: (name: string) => `Next stop: ${name}`,
+  to: (name: string) => `ride to: ${name}`,
+  /** After the number of the stop. */
+  here: 'here',
+  exit: 'way out',
+  closed: (name: string, done: number, of: number) => `closed: first finish “${name}” (${done} of ${of})`,
+  stuck: 'No connection to the next world. The train stays here.',
+  /** Only for those who work on the game. */
+  whole: 'Whole ride (testing)',
   radio: 'listen to the radio again',
   board: 'The expert talk',
   count: (n: number, of: number) => `You understand ${n} of ${of} expert words`,

@@ -5,6 +5,12 @@ import { expert } from './expert.ts';
 export const radioVoice = radioLines(expert.talk);
 
 export const rideVoice = {
+  'train.choose': ['Das ist die kleine Bahn. Schau auf die Karte ganz vorn.', 'Such dir eine Haltestelle aus, dann fahren wir los.'],
+  'train.closed': ['Diese Haltestelle ist noch geschlossen.', 'Mach zuerst die Orte davor fertig. Auf dem Bildschirm steht, wie viele noch fehlen.'],
+  'train.go': ['Bitte Platz nehmen! Wir fahren ab.'],
+  'train.there': ['Wir sind da.', 'Die Tür ist offen.'],
+  'train.stuck': ['Wir kommen gerade nicht in die nächste Welt.', 'Prüf deine Internetverbindung, und versuch es noch einmal.'],
+
   'ride1.in': ['Willkommen in der kleinen Bahn.', 'Sie bringt uns in die nächste Welt.', 'Und hör mal, unsere zwei Fachleute sind wieder im Radio.'],
   'ride1.heard': ['Als wir losgegangen sind, war das nur Rauschen.', 'Die goldenen Wörter sind die, die du jetzt kennst.', 'Mal sehen, ob du sie mit einfachen Worten sagen kannst.'],
 

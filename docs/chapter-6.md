@@ -8,7 +8,7 @@ The last stop is an open field. There is nothing but grass, a few pegs and a sta
 Line". Pip says: this land is yours. The player chooses one small idea, gives it a name, and builds it up, step by
 step, as somebody would who builds their first own helper. At the same time a house grows behind the table at
 the station, and the road gets longer with every place. In the evening, the table is laid, and Ada and Theo
-from the radio have come.
+from the radio have come. Here the rails end, and the train goes back to every other chapter.
 
 **How you play: you build.** The three projects (a helper for a club, a cook for the fridge, a coach for
 foreign words) have their own instruction, questions and answers, so the whole chapter is about the thing the player

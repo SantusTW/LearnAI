@@ -36,7 +36,6 @@ export const six: Text['six'] = {
     listen: 'Hör zu. Dieser Abend gehört dir.',
     train: 'Du hast die ganze Reise geschafft. Die Bahn bringt dich wieder an jeden Ort.',
     station: 'Endstation',
-    board: 'zurück zur Karte',
     yours: 'dein eigenes Land',
     built: 'von dir gebaut',
   },

@@ -24,9 +24,11 @@ export const machine: World = {
   scenery: (scene, still) => new Hall(scene, still),
   view: { at: [18, 40, 77], to: [56, 24, 44] },
   rooms: (game) => {
+    const boss = new Boss(game);
     const rooms = [
       new Welcome(game), new NextWord(game), new Feed(game), new Hill(game), new ChopperRoom(game), new City(game),
-      new Spots(game), new ShelfRoom(game), new Trust(game), new Build(game), new Boss(game), new Ride(game, 1, { x: TRAIN, floor: 15 }),
+      new Spots(game), new ShelfRoom(game), new Trust(game), new Build(game), boss,
+      new Ride(game, 1, { x: TRAIN, floor: 15, out: boss.platform, came: () => void boss.trainComes(true) }),
     ];
     (game.scenery as Hall).cables(rooms.flatMap((r) => (r.bridge ? [{ from: r.bridge[0], to: r.bridge[1], floor: r.bridgeFloor }] : [])));
     return rooms;

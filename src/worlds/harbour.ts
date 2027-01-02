@@ -1,5 +1,6 @@
 /** Chapter 3: the harbour, where an old steamer gets ready for the sea. All places lie along the quay, in any order. */
 import { HarbourLife } from '../parts/harbour-life.ts';
+import { PLATFORM } from '../parts/station.ts';
 import { Ride } from '../rooms/ride.ts';
 import { Archive } from '../rooms/three/archive.ts';
 import { Bottle } from '../rooms/three/bottle.ts';
@@ -30,7 +31,7 @@ export function harbour(): World {
       const crane = new Crane(game, life);
       life.clearView = () => void crane.slate.sink();
       life.places = [new Lookout(game, life), crane, new Cargo(game, life), new Plug(game, life), new Archive(game, life), new Bottle(game, life), new Stamp(game, life), new Nonstop(game, life)];
-      return [quay, ...life.places, new Ride(game, 3, { x: TRAIN, floor: 15 })];
+      return [quay, ...life.places, new Ride(game, 3, { x: TRAIN, floor: 15, out: PLATFORM })];
     },
     ready: () => life.begin(),
   };

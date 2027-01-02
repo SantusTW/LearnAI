@@ -1,14 +1,10 @@
 /** The streets between the places. Nothing to finish here: Pip shows the way, and the party grows. */
-import { CoffeeStand } from '../../parts/coffee.ts';
-import { DOOR, makeTrain } from '../../parts/train.ts';
-import { boxAt } from '../../parts/parts.ts';
 import type { VillageLife } from '../../parts/village-life.ts';
+import { station } from '../../parts/station.ts';
 import { buildVillage } from '../../places/village.ts';
 import { text } from '../../text/lang.ts';
-import { TRACK } from '../../world/countryside.ts';
 import type { Game, RoomLike } from '../../world/game.ts';
 import { LOW } from '../../world/land.ts';
-import { floatingSign } from '../../world/signs.ts';
 import { AHEAD, Room } from '../room.ts';
 
 const t = text.two.way;
@@ -26,7 +22,6 @@ export class Way extends Room {
   protected readonly lines = ['village.'];
   protected readonly after = '';
   private readonly life: VillageLife;
-  private readonly train = makeTrain();
   private heard = false;
 
   constructor(game: Game, life: VillageLife) {
@@ -35,29 +30,7 @@ export class Way extends Room {
     this.crew = buildVillage(game, this);
     // The end of the story belongs to Rosa.
     this.crew.hushed = () => life.special !== null;
-    // It stands at the platform with its door to the village.
-    this.train.rotation.y = -Math.PI / 2;
-    this.train.position.set(TRACK, LOW, 48.5);
-    game.stage.scene.add(this.train);
-    game.things.add({
-      name: 'train', box: boxAt(TRACK, LOW, 48.5 + DOOR, 2.9, 4.4, 7), reach: 12, hint: () => (life.next || life.special ? null : text.rides.on),
-      use: () => {
-        game.sound.door();
-        game.goTo(game.rooms.find((r) => r.id === 'ride2')!);
-      },
-    });
-    const sign = floatingSign(text.rides.on, 0.7, { back: '#edc35a', weight: 700 });
-    sign.position.set(TRACK + 2, LOW + 5.2, 48.5 + DOOR);
-    sign.visible = false;
-    game.stage.scene.add(sign);
-    // At the end of the story the train can leave, and there is coffee.
-    const coffee = new CoffeeStand(game, 15.2, LOW, 54.6, true);
-    game.everyFrame.add(() => {
-      const over = !life.next && !life.special;
-      if (over === sign.visible) return;
-      sign.visible = over;
-      coffee.show(over);
-    });
+    station(game, life, 54.6);
   }
 
   /** Everything that belongs to no other room. */

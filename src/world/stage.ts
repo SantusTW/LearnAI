@@ -1,7 +1,7 @@
 /** Camera, light, sky and drawing. */
 import {
   AmbientLight, BackSide, BoxGeometry, Color, DirectionalLight, Fog, HemisphereLight, InstancedMesh, Matrix4, Mesh,
-  MeshBasicMaterial, PCFShadowMap, PerspectiveCamera, Scene, ShaderMaterial, SphereGeometry, Vector3, WebGLRenderer,
+  type Material, MeshBasicMaterial, type Object3D, PCFShadowMap, PerspectiveCamera, Scene, ShaderMaterial, SphereGeometry, Texture, Vector3, WebGLRenderer,
 } from 'three';
 import { makeRng } from '../ai/rng.ts';
 import type { Look } from './looks.ts';
@@ -42,18 +42,21 @@ export class Stage {
   /** The evening the colours and shadows were last made for. */
   private painted = 0;
   private readonly toSun = SUN.clone();
-  private quality = Math.min(window.devicePixelRatio, 2);
+  private quality: number;
+  private readonly over = new AbortController();
   private slow = 0;
   private fast = 0;
 
-  constructor(canvas: HTMLCanvasElement, look: Look) {
+  /** `before` draws already: the train brings it along from the world before, and the captured mouse with it. */
+  constructor(canvas: HTMLCanvasElement, look: Look, before?: WebGLRenderer) {
     this.look = look;
     this.light = look.light ?? SUNNY;
     this.sun = new DirectionalLight(this.light.sun);
     this.soft = new HemisphereLight(this.light.above, this.light.below);
     this.fog = new Fog(look.horizon, ...look.fog);
     this.low = new Color(look.horizon);
-    this.renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    this.renderer = before ?? new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    this.quality = before?.getPixelRatio() ?? Math.min(window.devicePixelRatio, 2);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = PCFShadowMap;
     this.renderer.shadowMap.autoUpdate = false;
@@ -84,7 +87,15 @@ export class Stage {
     this.scene.add(this.sky);
     if (this.clouds) this.scene.add(this.clouds);
     this.resize();
-    window.addEventListener('resize', () => this.resize());
+    window.addEventListener('resize', () => this.resize(), { signal: this.over.signal });
+  }
+
+  /** Frees everything of this world that the graphics card holds. The renderer stays, for the next one. */
+  end(): void {
+    this.over.abort();
+    this.scene.traverse(free);
+    this.scene.clear();
+    this.renderer.renderLists.dispose();
   }
 
   private resize(): void {
@@ -203,6 +214,18 @@ export class Stage {
       this.resize();
     }
   }
+}
+
+/** Shapes, pictures and shadows. Whatever is used again later is simply sent to the graphics card once more. */
+export function free(o: Object3D): void {
+  const { geometry, material, dispose } = o as Partial<Mesh> & { dispose?: () => void };
+  geometry?.dispose();
+  for (const m of ([] as Material[]).concat(material ?? [])) {
+    for (const v of Object.values(m)) if (v instanceof Texture) v.dispose();
+    m.dispose();
+  }
+  // Lights with their shadows, and shapes that are drawn many times at once.
+  dispose?.call(o);
 }
 
 function makeClouds(): InstancedMesh {

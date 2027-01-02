@@ -2,6 +2,7 @@
 import { readBooksIn } from '../data/books.ts';
 import type { Text } from './en/text.ts';
 import type { VoiceId } from './en/voice.ts';
+import { testing } from '../testing.ts';
 import { type Lang, LANGS, type Pack } from './pack.ts';
 
 export type { Lang, Pack, Text, VoiceId };
@@ -36,10 +37,11 @@ export function wanted({ pathname, search }: { pathname: string; search: string 
   if (isLang(saved)) return saved;
   return browser.map((b) => b.slice(0, 2).toLowerCase()).find(isLang) ?? 'en';
 }
-/** Every language has its own address. Everything else in the address stays. */
+/** Every language has its own address. Everything else in the address stays, but chapters are only chosen there while testing. */
 export function addressIn(l: Lang, search = ''): string {
   const rest = new URLSearchParams(search);
   rest.delete('lang');
+  if (!testing) rest.delete('chapter');
   return `${import.meta.env.BASE_URL}${l}/${rest.size ? `?${rest}` : ''}`;
 }
 /** A number the way people write it in this language. */

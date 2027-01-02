@@ -7997,6 +7997,59 @@
   ],
   "length": 8.48
  },
+ "train.choose": {
+  "text": [
+   "Das ist die kleine Bahn. Schau auf die Karte ganz vorn.",
+   "Such dir eine Haltestelle aus, dann fahren wir los."
+  ],
+  "at": [
+   0,
+   3.21
+  ],
+  "length": 6.13
+ },
+ "train.closed": {
+  "text": [
+   "Diese Haltestelle ist noch geschlossen.",
+   "Mach zuerst die Orte davor fertig. Auf dem Bildschirm steht, wie viele noch fehlen."
+  ],
+  "at": [
+   0,
+   2.18
+  ],
+  "length": 6.79
+ },
+ "train.go": {
+  "text": [
+   "Bitte Platz nehmen! Wir fahren ab."
+  ],
+  "at": [
+   0
+  ],
+  "length": 2.34
+ },
+ "train.there": {
+  "text": [
+   "Wir sind da.",
+   "Die Tür ist offen."
+  ],
+  "at": [
+   0,
+   0.92
+  ],
+  "length": 2.11
+ },
+ "train.stuck": {
+  "text": [
+   "Wir kommen gerade nicht in die nächste Welt.",
+   "Prüf deine Internetverbindung, und versuch es noch einmal."
+  ],
+  "at": [
+   0,
+   2.04
+  ],
+  "length": 5.41
+ },
  "ride1.in": {
   "text": [
    "Willkommen in der kleinen Bahn.",

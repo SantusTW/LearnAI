@@ -11195,6 +11195,59 @@
   ],
   "length": 8.48
  },
+ "train.choose": {
+  "text": [
+   "This is the little train. Look at the map in front.",
+   "Choose a stop, and we leave."
+  ],
+  "at": [
+   0,
+   3.09
+  ],
+  "length": 4.93
+ },
+ "train.closed": {
+  "text": [
+   "That stop is still closed.",
+   "First, finish the places before it. The screen shows how many are missing."
+  ],
+  "at": [
+   0,
+   1.83
+  ],
+  "length": 6.41
+ },
+ "train.go": {
+  "text": [
+   "All aboard! We are leaving."
+  ],
+  "at": [
+   0
+  ],
+  "length": 1.88
+ },
+ "train.there": {
+  "text": [
+   "Here we are.",
+   "The door is open."
+  ],
+  "at": [
+   0,
+   1.08
+  ],
+  "length": 2.51
+ },
+ "train.stuck": {
+  "text": [
+   "We cannot get to the next world right now.",
+   "Check your internet connection, and try again."
+  ],
+  "at": [
+   0,
+   2.33
+  ],
+  "length": 5.13
+ },
  "ride1.in": {
   "text": [
    "Welcome on the little train.",

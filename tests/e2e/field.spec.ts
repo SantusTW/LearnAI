@@ -377,26 +377,28 @@ test('the table: ten friends helped with things from the journey, and the last e
   await clickThing(page, 'start');
   await spoken(page, 'table.ada.start');
   const train = () => page.evaluate(() => [...window.learnai.things].find((x) => x.name === 'train').hint());
-  expect(await train()).toBeNull();
+  // Everybody may leave at any time, but not in the middle of the last evening.
+  expect(await train()).toBe(text.rides.on);
   await clickThing(page, 'enough');
   await isDone(page, 'table');
   await spoken(page, 'field.solved');
   await spoken(page, 'table.rosa.toast');
+  expect(await train()).toBeNull();
   await page.waitForTimeout(600);
   await shot(page, 'table', 'finale');
   await spoken(page, 'table.pip.home');
   await shot(page, 'table', 'finale-pip');
   await spoken(page, 'table.end');
   await expect(goal(page)).toContainText(t().way.train, { timeout: 20_000 });
-  await expect.poll(train).toBe(t().way.board);
+  await expect.poll(train).toBe(text.rides.on);
   expect(await doneRooms(page)).toEqual([...SEVEN, 'table']);
   expect(await project(page)).toEqual({ kind: 'words', name: 'Mein Wortschatz' });
-  // The train leads back to the map, and from there to every place.
+  // The train goes back to every chapter.
   await page.evaluate(() => window.learnai.goTo(window.room('field')));
   await page.mouse.move(640, 360);
   await clickThing(page, 'train', 7);
-  await page.waitForURL(/chapter=6/);
-  await expect(page.locator('.map p')).toContainText(text.title.words(2, 32));
+  await expect(goal(page)).toContainText(text.rides.choose);
+  await page.waitForTimeout(300);
   await page.screenshot({ path: 'test-results/six-title-end.png' });
 });
 

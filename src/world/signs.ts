@@ -59,13 +59,13 @@ function paint(canvas: HTMLCanvasElement, words: string, style: Style): void {
   });
 }
 
-function canvasFor(w: number, h: number, sharp: number): HTMLCanvasElement {
+export function canvasFor(w: number, h: number, sharp: number): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(w * sharp);
   canvas.height = Math.round(h * sharp);
   return canvas;
 }
-function textureOf(canvas: HTMLCanvasElement): CanvasTexture {
+export function textureOf(canvas: HTMLCanvasElement): CanvasTexture {
   const t = new CanvasTexture(canvas);
   t.colorSpace = SRGBColorSpace;
   t.anisotropy = 4;

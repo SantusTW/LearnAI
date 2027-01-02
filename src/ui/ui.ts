@@ -34,7 +34,8 @@ export interface Card {
 export interface TitleInfo {
   begun: boolean;
   chapter: number;
-  stops: { id: number; address: string; done: boolean }[];
+  /** Without an address, a stop only shows how far the player is. */
+  stops: { id: number; address: string | null; done: boolean }[];
   words: Known;
   onStart: () => void;
   onLang: (l: Lang) => void;
@@ -70,6 +71,7 @@ export class Ui {
   /** Lies over the world while somebody looks through a telescope, and while time runs backwards. */
   private readonly lens = el('div', 'lens');
   private readonly past = el('div', 'past', el('i'));
+  private readonly tunnel = el('div', 'tunnel');
   private layer: HTMLElement | null = null;
   private goalKey = '';
   private hintKey = '';
@@ -81,7 +83,7 @@ export class Ui {
     this.toastBox.setAttribute('role', 'status');
     const [name, number, bar, knobs] = this.meterParts;
     this.meterBox.append(name, number, el('div', 'bar', bar), knobs);
-    root.append(this.lens, this.past, this.cross, this.goalBox, this.hintBox, this.heldBox, this.meterBox, el('div', 'below', this.toastBox, this.captionBox), this.fade);
+    root.append(this.lens, this.past, this.tunnel, this.cross, this.goalBox, this.hintBox, this.heldBox, this.meterBox, el('div', 'below', this.toastBox, this.captionBox), this.fade);
   }
 
   scope(on: boolean): void {
@@ -89,6 +91,11 @@ export class Ui {
   }
   rewinding(on: boolean): void {
     this.root.classList.toggle('rewind', on);
+  }
+  /** While the next world is built, it is dark in the tunnel. */
+  dark(words: string | null): void {
+    this.tunnel.classList.toggle('on', words !== null);
+    if (words !== null) this.tunnel.replaceChildren(el('p', '', words));
   }
   playing(on: boolean): void {
     this.root.classList.toggle('playing', on);
@@ -239,12 +246,13 @@ export class Ui {
       const name = text.chapters[s.id - 1]!;
       const here = s.id === info.chapter;
       const dot = el('i', '', s.done ? '✓' : String(s.id));
-      const stop = here ? el('b', '', dot, el('span', '', name)) : Object.assign(el('a', '', dot, el('span', '', name)), { href: s.address });
+      const stop = el(here ? 'b' : s.address ? 'a' : 'div', '', dot, el('span', '', name));
+      if (stop instanceof HTMLAnchorElement) Object.assign(stop, { href: s.address, ariaLabel: t.stop(s.id, name) });
       if (here) stop.setAttribute('aria-current', 'step');
-      stop.setAttribute('aria-label', t.stop(s.id, name));
       stops.append(el('li', `${s.done ? 'done' : ''} ${here ? 'here' : ''}`, stop));
     }
     const map = el('nav', 'map', stops, el('p', '', t.words(info.words.known.length, info.words.of)));
+    if (info.stops.some((s) => s.address)) map.append(el('small', 'test', t.testing));
     map.setAttribute('aria-label', t.map);
     this.show(el('div', 'layer title', el('div', 'intro', el('h1', '', t.name), el('p', 'line', t.lines[info.chapter - 1] ?? t.lines[0]!), el('p', 'chapter', t.chapter(info.chapter, text.chapters[info.chapter - 1]!)), start, keys), languages(info.onLang), el('div', 'foot', map, coffee())));
   }

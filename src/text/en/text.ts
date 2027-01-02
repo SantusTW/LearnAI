@@ -30,6 +30,7 @@ export const en = {
     map: 'The journey',
     stop: (n: number, name: string) => `Chapter ${n}: ${name}`,
     words: (n: number, of: number) => (n === 0 ? 'Two experts are talking on the radio. You do not understand a word. Yet.' : `You understand ${n} of ${of} expert words.`),
+    testing: 'Only on your own computer, for testing: click a stop to go there.',
     start: 'Start',
     resume: 'Continue',
     loading: 'Building the world…',

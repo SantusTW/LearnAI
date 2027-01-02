@@ -58,9 +58,16 @@ export class Easel {
     const id = ++this.count;
     const p = new Painting();
     this.open.set(id, p);
-    void this.load(painter).then(() => this.worker!.postMessage({ id, painter, wish, seed, strong, ...(over ? { over } : {}) } satisfies Order));
+    void this.load(painter).then(() => this.worker?.postMessage({ id, painter, wish, seed, strong, ...(over ? { over } : {}) } satisfies Order));
     void p.whole.then(() => this.open.delete(id));
     return p;
+  }
+  /** The player has left the studio. Coming back, everything is fetched again. */
+  end(): void {
+    this.worker?.terminate();
+    this.worker = null;
+    this.loaded.clear();
+    this.open.clear();
   }
 }
 /** One for the whole studio: nobody orders two pictures at the same moment. */

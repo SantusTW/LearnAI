@@ -1,6 +1,6 @@
 /** Every place of chapter 2, played from beginning to end, with wrong turns on the way. */
 import type { Page } from '@playwright/test';
-import { answer, clickThing, doneRooms, enter, expect, goal, isDone, look, open, pack, spoken, test, text } from './helpers.ts';
+import { arrived, chooseStop, answer, clickThing, doneRooms, enter, expect, goal, isDone, look, open, pack, spoken, test, text } from './helpers.ts';
 import type { Mark } from '../../src/world/paper.ts';
 import { WORD_IDS } from '../../src/data/expert-words.ts';
 
@@ -355,11 +355,12 @@ test('the Wish-Twister, and the party after it', async ({ page }) => {
   await page.evaluate(() => window.learnai.goTo(window.room('way')));
   await clickThing(page, 'train', 8);
   await expect(page.locator('.goal h2')).toHaveText(text.rides.name);
+  await chooseStop(page, 3);
   await spoken(page, 'radio.9');
   await page.waitForTimeout(300);
   await page.screenshot({ path: 'test-results/two-ride.png' });
   for (const n of [2, 1, 3, 2, 1]) await answer(page, n);
-  await isDone(page, 'ride2');
+  await arrived(page, 3);
   await expect(goal(page)).toContainText(text.chapters[2]!);
 });
 

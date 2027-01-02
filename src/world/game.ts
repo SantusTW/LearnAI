@@ -1,11 +1,12 @@
 /** Ties world, player, interface and rooms together. */
 import type { Scenery, World } from '../worlds/world.ts';
-import { Box3, BoxGeometry, EdgesGeometry, Group, LineBasicMaterial, LineSegments, type Object3D, Sprite, Vector3 } from 'three';
+import { Box3, BoxGeometry, EdgesGeometry, Group, LineBasicMaterial, LineSegments, type Object3D, Sprite, Vector3, type WebGLRenderer } from 'three';
 import { BrainClient } from '../ai/client.ts';
 import { loadSave, store } from '../save.ts';
 import { addressIn, type Lang, text, voice, type VoiceId } from '../text/lang.ts';
 import { reasonsKnown, wordsKnown } from '../data/expert-words.ts';
 import { addressOf, CHAPTERS, type Chapter, throughWith } from '../chapters.ts';
+import { testing } from '../testing.ts';
 import { Guide } from '../ui/guide.ts';
 import { type Ground, type Place, Sound } from '../ui/sound.ts';
 import { type Card, Ui } from '../ui/ui.ts';
@@ -52,6 +53,8 @@ export interface RoomLike {
   holds?(x: number, z: number): boolean;
   /** Only the way between the rooms: nothing to finish, and not in the menu. */
   readonly passage?: boolean;
+  /** Nobody gets in here yet, so the menu does not show it. */
+  readonly closed?: boolean;
   readonly spawn: { x: number; y: number; z: number; yaw: number; pitch?: number };
   readonly goal: { text: string; step: number; steps: number };
   /** Decides what can be heard in the background. */
@@ -68,6 +71,11 @@ export interface RoomLike {
   /** Build the way to the next room. */
   openWay(instantly: boolean): void;
 }
+
+/** How the player comes into the next world: after the whole ride with the experts, or after a short one. */
+export type Arrival = 'whole' | 'short';
+/** Whether the player still sits in the train, has gone for a walk, or has given up the ride. */
+export type Wanted = 'yes' | 'later' | 'no';
 
 type Mode = 'title' | 'play' | 'layer';
 interface Tween {
@@ -93,9 +101,13 @@ export class Game {
   private readonly world: World;
   readonly stage: Stage;
   readonly ui: Ui;
-  readonly sound = new Sound();
+  readonly sound: Sound;
   readonly brains = new BrainClient();
   readonly guide: Guide;
+  /** The train goes to another world. Tells whether it got there: if so, this one is over. Set by begin.ts. */
+  onward: (chapter: number, ride: Arrival, wanted: () => Wanted) => Promise<boolean> = () => Promise.resolve(false);
+  /** What else has to stop when this world ends. */
+  readonly atEnd = new Set<() => void>();
   /** Small jobs that run with every frame. */
   readonly everyFrame = new Set<(dt: number) => void>();
   readonly player: Player;
@@ -128,15 +140,18 @@ export class Game {
   private dragging = false;
   private dragged = 0;
   private last = 0;
+  private readonly over = new AbortController();
   private readonly eye = new Vector3();
   private readonly dir = new Vector3();
 
-  constructor(canvas: HTMLCanvasElement, ui: HTMLElement, chapter: Chapter, world: World) {
+  /** `before` is what the train brings along from the world before. */
+  constructor(canvas: HTMLCanvasElement, ui: HTMLElement, chapter: Chapter, world: World, before?: { renderer: WebGLRenderer; sound: Sound }) {
     this.canvas = canvas;
     this.chapter = chapter;
     this.world = world;
     this.grid = new Grid(...world.size);
-    this.stage = new Stage(canvas, world.look);
+    this.sound = before?.sound ?? new Sound();
+    this.stage = new Stage(canvas, world.look, before?.renderer);
     this.scenery = world.scenery(this.land, this.lessMovement);
     this.stage.scene.add(this.land);
     this.ui = new Ui(ui);
@@ -167,12 +182,26 @@ export class Game {
   start(): void {
     this.last = performance.now();
     const loop = (now: number) => {
+      if (this.over.signal.aborted) return;
       requestAnimationFrame(loop);
       const dt = Math.min(0.1, (now - this.last) / 1000);
       this.last = now;
       this.update(dt);
     };
     requestAnimationFrame(loop);
+  }
+
+  /**
+   * The train has left. Nothing of this world may go on: no drawing, no keys, and no lesson that still
+   * waits for something. It would write its old progress over the new one.
+   */
+  end(): void {
+    this.over.abort();
+    this.guide.end();
+    this.brains.end();
+    for (const stop of this.atEnd) stop();
+    for (const all of [this.tweens, this.everyFrame, this.things]) all.clear();
+    this.stage.end();
   }
 
   private update(dt: number): void {
@@ -347,6 +376,18 @@ export class Game {
     return this.guide[how](...ids);
   }
 
+  /** Resolves when the player is not in the train. */
+  outside(): Promise<void> {
+    return new Promise((ok) => {
+      const look = () => {
+        if (this.room.around === 'train') return;
+        this.everyFrame.delete(look);
+        ok();
+      };
+      this.everyFrame.add(look);
+    });
+  }
+
   // --- rooms ---------------------------------------------------------------
 
   get room(): RoomLike {
@@ -355,7 +396,7 @@ export class Game {
     return this.rooms.find((r) => (r.holds ? r.holds(x, z) : x < r.to)) ?? this.rooms[this.rooms.length - 1]!;
   }
 
-  goTo(room: RoomLike): void {
+  goTo(room: Pick<RoomLike, 'spawn'>): void {
     this.dropHeld();
     const s = room.spawn;
     this.player.put(s.x, s.y, s.z, s.yaw, s.pitch ?? 0);
@@ -364,7 +405,7 @@ export class Game {
 
   /** A room has been solved. */
   finish(room: RoomLike): void {
-    if (room.done) return;
+    if (room.done || this.over.signal.aborted) return;
     room.done = true;
     if (!this.save.done.includes(room.id)) this.save.done.push(room.id);
     store(this.save);
@@ -394,7 +435,7 @@ export class Game {
     this.ui.title({
       begun,
       chapter: this.chapter.id,
-      stops: CHAPTERS.map((c) => ({ id: c.id, address: addressOf(c.id), done: throughWith(c.id, this.save.done) })),
+      stops: CHAPTERS.map((c) => ({ id: c.id, address: testing ? addressOf(c.id) : null, done: throughWith(c.id, this.save.done) })),
       words: wordsKnown(this.save.done),
       onStart: () => {
         this.goTo(begun ? next : this.rooms[0]!);
@@ -409,12 +450,11 @@ export class Game {
     store(this.save);
     location.replace(addressIn(l, location.search));
   }
-  /** The train has arrived: the next world is another page. */
-  travel(chapter: number): void {
-    this.save.chapter = chapter;
-    store(this.save);
-    this.ui.message(text.ui.arriving(text.chapters[chapter - 1]!));
-    location.assign(addressOf(chapter));
+  /** The game goes on in the train, without a start screen. */
+  arrive(): void {
+    this.mode = 'play';
+    this.ui.playing(true);
+    this.sound.wake();
   }
 
   /** Pause and show something on top of the world. */
@@ -448,7 +488,7 @@ export class Game {
 
   menu(): void {
     this.layer(() => this.ui.menu({
-      rooms: this.rooms.filter((r) => !r.passage).map((r) => ({ name: r.name, done: r.done, go: () => { this.goTo(r); this.play(); } })),
+      rooms: this.rooms.filter((r) => !r.passage && !r.closed).map((r) => ({ name: r.name, done: r.done, go: () => { this.goTo(r); this.play(); } })),
       cards: this.rooms.filter((r) => r.done && r.card).map((r) => r.card!),
       words: wordsKnown(this.save.done),
       why: reasonsKnown(this.save.done),
@@ -462,8 +502,9 @@ export class Game {
       onLang: (l) => this.speak(l),
       onReset: () => {
         this.save.done = [];
+        this.save.chapter = 1;
         store(this.save);
-        location.reload();
+        location.assign(addressOf(1));
       },
       onClose: () => this.play(),
     }));
@@ -484,6 +525,7 @@ export class Game {
   // --- input ---------------------------------------------------------------
 
   private listen(): void {
+    const { signal } = this.over;
     const turn = (e: MouseEvent) => {
       // Browsers sometimes report one huge jump when they capture the mouse.
       if (Math.abs(e.movementX) > 350 || Math.abs(e.movementY) > 350) return;
@@ -499,7 +541,7 @@ export class Game {
         this.dragging = true;
         this.dragged = 0;
       }
-    });
+    }, { signal });
     window.addEventListener('mousemove', (e) => {
       if (this.mode !== 'play') return;
       if (document.pointerLockElement) turn(e);
@@ -507,7 +549,7 @@ export class Game {
         this.dragged += Math.abs(e.movementX) + Math.abs(e.movementY);
         turn(e);
       }
-    });
+    }, { signal });
     window.addEventListener('mouseup', () => {
       if (!this.dragging) return;
       this.dragging = false;
@@ -515,10 +557,10 @@ export class Game {
         this.useTarget();
         if (this.mode === 'play') this.lock();
       }
-    });
+    }, { signal });
     document.addEventListener('pointerlockchange', () => {
       if (!document.pointerLockElement && this.mode === 'play') this.menu();
-    });
+    }, { signal });
     window.addEventListener('keydown', (e) => {
       if (this.mode === 'layer' && e.code === 'Escape') return;
       if (this.mode !== 'play') return;
@@ -534,10 +576,10 @@ export class Game {
         const { name, lines } = this.held.read();
         this.layer(() => this.ui.note(name, lines, () => this.play()));
       } else if (e.code === 'Escape' || e.code === 'KeyM') this.menu();
-    });
-    window.addEventListener('keyup', (e) => this.keys.delete(e.code));
-    window.addEventListener('blur', () => this.keys.clear());
-    document.addEventListener('visibilitychange', () => this.sound.pause(document.hidden || this.mode !== 'play'));
+    }, { signal });
+    window.addEventListener('keyup', (e) => this.keys.delete(e.code), { signal });
+    window.addEventListener('blur', () => this.keys.clear(), { signal });
+    document.addEventListener('visibilitychange', () => this.sound.pause(document.hidden || this.mode !== 'play'), { signal });
   }
 }
 

@@ -71,6 +71,9 @@ kbd {
 .past { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity 0.18s; background: rgb(222 196 150 / 0.28); backdrop-filter: sepia(0.75) saturate(0.7); visibility: hidden; }
 .past i { width: 120px; height: 84px; background: var(--paper); clip-path: polygon(50% 0, 50% 42%, 100% 0, 100% 100%, 50% 58%, 50% 100%, 0 50%); filter: drop-shadow(0 4px 14px rgb(38 48 58 / 0.4)); }
 .rewind .past { opacity: 1; visibility: visible; }
+/* The next world is built in the tunnel. */
+.tunnel { position: absolute; inset: 0; display: grid; place-items: center; background: #2b2328; color: var(--paper); font-size: 1.7rem; font-weight: 600; opacity: 0; transition: opacity 0.3s; }
+.tunnel.on { opacity: 1; }
 
 /* Cards and menus */
 .ask { display: grid; gap: 14px; margin-top: 16px; }
@@ -136,11 +139,12 @@ button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px 
 .foot { width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .map { padding: 14px 20px 12px; background: rgb(251 244 230 / 0.94); border-radius: 14px; box-shadow: 0 6px 22px rgb(38 48 58 / 0.2); }
 .map p { margin-top: 10px; font-size: 0.95rem; color: var(--soft); }
+.map .test { display: block; margin-top: 2px; font-size: 0.82rem; color: var(--clay); }
 .stops { display: flex; list-style: none; }
 .stops li { position: relative; width: 104px; }
 .stops li + li::before { content: ''; position: absolute; top: 13px; left: calc(-50% + 16px); width: calc(100% - 32px); height: 4px; background: var(--line); }
 .stops li.done + li::before { background: #6f9a4e; }
-.stops a, .stops b { display: grid; justify-items: center; gap: 6px; font-weight: 500; font-size: 0.86rem; line-height: 1.25; text-align: center; color: var(--ink); text-decoration: none; }
+.stops a, .stops b, .stops div { display: grid; justify-items: center; gap: 6px; font-weight: 500; font-size: 0.86rem; line-height: 1.25; text-align: center; color: var(--ink); text-decoration: none; }
 .stops i { position: relative; display: grid; place-items: center; width: 30px; height: 30px; font-style: normal; font-weight: 700; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 3px #6f9a4e; }
 .stops a:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .stops a:focus-visible { outline: 3px solid #4e9fb0; outline-offset: 3px; border-radius: 8px; }

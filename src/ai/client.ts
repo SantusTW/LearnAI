@@ -30,6 +30,12 @@ export class BrainClient {
     });
   }
 
+  /** Whoever still waits for an answer never gets one: that world is over. */
+  end(): void {
+    this.worker.terminate();
+    this.waiting.clear();
+  }
+
   /** Loads the ready-trained machine for the first room. */
   async loadTrained(): Promise<void> {
     const res = await fetch(import.meta.env.BASE_URL + `trained-${lang}.bin`);

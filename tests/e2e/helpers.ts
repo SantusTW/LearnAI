@@ -4,11 +4,14 @@ import type { Lang } from '../../src/text/pack.ts';
 
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 declare global {
-  interface Window { learnai: Any; messages: string[]; lines: string[]; room: (id: string) => Any }
+  interface Window { learnai: Any; messages: string[]; lines: string[]; room: (id: string) => Any; tune: (g: Any) => void }
 }
 
 /** All texts in the language that is being tested. Only use them inside a test: before, they are not loaded yet. */
 export { lang, pack, text, voice } from '../../src/text/lang.ts';
+
+/** What a test breaks on purpose, such as the connection. Every other error still counts. */
+export const broken: { what: RegExp | null } = { what: null };
 
 /** Fails a test on any error in the page, not only on failed checks. */
 export const test = base.extend<{ page: Page }, { words: void }>({
@@ -23,17 +26,28 @@ export const test = base.extend<{ page: Page }, { words: void }>({
     // A test that hangs should say so soon.
     page.setDefaultTimeout(20_000);
     const errors: string[] = [];
+    broken.what = null;
     page.on('pageerror', (e) => errors.push(e.stack ?? e.message));
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     await go(page);
-    expect(errors).toEqual([]);
+    expect(errors.filter((e) => !broken.what?.test(e))).toEqual([]);
   },
 });
 export { expect };
 
-export async function open(page: Page, chapter?: number, done?: readonly string[]): Promise<void> {
+let opened = 0;
+/**
+ * Opens the game, in any chapter. On `localhost` the address says which one. Everywhere else the game
+ * only knows the chapter that was visited last, as for every player.
+ */
+export async function open(page: Page, chapter?: number, done?: readonly string[], address = ''): Promise<void> {
   if (done) await page.addInitScript((done) => localStorage.getItem('learnai') ?? localStorage.setItem('learnai', JSON.stringify({ version: 2, done })), done);
-  await page.goto(chapter ? `./?chapter=${chapter}` : './');
+  if (chapter) await page.addInitScript(([chapter, n]) => {
+    if (location.hostname === 'localhost' || Number(sessionStorage.getItem('opened')) >= n!) return;
+    sessionStorage.setItem('opened', String(n));
+    localStorage.setItem('learnai', JSON.stringify({ version: 2, done: [], ...JSON.parse(localStorage.getItem('learnai') ?? '{}'), chapter }));
+  }, [chapter, ++opened]);
+  await page.goto(`${address}./${chapter ? `?chapter=${chapter}` : ''}`);
   await page.waitForFunction(() => window.learnai?.ready);
   // Same lesson, but the guide and all pauses are fast.
   await page.evaluate(() => {
@@ -41,21 +55,26 @@ export async function open(page: Page, chapter?: number, done?: readonly string[
     window.learnai.hurry = 5;
     window.room = (id) => window.learnai.rooms.find((r: Any) => r.id === id);
     // Messages and spoken lines are gone quickly at this speed, so keep them all.
-    const { ui, guide } = window.learnai;
     window.lines = [];
-    for (const how of ['say', 'now']) {
-      const speak = guide[how]?.bind(guide);
-      if (speak) guide[how] = (...ids: string[]) => {
-        window.lines.push(...ids);
-        return speak(...ids);
-      };
-    }
-    const show = ui.toast.bind(ui);
     window.messages = [];
-    ui.toast = (m: string, s?: number) => {
-      window.messages.push(m);
-      show(m, s);
+    window.tune = ({ ui, guide }) => {
+      for (const how of ['say', 'now']) {
+        const speak = guide[how]?.bind(guide);
+        if (speak) guide[how] = (...ids: string[]) => {
+          window.lines.push(...ids);
+          return speak(...ids);
+        };
+      }
+      const show = ui.toast.bind(ui);
+      ui.toast = (m: string, s?: number) => {
+        window.messages.push(m);
+        show(m, s);
+      };
     };
+    let game = window.learnai;
+    window.tune(game);
+    // The train brings the player into another world, in the same page.
+    Object.defineProperty(window, 'learnai', { configurable: true, get: () => game, set: (g) => window.tune((game = g)) });
   });
   await page.mouse.move(640, 360);
 }
@@ -128,6 +147,16 @@ export async function answer(page: Page, n: number, shot?: string): Promise<void
   if (shot) await page.screenshot({ path: `test-results/${shot}.png` });
   await page.mouse.down();
   await page.mouse.up();
+}
+
+/** In the train: chooses a stop on the map at the front. */
+export const chooseStop = (page: Page, n: number) => clickThing(page, `stop ${n}`, 7);
+/** The train stands at the platform of this chapter, and its door is open. */
+export const arrived = (page: Page, n: number) => page.waitForFunction((n) => window.learnai.chapter.id === n && window.learnai.ready && window.room(`ride${n}`).mode === 'standing', n, { timeout: 40_000 });
+/** Out of the train, onto the platform. */
+export async function getOff(page: Page): Promise<void> {
+  await clickThing(page, 'door', 3);
+  await page.waitForFunction(() => window.learnai.room.around !== 'train');
 }
 
 export const roomState = (page: Page, id: string) => page.evaluate((id) => window.room(id).state, id);

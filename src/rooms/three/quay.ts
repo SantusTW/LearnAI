@@ -1,14 +1,10 @@
 /** The quay between the places. Nothing to finish here: Pip shows the way, and the steamer gets ready. */
-import { CoffeeStand } from '../../parts/coffee.ts';
 import type { HarbourLife } from '../../parts/harbour-life.ts';
-import { boxAt } from '../../parts/parts.ts';
-import { DOOR, makeTrain } from '../../parts/train.ts';
+import { station } from '../../parts/station.ts';
 import { buildHarbour } from '../../places/harbour.ts';
 import { text } from '../../text/lang.ts';
-import { TRACK } from '../../world/countryside.ts';
 import type { Game, RoomLike } from '../../world/game.ts';
 import { LOW } from '../../world/land.ts';
-import { floatingSign } from '../../world/signs.ts';
 import { AHEAD, Room } from '../room.ts';
 
 const t = text.three.way;
@@ -26,7 +22,6 @@ export class Quay extends Room {
   protected readonly lines = ['harbour.'];
   protected readonly after = '';
   private readonly life: HarbourLife;
-  private readonly train = makeTrain();
   private heard = false;
 
   constructor(game: Game, life: HarbourLife) {
@@ -35,27 +30,7 @@ export class Quay extends Room {
     this.crew = buildHarbour(game, this);
     // The end of the story belongs to Rosa.
     this.crew.hushed = () => life.special !== null;
-    this.train.rotation.y = -Math.PI / 2;
-    this.train.position.set(TRACK, LOW, 48.5);
-    game.stage.scene.add(this.train);
-    game.things.add({
-      name: 'train', box: boxAt(TRACK, LOW, 48.5 + DOOR, 2.9, 4.4, 7), reach: 12, hint: () => (life.next || life.special ? null : text.rides.on),
-      use: () => {
-        game.sound.door();
-        game.goTo(game.rooms.find((r) => r.id === 'ride3')!);
-      },
-    });
-    const sign = floatingSign(text.rides.on, 0.7, { back: '#edc35a', weight: 700 });
-    sign.position.set(TRACK + 2, LOW + 5.2, 48.5 + DOOR);
-    sign.visible = false;
-    game.stage.scene.add(sign);
-    const coffee = new CoffeeStand(game, 15.2, LOW, 54.6, true);
-    game.everyFrame.add(() => {
-      const over = !life.next && !life.special;
-      if (over === sign.visible) return;
-      sign.visible = over;
-      coffee.show(over);
-    });
+    station(game, life, 54.6);
   }
 
   /** Everything that belongs to no other room. */

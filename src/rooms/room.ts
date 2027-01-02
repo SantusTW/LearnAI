@@ -43,13 +43,19 @@ export abstract class Room implements RoomLike {
     this.step = step;
     this.say = say;
   }
+  /** In the train, nobody hears what is said outside. */
+  private outLoud(how: 'say' | 'now', ids: VoiceId[]): Promise<void> {
+    const { game } = this;
+    const tell = () => game.tell(this.id, how, ...ids);
+    return this.around !== 'train' && game.room.around === 'train' ? game.outside().then(tell) : tell();
+  }
   /** After what is being said now. */
   protected tell(...ids: VoiceId[]): Promise<void> {
-    return this.game.tell(this.id, 'say', ...ids);
+    return this.outLoud('say', ids);
   }
   /** Right now, because something just happened. */
   protected tellNow(...ids: VoiceId[]): Promise<void> {
-    return this.game.tell(this.id, 'now', ...ids);
+    return this.outLoud('now', ids);
   }
 
   private started = false;

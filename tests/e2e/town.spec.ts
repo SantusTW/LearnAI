@@ -360,7 +360,7 @@ test('whoever holds the meeting first is thanked only after everything else, and
   await spoken(page, 'town.solved');
   await expect(goal(page)).toContainText(t().way.square);
   await open(page, 5, []);
-  await page.evaluate(() => localStorage.setItem('learnai', JSON.stringify({ version: 2, done: [] })));
+  await page.evaluate(() => localStorage.setItem('learnai', JSON.stringify({ version: 2, chapter: 5, done: [] })));
   await page.reload();
   await page.waitForFunction(() => window.learnai?.ready);
   expect(await page.evaluate(() => window.learnai.rooms.find((r: { id: string }) => r.id === 'court').life.land.season)).toBe(0);

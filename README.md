@@ -106,7 +106,8 @@ An open field. You choose an idea, give it a name and build it, and your house g
 
 ## One thread through the whole game
 
-A little train connects the chapters. On its radio, two experts talk about AI. At the beginning it is
+A little train connects the chapters. You get on at the station, choose a stop on the map, and get off in another
+world. It goes back at any time, and on when a chapter is finished. On its radio, two experts talk about AI. At the beginning it is
 noise. Every word that you have learned lights up, until you can follow the whole talk. At the end, you sit at
 their table. How all six chapters belong together is in [docs/journey.md](docs/journey.md).
 
@@ -132,6 +133,11 @@ npm run dev
 
 Then open the address it prints. Use a computer with a keyboard and a mouse.
 The game captures the mouse so you can look around. **Esc gives it back.**
+
+On `localhost` you can change chapters by hand, for testing: click a stop on the start screen, or put
+`?chapter=3` into the address. Every stop in the train is open as well, and a button in the back of the wagon starts
+the whole ride at any time. Players do not have any of this online. To see the game the way they do, build it, run
+`npx vite preview --host 127.0.0.1`, and open it at `127.0.0.1` instead of `localhost` (see `src/testing.ts`).
 
 ## For developers
 

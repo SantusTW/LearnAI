@@ -6,9 +6,10 @@ import { type Block, Duel } from '../parts/duel.ts';
 import { Giant, KNOW_IT_ALL } from '../parts/giant.ts';
 import { box, boxAt, PushButton } from '../parts/parts.ts';
 import { text, type VoiceId } from '../text/lang.ts';
-import type { Game } from '../world/game.ts';
+import type { Game, RoomLike } from '../world/game.ts';
 import { LOW, makeIsland, MID } from '../world/land.ts';
 import { arena, RAILS } from '../places/arena.ts';
+import { getOn, trainSign } from '../parts/station.ts';
 import { DOOR, makeTrain } from '../parts/train.ts';
 import { Decor } from '../world/decor.ts';
 import type { Crowd } from '../world/crowd.ts';
@@ -70,8 +71,10 @@ export class Boss extends Room {
     this.train.visible = false;
     game.stage.scene.add(this.train);
   }
+  /** Where somebody stands who comes by train. The way back to the other rooms lies ahead. */
+  readonly platform: RoomLike['spawn'] = { x: W + 35 + DOOR, y: FLOOR, z: RAILS - 3.4, yaw: Math.PI / 2 - 0.25 };
   /** The way to the next chapter. */
-  private async trainComes(instantly: boolean): Promise<void> {
+  async trainComes(instantly: boolean): Promise<void> {
     const { game, train } = this;
     if (train.visible) return;
     const x = W + 35;
@@ -83,11 +86,8 @@ export class Boss extends Room {
       game.sound.steam();
     }
     game.stage.shadowsChanged();
-    game.things.add({ name: 'train', box: boxAt(x, FLOOR, RAILS, 13, 4.4, 2.9), solid: true, reach: 12, hint: () => text.rides.on, use: () => {
-      game.sound.door();
-      game.goTo(game.rooms.find((r) => r.id === 'ride1')!);
-    } });
-    const sign = floatingSign(text.rides.on, 0.7, { back: '#edc35a', weight: 700 });
+    game.things.add({ name: 'train', box: boxAt(x, FLOOR, RAILS, 13, 4.4, 2.9), solid: true, reach: 12, hint: () => text.rides.on, use: () => getOn(game) });
+    const sign = trainSign();
     sign.position.set(x + DOOR, FLOOR + 5.4, RAILS - 1.5);
     game.stage.scene.add(sign);
   }
