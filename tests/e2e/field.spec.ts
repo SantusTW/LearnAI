@@ -170,12 +170,21 @@ test('the foundation: six blocks fit, three are hollow, and a wrong place gives 
   await quiz(page, 'base');
 });
 
-test('the test track: first what a good answer is, then three of eight, and then two', async ({ page }) => {
+/** The recorded answers. They are in the language of this test, so they can only be loaded inside of one. */
+const recorded = () => import('../../src/data/helper.ts');
+/** An answer as it stands on a board, without empty lines. */
+const asShown = (says: string) => says.split('\n').map((l) => l.trim().replace(/^- /, '')).filter(Boolean).join('\n');
+
+test('the test track: first what a good answer is, then the same eight questions twice, with other answers', async ({ page }) => {
   await page.addInitScript((s) => localStorage.setItem('learnai', s), named('kitchen', 'Küchenhilfe', ['idea', 'shed', 'base']));
   await open(page, 6);
   await enter(page, 'track');
   const k = t().track;
   const { cases } = t().projects.kitchen;
+  const { allRuns, answer: given, differs, lamps, shown } = await recorded();
+  const [first, second] = shown('kitchen');
+  const nothing = new Set<Fix>();
+  const green = lamps('kitchen', nothing, first);
   const words = () => page.evaluate(() => window.room('track').board.text as string);
   const runs = () => page.evaluate(() => [...window.room('track').runs] as number[]);
   await expect.poll(words).toContain(cases.plain.ask);
@@ -188,21 +197,26 @@ test('the test track: first what a good answer is, then three of eight, and then
     await expect.poll(words).toContain(cases[c].must);
   }
   await clickThing(page, t().start);
-  for (const [i, [c, button]] of ([['plain', k.good], ['long', k.bad], ['steps', k.good], ['fact', k.bad]] as [Case, string][]).entries()) {
-    await expect.poll(words, { timeout: 20_000 }).toContain(button === k.good ? cases[c].good : cases[c].bad);
-    if (i === 1) {
-      await shot(page, 'track', 'track-judge');
+  for (const c of ['plain', 'long', 'steps', 'fact'] as const) {
+    await expect.poll(words, { timeout: 20_000 }).toContain(asShown(given('kitchen', c, nothing, first).says));
+    await shot(page, 'track', `track-${c}`);
+    if (c === 'long') {
       await clickThing(page, k.good);
       await spoken(page, 'track.look');
     }
-    await clickThing(page, button);
+    await clickThing(page, green[c] ? k.good : k.bad);
   }
   await spoken(page, 'track.three');
-  expect(await runs()).toEqual([3]);
+  const scores = allRuns('kitchen');
+  expect(await runs()).toEqual([scores[first]]);
   await shot(page, 'track', 'track-three');
   await clickThing(page, k.once);
   await spoken(page, 'track.two');
-  expect(await runs()).toEqual([3, 2]);
+  expect(await runs()).toEqual([scores[first], scores[second]]);
+  // Both answers to the same question hang side by side.
+  const pair = await page.evaluate(() => window.room('track').pair.map((p: { text: string }) => p.text) as string[]);
+  for (const [i, run] of [first, second].entries()) expect(pair[i]).toContain(asShown(given('kitchen', differs('kitchen'), nothing, run).says));
+  expect(await page.evaluate(() => window.room('track').credit.text)).toContain(pack.helped.ai);
   expect(await page.evaluate(() => window.room('track').table.text)).toContain('Küchenhilfe');
   await shot(page, 'track', 'track-two');
   await quiz(page, 'track');
@@ -213,33 +227,45 @@ test('the repair shop: one part after the other, one that breaks something, and 
   await open(page, 6);
   await enter(page, 'repair');
   const state = () => page.evaluate(() => ({ has: [...window.room('repair').has] as string[], now: { ...window.room('repair').now } as Record<Case, boolean>, runs: [...window.room('repair').runs] as number[] }));
+  const { answer: given, lamps, shown } = await recorded();
+  const paper = () => page.evaluate(() => window.room('repair').paper.text as string);
+  const shows = { short: 'steps', list: 'steps', page: 'fact', tool: 'today', human: 'decide', example: 'style' } as Partial<Record<Fix, Case>>;
   const fit = async (f: Fix) => {
     const before = (await state()).runs.length;
     await clickThing(page, `part ${f}`, 9);
     await expect.poll(async () => (await state()).runs.length, { timeout: 15_000 }).toBe(before + 1);
     await spoken(page, `repair.${f}`);
+    // The lamps and the answer are the ones of the real AI.
+    const { has, now } = await state();
+    const parts = new Set(has) as Set<Fix>;
+    expect(now).toEqual(lamps('club', parts));
+    if (shows[f]) expect(await paper()).toContain(asShown(given('club', shows[f], parts).says));
   };
   await spoken(page, 'repair.intro');
   await shot(page, 'repair', 'repair');
   // Before one has looked at what went wrong, nothing can be built in.
   expect(await page.evaluate(() => [...window.learnai.things].find((x) => x.name === 'part page').hint())).toBeNull();
   await clickThing(page, 'lamp long', 9);
-  await expect.poll(() => page.evaluate(() => window.room('repair').paper.text)).toContain(t().projects.club.cases.long.bad);
+  await expect.poll(paper).toContain(asShown(given('club', 'long', new Set(), shown('club')[1]).says));
   await shot(page, 'repair', 'repair-look');
+  const start = (await state()).now;
   await fit('tuning');
-  expect((await state()).runs).toEqual([2]);
+  expect((await state()).now).toEqual(start);
   await fit('short');
   const broken = await state();
-  expect(broken.runs).toEqual([2, 2]);
+  expect(start).toMatchObject({ long: false, steps: true });
   expect(broken.now).toMatchObject({ long: true, steps: false });
   await shot(page, 'repair', 'repair-short');
   await fit('list');
   expect((await state()).now).toMatchObject({ long: true, steps: true });
-  for (const f of ['page', 'tool', 'human'] as const) await fit(f);
-  await shot(page, 'repair', 'repair-nearly');
+  for (const f of ['page', 'tool', 'human'] as const) {
+    await fit(f);
+    await shot(page, 'repair', `repair-${f}`);
+  }
   await fit('example');
   const end = await state();
-  expect(end.runs).toEqual([2, 2, 3, 5, 6, 7, 8]);
+  expect(end.runs).toHaveLength(7);
+  expect(end.runs.at(-1)).toBe(CASES.length);
   expect(CASES.every((c) => end.now[c])).toBe(true);
   expect(end.has.sort()).toEqual(['example', 'human', 'list', 'page', 'tool', 'tuning']);
   await spoken(page, 'repair.done');

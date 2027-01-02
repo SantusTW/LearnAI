@@ -6870,27 +6870,29 @@
  },
  "track.three": {
   "text": [
-   "Drei von acht. Das ist beim ersten Mal ganz normal.",
+   "Nicht einmal die Hälfte ist grün. Das ist beim ersten Mal ganz normal.",
+   "Aber erfunden hat er nichts. Wenn er etwas nicht weiß, sagt er das. So hast du es in sein Fundament geschrieben.",
    "Und jetzt lass ihn noch einmal fahren. Aber niemand ändert etwas."
   ],
   "at": [
    0,
-   3.4
+   4.11,
+   10.32
   ],
-  "length": 7.65
+  "length": 14.57
  },
  "track.two": {
   "text": [
-   "Zwei von acht? Aber wir haben doch gar nichts geändert!",
-   "Schau auf das letzte Tor. Er wählt auch mit Zufall, das kennst du aus dem allerersten Kapitel.",
-   "Eine gute Antwort beweist also noch nichts. Frag mehr als einmal."
+   "Niemand hat etwas geändert, und trotzdem sind die Antworten anders.",
+   "Er wählt seine Wörter auch mit Zufall, das kennst du aus dem allerersten Kapitel.",
+   "Hättest du dazwischen etwas geändert, würdest du jetzt glauben, dass es daran liegt. Frag also mehr als einmal."
   ],
   "at": [
    0,
-   3.07,
-   8.54
+   4.16,
+   8.37
   ],
-  "length": 13.18
+  "length": 14.18
  },
  "quiz.track.ask": {
   "text": [
@@ -6952,64 +6954,66 @@
  "repair.short": {
   "text": [
    "Die lange Antwort ist jetzt kurz. Aber schau, eine andere Lampe ist rot geworden!",
-   "Er packt jetzt alles in einen Satz, auch wenn es drei Schritte braucht.",
+   "Er packt jetzt alles in einen Satz, auch wenn er etwas Schritt für Schritt erklären soll.",
    "Siehst du, eine Reparatur kann etwas anderes kaputt machen. Darum fahren wir immer durch alle Tore."
   ],
   "at": [
    0,
    4.47,
-   8.34
+   9.06
   ],
-  "length": 13.66
+  "length": 14.37
  },
  "repair.list": {
   "text": [
-   "Kurz, und trotzdem vollständig. Die erste Regel ist fast nie die beste."
+   "Kurz, und die Schritte sind wieder da. Die erste Regel ist fast nie die beste."
   ],
   "at": [
    0
   ],
-  "length": 5.14
+  "length": 4.97
  },
  "repair.page": {
   "text": [
-   "Gleich zwei! Er schaut jetzt auf die Seite, bevor er antwortet. Und wenn etwas nicht dasteht, sagt er das.",
-   "Fachleute nennen das RAG. Du kennst es aus dem Archiv am Hafen."
+   "Jetzt weiß er es. Die Seite liegt bei jeder Antwort neben ihm.",
+   "Mit einer Seite geht das. Bei tausend Seiten muss er erst die richtige finden. Fachleute nennen das RAG, wie im Archiv am Hafen."
   ],
   "at": [
    0,
-   5.98
+   3.66
   ],
-  "length": 10.24
+  "length": 11.55
  },
  "repair.tool": {
   "text": [
-   "Das konnte er nicht wissen. Jetzt kann er nachsehen, statt zu raten."
-  ],
-  "at": [
-   0
-  ],
-  "length": 4.04
- },
- "repair.human": {
-  "text": [
-   "Er hatte die Regel, und hat trotzdem etwas versprochen. Eine Regel ist kein Schloss.",
-   "Ab jetzt muss ein Mensch Ja sagen."
+   "Vorher hat er ehrlich gesagt, dass er es nicht weiß. Das war richtig!",
+   "Aber jetzt kann er selbst nachsehen."
   ],
   "at": [
    0,
-   5.31
+   4.34
   ],
-  "length": 7.36
+  "length": 6.25
+ },
+ "repair.human": {
+  "text": [
+   "Versprochen hatte er nichts, genau wie du es geschrieben hast. Aber passiert ist dann auch nichts.",
+   "Jetzt gibt er die Frage weiter, und ein Mensch entscheidet."
+  ],
+  "at": [
+   0,
+   5.59
+  ],
+  "length": 8.6
  },
  "repair.example": {
   "text": [
-   "Ein Beispiel, und schon wackelt nichts mehr. Erinnerst du dich an das Haus vom Maler im Dorf?"
+   "Du hast ihm gezeigt, wie ihr klingt, und er macht es genauso. Erinnerst du dich an das Haus vom Maler im Dorf?"
   ],
   "at": [
    0
   ],
-  "length": 5.26
+  "length": 5.83
  },
  "repair.tuning": {
   "text": [
@@ -7071,24 +7075,24 @@
  "quiz.repair.tuning": {
   "text": [
    "Zwei Wochen Arbeit, und nächsten Monat ändern sich die Zeiten schon wieder.",
-   "Welches Teil hat zwei Lampen auf einmal grün gemacht? Versuch es noch einmal."
+   "Welches Teil hat ihm die Tatsachen gegeben? Versuch es noch einmal."
   ],
   "at": [
    0,
    3.78
   ],
-  "length": 8.06
+  "length": 7.37
  },
  "quiz.repair.harder": {
   "text": [
    "Er strengt sich schon an, so sehr er kann. Aber Öffnungszeiten kann niemand erraten.",
-   "Welches Teil hat zwei Lampen auf einmal grün gemacht? Versuch es noch einmal."
+   "Welches Teil hat ihm die Tatsachen gegeben? Versuch es noch einmal."
   ],
   "at": [
    0,
    4.7
   ],
-  "length": 8.99
+  "length": 8.29
  },
  "market.intro": {
   "text": [

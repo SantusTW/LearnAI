@@ -118,8 +118,8 @@ The answers in chapter 2 are real too: they were recorded from a real AI, in eac
 word for word, with its name and the date. In chapter 3, a real AI worked as an agent with the tools of the
 harbour, and the boards show what it thought, did and saw. In chapter 4, a small picture AI paints in your
 browser, and a hidden seal is really measured. In chapter 5, two tiny AIs learn from decisions and from clicks.
-The answers in chapter 6 were written by us. Whatever was made up for the game says so.
-Nothing you do or write leaves your computer.
+In chapter 6, a real AI was given the instruction that the player builds, and the lamps check its real answers.
+Whatever was made up for the game says so. Nothing you do or write leaves your computer.
 
 ## Run it on your computer
 
@@ -142,6 +142,7 @@ The game captures the mouse so you can look around. **Esc gives it back.**
 | `npm run e2e` | builds the site and plays all rooms in a hidden Chrome, in every language; add `--project=de` for only one |
 | `node scripts/answers.ts <Claude program> en\|de` | asks a real AI again after changing `requests.ts` of a language; the script explains what it needs |
 | `node scripts/runs.ts <Claude program> en\|de` | lets a real AI do the orders of chapter 3 again after changing `harbour.ts` of a language |
+| `node scripts/helper.ts <Claude program> en\|de` | asks a real AI the test questions of chapter 6 again after changing `helper.ts` or the projects in `six.ts` of a language |
 | `npm run pretrain en\|de` | trains the machine of room 1 again; needed after changing the books of a language |
 | `node scripts/painter.ts <voice tool>` | trains the small picture AI of chapter 4 again; needed after changing `drawings.ts` |
 | `node scripts/voice.ts <voice tool> en\|de` | records what changed in the spoken lines of a language; the script explains how to get the voice tool |
@@ -161,7 +162,7 @@ the tests that every line has a recording, in both languages.
 
 A language is more than translated sentences. It also has its own books for the little machines
 (`books.ts`), its own word city (`wordcity.json`, made by `scripts/wordcity.ts`), its own recorded answers
-(`answers.json`, `runs.json`), and examples that work in it: "strawberry" has three R, "Erdbeere" has four E.
+(`answers.json`, `runs.json`, `helped.json`), and examples that work in it: "strawberry" has three R, "Erdbeere" has four E.
 To add one, copy `src/text/en`, translate it, add it to `src/text/pack.ts` and `src/text/lang.ts`, and the
 types and tests say what is missing. The list at the top right and the address (`/LearnAI/fr/`) come by
 themselves.

@@ -1,19 +1,22 @@
 /** The repair shop: one part after the other is built into the helper, and after each one, all eight tests run again. */
 import { Group, type Mesh, type MeshLambertMaterial } from 'three';
-import { build, type Case, CASES, type Fix, run, score } from '../../data/project.ts';
+import { answer, FULL, HELPED_BY, HELPED_ON, lamps } from '../../data/helper.ts';
+import { build, type Case, CASES, type Fix, score } from '../../data/project.ts';
 import { Helper } from '../../parts/helper.ts';
 import type { LandLife } from '../../parts/land-life.ts';
 import { box } from '../../parts/parts.ts';
 import { PLOTS } from '../../places/openfield.ts';
 import { text, type VoiceId } from '../../text/lang.ts';
 import type { Game, Thing } from '../../world/game.ts';
-import { line, Paper } from '../../world/paper.ts';
+import { blocksOf, line, Paper } from '../../world/paper.ts';
 import { Sign } from '../../world/signs.ts';
 import { Place } from '../place.ts';
 
 const t = text.six.repair;
 /** The parts on the wall. The second version of the first rule appears when the first one is built in. */
 const WALL: readonly Fix[] = ['short', 'page', 'tool', 'human', 'example', 'tuning'];
+/** The question that shows best what a part has done. Every answer was recorded with it. */
+const SHOWS: Partial<Record<Fix, Case>> = { short: 'steps', list: 'steps', page: 'fact', tool: 'today', human: 'decide', example: 'style' };
 const COLORS: Record<Fix, string> = { short: '#d0453a', list: '#4a9c95', page: '#c99a63', tool: '#6c86b8', human: '#d0714f', example: '#edc35a', tuning: '#9a3038' };
 const LAMPS = { x: -7.3, up: 3.2, z: -12.6 } as const;
 const PARTS = { x: 7.3, up: 3.2, z: -12.6 } as const;
@@ -24,10 +27,11 @@ export class Repair extends Place<LandLife> {
   /** What is built in, and how every run went. Also for the browser tests. */
   has: ReadonlySet<Fix> = new Set();
   readonly runs: number[] = [];
-  private now = run(new Set());
+  private now = lamps(this.life.project.kind, this.has);
   private readonly helper: Helper;
   private readonly lift = new Group();
   private readonly paper: Paper;
+  private readonly credit: Sign;
   private readonly history: Paper;
   private readonly lamps: Record<Case, Mesh<never, MeshLambertMaterial>>;
   private readonly labels: Partial<Record<Fix, { sign: Sign; group: Group; thing: Thing }>> = {};
@@ -114,9 +118,12 @@ export class Repair extends Place<LandLife> {
     this.hang('list', false);
 
     // What went wrong, above the helper, and all runs so far.
-    f.box(0, 5.5, -13.2, 7.4, 2.9, 0.16, '#8d6247');
-    this.paper = new Paper(7.1, 2.6, { back: '#fbf4e6', size: 0.115 }, 130);
-    this.paper.position.set(0, 5.5, -13.1);
+    f.box(0, 5.4, -11.7, 7.4, 3.3, 0.16, '#8d6247');
+    this.paper = new Paper(7.1, 2.7, { back: '#fbf4e6', size: 0.11 }, 160);
+    this.paper.position.set(0, 5.6, -11.6);
+    this.credit = new Sign(6.9, 0.3, t.recorded(HELPED_BY, HELPED_ON), { color: '#f0d9a8', max: 0.76 }, 120);
+    this.credit.position.set(0, 4, -11.6);
+    f.add(this.credit);
     f.box(0, 0.75, -7.1, 5, 1.1, 0.14, '#8d6247', [-0.4, 0, 0]);
     this.history = new Paper(4.8, 0.95, { back: '#26303a', color: '#fbf4e6', size: 0.26, middle: true }, 120);
     this.history.position.set(0, 0.78, -7);
@@ -143,12 +150,28 @@ export class Repair extends Place<LandLife> {
   }
   private show(): void {
     for (const c of CASES) this.light(c, this.now[c]);
-    this.history.show([line(this.runs.length ? this.runs.map((n, i) => `${t.run(i + 1)}: ${n}`).slice(-4).join('   ') : text.six.track.score(score(this.now), CASES.length), 'bold')]);
+    this.history.show([line(this.runs.length ? this.runs.map((n, i) => `${t.run(i + 1)}: ${n}`).slice(-3).join('   ') : text.six.track.score(score(this.now), CASES.length), 'bold')]);
+  }
+  /** One question, and what the helper says to it with all that is built in now. */
+  private answers(c: Case): void {
+    const { kind } = this.life.project;
+    const k = text.six.projects[kind].cases[c];
+    const { says, used } = answer(kind, c, this.has);
+    this.credit.visible = true;
+    this.paper.show([
+      line(k.ask, 'bold'),
+      ...(used ? [line(t.used(used.join(', ')), 'soft', { above: 0.25, size: 0.85 })] : []),
+      ...blocksOf(says).map((b, i) => (i ? b : { ...b, above: 0.25 })),
+      { runs: [{ text: `${text.six.track.must} `, ink: 'soft' }, { text: k.must, ink: 'gold' }], above: 0.4, size: 0.9 },
+    ]);
+  }
+  private note(...blocks: Parameters<Paper['show']>[0]): void {
+    this.credit.visible = false;
+    this.paper.show(blocks);
   }
   private look(c: Case): void {
-    const k = text.six.projects[this.life.project.kind].cases[c];
     this.game.sound.button();
-    this.paper.show([line(k.ask, 'bold'), line(this.now[c] ? k.good : k.bad, 'plain', { above: 0.3 }), { runs: [{ text: `${text.six.track.must} `, ink: 'soft' }, { text: k.must, ink: 'gold' }], above: 0.4, size: 0.9 }]);
+    this.answers(c);
     if (this.looked) return;
     this.looked = true;
     this.next(2, t.part);
@@ -162,7 +185,7 @@ export class Repair extends Place<LandLife> {
     const before = this.now;
     if (fix === 'tuning') {
       this.tried = true;
-      this.paper.show([line(t.weeks, 'bold')]);
+      this.note(line(t.weeks, 'bold'));
       game.ui.blink();
       await game.wait(1.2);
     }
@@ -180,7 +203,7 @@ export class Repair extends Place<LandLife> {
     this.hang('list', !this.labels.short!.group.visible);
     for (const f of [...WALL, 'list'] as const) if (f !== 'short') this.labels[f]!.sign.say(text.six.projects[this.life.project.kind].parts[f], { color: this.has.has(f) ? '#8dffb0' : '#fbf4e6' });
     this.say = t.driving;
-    this.now = run(this.has);
+    this.now = lamps(this.life.project.kind, this.has);
     for (const c of CASES) this.light(c, null);
     for (const c of CASES) {
       await game.wait(0.22);
@@ -191,9 +214,8 @@ export class Repair extends Place<LandLife> {
     }
     this.runs.push(score(this.now));
     this.show();
-    const changed = CASES.find((c) => this.now[c] !== before[c]);
-    const k = changed ? text.six.projects[this.life.project.kind].cases[changed] : null;
-    if (k && changed) this.paper.show([line(k.ask, 'bold'), line(this.now[changed] ? k.good : k.bad, 'plain', { above: 0.3 })]);
+    const c = SHOWS[fix];
+    if (c) this.answers(c);
     helper.light(null);
     const all = score(this.now) === CASES.length;
     if (all) game.sound.win();
@@ -210,18 +232,21 @@ export class Repair extends Place<LandLife> {
   protected override async lesson(): Promise<void> {
     const { game } = this;
     if (this.done) {
-      this.has = new Set(['list', 'page', 'tool', 'human', 'example']);
-      this.now = run(this.has);
+      this.has = new Set(FULL);
+      this.now = lamps(this.life.project.kind, this.has);
       this.helper.wear(this.has);
       this.hang('short', false);
       this.hang('list', true);
       for (const f of [...WALL, 'list'] as const) if (this.has.has(f)) this.labels[f]!.sign.say(text.six.projects[this.life.project.kind].parts[f], { color: '#8dffb0' });
-      this.paper.show([line(text.six.track.score(score(this.now), CASES.length), 'bold')]);
+      this.note(line(text.six.track.score(score(this.now), CASES.length), 'bold'));
       this.show();
       return;
     }
     for (const f of [...WALL, 'list'] as const) this.labels[f]!.sign.say(text.six.projects[this.life.project.kind].parts[f]);
-    this.paper.show([line(this.life.project.name, 'bold'), line(`${t.inside} ${t.nothing}`, 'soft', { above: 0.3 })]);
+    // The project may have been chosen after this place was built.
+    this.now = lamps(this.life.project.kind, this.has);
+    this.show();
+    this.note(line(this.life.project.name, 'bold'), line(`${t.inside} ${t.nothing}`, 'soft', { above: 0.3 }));
     void game.tween(1.6, (k) => (this.lift.position.y = 0.2 + k * 0.7));
     game.sound.motor(1.5);
     const end = new Promise<void>((ok) => (this.ended = ok));

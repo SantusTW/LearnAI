@@ -19,7 +19,7 @@ function texts(x: unknown, at = ''): [string, string][] {
   return x && typeof x === 'object' ? Object.entries(x).flatMap(([k, v]) => texts(v, at ? `${at}.${k}` : k)) : [];
 }
 /** The same, but only what people read or hear in the game. */
-const written = (p: typeof english) => texts({ text: p.text, voice: p.voice, expert: p.expert, requests: p.requests, answers: p.answers.answers });
+const written = (p: typeof english) => texts({ text: p.text, voice: p.voice, expert: p.expert, requests: p.requests, answers: p.answers.answers, helper: p.helper, helped: Object.values(p.helped.answers).map((a) => a.says) });
 /** What a package is made of, without its words. */
 function shape(x: unknown): unknown {
   if (Array.isArray(x)) return x.map(shape);

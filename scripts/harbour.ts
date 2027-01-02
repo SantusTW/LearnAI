@@ -1,11 +1,10 @@
 /**
- * The made-up harbour tools for scripts/runs.ts: a small MCP server that talks over standard input and
- * output, as real tools do. A real AI uses these tools, and everything they answer stands in the
- * package of its language.   node scripts/harbour.ts en|de <id of the run>
+ * The made-up harbour tools for scripts/runs.ts, as a small MCP server. A real AI uses these tools, and
+ * everything they answer stands in the package of its language.   node scripts/harbour.ts en|de <id of the run>
  */
-import { createInterface } from 'node:readline';
 import { type Lang, use } from '../src/text/lang.ts';
 import type { ToolId } from '../src/text/pack.ts';
+import { serve } from './mcp.ts';
 
 await use(process.argv[2] as Lang);
 const { pack } = await import('../src/text/lang.ts');
@@ -29,23 +28,7 @@ const DO: Record<ToolId, (a: Record<string, unknown>) => string> = {
   send: () => results.sent,
   sack: () => (sacks < SACKS ? results.sack(++sacks) : results.empty),
 };
-const list = plan.tools.map((id) => {
+await serve('harbour', plan.tools.map((id) => {
   const { name, about, input = {} } = tools[id];
-  return {
-    name, description: about,
-    inputSchema: { type: 'object', properties: Object.fromEntries(Object.entries(input).map(([k, v]) => [k, { type: id === 'move' ? 'number' : 'string', description: v }])), required: Object.keys(input) },
-  };
-});
-
-const answer = (id: unknown, result: unknown) => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id, result }) + '\n');
-for await (const l of createInterface({ input: process.stdin })) {
-  if (!l.trim()) continue;
-  const { id, method, params } = JSON.parse(l) as { id?: number; method: string; params?: { protocolVersion?: string; name?: string; arguments?: Record<string, unknown> } };
-  if (id === undefined) continue;
-  if (method === 'initialize') answer(id, { protocolVersion: params?.protocolVersion ?? '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'harbour', version: '1.0.0' } });
-  else if (method === 'tools/list') answer(id, { tools: list });
-  else if (method === 'tools/call') {
-    const which = plan.tools.find((t) => tools[t].name === params?.name);
-    answer(id, which ? { content: [{ type: 'text', text: DO[which](params?.arguments ?? {}) }] } : { content: [{ type: 'text', text: 'unknown tool' }], isError: true });
-  } else answer(id, {});
-}
+  return { name, about, input: Object.fromEntries(Object.entries(input).map(([k, v]) => [k, { type: id === 'move' ? 'number' : 'string', about: v }])), use: DO[id] };
+}));

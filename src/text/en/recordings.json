@@ -10068,27 +10068,29 @@
  },
  "track.three": {
   "text": [
-   "Three of eight. That is quite normal for the first time.",
+   "Not even half of them are green. That is quite normal for the first time.",
+   "But it has not made anything up. If it does not know something, it says so. You wrote that into its foundation.",
    "And now let it drive once more. But nobody changes anything."
   ],
   "at": [
    0,
-   3.29
+   4.39,
+   10.97
   ],
-  "length": 7.19
+  "length": 14.86
  },
  "track.two": {
   "text": [
-   "Two of eight? But we have not changed anything!",
-   "Look at the last gate. It picks by chance, you know that from the very first chapter.",
-   "So one good answer does not prove anything. Ask more than once."
+   "Nobody has changed anything, and still the answers are different.",
+   "It picks its words by chance, too. You know that from the very first chapter.",
+   "If you had changed something in between, you would now believe that it was your change. So ask more than once."
   ],
   "at": [
    0,
-   2.73,
-   7.82
+   4.05,
+   8.51
   ],
-  "length": 11.86
+  "length": 14.84
  },
  "quiz.track.ask": {
   "text": [
@@ -10150,64 +10152,66 @@
  "repair.short": {
   "text": [
    "The long answer is short now. But look, another lamp has gone red!",
-   "It now puts everything into one sentence, even if it takes three steps.",
+   "It now puts everything into one sentence, even if it has to explain something step by step.",
    "You see, one repair can break something else. That is why we always run all of them."
   ],
   "at": [
    0,
    4.28,
-   8.84
+   10.02
   ],
-  "length": 13.97
+  "length": 15.16
  },
  "repair.list": {
   "text": [
-   "Short, and still complete. A good rule is hardly ever the first one."
+   "Short, and the steps are back. A good rule is hardly ever the first one."
   ],
   "at": [
    0
   ],
-  "length": 4.37
+  "length": 4.46
  },
  "repair.page": {
   "text": [
-   "Two at once! It looks at the page now, before it answers. And if something is not there, it says so.",
-   "That is RAG, as in the archive at the harbour."
+   "Now it knows it. The page lies next to it, every time it answers.",
+   "That works with one page. With a thousand, it has to find the right one first. Experts call that RAG, as in the archive at the harbour."
   ],
   "at": [
    0,
-   6.12
+   4.37
   ],
-  "length": 9.43
+  "length": 13.77
  },
  "repair.tool": {
   "text": [
-   "It could not know that. Now it can look it up, instead of guessing."
-  ],
-  "at": [
-   0
-  ],
-  "length": 3.77
- },
- "repair.human": {
-  "text": [
-   "It had the rule, and it made a promise anyway. A rule is not a lock.",
-   "From now on, a person has to say yes."
+   "Before, it said honestly that it did not know. That was right!",
+   "But now it can look it up."
   ],
   "at": [
    0,
-   4.41
+   3.88
   ],
-  "length": 7.16
+  "length": 5.48
+ },
+ "repair.human": {
+  "text": [
+   "It had not promised anything, just as you wrote it. But then nothing happened, either.",
+   "Now it passes the question on, and a person decides."
+  ],
+  "at": [
+   0,
+   5
+  ],
+  "length": 8.61
  },
  "repair.example": {
   "text": [
-   "One example, and it does not wobble any more. Do you remember the painter in the village?"
+   "You have shown it how you sound, and it does the same. Do you remember the painter in the village?"
   ],
   "at": [
    0
   ],
-  "length": 5.08
+  "length": 5.34
  },
  "repair.tuning": {
   "text": [
@@ -10269,24 +10273,24 @@
  "quiz.repair.tuning": {
   "text": [
    "Two weeks of work, and next month, the hours change again.",
-   "Which part made two lamps green at once? Try again."
+   "Which part gave it the facts? Try again."
   ],
   "at": [
    0,
    3.48
   ],
-  "length": 6.78
+  "length": 6.14
  },
  "quiz.repair.harder": {
   "text": [
    "It tries as hard as it can. But nobody can guess opening hours.",
-   "Which part made two lamps green at once? Try again."
+   "Which part gave it the facts? Try again."
   ],
   "at": [
    0,
    4.29
   ],
-  "length": 7.59
+  "length": 6.95
  },
  "market.intro": {
   "text": [

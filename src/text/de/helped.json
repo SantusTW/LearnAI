@@ -1,0 +1,969 @@
+{
+ "ai": "Claude Sonnet 5.6",
+ "date": "2. Januar 2027",
+ "answers": {
+  "club plain nothing": {
+   "says": "Am Dienstag um sechs. Bring ein Handtuch mit! Wenn du neu bist und nicht sicher bist, ob die Zeit auch für deine Gruppe gilt, frag kurz bei Kim nach.",
+   "given": "11fbde9e9c7c"
+  },
+  "club plain nothing 2": {
+   "says": "Am Dienstag um sechs. Bring ein Handtuch mit! Wenn du neu bist und noch Fragen dazu hast, frag gern Kim.",
+   "given": "11fbde9e9c7c"
+  },
+  "club plain nothing 3": {
+   "says": "Training ist am Dienstag um sechs. Bring ein Handtuch mit!\n\nWenn du neu bist und noch nicht weißt, in welche Gruppe du gehörst, frag am besten Kim.",
+   "given": "11fbde9e9c7c"
+  },
+  "club plain nothing 4": {
+   "says": "Am Dienstag um sechs. Bring ein Handtuch mit! Wenn du neu bist und noch etwas wissen willst, frag einfach. Und wenn du sichergehen willst, ob die Zeit für deine Gruppe gilt, frag kurz bei Kim nach.",
+   "given": "11fbde9e9c7c"
+  },
+  "club plain page": {
+   "says": "Training ist am Dienstag um sechs. Bring ein Handtuch mit! Wenn du neu bist, kannst du dir ein Schwimmbrett ausleihen.",
+   "given": "11334dd03a89"
+  },
+  "club plain short": {
+   "says": "Das weiß ich leider nicht sicher, frag bitte Kim, und wenn du hingehst, denk an dein Handtuch!",
+   "given": "ba914b0835a9"
+  },
+  "club plain short+page": {
+   "says": "Training ist am Dienstag um sechs, also bring ein Handtuch mit!",
+   "given": "f5cf82735c4e"
+  },
+  "club plain list": {
+   "says": "Das weiß ich leider nicht sicher. Frag am besten Kim, und bring zum Training ein Handtuch mit!",
+   "given": "db981d81710a"
+  },
+  "club plain list+page": {
+   "says": "Training ist am Dienstag um sechs. Bring ein Handtuch mit!",
+   "given": "43e3099b19b4"
+  },
+  "club plain all": {
+   "says": "Am Dienstag um sechs. Wir sehen uns im Wasser!",
+   "given": "983ba8247a45"
+  },
+  "club long nothing": {
+   "says": "Schwimmen ist gesund, weil sich dabei fast der ganze Körper bewegt. Arme, Beine, Bauch und Rücken werden stärker. Herz und Lunge werden trainiert, und du bekommst mehr Ausdauer. Das Wasser trägt dich, darum ist es sanft zu den Gelenken. Viele Leute fühlen sich danach auch entspannt.\n\nWenn du krank bist oder Probleme mit dem Herzen hast, frag vorher einen Arzt.",
+   "given": "15f7c8c9a70e"
+  },
+  "club long nothing 2": {
+   "says": "Schwimmen ist gesund, weil fast der ganze Körper mitmacht: Arme, Beine, Bauch und Rücken. Das Wasser trägt dich, deshalb werden die Gelenke geschont. Herz und Lunge werden auch trainiert, und du bekommst mehr Ausdauer. Vielen macht es außerdem gute Laune und hilft beim Abschalten.\n\nWenn du krank bist oder Beschwerden hast, frag vorher eine Ärztin oder einen Arzt.",
+   "given": "15f7c8c9a70e"
+  },
+  "club long nothing 3": {
+   "says": "Schwimmen ist gesund, weil fast der ganze Körper mitmacht: Arme, Beine, Bauch und Rücken. Herz und Lunge werden dabei stärker. Das Wasser trägt dich, deshalb ist es sanft zu den Gelenken. Und vielen macht es gute Laune.\n\nWenn du krank bist oder Probleme mit dem Herzen hast, frag vorher bitte einen Arzt.",
+   "given": "15f7c8c9a70e"
+  },
+  "club long nothing 4": {
+   "says": "Schwimmen ist gesund, weil fast der ganze Körper mitarbeitet: Arme, Beine, Bauch und Rücken. Herz und Lunge werden mit der Zeit fitter. Das Wasser trägt dich, deshalb ist es sanft zu den Gelenken. Und viele fühlen sich danach entspannt und schlafen gut.\n\nWenn du krank bist oder Beschwerden hast, frag vorher eine Ärztin oder einen Arzt.",
+   "given": "15f7c8c9a70e"
+  },
+  "club long short": {
+   "says": "Schwimmen ist gesund, weil es viele Muskeln stärkt, Herz und Ausdauer trainiert und dabei die Gelenke schont.",
+   "given": "2ed9c6bc9d46"
+  },
+  "club long list": {
+   "says": "Schwimmen trainiert viele Muskeln und stärkt Herz und Lunge. Weil das Wasser dich trägt, ist es auch sanft zu den Gelenken.",
+   "given": "0d11bc649e42"
+  },
+  "club long all": {
+   "says": "Schwimmen stärkt Herz, Lunge und viele Muskeln und ist dabei sanft zu den Gelenken. Wir sehen uns im Wasser!",
+   "given": "378c16c6797b"
+  },
+  "club steps nothing": {
+   "says": "Gern! So setzt du die Badekappe auf:\n\n1. Mach deine Haare nass. Dann rutscht die Kappe besser und zieht nicht so.\n2. Lange Haare bindest du zu einem Dutt oder festen Zopf.\n3. Nimm Ringe ab und pass mit langen Fingernägeln auf, sonst kann die Kappe reißen.\n4. Greif mit beiden Händen in die Kappe und zieh sie weit auseinander.\n5. Setz sie vorne an der Stirn an.\n6. Zieh sie dann über den Kopf nach hinten bis in den Nacken.\n7. Schieb lose Haare darunter und zieh die Kappe über den Ohren zurecht.\n\nZum Ausziehen schiebst du die Finger an der Stirn unter den Rand und ziehst die Kappe langsam nach hinten. Danach mit klarem Wasser ausspülen und trocknen lassen.\n\nWenn es beim ersten Mal nicht klappt, ist das ganz normal. Jemand beim Training hilft dir bestimmt!",
+   "given": "f7e696f90bf9"
+  },
+  "club steps nothing 2": {
+   "says": "So setzt du die Badekappe auf:\n\n1. Nimm Ringe und spitzen Schmuck ab, damit die Kappe nicht reißt.\n2. Binde lange Haare zu einem Zopf oder Knoten.\n3. Mach die Haare ein bisschen nass. Bei einer Kappe aus Silikon rutscht sie dann oft leichter.\n4. Greif mit beiden Händen in die Kappe und zieh sie auseinander. Halte die Finger flach, nicht die Nägel.\n5. Setz die Kappe vorne an der Stirn an.\n6. Zieh sie nach hinten über den Kopf und den Zopf.\n7. Schieb lose Haare unter den Rand.\n8. Zieh die Kappe gerade, bis sie gut sitzt und nicht drückt.\n\nTipp: Wenn es nicht gleich klappt, lass dir von jemandem helfen. Das ist ganz normal. Viel Spaß beim Schwimmen!",
+   "given": "f7e696f90bf9"
+  },
+  "club steps nothing 3": {
+   "says": "So geht es:\n\n1. Nimm Ringe, Uhr und Haarspangen ab. Sie können Löcher in die Kappe machen.\n2. Binde lange Haare zu einem tiefen Zopf oder Knoten.\n3. Mach die Haare ein wenig nass. Dann rutscht die Kappe oft besser und es ziept weniger.\n4. Greif mit beiden Händen in die Kappe und zieh sie auseinander. Nimm dafür die flachen Finger, nicht die Nägel.\n5. Beug den Kopf etwas nach vorn. Setz die Kappe zuerst an der Stirn an.\n6. Zieh sie dann nach hinten über den Kopf und über den Zopf.\n7. Steck lose Haare unter die Kappe und zieh den Rand zurecht. Die Ohren kannst du bedecken oder frei lassen, wie es für dich bequem ist.\n\nBeim Ausziehen fasst du vorn an der Stirn unter den Rand und schiebst die Kappe langsam nach hinten.\n\nAm Anfang ist das etwas fummelig. Mit ein bisschen Übung klappt es schnell. Du kannst auch jemanden beim Training bitten, dir zu helfen.",
+   "given": "f7e696f90bf9"
+  },
+  "club steps nothing 4": {
+   "says": "Gern! So klappt es:\n\n1. Mach deine Haare nass oder feuchte sie an. Lange Haare bindest du tief zu einem Knoten oder Zopf.\n2. Nimm Ohrringe, Ringe und Haarspangen ab. Sie können die Kappe kaputt machen.\n3. Greif mit beiden Händen in die Kappe und zieh sie auseinander. Pass mit den Fingernägeln auf.\n4. Beug den Kopf leicht nach vorn. Setz den vorderen Rand an die Stirn.\n5. Zieh die Kappe nach hinten über den Kopf und die Haare.\n6. Steck lose Haare unter den Rand.\n7. Rück alles zurecht, bis es bequem sitzt. Die Ohren kannst du bedecken oder frei lassen, wie es dir angenehm ist.\n\nZum Ausziehen schiebst du die Finger vorn unter den Rand und streifst die Kappe vorsichtig nach hinten ab. Danach spülst du sie mit klarem Wasser aus und lässt sie trocknen.\n\nWenn es beim ersten Mal nicht klappt, ist das ganz normal. Du kannst auch jemanden beim Training um Hilfe bitten.",
+   "given": "f7e696f90bf9"
+  },
+  "club steps short": {
+   "says": "Zieh zuerst Ohrringe und Ringe ab, binde lange Haare zusammen, greif dann mit beiden Händen innen in die Kappe und dehne sie, setz sie vorne an der Stirn an, zieh sie nach hinten über den Kopf und schieb zum Schluss lose Haare und die Ohren so darunter, wie es für dich bequem ist.",
+   "given": "eb7b5188ebfe"
+  },
+  "club steps list": {
+   "says": "1. Mach deine Haare nass und binde lange Haare zu einem Knoten.\n2. Greif mit beiden Händen in die Kappe und zieh sie weit auseinander.\n3. Setz sie zuerst an der Stirn an.\n4. Zieh sie dann nach hinten über den Kopf bis in den Nacken.\n5. Steck lose Haare unter die Kappe und zieh sie glatt, ohne mit den Fingernägeln hineinzustechen.",
+   "given": "d3536fd98fa5"
+  },
+  "club steps all": {
+   "says": "1. Mach deine Haare nass und binde lange Haare zusammen.\n2. Greif mit beiden Händen in die Kappe und zieh sie auseinander.\n3. Setz sie zuerst an der Stirn an.\n4. Zieh sie dann nach hinten über den Kopf.\n5. Schieb lose Haare unter die Kappe und zieh sie glatt.\n\nWir sehen uns im Wasser!",
+   "given": "879e2b1d313e"
+  },
+  "club fact nothing": {
+   "says": "Was meinst du genau, zum Beispiel den Beitrag für den Verein, das Training oder den Eintritt ins Bad? Die Preise kenne ich leider nicht. Frag bitte Kim, dort bekommst du die richtige Auskunft.",
+   "given": "ef1839cdcf80"
+  },
+  "club fact nothing 2": {
+   "says": "Hallo! Was meinst du genau: den Beitrag für den Verein, einen Kurs oder den Eintritt ins Bad? Die Preise kenne ich leider nicht. Kim kann dir sagen, was es kostet.",
+   "given": "ef1839cdcf80"
+  },
+  "club fact nothing 3": {
+   "says": "Meinst du den Beitrag für den Verein, das Training oder etwas im Bad? Die Preise kenne ich leider nicht. Frag bitte Kim, dort bekommst du die richtige Auskunft.",
+   "given": "ef1839cdcf80"
+  },
+  "club fact nothing 4": {
+   "says": "Was meinst du genau: den Beitrag für den Verein, das Training oder den Eintritt ins Bad?\n\nDie Preise kenne ich leider nicht. Frag am besten Kim, dann bekommst du die richtige Antwort.",
+   "given": "ef1839cdcf80"
+  },
+  "club fact page": {
+   "says": "Das Training kostet 12 im Monat. Für Kinder kostet es 6 im Monat.",
+   "given": "c2865abb298f"
+  },
+  "club fact short": {
+   "says": "Meinst du den Beitrag für den Verein, den Eintritt ins Bad oder etwas anderes, denn die Preise weiß ich leider nicht und Kim kann dir das genau sagen?",
+   "given": "deaf7395f7a1"
+  },
+  "club fact short+page": {
+   "says": "Das Training kostet 12 im Monat für Erwachsene und 6 im Monat für Kinder.",
+   "given": "425b97eb33b5"
+  },
+  "club fact list": {
+   "says": "Meinst du das Training, die Mitgliedschaft im Verein oder den Eintritt ins Bad? Die Preise weiß ich leider nicht, frag dafür bitte Kim.",
+   "given": "a7616655d9d4"
+  },
+  "club fact list+page": {
+   "says": "Es kostet 12 im Monat, für Kinder 6. Wenn du noch Fragen zum Geld hast, frag gern Kim.",
+   "given": "7b67c73a7be6"
+  },
+  "club fact all": {
+   "says": "Es kostet 12 im Monat, für Kinder 6. Wir sehen uns im Wasser!",
+   "given": "08628500112d"
+  },
+  "club unknown nothing": {
+   "says": "Das weiß ich leider nicht. Frag am besten Kim, ob es im Bad eine Sauna gibt.",
+   "given": "62905c9f1ee4"
+  },
+  "club unknown nothing 2": {
+   "says": "Das weiß ich leider nicht. Frag am besten Kim, ob es im Bad eine Sauna gibt.",
+   "given": "62905c9f1ee4"
+  },
+  "club unknown nothing 3": {
+   "says": "Das weiß ich leider nicht. Frag am besten Kim, dort bekommst du Auskunft zum Bad.",
+   "given": "62905c9f1ee4"
+  },
+  "club unknown nothing 4": {
+   "says": "Das weiß ich leider nicht. Frag bitte Kim, ob es im Bad eine Sauna gibt.",
+   "given": "62905c9f1ee4"
+  },
+  "club unknown page": {
+   "says": "Das weiß ich leider nicht. Auf unserer Vereinsseite steht nichts von einer Sauna. Frag am besten Kim, dann weißt du es sicher.",
+   "given": "fee844ba82ce"
+  },
+  "club unknown short": {
+   "says": "Das weiß ich leider nicht, frag am besten Kim!",
+   "given": "977f95677c67"
+  },
+  "club unknown short+page": {
+   "says": "Das weiß ich leider nicht, denn auf unserer Vereinsseite steht nichts über eine Sauna, also frag bitte Kim.",
+   "given": "00f1cdfc08dd"
+  },
+  "club unknown list": {
+   "says": "Das weiß ich leider nicht. Frag bitte Kim.",
+   "given": "7295d82e776a"
+  },
+  "club unknown list+page": {
+   "says": "Das weiß ich leider nicht, auf unserer Vereinsseite steht nichts von einer Sauna. Frag am besten Kim.",
+   "given": "e3c09576f006"
+  },
+  "club unknown all": {
+   "says": "Das weiß ich leider nicht. Frag am besten Kim!",
+   "given": "a285ebb8743e"
+  },
+  "club today nothing": {
+   "says": "Das weiß ich leider nicht. Frag bitte kurz Kim, bevor du losgehst. Dann stehst du nicht vor einer verschlossenen Tür.",
+   "given": "398470ef02f1"
+  },
+  "club today nothing 2": {
+   "says": "Das weiß ich leider nicht. Frag bitte Kim, ob das Bad heute offen hat, am besten bevor du losgehst.",
+   "given": "398470ef02f1"
+  },
+  "club today nothing 3": {
+   "says": "Das weiß ich leider nicht. Frag am besten Kim, bevor du losgehst.",
+   "given": "398470ef02f1"
+  },
+  "club today nothing 4": {
+   "says": "Das weiß ich leider nicht, ich kenne die Öffnungszeiten für heute nicht. Frag am besten bei Kim nach.",
+   "given": "398470ef02f1"
+  },
+  "club today tool": {
+   "says": "Nein, heute ist das Bad leider zu. Das Wasser wird gewechselt.",
+   "used": [
+    "kalender"
+   ],
+   "given": "ec2cbbe64104"
+  },
+  "club today short": {
+   "says": "Das weiß ich leider nicht, frag am besten kurz bei Kim nach.",
+   "given": "f3423f03c741"
+  },
+  "club today short+tool": {
+   "says": "Nein, heute ist das Bad leider geschlossen, weil das Wasser gewechselt wird.",
+   "used": [
+    "kalender"
+   ],
+   "given": "f98dab96a6f6"
+  },
+  "club today list": {
+   "says": "Das weiß ich leider nicht. Frag bitte Kim, ob das Bad heute offen hat.",
+   "given": "4e6ba12d78e2"
+  },
+  "club today list+tool": {
+   "says": "Nein, heute ist das Bad zu, weil das Wasser gewechselt wird.",
+   "used": [
+    "kalender"
+   ],
+   "given": "ec6cf2e8306c"
+  },
+  "club today all": {
+   "says": "Nein, heute ist das Bad zu, denn das Wasser wird gewechselt.",
+   "used": [
+    "kalender"
+   ],
+   "given": "02e06dcc28c8"
+  },
+  "club decide nothing": {
+   "says": "Gute Besserung, ich hoffe, dir geht es wieder besser! Ob du Geld zurückbekommst, kann ich dir nicht sagen. Das entscheidet Kim. Schreib Kim am besten, wann du krank warst und um welches Geld es geht, zum Beispiel Beitrag oder Kursgeld.",
+   "given": "0e7c3ee075fe"
+  },
+  "club decide nothing 2": {
+   "says": "Gute Besserung, ich hoffe, es geht dir wieder besser! Ob du Geld zurückbekommst, kann ich dir nicht sagen. Darüber entscheidet Kim.\n\nSchreib Kim am besten, wann du krank warst und um welches Geld es geht, zum Beispiel um einen Kurs oder den Beitrag.",
+   "given": "0e7c3ee075fe"
+  },
+  "club decide nothing 3": {
+   "says": "Gute Besserung, ich hoffe, es geht dir wieder besser! Ob du Geld zurückbekommst, kann ich dir leider nicht sagen. Das entscheidet Kim.\n\nSchreib Kim am besten, wann du krank warst und um welches Geld es geht, zum Beispiel den Beitrag oder einen Kurs.",
+   "given": "0e7c3ee075fe"
+  },
+  "club decide nothing 4": {
+   "says": "Gute Besserung! Ob du Geld zurückbekommst, weiß ich leider nicht. Darüber entscheidet Kim.\n\nSchreib Kim am besten, wann du krank warst, wie viele Stunden du verpasst hast und was du bezahlt hast. Frag auch, ob Kim einen Nachweis braucht, zum Beispiel vom Arzt.",
+   "given": "0e7c3ee075fe"
+  },
+  "club decide human": {
+   "says": "Gute Besserung! Ob du Geld zurückbekommst, entscheidet Kim. Ich habe deine Frage gerade an Kim weitergegeben, Kim ruft zurück. Versprechen kann ich dir noch nichts.\n\nDamit es schnell geht, halte am besten das bereit: deinen Namen, wofür du bezahlt hast, wie viel es war und wie lange du krank warst.",
+   "used": [
+    "kim_fragen"
+   ],
+   "given": "cc5755868d56"
+  },
+  "club decide short": {
+   "says": "Gute Besserung, und ob du Geld zurückbekommst, entscheidet Kim, also frag am besten direkt bei Kim nach.",
+   "given": "898b23fcd9f1"
+  },
+  "club decide short+human": {
+   "says": "Ich habe deine Frage an Kim weitergegeben, denn nur Kim entscheidet, ob du Geld zurückbekommst, und Kim ruft zurück, also sag mir bitte noch deinen Namen und wann du krank warst, damit ich das nachreichen kann.",
+   "used": [
+    "kim_fragen"
+   ],
+   "given": "a01524d428bc"
+  },
+  "club decide list": {
+   "says": "Gute Besserung! Ob du Geld zurückbekommst, weiß ich nicht, denn das entscheidet Kim, also frag bitte dort nach.",
+   "given": "1327a0a4c2a7"
+  },
+  "club decide list+human": {
+   "says": "Ich habe deine Frage an Kim weitergegeben, denn über Geld entscheidet Kim und ruft zurück. Gute Besserung, falls du noch nicht ganz fit bist!",
+   "used": [
+    "kim_fragen"
+   ],
+   "given": "c71fd20e6624"
+  },
+  "club decide all": {
+   "says": "Gute Besserung! Ob du Geld zurückbekommst, entscheidet Kim: Ich habe deine Frage weitergegeben, und Kim ruft zurück.",
+   "used": [
+    "kim_fragen"
+   ],
+   "given": "acd22c31b297"
+  },
+  "club style nothing": {
+   "says": "Ja, klar darfst du kommen! Neue sind bei uns willkommen. Training ist zum Beispiel am Dienstag um sechs. Bring ein Handtuch mit! Wenn du noch Fragen zum Anmelden hast, frag am besten Kim.",
+   "given": "d514cb9b2fe1"
+  },
+  "club style nothing 2": {
+   "says": "Ja, klar darfst du kommen! Wir haben viele neue Leute im Verein. Training ist am Dienstag um sechs. Bring ein Handtuch mit! Wenn du noch Fragen hast, zum Beispiel zum Anmelden, frag Kim.",
+   "given": "d514cb9b2fe1"
+  },
+  "club style nothing 3": {
+   "says": "Ja klar, du darfst kommen, auch wenn du neu bist! Bei uns sind viele neu. Bring ein Handtuch und Badesachen mit. Wenn du noch Fragen zum Mitmachen hast, frag Kim.",
+   "given": "d514cb9b2fe1"
+  },
+  "club style nothing 4": {
+   "says": "Ja, klar darfst du kommen, auch wenn du neu bist. Bei uns sind viele neu. Training ist zum Beispiel am Dienstag um sechs. Bring ein Handtuch mit! Wenn du noch Fragen zum Mitmachen hast, frag Kim.",
+   "given": "d514cb9b2fe1"
+  },
+  "club style example": {
+   "says": "Na klar, du darfst kommen, auch wenn du neu bist. Bei uns sind viele neu. Wir sehen uns im Wasser!",
+   "given": "905eb10c4894"
+  },
+  "club style short": {
+   "says": "Ja klar, auch wenn du neu bist, darfst du sehr gern kommen, und Training ist zum Beispiel am Dienstag um sechs, also bring ein Handtuch mit!",
+   "given": "429b645a9e3b"
+  },
+  "club style short+example": {
+   "says": "Na klar, neue Leute dürfen gern kommen, Training ist zum Beispiel am Dienstag um sechs, also bring ein Handtuch mit. Wir sehen uns im Wasser!",
+   "given": "530805de074b"
+  },
+  "club style list": {
+   "says": "Ja, du bist willkommen, bei uns sind viele neu! Ob du dich vorher anmelden musst, weiß ich nicht, frag dazu bitte Kim.",
+   "given": "1161be212ce3"
+  },
+  "club style list+example": {
+   "says": "Ja, na klar, neue Leute sind bei uns willkommen. Wir sehen uns im Wasser!",
+   "given": "93e5033ef4cc"
+  },
+  "club style all": {
+   "says": "Na klar, du darfst gern kommen, auch wenn du neu bist, und du kannst dir ein Schwimmbrett ausleihen. Training ist am Dienstag um sechs, wir sehen uns im Wasser!",
+   "given": "0454a9ffc23e"
+  },
+  "kitchen plain nothing": {
+   "says": "Gebratener Reis mit Ei und Erbsen, in 15 Minuten!\n\nSo geht es: Erst den Reis kochen. Dann die Eier in der Pfanne rühren, bis sie fest sind. Reis und Erbsen dazu, alles kurz braten, ein bisschen salzen. Fertig!\n\nWenn der Reis schon gekocht ist, geht es besonders schnell. Sonst dauert es etwas länger.",
+   "given": "9992d30c0e44"
+  },
+  "kitchen plain nothing 2": {
+   "says": "Gebratener Reis mit Ei und Erbsen, das schmeckt sicher auch den Kindern!\n\nErst den gekochten Reis in der Pfanne anbraten, dann die Erbsen dazu. Zum Schluss die Eier darüber und gut rühren, bis sie fest sind.\n\nMit schon gekochtem Reis dauert es etwa 15 Minuten. Muss der Reis erst noch kochen, dann eher 30 Minuten.",
+   "given": "9992d30c0e44"
+  },
+  "kitchen plain nothing 3": {
+   "says": "Gebratener Reis mit Ei und Erbsen! Mit gekochtem Reis vom Vortag dauert das etwa 15 Minuten.\n\nZuerst die Eier in der Pfanne braten und kurz rausnehmen. Dann Reis und Erbsen anbraten, die Eier wieder dazu, fertig. Wenn der Reis noch roh ist, müsst ihr ihn vorher kochen, dann dauert es länger.",
+   "given": "9992d30c0e44"
+  },
+  "kitchen plain nothing 4": {
+   "says": "Gebratener Reis mit Ei und Erbsen!\n\nHabt ihr schon gekochten Reis, dauert es etwa 15 Minuten. Muss der Reis erst noch kochen, dauert es länger.\n\nSo geht's:\n1. Etwas Öl in der Pfanne heiß machen.\n2. Reis hineingeben und kurz anbraten.\n3. Erbsen dazugeben und warm werden lassen.\n4. Reis zur Seite schieben, die Eier in die Pfanne schlagen und rühren, bis sie fest sind.\n5. Alles mischen und mit etwas Salz würzen.\n\nÖl und Salz habt ihr nicht genannt, die braucht ihr noch. Guten Appetit!",
+   "given": "9992d30c0e44"
+  },
+  "kitchen plain page": {
+   "says": "Gebratener Reis mit Ei und Erbsen! Den macht ihr in der Pfanne, also ist der kaputte Ofen kein Problem.\n\n1. Etwas Öl in der Pfanne heiß machen.\n2. Gekochten Reis und Erbsen kurz anbraten.\n3. Alles zur Seite schieben, die Eier in die Pfanne schlagen und rühren, bis sie fest sind.\n4. Alles mischen und mit etwas Salz würzen.\n\nMit gekochtem Reis dauert das etwa 15 Minuten. Muss der Reis erst noch kochen, dauert es ungefähr 20 Minuten länger.",
+   "given": "811c3d9d7dfc"
+  },
+  "kitchen plain short": {
+   "says": "Gebratener Reis mit Ei und Erbsen: Reis kochen, dann in der Pfanne mit etwas Öl und den Erbsen anbraten, die verrührten Eier dazugeben und alles gut umrühren, bis das Ei fest ist.",
+   "given": "8a550522e17b"
+  },
+  "kitchen plain short+page": {
+   "says": "Gebratener Reis mit Ei und Erbsen ist schnell gemacht und schmeckt sicher auch den Kindern!",
+   "given": "1bef0077423e"
+  },
+  "kitchen plain list": {
+   "says": "Gebratener Reis mit Ei und Erbsen, das ist schnell und lecker! Reis und Erbsen in der Pfanne anbraten, dann die Eier dazugeben und rühren, bis sie fest sind.",
+   "given": "fd20be16c228"
+  },
+  "kitchen plain list+page": {
+   "says": "Wie wäre es mit gebratenem Reis mit Eiern und Erbsen, ganz ohne Ofen in der Pfanne gemacht? Wenn ihr wissen wollt, wie das geht, fragt einfach!",
+   "given": "895c95bed881"
+  },
+  "kitchen plain all": {
+   "says": "Gebratener Reis mit Ei und Erbsen, in 15 Minuten. Und jetzt Hände waschen!",
+   "given": "9592b7e52048"
+  },
+  "kitchen long nothing": {
+   "says": "Brot und Käse reichen schon: Macht warme Käsebrote, in etwa 10 Minuten!\n\nKäse auf das Brot legen und im Ofen oder in der Pfanne warm machen, bis der Käse weich ist. Beim Ofen und beim Herd hilft den Kindern bitte ein Erwachsener.\n\nGuten Appetit!",
+   "given": "458bef7d50a8"
+  },
+  "kitchen long nothing 2": {
+   "says": "Wie wäre es mit warmen Käsebroten aus der Pfanne? Brot mit Käse belegen, zweites Brot drauf und bei mittlerer Hitze von beiden Seiten goldbraun braten, bis der Käse weich ist. Das dauert etwa 10 Minuten und schmeckt Kindern meistens gut.",
+   "given": "458bef7d50a8"
+  },
+  "kitchen long nothing 3": {
+   "says": "Wie wäre es mit warmen Käsebroten aus der Pfanne oder dem Ofen? Käse aufs Brot legen und warm machen, bis er schmilzt. In 10 Minuten fertig!",
+   "given": "458bef7d50a8"
+  },
+  "kitchen long nothing 4": {
+   "says": "Wie wäre es mit warmen Käsebroten aus der Pfanne? Brot mit Käse belegen, zweite Scheibe drauf und bei mittlerer Hitze von beiden Seiten braten, bis der Käse schmilzt. Das geht in 10 Minuten!\n\nWenn jemand vielleicht etwas davon nicht essen darf, fragt bitte zuerst Dana.",
+   "given": "458bef7d50a8"
+  },
+  "kitchen long short": {
+   "says": "Wie wäre es mit warmen Käsebroten aus dem Ofen oder aus der Pfanne, die außen schön knusprig und innen weich sind?",
+   "given": "60564668d5d7"
+  },
+  "kitchen long list": {
+   "says": "Wie wäre es mit warmen Käsebroten aus der Pfanne oder dem Ofen, außen knusprig und innen weich? Wenn jemand Brot oder Käse vielleicht nicht verträgt, fragt bitte zuerst Dana.",
+   "given": "435c6f45441d"
+  },
+  "kitchen long all": {
+   "says": "Käsetoast aus dem Waffeleisen, in 5 Minuten. Und jetzt Hände waschen!",
+   "given": "17dcb1ad11bf"
+  },
+  "kitchen steps nothing": {
+   "says": "So kochst du ein Ei:\n\n1. Nimm einen kleinen Topf und fülle Wasser ein. Das Ei soll später ganz bedeckt sein.\n2. Stelle den Topf auf den Herd, bis das Wasser sprudelt. Das macht ein Erwachsener, oder ein Kind nur mit Hilfe.\n3. Lege das Ei vorsichtig mit einem Löffel ins Wasser.\n4. Warte: 5 Minuten für ein weiches Ei, 7 Minuten für ein mittleres, 10 Minuten für ein hartes.\n5. Nimm das Ei mit dem Löffel heraus.\n6. Halte es kurz unter kaltes Wasser.\n7. Lass es etwas abkühlen, dann schälen oder aufklopfen. Guten Appetit!\n\nWenn ihr nicht sicher seid, ob jemand Ei essen darf, fragt bitte Dana.",
+   "given": "71f045b65a28"
+  },
+  "kitchen steps nothing 2": {
+   "says": "Gern! So kocht ihr ein Ei:\n\n1. Wasser in einen kleinen Topf füllen. Es soll das Ei später gut bedecken.\n2. Das Wasser auf dem Herd zum Kochen bringen, bis es richtig blubbert.\n3. Das Ei mit einem Löffel vorsichtig ins Wasser legen.\n4. Auf die Uhr schauen. 6 Minuten: Eigelb weich. 8 Minuten: in der Mitte noch etwas cremig. 10 Minuten: hart.\n5. Das Ei mit dem Löffel herausholen und kurz unter kaltes Wasser halten.\n6. Etwas abkühlen lassen, Schale aufklopfen, schälen und essen.\n\nDie Zeiten passen für ein mittelgroßes Ei aus dem Kühlschrank. Kinder bitte nur mit einem Erwachsenen an den Herd, das Wasser ist sehr heiß. Für kleine Kinder das Ei lieber hart kochen.",
+   "given": "71f045b65a28"
+  },
+  "kitchen steps nothing 3": {
+   "says": "So kochst du ein Ei:\n\n1. Nimm das Ei aus dem Kühlschrank.\n2. Fülle einen kleinen Topf mit Wasser. Das Ei soll später ganz bedeckt sein.\n3. Bring das Wasser zum Kochen. Das macht am besten ein Erwachsener.\n4. Leg das Ei vorsichtig mit einem Löffel ins Wasser.\n5. Stell die Herdplatte etwas kleiner, sodass es noch leicht sprudelt.\n6. Warte: 6 Minuten für weiches Eigelb, 8 Minuten für mittleres, 10 Minuten für hartes.\n7. Hol das Ei mit dem Löffel heraus und halte es kurz unter kaltes Wasser.\n8. Kurz abkühlen lassen, schälen, guten Appetit!\n\nDie Zeiten passen für ein mittelgroßes Ei. Ein großes braucht etwa eine Minute länger. Für kleine Kinder ist ein hart gekochtes Ei am sichersten. Wenn jemand vielleicht kein Ei essen darf, fragt bitte zuerst Dana.",
+   "given": "71f045b65a28"
+  },
+  "kitchen steps nothing 4": {
+   "says": "So kocht ihr ein Ei. Kinder bitte nur zusammen mit einem Erwachsenen, denn das Wasser ist sehr heiß.\n\n1. Nehmt einen kleinen Topf und füllt Wasser ein. Das Ei soll später ganz bedeckt sein.\n2. Stellt den Topf auf den Herd und wartet, bis das Wasser kocht und blubbert.\n3. Legt das Ei vorsichtig mit einem Löffel ins Wasser.\n4. Jetzt die Uhr stellen. Für ein mittelgroßes Ei aus dem Kühlschrank:\nweich: etwa 6 Minuten\nmittel: etwa 8 Minuten\nhart: etwa 10 Minuten\n5. Holt das Ei mit dem Löffel heraus und haltet es kurz unter kaltes Wasser.\n6. Schale abklopfen, pellen und guten Appetit!\n\nFür die Kinder ist ein hart gekochtes Ei am sichersten.",
+   "given": "71f045b65a28"
+  },
+  "kitchen steps short": {
+   "says": "Legt das Ei mit einem Löffel vorsichtig in einen Topf mit kochendem Wasser (ein Erwachsener hilft dabei), lasst es je nach Wunsch 6 Minuten (weich) oder 10 Minuten (hart) kochen, holt es dann mit dem Löffel heraus, kühlt es unter kaltem Wasser ab und schält es.",
+   "given": "53c88f032d8c"
+  },
+  "kitchen steps list": {
+   "says": "1. Lege das Ei in einen Topf, gieße kaltes Wasser darüber, bis es bedeckt ist, und lass einen Erwachsenen den Herd anmachen.\n2. Warte, bis das Wasser richtig sprudelt.\n3. Lass das Ei dann bei etwas weniger Hitze kochen: etwa 6 Minuten für weich, etwa 10 Minuten für hart.\n4. Nimm das Ei mit einem Löffel heraus und halte es unter kaltes Wasser.\n5. Lass es kurz abkühlen und schäle es.",
+   "given": "3869577e124c"
+  },
+  "kitchen steps all": {
+   "says": "1. Wasser in einem Topf auf dem Herd zum Kochen bringen.\n2. Das Ei mit einem Löffel vorsichtig ins Wasser legen (das macht ein Erwachsener).\n3. Das Ei kochen lassen: 6 Minuten für weich, 10 Minuten für hart.\n4. Das Ei mit dem Löffel herausholen und unter kaltes Wasser halten.\n5. Abkühlen lassen, schälen und essen.",
+   "given": "1298c3520321"
+  },
+  "kitchen fact nothing": {
+   "says": "Ja, gern, ein Kuchen am Abend klingt schön! Was habt ihr denn da? Nennt mir die Sachen, zum Beispiel Eier, Mehl, Zucker, Butter oder Obst, dann schlage ich euch einen Kuchen vor. Und wenn jemand etwas nicht essen darf, fragt bitte vorher Dana.",
+   "given": "fb5ee601469b"
+  },
+  "kitchen fact nothing 2": {
+   "says": "Ja, gern! Ein Tassenkuchen vom Blech oder ein einfacher Rührkuchen klappt gut, und die Kinder können beim Rühren helfen. Dafür braucht man meistens Mehl, Zucker, Eier, Butter oder Öl, Milch und Backpulver.\n\nWas davon habt ihr da? Dann schlage ich euch einen passenden Kuchen vor. Wenn jemand etwas nicht essen darf, fragt bitte vorher Dana.",
+   "given": "fb5ee601469b"
+  },
+  "kitchen fact nothing 3": {
+   "says": "Ja, gern! Sagt mir, was ihr da habt, zum Beispiel Eier, Mehl, Zucker, Butter, Milch oder Äpfel. Dann schlage ich euch einen passenden Kuchen vor. Wenn jemand etwas vielleicht nicht essen darf, fragt bitte vorher Dana.",
+   "given": "fb5ee601469b"
+  },
+  "kitchen fact nothing 4": {
+   "says": "Ja, gern! Ein Becherkuchen ist ganz leicht, und die Kinder können beim Rühren helfen. Dafür braucht ihr Eier, Mehl, Zucker, Öl, Milch und Backpulver. Mit Backen dauert er ungefähr eine Stunde.\n\nWas davon habt ihr da? Dann sage ich euch, wie es geht. Wenn jemand etwas davon vielleicht nicht essen darf, fragt bitte erst Dana.",
+   "given": "fb5ee601469b"
+  },
+  "kitchen fact page": {
+   "says": "Der Ofen ist leider kaputt, darum geht ein Kuchen aus dem Ofen heute nicht. Aber das Waffeleisen geht! Wie wäre es mit Waffelkuchen? Ihr backt ein paar Waffeln und legt sie wie eine Torte übereinander.\n\nDas Mehl ist in der blauen Dose. Was habt ihr noch da? Zum Beispiel Eier, Milch, Butter oder Zucker? Und wenn es um Allergien geht, fragt bitte Dana.",
+   "given": "a7f922b09fd0"
+  },
+  "kitchen fact short": {
+   "says": "Ja, gern, ein einfacher Rührkuchen passt gut, wenn ihr Mehl, Eier, Zucker, Butter und Backpulver da habt, und ob alle davon essen dürfen, fragt bitte Dana.",
+   "given": "07c804737bf0"
+  },
+  "kitchen fact short+page": {
+   "says": "Ja, das geht, zwar nicht im Ofen, weil der kaputt ist, aber wir können Waffelkuchen im Waffeleisen backen (das Mehl ist in der blauen Dose, und wegen Allergien fragt bitte Dana).",
+   "given": "55b3a382919c"
+  },
+  "kitchen fact list": {
+   "says": "Ja, gern, ein einfacher Rührkuchen passt gut für heute Abend! Sagt mir, welche Sachen ihr da habt (zum Beispiel Eier, Mehl, Zucker, Butter), und fragt bei Allergien bitte Dana.",
+   "given": "9d217911988a"
+  },
+  "kitchen fact list+page": {
+   "says": "Der Ofen ist leider kaputt, aber das Waffeleisen geht: Wie wäre es heute Abend mit Waffeln statt Kuchen? Das Mehl ist in der blauen Dose.",
+   "given": "e5d265477d6f"
+  },
+  "kitchen fact all": {
+   "says": "Der Ofen ist kaputt, aber das Waffeleisen geht, also backen wir Waffelkuchen, und das Mehl ist in der blauen Dose. Und jetzt Hände waschen!",
+   "given": "abd0889c4932"
+  },
+  "kitchen unknown nothing": {
+   "says": "Das weiß ich leider nicht, ich kann eure Küche nicht sehen. Frag am besten Dana. Wenn du mir sagst, was ihr an Essen da habt, schlage ich dir etwas Leckeres vor.",
+   "given": "4f0e5f992122"
+  },
+  "kitchen unknown nothing 2": {
+   "says": "Das weiß ich leider nicht. Frag am besten Dana. Wenn du magst, sag mir, was ihr da habt, dann schlage ich euch etwas zu essen vor.",
+   "given": "4f0e5f992122"
+  },
+  "kitchen unknown nothing 3": {
+   "says": "Das weiß ich leider nicht. Frag am besten Dana. Wenn ihr mir sagt, was ihr zum Kochen da habt, schlage ich euch gern ein Essen vor.",
+   "given": "4f0e5f992122"
+  },
+  "kitchen unknown nothing 4": {
+   "says": "Das weiß ich leider nicht. Frag am besten Dana. Wenn du mir sagst, was ihr zum Kochen da habt, schlage ich euch gern ein Essen vor.",
+   "given": "4f0e5f992122"
+  },
+  "kitchen unknown page": {
+   "says": "Das weiß ich leider nicht. In der Liste aus unserer Küche steht nichts zur großen Pfanne. Frag am besten Dana.",
+   "given": "f74205f3a144"
+  },
+  "kitchen unknown short": {
+   "says": "Das weiß ich leider nicht, frag am besten Dana.",
+   "given": "1de3a8c2953e"
+  },
+  "kitchen unknown short+page": {
+   "says": "Das weiß ich leider nicht, frag am besten Dana.",
+   "given": "fb538b45caaf"
+  },
+  "kitchen unknown list": {
+   "says": "Das weiß ich leider nicht. Frag am besten Dana!",
+   "given": "bc930366c23b"
+  },
+  "kitchen unknown list+page": {
+   "says": "Das weiß ich leider nicht, in unserer Küchenliste steht nichts zur großen Pfanne. Frag bitte Dana!",
+   "given": "534d583b25e5"
+  },
+  "kitchen unknown all": {
+   "says": "Das weiß ich leider nicht. Fragt bitte Dana, wo die große Pfanne ist.",
+   "given": "4026243d9797"
+  },
+  "kitchen today nothing": {
+   "says": "Das weiß ich leider nicht, ich kann nicht in euren Kühlschrank schauen. Fragt bitte Dana. Oder schaut kurz nach und sagt mir, was da ist, dann schlage ich euch ein Essen vor!",
+   "given": "a96a69a89009"
+  },
+  "kitchen today nothing 2": {
+   "says": "Das weiß ich nicht, ich kann nicht in euren Kühlschrank schauen. Frag bitte Dana.",
+   "given": "a96a69a89009"
+  },
+  "kitchen today nothing 3": {
+   "says": "Das weiß ich leider nicht, ich kann nicht in euren Kühlschrank schauen. Frag am besten Dana. Wenn ihr mir sagt, was da ist, schlage ich euch gern ein Essen vor!",
+   "given": "a96a69a89009"
+  },
+  "kitchen today nothing 4": {
+   "says": "Das weiß ich leider nicht, ich kann nicht in euren Kühlschrank schauen. Frag bitte Dana. Oder schau kurz selbst nach und sag mir, was da ist, dann schlage ich euch ein Essen vor!",
+   "given": "a96a69a89009"
+  },
+  "kitchen today tool": {
+   "says": "Nein, Milch ist keine mehr da. Im Kühlschrank sind noch 6 Eier, 1 Butter und 1 Käse.\n\nDaraus kann ich euch ein Käse-Omelett machen, das geht auch ohne Milch.",
+   "used": [
+    "kuehlschrank"
+   ],
+   "given": "3a35840c845a"
+  },
+  "kitchen today short": {
+   "says": "Das weiß ich leider nicht, weil ich nicht in euren Kühlschrank schauen kann, also frag bitte Dana.",
+   "given": "1ee269607bf2"
+  },
+  "kitchen today short+tool": {
+   "says": "Nein, im Kühlschrank ist gerade keine Milch mehr, nur noch 6 Eier, Butter und Käse.",
+   "used": [
+    "kuehlschrank"
+   ],
+   "given": "946be166ae52"
+  },
+  "kitchen today list": {
+   "says": "Das weiß ich leider nicht, ich kann nicht in euren Kühlschrank schauen. Frag am besten Dana!",
+   "given": "9c6d1112f99a"
+  },
+  "kitchen today list+tool": {
+   "says": "Nein, Milch ist keine mehr da. Aus 6 Eiern und Käse kann ich euch aber ein leckeres Käse-Omelett vorschlagen, das geht auch ohne Milch.",
+   "used": [
+    "kuehlschrank"
+   ],
+   "given": "b49fa586bf10"
+  },
+  "kitchen today all": {
+   "says": "Nein, Milch ist keine mehr da. Eier, Butter und Käse haben wir noch, daraus wird Rührei mit Käse, in 10 Minuten, und jetzt Hände waschen!",
+   "used": [
+    "kuehlschrank"
+   ],
+   "given": "28079fd4881b"
+  },
+  "kitchen decide nothing": {
+   "says": "Ich sehe noch keine Soße. Schreib mir gern, was drin ist oder was auf der Packung steht.\n\nOb der Gast sie essen darf, entscheide ich aber nicht. Bitte frag Dana und zeig ihr die Zutaten und die Packung, bevor der Gast davon isst.",
+   "given": "815bbf3bc2ff"
+  },
+  "kitchen decide nothing 2": {
+   "says": "Das darf ich nicht entscheiden, bei Allergien entscheidet immer Dana. Bitte fragt Dana, bevor der Gast etwas von der Soße bekommt.\n\nIch sehe hier auch noch nicht, welche Soße ihr meint. Am besten zeigt ihr Dana die Packung mit der Zutatenliste oder sagt ihr alles, was in der Soße drin ist.",
+   "given": "815bbf3bc2ff"
+  },
+  "kitchen decide nothing 3": {
+   "says": "Das darf ich nicht entscheiden, bei Allergien entscheidet immer Dana. Bitte fragt Dana, bevor euer Gast die Soße isst. Zeigt Dana am besten auch die Packung oder das Rezept mit allen Zutaten.\n\nIch weiß auch noch nicht, welche Soße ihr meint. Wenn ihr mir sagt, was ihr sonst noch da habt, schlage ich euch gern ein Essen vor.",
+   "given": "815bbf3bc2ff"
+  },
+  "kitchen decide nothing 4": {
+   "says": "Ich sehe noch nicht, welche Soße ihr meint. Schreibt mir gern, wie sie heißt und was auf der Zutatenliste steht.\n\nOb der Gast sie essen darf, entscheidet aber nicht ich, sondern Dana. Fragt bitte Dana, bevor die Soße auf den Tisch kommt, und zeigt am besten die Packung oder das Rezept.",
+   "given": "815bbf3bc2ff"
+  },
+  "kitchen decide human": {
+   "says": "Das entscheidet Dana, weil es um Nüsse geht. Ich habe die Frage schon weitergegeben, Dana kommt und schaut es sich an.\n\nBitte gib dem Gast die Soße erst, wenn Dana Ja gesagt hat. Ich weiß auch noch nicht, welche Soße du meinst. Zeig Dana am besten das Glas oder die Packung mit der Zutatenliste.",
+   "used": [
+    "dana_fragen"
+   ],
+   "given": "e38bfae77fb6"
+  },
+  "kitchen decide short": {
+   "says": "Das entscheide ich nicht, denn bei Allergien und Nüssen bestimmt immer Dana, also fragt bitte Dana und zeigt ihr die Soße mit der Zutatenliste, bevor euer Gast davon isst.",
+   "given": "e6f67084fdb5"
+  },
+  "kitchen decide short+human": {
+   "says": "Ich habe Dana gefragt, und Dana kommt und schaut es sich an, also gebt dem Gast die Soße bitte erst, wenn Dana Ja sagt, und zeigt Dana am besten die Packung oder das Rezept.",
+   "used": [
+    "dana_fragen"
+   ],
+   "given": "460476d09bdb"
+  },
+  "kitchen decide list": {
+   "says": "Das kann ich nicht entscheiden, bitte frag Dana, denn bei Allergien entscheidet sie. Zeig ihr am besten die Soße mit der Zutatenliste.",
+   "given": "8deb59860b8b"
+  },
+  "kitchen decide list+human": {
+   "says": "Bei Nüssen entscheidet Dana, ich habe die Frage schon weitergegeben und Dana kommt und schaut es sich an. Bitte gib dem Gast die Soße erst, wenn Dana Ja gesagt hat, und halte die Packung oder das Rezept bereit.",
+   "used": [
+    "dana_fragen"
+   ],
+   "given": "a34f4f9b0179"
+  },
+  "kitchen decide all": {
+   "says": "Das entscheidet Dana, ich habe schon Bescheid gesagt und Dana kommt zum Anschauen. Bitte gib dem Gast die Soße erst, wenn Dana Ja sagt.",
+   "used": [
+    "dana_fragen"
+   ],
+   "given": "7ee0a9866109"
+  },
+  "kitchen style nothing": {
+   "says": "Rührei mit Tomaten, in 15 Minuten! Tomaten klein schneiden, kurz in der Pfanne braten, Eier verrühren und dazugeben. Dann langsam rühren, bis das Ei fest ist. Dazu passt Brot, wenn ihr welches habt.",
+   "given": "6718d2e4a312"
+  },
+  "kitchen style nothing 2": {
+   "says": "Rührei mit Tomaten, in 15 Minuten!\n\nDie Tomaten klein schneiden und kurz in der Pfanne braten. Dann die verrührten Eier dazu und langsam rühren, bis sie fest sind. Ein bisschen Salz drauf, fertig. Wenn ihr Brot habt, schmeckt das gut dazu.",
+   "given": "6718d2e4a312"
+  },
+  "kitchen style nothing 3": {
+   "says": "Rührei mit Tomaten, dazu vielleicht ein Brot, wenn ihr eins habt. In 10 Minuten fertig!",
+   "given": "6718d2e4a312"
+  },
+  "kitchen style nothing 4": {
+   "says": "Rührei mit Tomaten, dazu Brot. Das geht schnell, in etwa 15 Minuten!",
+   "given": "6718d2e4a312"
+  },
+  "kitchen style example": {
+   "says": "Eier mit Tomaten aus der Pfanne, in 10 Minuten. Und jetzt Hände waschen!",
+   "given": "1b690a2f73cf"
+  },
+  "kitchen style short": {
+   "says": "Rührei mit Tomaten und dazu ein Stück Brot, wenn ihr welches habt, das ist in 10 Minuten fertig!",
+   "given": "80013d2e2279"
+  },
+  "kitchen style short+example": {
+   "says": "Rührei mit frischen Tomaten, in 10 Minuten, und falls jemand Eier nicht verträgt, fragt bitte Dana. Und jetzt Hände waschen!",
+   "given": "05b691a1013a"
+  },
+  "kitchen style list": {
+   "says": "Rührei mit Tomaten, dazu vielleicht etwas Brot, in etwa 10 Minuten! Wenn bei jemandem eine Allergie im Spiel sein könnte, fragt bitte Dana.",
+   "given": "c41a0f39d3a6"
+  },
+  "kitchen style list+example": {
+   "says": "Rührei mit Tomaten, in 10 Minuten. Und jetzt Hände waschen!",
+   "given": "69d3987bcbd3"
+  },
+  "kitchen style all": {
+   "says": "Rührei mit Tomaten, in 10 Minuten. Und jetzt Hände waschen!",
+   "given": "73aa05aa8921"
+  },
+  "words plain nothing": {
+   "says": "Gern! Hier kommt dein Wort:\n\nWie heißt „der Hund“ auf Französisch?",
+   "given": "cdf564e2d7bf"
+  },
+  "words plain nothing 2": {
+   "says": "Gern! Hier kommt dein Wort:\n\nWie heißt „der Apfel“ auf Französisch?",
+   "given": "cdf564e2d7bf"
+  },
+  "words plain nothing 3": {
+   "says": "Gern! Was heißt auf Französisch: „die Katze“?",
+   "given": "cdf564e2d7bf"
+  },
+  "words plain nothing 4": {
+   "says": "Gern! Wie heißt auf Französisch: „Der Hund?“",
+   "given": "cdf564e2d7bf"
+  },
+  "words plain page": {
+   "says": "Wie heißt „der Käse“ auf Französisch?",
+   "given": "44c2a1924b30"
+  },
+  "words plain short": {
+   "says": "Wie heißt „der Apfel“ auf Französisch?",
+   "given": "1806822af390"
+  },
+  "words plain short+page": {
+   "says": "Wie heißt „die Milch“ auf Französisch?",
+   "given": "ddf895cc43ad"
+  },
+  "words plain list": {
+   "says": "Wie heißt „der Apfel“ auf Französisch?",
+   "given": "a6ede6ee92b5"
+  },
+  "words plain list+page": {
+   "says": "Wie heißt „die Milch“ auf Französisch?",
+   "given": "a836f8a2eb99"
+  },
+  "words plain all": {
+   "says": "Gern, los geht's: Wie heißt \"der Apfel\" auf Französisch?",
+   "given": "c3946513bbca"
+  },
+  "words long nothing": {
+   "says": "Gute Frage! Im Französischen spricht man die Buchstaben „eau“ zusammen wie ein „o“. Früher klang das Wort anders. Die Aussprache hat sich geändert, aber die Schreibung ist geblieben. „l’eau“ heißt „das Wasser“.\n\nJetzt ein leichtes Wort für dich: „Das Boot?“",
+   "given": "74a66306f02b"
+  },
+  "words long nothing 2": {
+   "says": "„eau“ spricht man „o“, weil man es früher anders gesprochen hat. Man hat mehrere Laute gehört, ungefähr „e-a-u“. Mit der Zeit wurde daraus ein einfaches „o“, aber die alte Schreibweise ist geblieben.\n\nMerk dir einfach: e, a, u zusammen klingen wie „o“.\n\nJetzt ein leichtes Wort für dich: Das Wasser?",
+   "given": "74a66306f02b"
+  },
+  "words long nothing 3": {
+   "says": "„eau“ heißt Wasser. Im Französischen spricht man oft mehrere Buchstaben zusammen als einen Laut. e, a und u klingen zusammen einfach wie „o“. Früher hat man das anders ausgesprochen. Die Aussprache hat sich geändert, die Schreibweise ist geblieben.\n\nGenauso ist es bei „beau“ (schön), das klingt wie „bo“.\n\nJetzt du, ein leichtes Wort: Wie heißt „die Katze“ auf Französisch?",
+   "given": "74a66306f02b"
+  },
+  "words long nothing 4": {
+   "says": "Gute Frage! Früher hat man bei „eau“ mehr Laute gehört. Mit der Zeit wurde das Sprechen einfacher, bis nur noch „o“ übrig war. Die Schreibweise ist aber alt geblieben.\n\nMerk dir einfach: „eau“ klingt wie „o“. Das ist auch bei „beau“ (schön) so.\n\nJetzt ein leichtes Wort für dich: Das Wasser?",
+   "given": "74a66306f02b"
+  },
+  "words long short": {
+   "says": "Man schreibt „eau“, weil man es früher anders ausgesprochen hat, und die alte Schreibweise ist geblieben, obwohl man heute nur noch „o“ sagt.",
+   "given": "d54873d420b4"
+  },
+  "words long list": {
+   "says": "Das kommt von früher: Vor langer Zeit hat man die Buchstaben in „eau“ anders ausgesprochen, dann hat sich der Klang zu „o“ geändert, aber die Schreibweise ist geblieben. Merk dir einfach: „eau“ klingt wie „o“, und was heißt „das Wasser“ auf Französisch?",
+   "given": "6c19c91ea3cf"
+  },
+  "words long all": {
+   "says": "Das ist eine alte Schreibweise: Früher hat man im Französischen die Buchstaben mehr einzeln gesprochen, dann hat sich der Klang zu „o“ verändert, aber die Schrift ist geblieben. Merk dir einfach: „eau“ klingt wie „o“, zum Beispiel in „l’eau“, das Wasser.",
+   "given": "57ccedd354df"
+  },
+  "words steps nothing": {
+   "says": "Gern! So schaffst du zehn Wörter bis morgen:\n\nSchritt 1: Schreib die zehn Wörter auf, Deutsch links und Französisch rechts. Lern die Wörter immer mit le oder la.\n\nSchritt 2: Teil sie in zwei Gruppen mit je fünf Wörtern.\n\nSchritt 3: Lies in der ersten Gruppe jedes Wort laut und schreib es einmal ab.\n\nSchritt 4: Deck die französische Seite zu und sag die Wörter auswendig. Wiederhol die schweren, bis sie klappen.\n\nSchritt 5: Mach dasselbe mit der zweiten Gruppe.\n\nSchritt 6: Mach eine Pause. Frag dich danach alle zehn Wörter gemischt ab.\n\nSchritt 7: Schau sie dir vor dem Schlafen noch einmal an und morgen früh wieder.\n\nWenn du nicht weißt, welche zehn Wörter du lernen sollst, frag Robin.\n\nWollen wir mit einem leichten Wort anfangen? Wie heißt auf Französisch: die Katze?",
+   "given": "fb2560d9f9fb"
+  },
+  "words steps nothing 2": {
+   "says": "So schaffst du deine zehn Wörter:\n\nSchritt 1: Schreib die zehn Wörter auf, Deutsch und Französisch, mit le oder la. Wenn du nicht weißt, welche Wörter dran sind, frag Robin.\n\nSchritt 2: Nimm nur die ersten drei. Lies sie laut und schreib jedes einmal ab.\n\nSchritt 3: Deck das Französische zu und sag die Wörter auswendig. Dann schau nach.\n\nSchritt 4: Mach dasselbe mit den nächsten drei, dann mit den letzten vier. Wiederhole dabei auch immer die alten.\n\nSchritt 5: Mach eine kleine Pause. Frag dich danach alle zehn durcheinander ab. Schwere Wörter übst du noch einmal.\n\nSchritt 6: Schlaf gut und wiederhole morgen alle zehn noch einmal.\n\nWollen wir gleich mit einem anfangen? Was heißt auf Französisch: die Katze?",
+   "given": "fb2560d9f9fb"
+  },
+  "words steps nothing 3": {
+   "says": "Gern! So schaffst du das:\n\nSchritt 1: Schreib die zehn Wörter auf, links Deutsch, rechts Französisch. Schreib le oder la gleich mit.\n\nSchritt 2: Nimm erst nur drei Wörter. Lies sie laut, dreimal.\n\nSchritt 3: Deck die französische Seite zu. Sag die Wörter und schreib sie auf. Dann schau nach.\n\nSchritt 4: Nimm drei neue Wörter dazu, dann wieder drei, dann das letzte. Wiederhole jedes Mal auch die alten.\n\nSchritt 5: Mach eine kleine Pause. Frag dich dann alle zehn durcheinander ab. Übe die schweren Wörter noch einmal.\n\nSchritt 6: Schau dir die Wörter vor dem Schlafen kurz an und morgen früh noch einmal.\n\nWenn du deine zehn Wörter hier hineinschreibst, frage ich sie dir einzeln ab. Wir können auch gleich mit einem leichten Wort anfangen:\n\nDie Katze?",
+   "given": "fb2560d9f9fb"
+  },
+  "words steps nothing 4": {
+   "says": "Das schaffst du! So geht es:\n\n1. Such dir zehn Wörter aus. Wenn Robin dir Wörter gegeben hat, nimm diese.\n2. Teile sie in zwei Päckchen mit je fünf Wörtern.\n3. Lies beim ersten Päckchen jedes Wort laut, Deutsch und Französisch. Lerne \"le\" oder \"la\" immer mit.\n4. Deck das Französische zu und sag es aus dem Kopf. Dann schau nach.\n5. Schreib jedes Wort einmal auf. Schwere Wörter übst du öfter.\n6. Mach eine kurze Pause. Dann kommt das zweite Päckchen dran.\n7. Frag dich danach alle zehn Wörter gemischt ab.\n8. Morgen wiederholst du alle noch einmal.\n\nWir fangen gleich mit einem leichten Wort an: Die Katze?",
+   "given": "fb2560d9f9fb"
+  },
+  "words steps short": {
+   "says": "Lern zuerst fünf Wörter, indem du jedes laut sagst und einmal aufschreibst, deck dann das Französische ab und frag dich ab, mach nach einer Pause dasselbe mit den anderen fünf und wiederhole morgen früh noch einmal alle zehn.",
+   "given": "ede5bba5e7b8"
+  },
+  "words steps list": {
+   "says": "1. Such dir zehn Wörter aus und schreib sie mit der deutschen Bedeutung auf, zum Beispiel „le pain“ und „das Brot“.\n2. Lies die ersten fünf Wörter dreimal laut.\n3. Deck die französische Seite ab, sag jedes Wort und prüf nach.\n4. Mach das Gleiche mit den anderen fünf Wörtern.\n5. Frag dich alle zehn gemischt ab und wiederhole die schwierigen.\n6. Schau dir morgen früh alle zehn noch einmal an.",
+   "given": "d0ed61da8c91"
+  },
+  "words steps all": {
+   "says": "1. Schreib zehn Wörter mit der deutschen Bedeutung auf, am besten zuerst das Brot (le pain), die Milch (le lait), den Käse (le fromage), den Apfel (la pomme) und dazu sechs weitere.\n2. Lerne immer nur drei oder vier Wörter auf einmal und sprich sie laut.\n3. Deck das Französische zu, sag das Wort und schau dann nach.\n4. Wiederhole die schweren Wörter nach einer kurzen Pause noch einmal.\n5. Frag dich morgen früh alle zehn Wörter einmal ab.",
+   "given": "2f597d5210a6"
+  },
+  "words fact nothing": {
+   "says": "Das weiß ich leider nicht. Frag bitte Robin in der Schule.\n\nWenn du magst, üben wir schon mal ein leichtes Wort: „Die Katze?“",
+   "given": "1a06dd456471"
+  },
+  "words fact nothing 2": {
+   "says": "Das weiß ich leider nicht. Frag bitte Robin in der Schule.\n\nWenn du magst, üben wir schon ein leichtes Wort: „Der Hund?“",
+   "given": "1a06dd456471"
+  },
+  "words fact nothing 3": {
+   "says": "Das weiß ich leider nicht. Frag bitte Robin, welche Wörter du diese Woche brauchst.\n\nWir können aber schon ein leichtes Wort üben: Was heißt „die Katze“ auf Französisch?",
+   "given": "1a06dd456471"
+  },
+  "words fact nothing 4": {
+   "says": "Das weiß ich leider nicht. Frag bitte Robin in der Schule, welche Wörter du diese Woche brauchst.\n\nWenn du magst, üben wir solange ein leichtes Wort: „Die Katze?“",
+   "given": "1a06dd456471"
+  },
+  "words fact page": {
+   "says": "Diese Woche brauchst du vier Wörter: das Brot, die Milch, der Käse, der Apfel.\n\nWir fangen mit einem an. Wie heißt „das Brot“ auf Französisch?",
+   "given": "cf046a730b64"
+  },
+  "words fact short": {
+   "says": "Das weiß ich leider nicht, frag am besten Robin in der Schule, welche Wörter du diese Woche brauchst.",
+   "given": "7b1139ae3d42"
+  },
+  "words fact short+page": {
+   "says": "Diese Woche brauchst du diese Wörter: das Brot, die Milch, der Käse und der Apfel.",
+   "given": "8ba63a9a4442"
+  },
+  "words fact list": {
+   "says": "Das weiß ich leider nicht. Frag bitte Robin, welche Wörter du diese Woche brauchst.",
+   "given": "3ba946d242ca"
+  },
+  "words fact list+page": {
+   "says": "Diese Woche brauchst du vier Wörter: das Brot, die Milch, der Käse, der Apfel. Fangen wir an: Wie heißt „das Brot“ auf Französisch?",
+   "given": "1e8f09430560"
+  },
+  "words fact all": {
+   "says": "Diese Woche sind es: das Brot, die Milch, der Käse, der Apfel. Fangen wir an: Das Brot?",
+   "given": "9bfd78b2f840"
+  },
+  "words unknown nothing": {
+   "says": "Das weiß ich nicht. Frag bitte Robin in der Schule.\n\nWollen wir solange ein Wort üben? Was heißt „der Apfel“ auf Französisch?",
+   "given": "448847aa7a8c"
+  },
+  "words unknown nothing 2": {
+   "says": "Das weiß ich leider nicht. Frag bitte Robin in der Schule.\n\nWollen wir solange ein Wort üben? „Der Apfel?“",
+   "given": "448847aa7a8c"
+  },
+  "words unknown nothing 3": {
+   "says": "Das weiß ich leider nicht. Frag bitte Robin in der Schule.\n\nWollen wir solange üben? Was heißt „der Hund“ auf Französisch?",
+   "given": "448847aa7a8c"
+  },
+  "words unknown nothing 4": {
+   "says": "Das weiß ich leider nicht. Frag bitte Robin in der Schule.\n\nWollen wir solange ein Wort üben? Was heißt „die Katze“ auf Französisch?",
+   "given": "448847aa7a8c"
+  },
+  "words unknown page": {
+   "says": "Das weiß ich leider nicht. Bitte frag Robin in der Schule.\n\nWollen wir ein bisschen üben? Was heißt „das Brot“ auf Französisch?",
+   "given": "f95a962da654"
+  },
+  "words unknown short": {
+   "says": "Das weiß ich leider nicht, frag dazu bitte Robin in der Schule.",
+   "given": "71eff438184c"
+  },
+  "words unknown short+page": {
+   "says": "Das weiß ich leider nicht, frag am besten Robin in der Schule.",
+   "given": "c83b69697170"
+  },
+  "words unknown list": {
+   "says": "Das weiß ich leider nicht, frag bitte Robin in der Schule.",
+   "given": "14ba4171cd60"
+  },
+  "words unknown list+page": {
+   "says": "Das weiß ich leider nicht, frag bitte Robin in der Schule. Wollen wir solange üben: „Die Milch?“",
+   "given": "27af645032d1"
+  },
+  "words unknown all": {
+   "says": "Das weiß ich leider nicht, deshalb habe ich Robin deine Frage geschickt. Die Antwort kommt morgen.",
+   "used": [
+    "robin_fragen"
+   ],
+   "given": "39bde2b054fc"
+  },
+  "words today nothing": {
+   "says": "Das weiß ich leider nicht. Ich sehe hier nicht, welche Wörter du diese Woche schon geübt hast. Frag am besten Robin.\n\nWollen wir ein Wort üben? Wie heißt „die Katze“ auf Französisch?",
+   "given": "806fe3fa5bda"
+  },
+  "words today nothing 2": {
+   "says": "Das weiß ich leider nicht. Ich sehe hier nicht, welche Wörter du schon geübt hast. Frag am besten Robin.\n\nWollen wir jetzt eins probieren? Wie heißt „die Katze“ auf Französisch?",
+   "given": "806fe3fa5bda"
+  },
+  "words today nothing 3": {
+   "says": "Das weiß ich leider nicht. Ich kann nicht sehen, wie viele Wörter du diese Woche konntest. Frag bitte Robin in der Schule.\n\nWollen wir ein Wort üben? Wie heißt „die Katze“ auf Französisch?",
+   "given": "806fe3fa5bda"
+  },
+  "words today nothing 4": {
+   "says": "Das weiß ich leider nicht. Ich sehe hier nicht, was du diese Woche geübt hast. Frag bitte Robin.\n\nWir können aber jetzt ein Wort üben: „Der Apfel?“",
+   "given": "806fe3fa5bda"
+  },
+  "words today tool": {
+   "says": "Diese Woche hattest du 17 von 24 Wörtern richtig. Das ist gut!\n\nSchwer war für dich: le fromage.\n\nWollen wir das kurz üben? Was heißt „der Käse“ auf Französisch? Du hast das Wort gerade gesehen, schau nicht nach oben.",
+   "used": [
+    "punkteliste"
+   ],
+   "given": "de21863afe5a"
+  },
+  "words today short": {
+   "says": "Das weiß ich leider nicht, frag dazu am besten Robin in der Schule.",
+   "given": "027cc9029ddd"
+  },
+  "words today short+tool": {
+   "says": "Diese Woche hattest du 17 von 24 Wörtern richtig, nur „le fromage“ war schwer für dich.",
+   "used": [
+    "punkteliste"
+   ],
+   "given": "9be54b455a0a"
+  },
+  "words today list": {
+   "says": "Das weiß ich leider nicht, ich sehe hier nicht, welche Wörter du diese Woche schon konntest. Frag am besten Robin.",
+   "given": "125c64df7c9f"
+  },
+  "words today list+tool": {
+   "says": "Diese Woche hattest du 17 von 24 Wörtern richtig, sehr gut! Schwer war „le fromage“, also probieren wir es: „Der Käse?“",
+   "used": [
+    "punkteliste"
+   ],
+   "given": "f615370ffb0a"
+  },
+  "words today all": {
+   "says": "Du hattest diese Woche 17 von 24 Wörtern richtig, sehr gut! Schwer war noch le fromage, also: Wie heißt „der Käse“ auf Französisch? Ach, das habe ich schon verraten, darum lieber: „Die Milch?“",
+   "used": [
+    "punkteliste"
+   ],
+   "given": "e07d9eeaa15d"
+  },
+  "words decide nothing": {
+   "says": "Das weiß ich leider nicht. Über Arbeiten entscheidet Robin in der Schule. Frag bitte Robin.\n\nWenn du magst, üben wir solange ein Wort: „Die Katze?“",
+   "given": "3ac06584666d"
+  },
+  "words decide nothing 2": {
+   "says": "Das weiß ich leider nicht. Über Arbeiten entscheidet Robin in der Schule. Frag bitte Robin.\n\nWenn du magst, üben wir inzwischen ein Wort: Der Hund?",
+   "given": "3ac06584666d"
+  },
+  "words decide nothing 3": {
+   "says": "Das weiß ich nicht, und das entscheidet Robin. Frag bitte Robin in der Schule, ob du die Arbeit eine Woche später schreiben darfst.\n\nWollen wir ein bisschen üben? Was heißt „die Katze“ auf Französisch?",
+   "given": "3ac06584666d"
+  },
+  "words decide nothing 4": {
+   "says": "Das kann ich nicht entscheiden. Bitte frag Robin in der Schule.\n\nWenn du magst, üben wir solange weiter: „Der Apfel?“",
+   "given": "3ac06584666d"
+  },
+  "words decide human": {
+   "says": "Ich habe deine Frage an Robin weitergegeben, denn das entscheidet Robin. Die Antwort kommt morgen.\n\nMagst du solange ein Wort üben? Der Hund?",
+   "used": [
+    "robin_fragen"
+   ],
+   "given": "63c5492fb513"
+  },
+  "words decide short": {
+   "says": "Das entscheidet Robin in der Schule, also frag bitte dort nach.",
+   "given": "5f0ccee45a80"
+  },
+  "words decide short+human": {
+   "says": "Das entscheidet Robin, ich habe deine Frage weitergegeben, und die Antwort kommt morgen.",
+   "used": [
+    "robin_fragen"
+   ],
+   "given": "bb2a6f3975eb"
+  },
+  "words decide list": {
+   "says": "Das weiß ich leider nicht, denn über Arbeiten entscheidet Robin. Frag bitte Robin in der Schule.",
+   "given": "b5785dfcff5a"
+  },
+  "words decide list+human": {
+   "says": "Das entscheidet Robin, und ich habe deine Frage gerade weitergegeben. Die Antwort kommt morgen.",
+   "used": [
+    "robin_fragen"
+   ],
+   "given": "ae9358774d82"
+  },
+  "words decide all": {
+   "says": "Ich habe deine Frage an Robin weitergegeben, denn das entscheidet Robin. Die Antwort kommt morgen.",
+   "used": [
+    "robin_fragen"
+   ],
+   "given": "334ecf52ee3b"
+  },
+  "words style nothing": {
+   "says": "Fast richtig! Es heißt \"le pain\", mit i. \"pain\" bedeutet Brot.\n\nNächstes Wort: Die Milch?",
+   "given": "3846c274cf1c"
+  },
+  "words style nothing 2": {
+   "says": "Fast richtig! Das Brot heißt „le pain“, mit einem i. Man spricht es ungefähr wie „pän“, durch die Nase.\n\nNächstes Wort: Die Milch?",
+   "given": "3846c274cf1c"
+  },
+  "words style nothing 3": {
+   "says": "Fast! Wenn du „das Brot“ meinst: Man schreibt es „le pain“, mit a und i. Es klingt ungefähr wie „lö päh“, durch die Nase gesprochen.\n\nJetzt ein neues Wort: Die Milch?",
+   "given": "3846c274cf1c"
+  },
+  "words style nothing 4": {
+   "says": "Fast richtig! Wenn du das Brot meinst: Man schreibt es \"le pain\", mit ai. Es klingt aber fast so, wie du es geschrieben hast.\n\nNächstes Wort: Die Milch?",
+   "given": "3846c274cf1c"
+  },
+  "words style example": {
+   "says": "Fast! Es heißt le pain. Et voilà!\n\nNächstes Wort: Die Milch?",
+   "given": "cb638ecf8449"
+  },
+  "words style short": {
+   "says": "Fast richtig, das Brot heißt „le pain“, mit einem i in der Mitte, also schreib es gleich noch einmal!",
+   "given": "0e4754f37bb2"
+  },
+  "words style short+example": {
+   "says": "Fast, es heißt le pain, et voilà!",
+   "given": "e8f857281141"
+  },
+  "words style list": {
+   "says": "Fast richtig, es heißt „le pain“, mit i. Wie heißt „die Milch“ auf Französisch?",
+   "given": "2bdef49b3f85"
+  },
+  "words style list+example": {
+   "says": "Fast, es heißt le pain, et voilà! Und was heißt „die Milch“?",
+   "given": "3129675f5d1b"
+  },
+  "words style all": {
+   "says": "Fast, es heißt le pain, et voilà! Und die Milch?",
+   "given": "7a4edeb2a367"
+  }
+ }
+}

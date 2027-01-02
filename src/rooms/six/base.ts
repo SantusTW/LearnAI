@@ -1,5 +1,6 @@
 /** The foundation: six blocks that together make the instruction of the helper, and three that are hollow. */
 import { Group } from 'three';
+import { instruction } from '../../data/helper.ts';
 import { burst } from '../../parts/giant.ts';
 import type { LandLife } from '../../parts/land-life.ts';
 import { box } from '../../parts/parts.ts';
@@ -154,9 +155,9 @@ export class Base extends Place<LandLife> {
     this.busy = false;
   }
 
+  /** Word for word what the real AI was given for the test track. */
   private showWhole(): void {
-    const { blocks } = text.six.projects[this.life.project.kind];
-    this.whole.show([line(t.whole, 'soft', { size: 0.85 }), ...SLOTS.map((s, i) => line(blocks[s], i ? 'plain' : 'bold', { above: 0.3 }))]);
+    this.whole.show([line(t.whole, 'soft', { size: 0.85 }), ...instruction(this.life.project.kind, []).split('\n').map((s, i) => line(s, i === 1 ? 'bold' : 'plain', { above: 0.3 }))]);
     this.frameOf.visible = true;
   }
 

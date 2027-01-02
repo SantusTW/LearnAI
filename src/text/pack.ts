@@ -5,6 +5,7 @@
  */
 import type { Recording } from '../data/requests.ts';
 import type { WordId } from '../data/expert-words.ts';
+import type { Case, Kind } from '../data/project.ts';
 import type { Mark } from '../world/paper.ts';
 import type { Text } from './en/text.ts';
 import type { VoiceId } from './en/voice.ts';
@@ -82,6 +83,31 @@ export interface Run {
   order: string;
   steps: Step[];
 }
+/** What the player's own helper in chapter 6 is given besides its foundation, and how one can tell that an answer is good. */
+export interface HelperPack {
+  /** The first line of every instruction. */
+  setup: string;
+  /** Two versions of the same rule. */
+  rules: Record<'short' | 'list', string>;
+  projects: Record<Kind, {
+    page: string;
+    example: string;
+    tool: { name: string; about: string; result: string };
+    /** A person who decides, as a tool: what the helper passes on, and what comes back. */
+    human: { name: string; about: string; input: string; result: string };
+    pass: string;
+    /** What has to be in a good answer. */
+    proof: Record<Extract<Case, 'plain' | 'fact' | 'style'>, string>;
+  }>;
+  /** How it says that it does not know something. */
+  unknown: string;
+}
+/** One recorded answer, which of its tools it has used for it, and a mark for everything it had been given. */
+export interface Helped {
+  says: string;
+  used?: string[];
+  given: string;
+}
 export interface City {
   lots: number;
   groups: string[];
@@ -135,6 +161,8 @@ export interface Pack {
   answers: { ai: string; date: string; answers: Record<string, Recording> };
   harbour: Harbour;
   runs: { ai: string; date: string; runs: Record<string, Run> };
+  helper: HelperPack;
+  helped: { ai: string; date: string; answers: Record<string, Helped> };
   city: City;
   props: Props;
 }

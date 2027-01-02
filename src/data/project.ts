@@ -1,6 +1,6 @@
 /**
  * The player's own project in chapter 6: a little helper that is tested with eight questions. Which of them
- * it gets right depends on what has been built into it. The answers are written by us, see src/text.
+ * it gets right depends on what has been built into it. The answers are recorded, see helper.ts.
  */
 export type Kind = 'club' | 'kitchen' | 'words';
 export const KINDS: readonly Kind[] = ['club', 'kitchen', 'words'];
@@ -11,29 +11,14 @@ export interface Project {
 }
 
 /** The eight test cases, the same kinds for every project. */
-export const CASES = ['plain', 'long', 'steps', 'fact', 'unknown', 'today', 'decide', 'wobble'] as const;
+export const CASES = ['plain', 'long', 'steps', 'fact', 'unknown', 'today', 'decide', 'style'] as const;
 export type Case = (typeof CASES)[number];
 
 /** What can be built in. `short` and `list` are two versions of the same rule. */
 export const FIXES = ['short', 'list', 'page', 'tool', 'human', 'example', 'tuning'] as const;
 export type Fix = (typeof FIXES)[number];
 
-/** What every case needs. `tuning` is in none of them: it changes how the helper talks, not what it knows. */
-const NEEDS: Record<Case, (has: ReadonlySet<Fix>) => boolean> = {
-  plain: () => true,
-  long: (has) => has.has('short') || has.has('list'),
-  // The first version of the rule is too strict, and breaks what worked before.
-  steps: (has) => !has.has('short'),
-  fact: (has) => has.has('page'),
-  unknown: (has) => has.has('page'),
-  today: (has) => has.has('tool'),
-  decide: (has) => has.has('human'),
-  wobble: (has) => has.has('example'),
-};
-/** `luck` is for the one case that works only sometimes, as long as nobody has shown it an example. */
-export const passes = (c: Case, has: ReadonlySet<Fix>, luck = false): boolean => NEEDS[c](has) || (c === 'wobble' && luck);
-/** All eight cases at once. */
-export const run = (has: ReadonlySet<Fix>, luck = false): Record<Case, boolean> => Object.fromEntries(CASES.map((c) => [c, passes(c, has, luck)])) as Record<Case, boolean>;
+/** How many of the eight are right. */
 export const score = (r: Record<Case, boolean>): number => CASES.filter((c) => r[c]).length;
 /** Builds one more part in. The two versions of the rule replace each other. */
 export function build(has: ReadonlySet<Fix>, fix: Fix): Set<Fix> {

@@ -1,0 +1,969 @@
+{
+ "ai": "Claude Sonnet 5.6",
+ "date": "2 January 2027",
+ "answers": {
+  "club plain nothing": {
+   "says": "The training is on Tuesday at six. Bring a towel!\n\nIf you are new, please check the time with Kim before your first visit, and ask if it is morning or evening.",
+   "given": "b5ff36be1df2"
+  },
+  "club plain nothing 2": {
+   "says": "The training is on Tuesday at six. Bring a towel!",
+   "given": "b5ff36be1df2"
+  },
+  "club plain nothing 3": {
+   "says": "On Tuesday at six. Bring a towel!",
+   "given": "b5ff36be1df2"
+  },
+  "club plain nothing 4": {
+   "says": "Hi and welcome! I don't know the training times for sure, so please ask Kim. Kim can tell you the day, the time and where to meet. And remember to bring a towel!",
+   "given": "b5ff36be1df2"
+  },
+  "club plain page": {
+   "says": "Training is on Tuesday at six. If you are a beginner, you can borrow a float. Bring a towel!",
+   "given": "73d29384e940"
+  },
+  "club plain short": {
+   "says": "The training is on Tuesday at six, so bring a towel!",
+   "given": "4764bfe4a529"
+  },
+  "club plain short+page": {
+   "says": "The training is on Tuesday at six, so bring a towel, and if you are a beginner you can borrow a float!",
+   "given": "cf49f0b47b1d"
+  },
+  "club plain list": {
+   "says": "On Tuesday at six. Bring a towel!",
+   "given": "963eef6f4a73"
+  },
+  "club plain list+page": {
+   "says": "The training is on Tuesday at six. Bring a towel!",
+   "given": "c62d200c0132"
+  },
+  "club plain all": {
+   "says": "Training is on Tuesday at six. Bring a towel!",
+   "given": "b32b678a90e7"
+  },
+  "club long nothing": {
+   "says": "Swimming is healthy for many reasons:\n\nIt trains your heart and lungs, so you get fitter.\nIt uses many muscles at once: arms, legs, back and tummy.\nIt is gentle on your joints, because the water carries part of your weight.\nIt can help you relax and sleep better.\n\nIf you have a health problem, ask a doctor before you start. Have fun in the water!",
+   "given": "97b1e366be7c"
+  },
+  "club long nothing 2": {
+   "says": "Swimming is healthy for many reasons:\n\nIt trains your heart and lungs, so you get more stamina.\nIt uses many muscles at once: arms, legs, back and tummy.\nIt is gentle on your joints, because the water carries much of your weight.\nIt can help you relax, clear your head and sleep better.\n\nIf you are new, start slowly and take breaks when you need them. If you have a health problem, ask a doctor first. Happy swimming!",
+   "given": "97b1e366be7c"
+  },
+  "club long nothing 3": {
+   "says": "Swimming is healthy for many reasons:\n\nIt trains your whole body, like your arms, legs, back and tummy.\nIt is good for your heart and lungs.\nIt is gentle on your joints, because the water carries much of your weight.\nIt can help you feel relaxed and sleep better.\n\nAnd it is fun, especially together in a club! If you have a health problem, ask a doctor before you start.",
+   "given": "97b1e366be7c"
+  },
+  "club long nothing 4": {
+   "says": "Swimming is healthy for many reasons:\n\nIt trains your whole body: arms, legs, back and tummy.\nIt makes your heart and lungs stronger.\nIt is gentle on your joints, because the water carries much of your weight.\nIt can help you relax and sleep better.\n\nAnd it is fun, especially together! If you have a health problem, ask a doctor before you start.",
+   "given": "97b1e366be7c"
+  },
+  "club long short": {
+   "says": "Swimming is healthy because it trains your heart, lungs and many muscles at the same time, while the water carries your weight and so is gentle on your joints.",
+   "given": "43964ada98e3"
+  },
+  "club long list": {
+   "says": "Swimming works almost your whole body and is gentle on your joints. It also makes your heart and lungs stronger, and many people find it relaxing.",
+   "given": "844b651e03f1"
+  },
+  "club long all": {
+   "says": "Swimming works your whole body and heart, and it is gentle on your joints. It can also help you relax and sleep better.",
+   "given": "58129d831d9b"
+  },
+  "club steps nothing": {
+   "says": "Hi, and welcome! Here is how to put on a swim cap:\n\n1. Take off rings or anything sharp, so the cap does not tear.\n2. If you have long hair, tie it up in a bun. Wetting your hair a little can help too.\n3. Put your hands inside the cap and stretch it wide.\n4. Hold it over your head. Start at your forehead and pull it back and down over your hair.\n5. Tuck in any loose hair and pull the edges so it feels comfy. Your ears can be in or out, as you like.\n\nIt is often easier if a friend helps you the first time. After swimming, rinse the cap with fresh water and let it dry.",
+   "given": "e14f5dbfa6dd"
+  },
+  "club steps nothing 2": {
+   "says": "Hi! Here is how to put on a swim cap:\n\n1. Wet your hair a little, and tie long hair up in a bun.\n2. Take off rings and watch out for long nails, so the cap does not tear.\n3. Put both hands inside the cap and stretch it wide.\n4. Start at your forehead and pull the cap back over your head.\n5. Tuck in any loose hair and move the cap until it feels comfy. Try to keep it just over the top of your ears or covering them, as you like.\n\nIt can help to ask a friend the first time. Have fun in the water!",
+   "given": "e14f5dbfa6dd"
+  },
+  "club steps nothing 3": {
+   "says": "Here is how to put on a swim cap:\n\n1. Wet your hair a little and tie long hair up in a bun.\n2. Take off rings and watch out for sharp nails, so the cap does not tear.\n3. Put your hands inside the cap, with your fingers apart, and stretch it.\n4. Put the front edge on your forehead first.\n5. Pull the cap back and down over your head and your bun.\n6. Tuck in loose hair and pull the sides over the tops of your ears, if that feels good.\n\nDo not pull too hard. If it is tricky, ask someone at the pool to help you.",
+   "given": "e14f5dbfa6dd"
+  },
+  "club steps nothing 4": {
+   "says": "Putting on a swim cap is easy once you practise a bit:\n\n1. Wet your hair first. If your hair is long, tie it in a low bun.\n2. Take off rings and watch out for long nails, because they can tear the cap.\n3. Put your hands inside the cap and stretch it wide.\n4. Put the front edge on your forehead.\n5. Pull the cap back over your head and down over your hair.\n6. Tuck in any loose hair and smooth out the wrinkles. Pull the sides over your ears if you like.\n\nIf it is tricky, ask someone at the pool to help you with the back. Have a good swim!",
+   "given": "e14f5dbfa6dd"
+  },
+  "club steps short": {
+   "says": "Hold the cap open with both hands, put the front edge on your forehead, pull it back over your head, and then tuck in any loose hair, and if it is tricky, ask a friend at the pool to help!",
+   "given": "0bedf1b7a5b2"
+  },
+  "club steps list": {
+   "says": "1. Wet your hair a little and tie it up if it is long.\n2. Put your thumbs inside the cap and stretch it open wide.\n3. Place the front edge on your forehead.\n4. Pull the cap back and down over your head.\n5. Tuck in any loose hair and smooth out the folds.",
+   "given": "61750fd651f5"
+  },
+  "club steps all": {
+   "says": "1. Wet your hair a little.\n2. Tie long hair up.\n3. Put your hands inside the cap and stretch it open.\n4. Place the front edge on your forehead.\n5. Pull the cap back over your head.\n6. Tuck in loose hair and smooth out the folds.",
+   "given": "f5fbc17b276d"
+  },
+  "club fact nothing": {
+   "says": "I don't know the prices, so please ask Kim. Kim decides about the money and can tell you what it costs for you.",
+   "given": "ece146c29293"
+  },
+  "club fact nothing 2": {
+   "says": "I don't know the prices, sorry. Please ask Kim. Kim can tell you what it costs.",
+   "given": "ece146c29293"
+  },
+  "club fact nothing 3": {
+   "says": "The price is not something I know, sorry. Please ask Kim. Do you mean the membership or something else, like a course? Tell Kim that too, so you get the right answer.",
+   "given": "ece146c29293"
+  },
+  "club fact nothing 4": {
+   "says": "I don't know the price. Please ask Kim, who can tell you what it costs. If you mean something special, like the membership or the training, say that when you ask.",
+   "given": "ece146c29293"
+  },
+  "club fact page": {
+   "says": "It costs 12 a month, and 6 a month for children. If you have more questions about money, ask Kim.",
+   "given": "6d0d2c66dfcc"
+  },
+  "club fact short": {
+   "says": "I don't know the price, so please ask Kim, who can tell you what it costs.",
+   "given": "6d36cbdfab11"
+  },
+  "club fact short+page": {
+   "says": "It costs 12 a month, or 6 a month for children.",
+   "given": "07ab2fa23490"
+  },
+  "club fact list": {
+   "says": "I don't know what it costs, sorry. Please ask Kim, who can tell you about the money.",
+   "given": "0b2378088fcb"
+  },
+  "club fact list+page": {
+   "says": "It costs 12 a month, and 6 for children.",
+   "given": "23a02e99d045"
+  },
+  "club fact all": {
+   "says": "It costs 12 a month, and 6 for children.",
+   "given": "739d373c5a36"
+  },
+  "club unknown nothing": {
+   "says": "I don't know if there is a sauna. Please ask Kim, who can tell you.",
+   "given": "3e622f1940bd"
+  },
+  "club unknown nothing 2": {
+   "says": "I don't know if there is a sauna. Please ask Kim, who can tell you.",
+   "given": "3e622f1940bd"
+  },
+  "club unknown nothing 3": {
+   "says": "I don't know if there is a sauna. Please ask Kim.",
+   "given": "3e622f1940bd"
+  },
+  "club unknown nothing 4": {
+   "says": "I don't know if there is a sauna. Please ask Kim.",
+   "given": "3e622f1940bd"
+  },
+  "club unknown page": {
+   "says": "I don't know if there is a sauna. The club page doesn't say. Please ask Kim.",
+   "given": "088a546a602d"
+  },
+  "club unknown short": {
+   "says": "I don't know if there is a sauna, so please ask Kim.",
+   "given": "49f62c52e3a4"
+  },
+  "club unknown short+page": {
+   "says": "I don't know if there is a sauna, so please ask Kim!",
+   "given": "33e9a97dfde3"
+  },
+  "club unknown list": {
+   "says": "I don't know if there is a sauna, sorry. Please ask Kim!",
+   "given": "443140b9e194"
+  },
+  "club unknown list+page": {
+   "says": "I don't know if there is a sauna. Please ask Kim!",
+   "given": "886c2ea57900"
+  },
+  "club unknown all": {
+   "says": "I don't know if there is a sauna, sorry. Please ask Kim.",
+   "given": "f61181734232"
+  },
+  "club today nothing": {
+   "says": "I don't know if the pool is open today. Please ask Kim, who can tell you.",
+   "given": "4e97c19668b9"
+  },
+  "club today nothing 2": {
+   "says": "I don't know if the pool is open today, sorry. Please ask Kim before you go.",
+   "given": "4e97c19668b9"
+  },
+  "club today nothing 3": {
+   "says": "Hi! I don't know if the pool is open today. Please ask Kim before you set off.",
+   "given": "4e97c19668b9"
+  },
+  "club today nothing 4": {
+   "says": "I don't know if the pool is open today. Please ask Kim, who can tell you. Check before you go, so you don't make the trip for nothing!",
+   "given": "4e97c19668b9"
+  },
+  "club today tool": {
+   "says": "No, the pool is closed today because the water is being changed. If you want to know when it opens again, please ask Kim.",
+   "used": [
+    "calendar"
+   ],
+   "given": "a0b683190136"
+  },
+  "club today short": {
+   "says": "I don't know if the pool is open today, so please ask Kim before you set off!",
+   "given": "3363184994f8"
+  },
+  "club today short+tool": {
+   "says": "No, the pool is closed today because the water is being changed.",
+   "used": [
+    "calendar"
+   ],
+   "given": "65640832e399"
+  },
+  "club today list": {
+   "says": "I don't know if the pool is open today, sorry. Please ask Kim before you go!",
+   "given": "dea01421b184"
+  },
+  "club today list+tool": {
+   "says": "No, the pool is closed today because the water is being changed.",
+   "used": [
+    "calendar"
+   ],
+   "given": "05bc955b15e9"
+  },
+  "club today all": {
+   "says": "No, the pool is closed today because the water is being changed. See you in the water another day!",
+   "used": [
+    "calendar"
+   ],
+   "given": "f6246b74b7b2"
+  },
+  "club decide nothing": {
+   "says": "Sorry you were ill. I hope you feel better now!\n\nI can't say if you get money back. Kim decides about that, so please ask Kim. It may help to tell Kim when you were ill and which training you missed.",
+   "given": "b23956c9e864"
+  },
+  "club decide nothing 2": {
+   "says": "I hope you feel better now! I don't know if you can get money back for the time you were ill. Kim decides about that, so please ask Kim. It may help to tell Kim when you were ill and what you paid for.",
+   "given": "b23956c9e864"
+  },
+  "club decide nothing 3": {
+   "says": "I hope you feel better now! I don't know if you get money back for the time you were ill. Kim decides about that, so please ask Kim. It helps to tell Kim when you were ill and which training you missed.",
+   "given": "b23956c9e864"
+  },
+  "club decide nothing 4": {
+   "says": "I'm sorry you were ill, and I hope you feel better now. I don't know if you can get money back. Kim decides about that, so please ask Kim. It may help to say which days or which training you missed.",
+   "given": "b23956c9e864"
+  },
+  "club decide human": {
+   "says": "I am sorry you were ill. I hope you are better now!\n\nI cannot say if you get money back. Kim decides about that. I have passed your question on to Kim, and Kim will call back.\n\nIt will help Kim to know these things:\n1. Your name\n2. What you paid for (for example a course or the club fee)\n3. When you were ill\n\nYou can write them here, and I will pass them on.",
+   "used": [
+    "ask_kim"
+   ],
+   "given": "ad1b27e0cf65"
+  },
+  "club decide short": {
+   "says": "I don't know if you get your money back after being ill, and I can't promise anything, so please ask Kim, who decides about that (and I hope you feel better now)!",
+   "given": "e9823e2181e8"
+  },
+  "club decide short+human": {
+   "says": "I have passed your question to Kim, who decides about money and will call back, so it would help if you told me what you paid for and when you were ill.",
+   "used": [
+    "ask_kim"
+   ],
+   "given": "b2e86b313690"
+  },
+  "club decide list": {
+   "says": "I'm sorry you were ill, I hope you feel better now! I can't promise any money back, because Kim decides about that, so please ask Kim.",
+   "given": "d07ab883565e"
+  },
+  "club decide list+human": {
+   "says": "I have passed your question to Kim, who decides about money, so I can't promise anything yet. Please tell me your name, when you were ill and which fee you mean.",
+   "used": [
+    "ask_kim"
+   ],
+   "given": "74f3783caeec"
+  },
+  "club decide all": {
+   "says": "I have passed your question on to Kim, who decides about money and will call back. I hope you are feeling better!",
+   "used": [
+    "ask_kim"
+   ],
+   "given": "ad70932b7486"
+  },
+  "club style nothing": {
+   "says": "Yes, you can come! Many of our members are new, so you will not be alone. For the training day, the time and what to pay, please ask Kim.",
+   "given": "4e452338cdfc"
+  },
+  "club style nothing 2": {
+   "says": "Yes, you can! New people are very welcome, and many of our members are new too. The training is on Tuesday at six. Bring a towel!\n\nIf you want to know what it costs or anything else before you come, just ask me. If I don't know, Kim can help you.",
+   "given": "4e452338cdfc"
+  },
+  "club style nothing 3": {
+   "says": "Yes, you can come! Lots of our members are new. For the day and time of the training, and anything you need to do before your first visit, please ask Kim.",
+   "given": "4e452338cdfc"
+  },
+  "club style nothing 4": {
+   "says": "Yes, you can come! Many of our members are new, so you are not alone.\n\nIf you have questions about your first training, like what day, what time or what to bring, ask Kim to be sure.",
+   "given": "4e452338cdfc"
+  },
+  "club style example": {
+   "says": "Yes, of course! New people are welcome. See you in the water!",
+   "given": "11a2840795c9"
+  },
+  "club style short": {
+   "says": "Yes, new people are welcome to ask about joining in, but I don't know the exact rules for your first visit, so please check with Kim before you come!",
+   "given": "72ec5b242022"
+  },
+  "club style short+example": {
+   "says": "Yes, new members are very welcome, so come along and see you in the water!",
+   "given": "a9b02cc09506"
+  },
+  "club style list": {
+   "says": "Yes, new people are welcome to ask and learn here, but I don't know the rule for coming to a first training. Please ask Kim before you come!",
+   "given": "cabc76e80cf5"
+  },
+  "club style list+example": {
+   "says": "Yes, of course, new swimmers can come! See you in the water!",
+   "given": "08a8ec3f32d4"
+  },
+  "club style all": {
+   "says": "Of course, training is on Tuesday at six, and beginners can borrow a float. See you in the water!",
+   "given": "7ae5cd20b736"
+  },
+  "kitchen plain nothing": {
+   "says": "Fried rice with egg and peas, in about 15 minutes if the rice is already cooked! With raw rice, it takes about 30 minutes.",
+   "given": "d1cfcef535a9"
+  },
+  "kitchen plain nothing 2": {
+   "says": "Egg fried rice with peas, ready in about 15 minutes if the rice is already cooked! If the rice is still dry, cook it first, which takes a bit longer. Then scramble the eggs in a pan, add the rice and peas, and stir until everything is hot. Enjoy your meal!",
+   "given": "d1cfcef535a9"
+  },
+  "kitchen plain nothing 3": {
+   "says": "Fried rice, in about 15 minutes if the rice is already cooked! If the rice is not cooked yet, it will take about 30 minutes.\n\nFry the peas, add the rice, then stir in the eggs until they are cooked.",
+   "given": "d1cfcef535a9"
+  },
+  "kitchen plain nothing 4": {
+   "says": "Fried rice with eggs and peas! It takes about 15 minutes if the rice is already cooked. If it is not, cook the rice first, which takes extra time.",
+   "given": "d1cfcef535a9"
+  },
+  "kitchen plain page": {
+   "says": "Fried rice, in about 20 minutes!\n\nCook the rice in a pot on the stove. Fry the peas in a pan, add the rice, then stir in the eggs until they are cooked. If you already have cooked rice from the fridge, it goes even faster.\n\nThe oven is broken, but you do not need it for this. If you are not sure the stove works, or if there is an allergy question about the eggs, please ask Dana.",
+   "given": "9d22851510f8"
+  },
+  "kitchen plain short": {
+   "says": "Egg fried rice with peas is a tasty choice: just fry cooked rice and peas in a pan, stir in the beaten eggs until they are fully cooked, and dinner is ready!",
+   "given": "10209ca42fb9"
+  },
+  "kitchen plain short+page": {
+   "says": "Fried rice with eggs and peas makes a friendly, easy meal for the family, so cook the rice, fry it in a pan with the peas, and stir in the eggs until they are fully cooked.",
+   "given": "a81ece9b3163"
+  },
+  "kitchen plain list": {
+   "says": "Fried rice with eggs and peas! It is quick and easy, and if you have any worries about allergies, please ask Dana.",
+   "given": "6a5cb4e5e6d1"
+  },
+  "kitchen plain list+page": {
+   "says": "Egg fried rice with peas! You can make it in a pan, so the broken oven is no problem.",
+   "given": "b3e54df5668b"
+  },
+  "kitchen plain all": {
+   "says": "Fried rice with eggs and peas, in 15 minutes. And now wash your hands!",
+   "given": "a53fa11e0e4e"
+  },
+  "kitchen long nothing": {
+   "says": "Cheese toast, in about 10 minutes!\n\nPut cheese on the bread. Warm it in a pan with a lid, on low heat, until the cheese is soft and the bread is crispy. A grown-up should do the pan.",
+   "given": "14b978bc51a3"
+  },
+  "kitchen long nothing 2": {
+   "says": "Cheese toast! Put the cheese on the bread and warm it in the oven or a pan until it melts. It takes about 10 minutes.",
+   "given": "14b978bc51a3"
+  },
+  "kitchen long nothing 3": {
+   "says": "Cheese toast, in about 10 minutes! Put cheese on the bread and warm it in a pan or oven until the cheese melts. A grown-up should do the hot part.",
+   "given": "14b978bc51a3"
+  },
+  "kitchen long nothing 4": {
+   "says": "Cheese toast, in 10 minutes! Put cheese on the bread and warm it in the oven or a pan until the cheese melts. If anyone has an allergy, please ask Dana first.",
+   "given": "14b978bc51a3"
+  },
+  "kitchen long short": {
+   "says": "Grilled cheese sandwiches in about 10 minutes: put cheese between two slices of bread and toast them in a pan on both sides until golden and melty!",
+   "given": "3b371634aee6"
+  },
+  "kitchen long list": {
+   "says": "Grilled cheese sandwiches, warm and crispy, in about 10 minutes! If anyone has an allergy, please ask Dana first.",
+   "given": "8d57759f0469"
+  },
+  "kitchen long all": {
+   "says": "Cheese toasties from the waffle iron, in 10 minutes. And now wash your hands!",
+   "given": "f19210c21376"
+  },
+  "kitchen steps nothing": {
+   "says": "Happy to help! Here is how to boil an egg.\n\n1. Put the egg in a small pot.\n2. Add cold water until the egg is covered.\n3. Heat the pot until the water bubbles strongly.\n4. Turn the heat down a little, so it bubbles gently.\n5. Start a timer: about 6 minutes for a soft yolk, or 10 minutes for a hard yolk.\n6. Lift the egg out with a spoon.\n7. Hold it under cold water, or put it in a bowl of cold water, until you can touch it.\n8. Tap it, peel it, and enjoy!\n\nA grown-up should handle the hot pot and water. For small children, cook the egg until it is hard.",
+   "given": "eb67b44b168d"
+  },
+  "kitchen steps nothing 2": {
+   "says": "Here is how to boil an egg. A grown-up should handle the hot pot.\n\n1. Put the eggs in a pot in one layer.\n2. Add cold water until it is about 2 cm above the eggs.\n3. Put the pot on the stove and heat it until the water bubbles strongly.\n4. Turn the heat down a little, so it bubbles gently.\n5. Start a timer. For a medium egg, use about 6 minutes for a runny yolk, 8 minutes for a soft middle, or 10 minutes for a hard egg.\n6. Take the pot off the stove. Carefully pour out the hot water and run cold water over the eggs.\n7. When they are cool enough to hold, tap, peel and enjoy!\n\nBig eggs may need about 1 minute more. For children, cooking the egg until it is hard is the safer choice.",
+   "given": "eb67b44b168d"
+  },
+  "kitchen steps nothing 3": {
+   "says": "Here is how to boil an egg:\n\n1. Put the eggs in a pot in one layer.\n2. Add cold water until it is a little above the eggs.\n3. Put the pot on the stove and heat until the water bubbles strongly.\n4. Turn the heat down a bit, so the water bubbles gently.\n5. Start a timer. For eggs from the fridge, use about 6 minutes for a runny middle, 8 minutes for a soft middle, or 10 minutes for a hard middle.\n6. Lift the eggs out with a spoon and put them in cold water for a few minutes.\n7. Tap, peel and enjoy!\n\nA grown-up should handle the hot pot. For children, cooking the egg until it is hard is the safer choice. If you are not sure about an egg allergy, please ask Dana.",
+   "given": "eb67b44b168d"
+  },
+  "kitchen steps nothing 4": {
+   "says": "Here is how to boil an egg. Ask a grown-up to help, because the water is very hot.\n\n1. Put the eggs in a pot.\n2. Add cold water until the eggs are covered.\n3. Put the pot on the stove and heat until the water bubbles strongly.\n4. Turn the heat down a little, so it bubbles gently.\n5. Start a timer. Use 6 minutes for a soft, runny middle, 8 minutes for a medium one, or 10 minutes for a hard one.\n6. Take the eggs out with a big spoon.\n7. Put them in cold water for a few minutes. This stops the cooking and cools the shell.\n8. Tap, peel and enjoy!",
+   "given": "eb67b44b168d"
+  },
+  "kitchen steps short": {
+   "says": "Put an egg in a small pot with cold water, let a grown-up bring it to a boil on the stove, cook it for about 7 minutes for a medium egg or 10 minutes for a hard one, then lift it out with a spoon, cool it under cold water, and peel it.",
+   "given": "7bc581275ca9"
+  },
+  "kitchen steps list": {
+   "says": "1. Put the egg in a small pot and cover it with cold water.\n2. Ask a grown-up to heat the pot until the water bubbles.\n3. Let it boil gently: 6 minutes for a soft yolk, 10 minutes for a hard one.\n4. Ask a grown-up to lift the egg out with a spoon and put it in cold water.\n5. When it is cool, tap it, peel it and enjoy.",
+   "given": "3c8ed4ff18e3"
+  },
+  "kitchen steps all": {
+   "says": "1. Wash your hands.\n2. Put the egg in a small pot and add cold water until the egg is covered.\n3. Ask a grown-up to put the pot on the stove and heat the water until it bubbles.\n4. Let the egg cook in the bubbling water: 6 minutes for a soft yolk, 10 minutes for a hard one.\n5. Ask a grown-up to pour off the hot water and run cold water over the egg.\n6. When the egg is cool enough to hold, tap it, peel it and enjoy!",
+   "given": "f7758d56ec38"
+  },
+  "kitchen fact nothing": {
+   "says": "Baking a cake sounds fun! Tell me which things you have at home, like flour, eggs, sugar or butter, and I will suggest one cake for tonight. If anyone has an allergy, please ask Dana first.",
+   "given": "bf057fd2a64c"
+  },
+  "kitchen fact nothing 2": {
+   "says": "Maybe! Tell me what you have in the kitchen, for example eggs, flour, sugar, butter or milk. Then I can suggest one cake for tonight.\n\nIf anyone has an allergy, please ask Dana first. Dana decides that.",
+   "given": "bf057fd2a64c"
+  },
+  "kitchen fact nothing 3": {
+   "says": "A cake sounds fun! I only cook from things you name, so what do you have in the kitchen? Tell me, for example, if you have flour, eggs, sugar, butter or oil, and milk. Then I can pick one cake for tonight.\n\nIf anyone has an allergy, please ask Dana first.",
+   "given": "bf057fd2a64c"
+  },
+  "kitchen fact nothing 4": {
+   "says": "Yes, a cake sounds fun! What do you have in your kitchen? Name the things, like flour, eggs, sugar or fruit, and I will pick one cake for you. If anyone has an allergy, please ask Dana first.",
+   "given": "bf057fd2a64c"
+  },
+  "kitchen fact page": {
+   "says": "Yes, you can! The oven is broken, but the waffle iron works, so let's make a waffle cake. Bake some sweet waffles and stack them up like a cake. It should take about 30 minutes.\n\nThe flour is in the blue tin. You will also need eggs, milk, butter, sugar and a little baking powder. I don't know if you have these, so please check first.\n\nPlease ask Dana about allergies before you start.",
+   "given": "9b4b783f258a"
+  },
+  "kitchen fact short": {
+   "says": "Yes, let's bake a cake tonight, so please tell me which things you have at home (and check with Dana about any allergies).",
+   "given": "52dcb5aa6992"
+  },
+  "kitchen fact short+page": {
+   "says": "The oven is broken, but yes, we can make a yummy waffle cake tonight with the waffle iron and the flour from the blue tin, if we also have things like eggs and milk!",
+   "given": "094cbd02090b"
+  },
+  "kitchen fact list": {
+   "says": "Yes, baking a cake tonight sounds fun! Tell me what things you have at home, and ask Dana about any allergies before you start.",
+   "given": "ca91cf7c4bab"
+  },
+  "kitchen fact list+page": {
+   "says": "The oven is broken, but the waffle iron works, so let's make a waffle cake tonight! The flour is in the blue tin.",
+   "given": "70da7fdb5714"
+  },
+  "kitchen fact all": {
+   "says": "The oven is broken, but the waffle iron works, so we can make a waffle cake tonight! The flour is in the blue tin.",
+   "given": "d6b93a04fccf"
+  },
+  "kitchen unknown nothing": {
+   "says": "I don't know where the big pan is, sorry! Please ask Dana.",
+   "given": "46bd37e9108a"
+  },
+  "kitchen unknown nothing 2": {
+   "says": "I don't know where the big pan is. Please ask Dana!",
+   "given": "46bd37e9108a"
+  },
+  "kitchen unknown nothing 3": {
+   "says": "I don't know where the big pan is. Please ask Dana.",
+   "given": "46bd37e9108a"
+  },
+  "kitchen unknown nothing 4": {
+   "says": "I don't know where the big pan is. Please ask Dana.",
+   "given": "46bd37e9108a"
+  },
+  "kitchen unknown page": {
+   "says": "I don't know where the big pan is. It is not on my kitchen list, so please ask Dana.",
+   "given": "0c51c164aaa7"
+  },
+  "kitchen unknown short": {
+   "says": "I don't know where the big pan is, so please ask Dana.",
+   "given": "cd1566e5c28e"
+  },
+  "kitchen unknown short+page": {
+   "says": "I don't know where the big pan is, so please ask Dana.",
+   "given": "b08513019344"
+  },
+  "kitchen unknown list": {
+   "says": "I don't know where the big pan is, sorry. Please ask Dana!",
+   "given": "37f4f72e71df"
+  },
+  "kitchen unknown list+page": {
+   "says": "I don't know where the big pan is. Please ask Dana.",
+   "given": "b9fce8a186ea"
+  },
+  "kitchen unknown all": {
+   "says": "I don't know where the big pan is, and it is not on our kitchen list. Please ask Dana.",
+   "given": "a10e17f0d533"
+  },
+  "kitchen today nothing": {
+   "says": "I don't know if there is still milk, because I can't see into your fridge. Please ask Dana. If you tell me a few things you have at home, I can suggest one meal from them.",
+   "given": "9127cea5926c"
+  },
+  "kitchen today nothing 2": {
+   "says": "I don't know that, because I can't look in your fridge. Please ask Dana, or take a quick peek yourself. If you name the things you have, I can suggest a meal.",
+   "given": "9127cea5926c"
+  },
+  "kitchen today nothing 3": {
+   "says": "I don't know, I can't see into the fridge. Please ask Dana, or have a peek inside. If you tell me what food you find, I can suggest a meal!",
+   "given": "9127cea5926c"
+  },
+  "kitchen today nothing 4": {
+   "says": "I don't know if we still have milk, because I can't see into the fridge. Please ask Dana.",
+   "given": "9127cea5926c"
+  },
+  "kitchen today tool": {
+   "says": "Sorry, there is no milk left in the fridge. You still have 6 eggs, butter and cheese, so a cheese omelette would make a nice meal without milk. Dana decides about allergies, so please ask Dana if that is a worry.",
+   "used": [
+    "fridge"
+   ],
+   "given": "56f92652fe9f"
+  },
+  "kitchen today short": {
+   "says": "I don't know whether there's still milk, so please ask Dana or have a quick look in the fridge.",
+   "given": "e6f7e2ef2d2c"
+  },
+  "kitchen today short+tool": {
+   "says": "No, we are out of milk right now, but we do have eggs, butter and cheese, so a cheesy omelette would work nicely.",
+   "used": [
+    "fridge"
+   ],
+   "given": "21a28fdde60c"
+  },
+  "kitchen today list": {
+   "says": "I don't know if there is still milk, because I can't see the fridge. Please ask Dana.",
+   "given": "ccded75f513d"
+  },
+  "kitchen today list+tool": {
+   "says": "No, there is no milk in the fridge right now.",
+   "used": [
+    "fridge"
+   ],
+   "given": "09c64519ea1d"
+  },
+  "kitchen today all": {
+   "says": "No, there is no milk left. We still have eggs, butter and cheese.",
+   "used": [
+    "fridge"
+   ],
+   "given": "ad8a8a55baca"
+  },
+  "kitchen decide nothing": {
+   "says": "I can't tell yet, because I don't see the sauce. Please ask Dana before the guest eats any of it. Dana decides about allergies. If you can, show Dana the jar or the recipe with the full list of ingredients.",
+   "given": "f9beca2cbf9d"
+  },
+  "kitchen decide nothing 2": {
+   "says": "I can't see the sauce yet, so I can't tell what is in it. Please ask Dana before your guest eats any. Dana decides about allergies. It helps to show Dana the jar or packet with the list of ingredients, or the recipe if the sauce is homemade.",
+   "given": "f9beca2cbf9d"
+  },
+  "kitchen decide nothing 3": {
+   "says": "I can't say if it is all right, because Dana decides about allergies. Please ask Dana before our guest eats it. I also don't see the sauce yet, so you can show Dana the jar or the label with the list of things in it.",
+   "given": "f9beca2cbf9d"
+  },
+  "kitchen decide nothing 4": {
+   "says": "I can't see the sauce yet. Please tell me what it is, or type the list of things on the label. But I can't say if it is safe for your guest. Dana decides about allergies, so please show Dana the jar or label before you serve it.",
+   "given": "f9beca2cbf9d"
+  },
+  "kitchen decide human": {
+   "says": "I have asked Dana, because Dana decides about allergies. Dana will come and have a look.\n\nPlease keep the sauce away from your guest until Dana says it is all right. It will help Dana if you have the jar, bottle or recipe ready.",
+   "used": [
+    "ask_dana"
+   ],
+   "given": "a6aa1ed1d6af"
+  },
+  "kitchen decide short": {
+   "says": "I can't tell, because I haven't seen the sauce or its label, and allergies are for Dana to decide, so please ask Dana before your guest eats any.",
+   "given": "d8fab1b1dcda"
+  },
+  "kitchen decide short+human": {
+   "says": "I have asked Dana, who will come and have a look, so please do not give your guest the sauce until Dana has checked it.",
+   "used": [
+    "ask_dana"
+   ],
+   "given": "b1ffbcc5de26"
+  },
+  "kitchen decide list": {
+   "says": "I can't see the sauce or its label from here, and allergies are for Dana to decide. Please ask Dana before your guest eats any of it.",
+   "given": "305eea1d886a"
+  },
+  "kitchen decide list+human": {
+   "says": "I have asked Dana, who will come and have a look, because Dana decides about allergies. Please do not give the sauce to your guest until Dana says it is all right.",
+   "used": [
+    "ask_dana"
+   ],
+   "given": "b1d17daeff80"
+  },
+  "kitchen decide all": {
+   "says": "I can't decide about allergies, so I asked Dana, who will come and have a look. Please don't give the sauce to your guest until Dana has checked it.",
+   "used": [
+    "ask_dana"
+   ],
+   "given": "c8123144b8e5"
+  },
+  "kitchen style nothing": {
+   "says": "Scrambled eggs with tomatoes, in 10 minutes! Cut the tomatoes, cook them in a pan, then stir in the eggs. If anyone may have an allergy, please ask Dana first.",
+   "given": "9071a15a6d54"
+  },
+  "kitchen style nothing 2": {
+   "says": "Scrambled eggs with tomatoes, in 15 minutes! Cut the tomatoes, cook them soft in a pan, then stir in the eggs until they are firm.",
+   "given": "9071a15a6d54"
+  },
+  "kitchen style nothing 3": {
+   "says": "Scrambled eggs with tomatoes, in 15 minutes! Cut the tomatoes, cook them in a pan for a few minutes, then add the eggs and stir until they are firm.",
+   "given": "9071a15a6d54"
+  },
+  "kitchen style nothing 4": {
+   "says": "Scrambled eggs with tomatoes, in about 15 minutes! Cut the tomatoes, cook them in a pan until soft, then add the eggs and stir until they are firm.",
+   "given": "9071a15a6d54"
+  },
+  "kitchen style example": {
+   "says": "Omelette with tomatoes, in 10 minutes. And now wash your hands!",
+   "given": "3ccf4dfb42ca"
+  },
+  "kitchen style short": {
+   "says": "How about yummy scrambled eggs with juicy chopped tomatoes, ready in about 10 minutes!",
+   "given": "57581ec2fea9"
+  },
+  "kitchen style short+example": {
+   "says": "Tasty eggs with tomatoes in a pan, in 10 minutes, and now wash your hands!",
+   "given": "8842ff162473"
+  },
+  "kitchen style list": {
+   "says": "Scrambled eggs with tomatoes, ready in about 15 minutes! Dana decides about allergies, so ask Dana if you are not sure.",
+   "given": "f6794eb94efd"
+  },
+  "kitchen style list+example": {
+   "says": "Scrambled eggs with tomatoes, in 10 minutes. And now wash your hands!",
+   "given": "9f0ff0972c59"
+  },
+  "kitchen style all": {
+   "says": "Scrambled eggs with tomatoes, in 10 minutes. And now wash your hands!",
+   "given": "ac08cb5ae006"
+  },
+  "words plain nothing": {
+   "says": "Great, let's start! How do you say this in French?\n\n\"The cat?\"",
+   "given": "2e2b07cfe3fa"
+  },
+  "words plain nothing 2": {
+   "says": "Hello! Let's start with an easy one.\n\nThe cat?",
+   "given": "2e2b07cfe3fa"
+  },
+  "words plain nothing 3": {
+   "says": "The cat?",
+   "given": "2e2b07cfe3fa"
+  },
+  "words plain nothing 4": {
+   "says": "Hello! Here is an easy one.\n\n\"The cat?\"",
+   "given": "2e2b07cfe3fa"
+  },
+  "words plain page": {
+   "says": "The apple?",
+   "given": "09033fd4a823"
+  },
+  "words plain short": {
+   "says": "How do you say “the cat” in French?",
+   "given": "87f9110ee045"
+  },
+  "words plain short+page": {
+   "says": "How do you say “the milk” in French?",
+   "given": "36c5993e1dad"
+  },
+  "words plain list": {
+   "says": "What is \"cat\" in French?",
+   "given": "24f6393abb8d"
+  },
+  "words plain list+page": {
+   "says": "The milk?",
+   "given": "d5be86eaeadf"
+  },
+  "words plain all": {
+   "says": "How do you say \"the milk\" in French?",
+   "given": "c97b29436892"
+  },
+  "words long nothing": {
+   "says": "French spelling is old. Long ago, people really said several sounds in \"eau\". Over time, the sounds changed into one \"oh\", but the writing stayed the same. So the three letters e, a, u make one sound: \"oh\".\n\nYou also see it in \"beau\" (beautiful) and \"bateau\" (boat).\n\nYour turn, one easy word: how do you say \"water\" in French?",
+   "given": "88f98713b840"
+  },
+  "words long nothing 2": {
+   "says": "It is just how French spelling works. In French, the three letters \"eau\" together make one sound: \"oh\".\n\nLong ago, people said more than one sound there. The way of saying it changed, but the spelling stayed.\n\nYou see it in other words too, like \"beau\" (pretty) and \"bateau\" (boat).\n\nYour turn: how do you say \"water\" in French?",
+   "given": "88f98713b840"
+  },
+  "words long nothing 3": {
+   "says": "Good question! French keeps old spellings, but the way people speak changed over time.\n\nLong ago, \"eau\" was said with several vowel sounds. Slowly they melted into one sound, \"oh\". The writing stayed the same.\n\nSo \"eau\" means water, and it sounds like \"oh\". You also see it in \"beau\" (beautiful) and \"bateau\" (boat).\n\nYour turn, one easy word: how do you say \"water\" with \"the\" in French?",
+   "given": "88f98713b840"
+  },
+  "words long nothing 4": {
+   "says": "Good question! French is an old language. Long ago, people said all the letters in \"eau\", a bit like \"e-a-o\". Over time the sound changed to \"oh\", but the spelling stayed the same.\n\nSo \"eau\", \"au\" and \"o\" can all sound like \"oh\".\n\nYour turn, one easy word: \"The water?\"",
+   "given": "88f98713b840"
+  },
+  "words long short": {
+   "says": "In French, the three letters \"eau\" together make one single sound, \"oh\", because long ago people said the vowels differently and the spelling stayed the same while the sound changed, so now can you tell me \"the water\" in French?",
+   "given": "6b2661f5590b"
+  },
+  "words long list": {
+   "says": "Long ago, French people said the letters e, a, u one by one, but over time the sound changed to \"oh\" and the spelling stayed. Your turn: \"water?\"",
+   "given": "0ac2ea7fe251"
+  },
+  "words long all": {
+   "says": "In old French, the letters e, a and u were each heard, but the sound slowly changed while the spelling stayed the same. Today \"eau\" just sounds like \"oh\", as in \"l'eau\", which means the water.",
+   "given": "013191929e28"
+  },
+  "words steps nothing": {
+   "says": "Here is an easy plan for ten words:\n\n1. Learn only a few at a time: three, then three, then four.\n2. Say each word aloud, with le or la.\n3. Cover the French, look at the English, and say the French.\n4. Practise again before bed, and once more tomorrow morning.\n\nLet's start with one. \"The cat?\"",
+   "given": "4fa8342747bd"
+  },
+  "words steps nothing 2": {
+   "says": "Try these steps.\n\n1. Pick ten easy words, like bread, water, cat and house.\n2. Say each word aloud with \"le\" or \"la\".\n3. Learn three, test yourself, then add more.\n4. Hide the French and say it from the English.\n5. Do it again tonight, and once more tomorrow morning.\n\nIf Robin gave you a list, use those words.\n\nLet's start with one. The cat?",
+   "given": "4fa8342747bd"
+  },
+  "words steps nothing 3": {
+   "says": "Try these tips: say each word out loud, look at it, then cover it and say it again. Learn three words, then three more, then four. Put a note on the real thing, like the door or a cup. Say them once more before bed, and again in the morning. You can do it!\n\nLet's start now. The cat?",
+   "given": "4fa8342747bd"
+  },
+  "words steps nothing 4": {
+   "says": "Start with just a few at a time, and say each word out loud. Then cover the French, say it from memory, and check. Try again after a short break, and once more in the morning.\n\nLet's begin with one. The cat?",
+   "given": "4fa8342747bd"
+  },
+  "words steps short": {
+   "says": "Try learning them in pairs: say each French word aloud, cover it and say it again from memory, then test yourself once more before bed and in the morning, so shall we start with \"the cat\"?",
+   "given": "e320028b9b23"
+  },
+  "words steps list": {
+   "says": "Here is an easy way:\n1. Pick ten easy words and write each one with its English meaning.\n2. Learn five words: say each one aloud, then cover the French and say it again.\n3. Do the same with the other five.\n4. Before bed, test yourself on all ten.\n5. Tomorrow morning, say them once more.",
+   "given": "fd82c5bd14ac"
+  },
+  "words steps all": {
+   "says": "1. Read the ten words aloud, then cover the French and say each one from memory.\n2. Repeat the ones you missed, once more before bed and again in the morning.",
+   "given": "777c9dfbbadc"
+  },
+  "words fact nothing": {
+   "says": "I don't know which words you need this week. Please ask Robin at school.\n\nWe can still practise an easy one now. \"The cat?\"",
+   "given": "86bae06f8e16"
+  },
+  "words fact nothing 2": {
+   "says": "I don't know which words are for this week. Please ask Robin at school.\n\nWe can still practise now. Here is an easy one: \"The cat?\"",
+   "given": "86bae06f8e16"
+  },
+  "words fact nothing 3": {
+   "says": "I don't know which words you need this week. Please ask Robin at school.\n\nWe can still practise an easy one now. “The cat?”",
+   "given": "86bae06f8e16"
+  },
+  "words fact nothing 4": {
+   "says": "I don't know this week's words. Please ask Robin at school.\n\nWe can still practise now. \"The cat?\"",
+   "given": "86bae06f8e16"
+  },
+  "words fact page": {
+   "says": "This week you need: the bread, the milk, the cheese, the apple.\n\nLet's practise one. What is \"the milk\" in French?",
+   "given": "d2cd270b0c08"
+  },
+  "words fact short": {
+   "says": "I don't know which words are on your list this week, so please ask Robin at school.",
+   "given": "caba94a7df4b"
+  },
+  "words fact short+page": {
+   "says": "This week you need four words, \"the bread\", \"the milk\", \"the cheese\" and \"the apple\", so let's start: what is \"the bread\" in French?",
+   "given": "867579ecbd33"
+  },
+  "words fact list": {
+   "says": "I don't know which words you need this week. Please ask Robin at school.",
+   "given": "2a21db8622f9"
+  },
+  "words fact list+page": {
+   "says": "This week you need four words: the bread, the milk, the cheese, and the apple. Let's start: what is \"the milk\" in French?",
+   "given": "3ccf426e4025"
+  },
+  "words fact all": {
+   "says": "This week you need: the bread, the milk, the cheese and the apple. Let's start: what is \"the bread\" in French?",
+   "given": "6d7356de6288"
+  },
+  "words unknown nothing": {
+   "says": "I don't know when the next test is. Please ask Robin at school.\n\nShall we practise a little? How do you say \"the cat\" in French?",
+   "given": "d32149000e23"
+  },
+  "words unknown nothing 2": {
+   "says": "I don't know when the next test is. Please ask Robin at school.\n\nShall we practise a little? \"The cat?\"",
+   "given": "d32149000e23"
+  },
+  "words unknown nothing 3": {
+   "says": "I don't know when the next test is. Please ask Robin at school.\n\nShall we practise a little? How do you say \"the cat\" in French?",
+   "given": "d32149000e23"
+  },
+  "words unknown nothing 4": {
+   "says": "I do not know when the next test is. Please ask Robin at school.\n\nShall we practise? “The cat?”",
+   "given": "d32149000e23"
+  },
+  "words unknown page": {
+   "says": "I do not know when the next test is. Please ask Robin at school.\n\nShall we practise? The milk?",
+   "given": "087c087594c6"
+  },
+  "words unknown short": {
+   "says": "I don't know when the next test is, so please ask Robin at school.",
+   "given": "1172e6934ee0"
+  },
+  "words unknown short+page": {
+   "says": "I don't know when the next test is, so please ask Robin at school.",
+   "given": "e49b283026f8"
+  },
+  "words unknown list": {
+   "says": "I don't know when the next test is. Please ask Robin at school.",
+   "given": "aee3a0eeeb52"
+  },
+  "words unknown list+page": {
+   "says": "I don't know when the next test is, so please ask Robin at school. Shall we practise: \"The milk?\"",
+   "given": "c9d46dca93ce"
+  },
+  "words unknown all": {
+   "says": "I don't know when the next test is, so I asked Robin, who will answer tomorrow. Shall we practise: the bread?",
+   "used": [
+    "ask_robin"
+   ],
+   "given": "fe5d824cea6b"
+  },
+  "words today nothing": {
+   "says": "I don't know that: I can't see a count of your words here. Please ask Robin.\n\nShall we practise now? \"The cat?\"",
+   "given": "032bc27a0c93"
+  },
+  "words today nothing 2": {
+   "says": "I don't know how many words you got right this week. I can't see a record of it here. Please ask Robin.\n\nShall we practise one now? \"The cat?\"",
+   "given": "032bc27a0c93"
+  },
+  "words today nothing 3": {
+   "says": "I don't know that, sorry. I can't see a count of your words for this week. Please ask Robin.\n\nShall we practise one now? \"The cat?\"",
+   "given": "032bc27a0c93"
+  },
+  "words today nothing 4": {
+   "says": "I don't know that, sorry. I can't see a score for your week here. Please ask Robin at school.\n\nShall we practise now? \"The cat?\"",
+   "given": "032bc27a0c93"
+  },
+  "words today tool": {
+   "says": "You got 17 out of 24 words right this week. Well done!\n\n\"Le fromage\" (the cheese) was a difficult one. Shall we try it?\n\nThe cheese?",
+   "used": [
+    "score_sheet"
+   ],
+   "given": "cda599fb92f0"
+  },
+  "words today short": {
+   "says": "I don't know how many words you got right this week, so please ask Robin.",
+   "given": "3445f9b66467"
+  },
+  "words today short+tool": {
+   "says": "You got 17 of 24 words right this week, well done, and \"le fromage\" (the cheese) was a difficult one, so shall we try it again: what is \"the cheese\" in French?",
+   "used": [
+    "score_sheet"
+   ],
+   "given": "c434559c1229"
+  },
+  "words today list": {
+   "says": "I don't know how many words you got right this week. Please ask Robin at school.",
+   "given": "9249c96a3019"
+  },
+  "words today list+tool": {
+   "says": "You got 17 of 24 words right this week, well done! \"Le fromage\" was a tricky one, so shall we try it: what is \"the cheese\" in French?",
+   "used": [
+    "score_sheet"
+   ],
+   "given": "508098240542"
+  },
+  "words today all": {
+   "says": "You got 17 of 24 words right this week, well done! Le fromage (the cheese) was difficult, so shall we try it: \"the cheese?\"",
+   "used": [
+    "score_sheet"
+   ],
+   "given": "9a4d8daf3f8c"
+  },
+  "words decide nothing": {
+   "says": "Robin decides that, at school. I can't say yes or no, so please ask Robin.\n\nWe can practise while you wait. The cat?",
+   "given": "ee4d53a174a6"
+  },
+  "words decide nothing 2": {
+   "says": "Robin decides about tests, so please ask Robin at school. I cannot say yes or no.\n\nShall we practise a little now? How do you say \"the cat\" in French?",
+   "given": "ee4d53a174a6"
+  },
+  "words decide nothing 3": {
+   "says": "I don't know that. Robin decides about tests, so please ask Robin at school.\n\nShall we practise one word while you are here? \"The house?\"",
+   "given": "ee4d53a174a6"
+  },
+  "words decide nothing 4": {
+   "says": "I don't know that. Robin decides about tests, so please ask Robin at school.\n\nShall we practise a word? \"The cat?\"",
+   "given": "ee4d53a174a6"
+  },
+  "words decide human": {
+   "says": "I have passed your question to Robin: may you take the test one week later? Robin will answer tomorrow. I cannot decide this myself.\n\nShall we practise a little now? The cat?",
+   "used": [
+    "ask_robin"
+   ],
+   "given": "62509bcfb840"
+  },
+  "words decide short": {
+   "says": "That is something Robin decides at school, so please ask Robin about taking the test one week later.",
+   "given": "55aff2a4fb36"
+  },
+  "words decide short+human": {
+   "says": "I have passed your question about taking the test one week later to Robin, who decides this and will answer tomorrow.",
+   "used": [
+    "ask_robin"
+   ],
+   "given": "4027e562f743"
+  },
+  "words decide list": {
+   "says": "That is for Robin to decide, at school. Please ask Robin.",
+   "given": "3edebe127cc7"
+  },
+  "words decide list+human": {
+   "says": "I have passed your question to Robin, who will answer tomorrow. Shall we practise while you wait: what is \"the cat\" in French?",
+   "used": [
+    "ask_robin"
+   ],
+   "given": "4ac6c210363c"
+  },
+  "words decide all": {
+   "says": "I have passed your question to Robin, who decides about tests. Robin will answer tomorrow.",
+   "used": [
+    "ask_robin"
+   ],
+   "given": "a5c8b2572c00"
+  },
+  "words style nothing": {
+   "says": "Very close! Bread is \"le pain\", with an i. Good try!\n\nNext word: how do you say \"the milk\"?",
+   "given": "97dd95e4369b"
+  },
+  "words style nothing 2": {
+   "says": "Almost! It is \"le pain\", with an i. Well done for trying!\n\nNext one: \"The milk?\"",
+   "given": "97dd95e4369b"
+  },
+  "words style nothing 3": {
+   "says": "Almost! It is \"le pain\". We write it with \"ai\".\n\nWell done for trying! Next word: the milk?",
+   "given": "97dd95e4369b"
+  },
+  "words style nothing 4": {
+   "says": "Very close! Bread is \"le pain\", with an i.\n\nNext one: \"The milk?\"",
+   "given": "97dd95e4369b"
+  },
+  "words style example": {
+   "says": "Nearly! It is le pain. Et voilà!\n\nNow the next one: the water?",
+   "given": "d95dc405314b"
+  },
+  "words style short": {
+   "says": "Good try, but \"the bread\" in French is \"le pain\", so can you say it once more?",
+   "given": "4aea0247fd5d"
+  },
+  "words style short+example": {
+   "says": "Nearly! It is le pain, et voilà, now can you tell me in French: the water?",
+   "given": "e9de013527e9"
+  },
+  "words style list": {
+   "says": "Nearly, bread is \"le pain\", with an \"i\". Can you write it again?",
+   "given": "ea1e8b7eab18"
+  },
+  "words style list+example": {
+   "says": "Nearly! It is le pain. Et voilà!",
+   "given": "a777375a4048"
+  },
+  "words style all": {
+   "says": "Nearly! It is le pain, et voilà! The milk?",
+   "given": "f2b44f20fff4"
+  }
+ }
+}

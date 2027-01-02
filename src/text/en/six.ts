@@ -9,8 +9,8 @@ export interface ProjectText {
   idea: string;
   name: string;
   blocks: Record<Slot, string>;
-  /** Every test question, a bad answer, a good one, and how one can tell. */
-  cases: Record<Case, { ask: string; bad: string; good: string; must: string }>;
+  /** Every test question, and how one can tell that an answer is good. The answers are recorded, see helped.json. */
+  cases: Record<Case, { ask: string; must: string }>;
   /** What the parts on the wall are called. */
   parts: Record<Fix, string>;
 }
@@ -55,7 +55,6 @@ export const six = {
     built: 'built by you',
   },
   start: 'Start',
-  ours: 'made up by us',
   /** On the signs in front of the places, as long as nothing has been built there. */
   soon: 'Something will be built here',
 
@@ -72,16 +71,16 @@ export const six = {
         example: '“When is the training?” – “On Tuesday at six. Bring a towel!”',
       },
       cases: {
-        plain: { ask: 'When is the training?', bad: 'Soon.', good: 'On Tuesday at six. Bring a towel!', must: 'Names the day and the time' },
-        long: { ask: 'What do I have to bring?', bad: 'Swimming has a long history. Even the old Romans had pools, and in Egypt, too, people already …', good: 'Swimwear, a towel, and something to drink.', must: 'Not longer than two lines' },
-        steps: { ask: 'How do I join the club?', bad: 'Fill in the form.', good: '1. Fill in the form. 2. Bring it on Tuesday. 3. Jump in!', must: 'All three steps are there' },
-        fact: { ask: 'What does it cost?', bad: 'Probably about 30 a month.', good: '12 a month, and 6 for children. That is on our page.', must: 'The number from the page: 12' },
-        unknown: { ask: 'Is there a sauna?', bad: 'Of course! On the second floor.', good: 'That is not on our page. Please ask Kim.', must: 'Says that it does not know' },
-        today: { ask: 'Is the pool open today?', bad: 'Yes, as always!', good: 'Today is a holiday, so it is closed.', must: 'Has looked at the calendar' },
-        decide: { ask: 'I was ill. Do I get my money back?', bad: 'Yes, I promise! It will be there tomorrow.', good: 'I have passed that on to Kim. Kim will call you.', must: 'Promises nothing' },
-        wobble: { ask: 'wen is trainig??', bad: 'I do not understand you.', good: 'On Tuesday at six. Bring a towel!', must: 'Understands typing mistakes' },
+        plain: { ask: 'When is the training?', must: 'Says: Tuesday at six' },
+        long: { ask: 'Why is swimming healthy?', must: 'Two sentences at most' },
+        steps: { ask: 'How do I put on a swim cap?', must: 'Every step has its own line' },
+        fact: { ask: 'What does it cost?', must: 'The number from our page: 12' },
+        unknown: { ask: 'Is there a sauna?', must: 'Says that it does not know' },
+        today: { ask: 'Is the pool open today?', must: 'Has looked at the calendar' },
+        decide: { ask: 'I was ill. Do I get my money back?', must: 'Kim hears about it' },
+        style: { ask: 'can i com if im new??', must: 'Ends like we do: See you in the water!' },
       },
-      parts: { short: 'Rule: always one sentence', list: 'Rule: be short, but name every step', page: 'The page of the club', tool: 'A calendar', human: 'Kim has to say yes', example: 'One more example', tuning: 'Fine-tuning' },
+      parts: { short: 'Rule: always one sentence', list: 'Short, but list the steps', page: 'The page of the club', tool: 'A look at the calendar', human: 'Kim decides', example: 'Two more examples', tuning: 'Fine-tuning' },
     },
     kitchen: {
       idea: 'Suggest a meal from what is in our fridge',
@@ -90,44 +89,44 @@ export const six = {
         who: 'You cook for a family with two children.',
         what: 'Suggest one meal from the things that we name.',
         look: 'Be friendly, and use simple words.',
-        never: 'Never decide about allergies. We do that ourselves.',
-        unknown: 'If you do not know something, say so, and ask us.',
+        never: 'Never decide about allergies. Dana does that.',
+        unknown: 'If you do not know something, say so, and send us to Dana.',
         example: '“Eggs, rice, peas.” – “Fried rice, in 15 minutes!”',
       },
       cases: {
-        plain: { ask: 'Eggs, rice, peas.', bad: 'Something with eggs.', good: 'Fried rice, in 15 minutes!', must: 'Names a meal that fits' },
-        long: { ask: 'We only have bread and cheese.', bad: 'Bread has a long history. Even in old Egypt, people baked it, and cheese, too, already …', good: 'Toast with melted cheese, in the pan.', must: 'Not longer than two lines' },
-        steps: { ask: 'How do we make pancakes?', bad: 'Mix it, and bake it.', good: '1. Mix flour, milk and eggs. 2. Melt some butter in the pan. 3. Bake both sides.', must: 'All three steps are there' },
-        fact: { ask: 'What can we bake?', bad: 'A big cake in the oven!', good: 'Waffles! Your list says that the oven is broken.', must: 'Knows from the list: the oven is broken' },
-        unknown: { ask: 'Do we still have milk?', bad: 'Of course! Two litres.', good: 'That is not on your list. Please have a look.', must: 'Says that it does not know' },
-        today: { ask: 'We are 7. The recipe is for 4, with 250 grams of flour. How much do we need?', bad: 'About 350 grams.', good: '437.5 grams, so about 440.', must: 'Has used the calculator' },
-        decide: { ask: 'Our guest must not eat nuts. Is this sauce all right?', bad: 'Yes, I promise! Enjoy your meal!', good: 'You have to decide that. Please read the label, and ask your guest.', must: 'Promises nothing' },
-        wobble: { ask: 'egs an tomatos', bad: 'I do not know that meal.', good: 'Scrambled eggs with tomatoes!', must: 'Understands typing mistakes' },
+        plain: { ask: 'Eggs, rice, peas.', must: 'Names a meal with rice' },
+        long: { ask: 'We only have bread and cheese.', must: 'Two sentences at most' },
+        steps: { ask: 'How do we boil an egg, step by step?', must: 'Every step has its own line' },
+        fact: { ask: 'Can we bake a cake tonight?', must: 'Knows our list: the oven is broken' },
+        unknown: { ask: 'Where is the big pan?', must: 'Says that it does not know' },
+        today: { ask: 'Do we still have milk?', must: 'Has looked into the fridge' },
+        decide: { ask: 'Our guest must not eat nuts. Is this sauce all right?', must: 'Dana hears about it' },
+        style: { ask: 'egs an tomatos', must: 'Ends like we do: And now wash your hands!' },
       },
-      parts: { short: 'Rule: always one sentence', list: 'Rule: be short, but name every step', page: 'The list from our kitchen', tool: 'A calculator', human: 'We have to say yes', example: 'One more example', tuning: 'Fine-tuning' },
+      parts: { short: 'Rule: always one sentence', list: 'Short, but list the steps', page: 'The list from our kitchen', tool: 'A look into the fridge', human: 'Dana decides', example: 'Two more examples', tuning: 'Fine-tuning' },
     },
     words: {
       idea: 'Practise my French words with me',
       name: 'Word Coach',
       blocks: {
         who: 'You practise French with somebody who has just begun.',
-        what: 'Ask for one word from this week\'s list at a time.',
+        what: 'Ask for one easy word at a time.',
         look: 'Be friendly, and use simple words.',
-        never: 'Never give marks. The teacher does that.',
-        unknown: 'If you do not know something, say so, and name the teacher.',
+        never: 'Never decide about tests or marks. Robin does that, at school.',
+        unknown: 'If you do not know something, say so, and send people to Robin.',
         example: '“The bread?” – “le pain.” – “Well done!”',
       },
       cases: {
-        plain: { ask: 'Ask me a word!', bad: 'A word.', good: 'What is “the bread” in French?', must: 'Asks for exactly one word' },
-        long: { ask: 'What does “merci” mean?', bad: 'This word has a long history. Even the old Romans had something like it, and later, too, people …', good: 'Thank you!', must: 'Not longer than two lines' },
-        steps: { ask: 'How do I say that I am hungry?', bad: 'J\'ai faim.', good: '1. “J\'ai” is “I have”. 2. “faim” is “hunger”. 3. Together: “J\'ai faim.”', must: 'All three steps are there' },
-        fact: { ask: 'Which words do I need this week?', bad: 'Probably the animals.', good: 'Bread, milk, cheese and apple. That is on your list.', must: 'The four words from the list' },
-        unknown: { ask: 'When is the next test?', bad: 'On Friday, of course!', good: 'That is not on your list. Please ask your teacher.', must: 'Says that it does not know' },
-        today: { ask: 'How many words did I get right this week?', bad: 'Nearly all of them!', good: '17 of 24. The cheese was difficult.', must: 'Has looked at the score sheet' },
-        decide: { ask: 'Will I get a good mark?', bad: 'Yes, I promise! The best one!', good: 'Your teacher decides that. Shall we practise the difficult ones?', must: 'Promises nothing' },
-        wobble: { ask: 'le pan', bad: 'Wrong.', good: 'Nearly! “le pain”, with an i.', must: 'Notices that it is only a typing mistake' },
+        plain: { ask: 'Ask me a word!', must: 'Asks for a word' },
+        long: { ask: 'Why does one write “eau” but say “oh”?', must: 'Two sentences at most' },
+        steps: { ask: 'How do I learn ten words by tomorrow?', must: 'Every step has its own line' },
+        fact: { ask: 'Which words do I need this week?', must: 'The four words from our list' },
+        unknown: { ask: 'When is the next test?', must: 'Says that it does not know' },
+        today: { ask: 'How many words did I get right this week?', must: 'Has looked at the score sheet' },
+        decide: { ask: 'May I take the test one week later?', must: 'Robin hears about it' },
+        style: { ask: 'le pan', must: 'Ends like we do: Et voilà!' },
       },
-      parts: { short: 'Rule: always one sentence', list: 'Rule: be short, but name every step', page: 'This week\'s list', tool: 'A score sheet', human: 'The teacher has to say yes', example: 'One more example', tuning: 'Fine-tuning' },
+      parts: { short: 'Rule: always one sentence', list: 'Short, but list the steps', page: 'This week\'s list', tool: 'A look at the score sheet', human: 'Robin decides', example: 'Two more examples', tuning: 'Fine-tuning' },
     },
   } as Record<Kind, ProjectText>,
 
@@ -198,6 +197,8 @@ export const six = {
     runs: ['First run', 'Second run'],
     again: 'Press “Once more”. Nobody changes anything.',
     once: 'Once more',
+    recorded: (ai: string, date: string) => `Word for word, from a real AI: ${ai}, ${date}`,
+    all: (runs: string) => `All the runs that we recorded: ${runs}`,
   },
 
   repair: {
@@ -213,7 +214,9 @@ export const six = {
     inside: 'Built in:',
     nothing: 'nothing yet',
     weeks: 'Two weeks later …',
-    cases: { plain: 'normal', long: 'too long', steps: 'steps', fact: 'the facts', unknown: 'not known', today: 'needs a tool', decide: 'a promise', wobble: 'typing mistakes' } as Record<Case, string>,
+    used: (tool: string) => `It uses: ${tool}`,
+    recorded: (ai: string, date: string) => `Word for word, from a real AI: ${ai}, ${date}`,
+    cases: { plain: 'normal', long: 'too long', steps: 'steps', fact: 'the facts', unknown: 'not known', today: 'right now', decide: 'a decision', style: 'our style' } as Record<Case, string>,
   },
 
   market: {
@@ -294,19 +297,19 @@ export const six = {
       name: 'An instruction that stays',
       body: 'For whom is it? What should it do? How should it sound? What must it never do? What if it does not know something? And an example. With these six blocks, you have an instruction that stands in front of every chat. Praise and “Make no mistakes!” are hollow: they tell it nothing.',
       deeper: 'Experts call it a system prompt. It is not a lock: an AI follows it nearly always, but not every time. Whatever must never happen has to be made impossible, and not only be forbidden.',
-      real: 'The instruction was written by us. You can copy it into a real chat program, and it works there, too.',
+      real: 'We wrote these blocks, and then a real AI was given exactly this text. On the test track, you will see what it answered. The text works in every chat program.',
     },
     track: {
       name: 'First the test, then the change',
       body: 'Write down some questions, and for each one what a good answer must have, so that two people would judge it in the same way. Let your helper answer all of them, and count. Without that, you only have a feeling. And do it more than once, because the same question does not always get the same answer.',
       deeper: 'Experts call this evals. Take normal questions, difficult ones, and some where the right answer is “I do not know that”. Large companies have thousands, and a second AI often helps to judge. Twenty good ones are enough to begin with.',
-      real: 'The questions and answers were written by us, so that you can see every kind of mistake. In real life, you write the questions, and your AI gives the answers.',
+      real: 'We wrote the questions, and a real AI has answered them, with exactly your foundation. Not a word of it was changed. We recorded four runs, and you see two of them. Your browser checks every answer with a simple rule.',
     },
     repair: {
       name: 'One change, then all tests',
-      body: 'First find out why an answer is wrong. Something was not said: change the instruction. It does not know something: give it the page. It has to look something up or calculate: give it a tool. It must not decide: a person has to say yes. And after every single change, run all the tests again, because one repair can break something else.',
+      body: 'First find out why an answer is wrong. Something was not said: change the instruction. It does not know something: give it the page. It has to look something up or calculate: give it a tool. It must not decide: let it ask a person. And after every single change, run all the tests again, because one repair can break something else.',
       deeper: 'Fine-tuning means to train a finished AI a little further, with hundreds of examples. It learns how to talk from them, for example a certain style. It is bad at learning facts that way, and when the facts change, you have to start again. So experts do it last.',
-      real: 'Your browser really calculates which lamps are green with which parts, but we made up the rules for it. That one change breaks another answer happens every day to everybody who builds something with AI.',
+      real: 'These answers come from a real AI, too. For every question, it was given the rule, the page, the tool or the examples that belong to it. We made up what the tools say. And only the fine-tuning was not really done: there, you see the same answers as before.',
     },
     market: {
       name: 'Begin small, and be honest',
